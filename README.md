@@ -56,6 +56,53 @@ The first-pericentre schematic uses common-scale centre separations, not galaxy
 sizes or simulated trajectories. Its comparison table reports physical Gyr,
 finite-outcome denominators, and censoring from the same committed summaries.
 
+### Leadership reflections
+
+`/andromeda/leadership` is a first-person essay, explicitly labelled personal
+commentary rather than scientific evidence. A distinct executive summary follows
+the DR4 page's reproducibility materials. The essay extends the Voyager long-form
+template through named blocks, preserving that page's existing content. Native
+disclosure menus and article text remain usable without JavaScript; clipboard
+controls and reading progress progressively enhance the page. Clipboard failures
+offer selectable text instead of reporting success.
+
+Reading time uses only the server-rendered essay (including tables and its
+leadership flow), rounded up at 200 words/minute; navigation, sharing controls and
+the image caption are excluded. Publication/modification dates are editorial
+values in the article template and sitemap, not the request date. Confirm these
+against the actual release date before publishing a later-reviewed batch.
+
+Source comparison checked on 20 December 2026:
+- Wu, Huang and Zhang, [arXiv:2612.10982v2](https://arxiv.org/html/2612.10982v2):
+  1,713 M31 and 1,292 M33 disk supergiants; proper motions
+  `(36.57 +/- 2.15, -24.93 +/- 2.29)` and
+  `(58.41 +/- 2.51, 10.34 +/- 2.39)` microarcseconds/year, respectively;
+  94.3% merger probability within 10 Gyr. This is a separate joint-input study.
+- Gaia Collaboration / Jimenez-Arranz et al.,
+  [arXiv:2612.04025v1](https://arxiv.org/html/2612.04025v1), Table 4 and
+  Section 4.3: adopted full-sample M31 motion `(19, -68)` microarcseconds/year,
+  with asymmetric statistical and systematic uncertainties. The historical
+  experiment retains this version, original M33 inputs and 9.77792221 Gyr horizon.
+- Source discrepancy: the Gaia HTML's Section 4.3 cross-references "Table 8",
+  while the measurement table's displayed caption is "Table 4". The measured
+  values and full-sample interpretation agree with the preserved research report;
+  the page cites the displayed Table 4 and Section 4.3. Neither source establishes
+  how much each input or modelling difference contributes to the differing outcomes.
+
+Discoverability uses the existing sitemap and `/ai-index`, with commentary
+separated from research. No chatbot, internal search index or `llms.txt` source
+exists in this portal; none is introduced. The `/api/` robots restriction remains.
+
+Validate with:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests\test_andromeda.py tests\test_facts.py tests\test_voyager_light_day.py -q
+```
+
+Also check both pages at desktop, tablet and mobile widths, direct section links,
+keyboard navigation, copy success/fallback, no-JavaScript reading, reduced motion,
+and zoom. No separate frontend build or lint command is configured.
+
 ## Related Repositories
 
 | Repository | Purpose |

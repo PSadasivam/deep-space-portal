@@ -1,0 +1,301 @@
+{% extends 'voyager-story.html' %}
+{% set canonical = 'https://prabhusadasivam.com/andromeda/leadership' %}
+{% set title = 'Beyond Andromeda: The Courage to Reconsider' %}
+{% set description = 'Seven leadership lessons from Andromeda research on strategic conviction, enterprise transformation, AI-enabled development and intellectual humility.' %}
+{% set published = '2026-12-20' %}
+{% set essay %}{% include '_andromeda_leadership_essay.html' %}{% endset %}
+{% set word_count = (essay|replace('</', ' </'|safe)|striptags).split()|length %}
+{% set sections = [
+    ('introduction', 'Opening'),
+    ('alignment', '01. Alignment'),
+    ('challenge-success', '02. Challenge success'),
+    ('responsibility-of-speed', '03. Responsibility of speed'),
+    ('define-success', '04. Define success'),
+    ('reproducibility', '05. Reproducibility'),
+    ('customer-co-development', '06. Customer co-development'),
+    ('leadership-culture', '07. Leadership culture'),
+    ('leadership-paradox', 'The leadership paradox'),
+    ('future-leaders', 'For future leaders')
+] %}
+
+{% block story_metadata %}
+    <title>{{ title }} | Prabhu Sadasivam</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png">
+    <meta property="og:image:alt" content="Deep Space Labs' common-scale schematic of recorded first-pericentre medians; not galaxy trajectories.">
+    <meta property="article:published_time" content="{{ published }}">
+    <meta property="article:modified_time" content="{{ published }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png">
+    <meta name="twitter:image:alt" content="Common-scale pericentre schematic by Prabhu's Deep Space Labs; not simulated trajectories.">
+    <script type="application/ld+json">
+    {{ {
+        '@context': 'https://schema.org', '@type': 'Article',
+        'headline': title, 'description': description, 'url': canonical,
+        'mainEntityOfPage': canonical, 'datePublished': published, 'dateModified': published,
+        'articleSection': 'Technology Leadership \u00b7 Scientific Thinking \u00b7 Enterprise Transformation',
+        'genre': 'Personal commentary', 'wordCount': word_count,
+        'author': {'@type': 'Person', 'name': 'Prabhu Sadasivam', 'url': 'https://prabhusadasivam.com/',
+                   'sameAs': ['https://www.linkedin.com/in/prabhusadasivam/', 'https://orcid.org/0009-0008-0069-693X']},
+        'image': {'@type': 'ImageObject', 'url': 'https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png',
+                  'creditText': "Prabhu's Deep Space Labs", 'caption': 'Common-scale centre separations from recorded first-pericentre medians. Galaxy shapes are schematic, not trajectories or physically scaled galaxy sizes.'},
+        'isPartOf': {'@type': 'WebSite', 'name': "Prabhu's Deep Space Labs", 'url': 'https://prabhusadasivam.com/'}
+    }|tojson }}
+    </script>
+{% endblock %}
+
+{% block story_styles %}
+    body { color: #eef2f8; }
+    .container { max-width: 1100px; }
+    .header { padding: 24px 32px 36px; background: #152238; backdrop-filter: none; }
+    .header h1 { max-width: 850px; margin: 18px auto; font-size: clamp(2rem, 5vw, 3.3rem); color: #fff; background: none; -webkit-text-fill-color: currentColor; }
+    .header .subtitle { opacity: 1; color: #d4dcea; line-height: 1.7; }
+    .eyebrow { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.8; }
+    .byline { margin: 20px 0 12px; line-height: 1.8; color: #d4dcea; }
+    a { color: #80e5dc; text-underline-offset: 0.2em; }
+    a:hover { color: #ffe580; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #ffd700; outline-offset: 4px; }
+    .skip-link { position: absolute; top: -100px; left: 20px; padding: 12px; z-index: 100; background: #152238; }
+    .skip-link:focus { top: 8px; }
+    .editorial-nav { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .editorial-nav > a, .editorial-nav summary { display: inline-block; padding: 12px 16px; min-height: 44px; border: 1px solid #62718b; border-radius: 8px; color: #fff; font-weight: 600; cursor: pointer; }
+    .editorial-nav details { position: relative; }
+    .editorial-nav summary { display: list-item; list-style-position: inside; }
+    .editorial-nav .menu { position: absolute; z-index: 20; min-width: 200px; right: 0; padding: 8px; background: #152238; border: 1px solid #62718b; border-radius: 8px; box-shadow: 0 10px 24px #0008; }
+    .editorial-nav .menu a { display: block; padding: 12px; text-align: left; }
+    .reading-progress { position: fixed; top: 0; left: 0; z-index: 50; width: 100%; height: 4px; border: 0; appearance: none; background: #152238; color: #80e5dc; }
+    .reading-progress::-webkit-progress-bar { background: #152238; }
+    .reading-progress::-webkit-progress-value { background: #80e5dc; }
+    .reading-progress::-moz-progress-bar { background: #80e5dc; }
+    [hidden] { display: none !important; }
+    .article { max-width: 80ch; margin: auto; padding: 32px 40px; background: #152238; backdrop-filter: none; }
+    .article p, .article li { opacity: 1; }
+    .article p { line-height: 1.85; }
+    .article a { color: #80e5dc; }
+    .article h2 { line-height: 1.35; color: #80e5dc; }
+    .article section { scroll-margin-top: 28px; }
+    .article .reflection { margin: 30px 0; padding: 20px 24px; border-left: 3px solid #80e5dc; background: #1e304a; border-radius: 0 8px 8px 0; }
+    .reflection p { font-size: 1.15rem; font-weight: 600; }
+    .reflection footer { margin: 12px 0; color: #d4dcea; font-size: 0.9rem; }
+    .article .editorial-disclosure { padding-top: 22px; margin-top: 26px; color: #d4dcea; font-size: 0.95rem; }
+    .header .editorial-disclosure { color: #d4dcea; font-size: 0.9rem; line-height: 1.7; }
+    .article .paired-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 24px 0; font-size: 0.95rem; }
+    .paired-table caption { text-align: left; color: #d4dcea; padding-bottom: 12px; line-height: 1.6; }
+    .paired-table th, .paired-table td { text-align: left; vertical-align: top; padding: 14px 12px; border: 1px solid #62718b; line-height: 1.65; overflow-wrap: anywhere; }
+    .paired-table thead { background: #263b57; color: #fff; }
+    .paired-table tbody th { font-weight: 500; }
+    .paired-table tr:nth-child(even) { background: #1e304a; }
+    .article .adoption-flow { margin: 28px 0; padding: 24px; border: 1px solid #62718b; border-radius: 12px; background: #101c2f; }
+    .adoption-flow figcaption { color: #d4dcea; line-height: 1.6; margin-bottom: 20px; }
+    .article .flow-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .article .flow-steps li { position: relative; counter-increment: step; margin: 0 0 26px; padding: 14px 18px; background: #263b57; border: 1px solid #62718b; border-radius: 8px; text-align: center; }
+    .flow-steps li::before { content: counter(step) ". "; color: #80e5dc; font-weight: 700; }
+    .flow-steps li:not(:last-child)::after { content: "\2193"; position: absolute; bottom: -27px; left: calc(50% - 6px); color: #80e5dc; }
+    .article .feedback-path { font-size: 0.95rem; border-left: 2px dashed #80e5dc; padding-left: 14px; }
+    .toc { max-width: 80ch; margin: 0 auto 24px; padding: 18px 24px; border: 1px solid #62718b; border-radius: 10px; background: #152238; }
+    .toc summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
+    .toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; list-style: none; padding: 8px 0; }
+    .toc a { display: inline-block; padding: 10px 0; min-height: 44px; }
+    .essay-visual { max-width: 80ch; margin: 0 auto 28px; }
+    .essay-visual img { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .essay-visual figcaption { color: #d4dcea; font-size: 0.85rem; line-height: 1.7; margin-top: 12px; }
+    .share-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 22px 0; }
+    .share-tools a, .copy-button { font: 600 0.9rem/1.5 'Segoe UI', sans-serif; padding: 10px 14px; min-height: 44px; border: 1px solid #80e5dc; border-radius: 6px; background: #152238; color: #80e5dc; cursor: pointer; text-decoration: none; }
+    .copy-button:hover { background: #263b57; }
+    .article .copy-button { font-size: 0.85rem; }
+    .article .section-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; margin-left: 8px; font-size: 1rem; }
+    .copy-status { min-height: 1.6em; text-align: center; color: #d4dcea; }
+    .copy-fallback { margin-top: 16px; padding: 16px; border: 1px solid #ffd700; border-radius: 8px; }
+    .copy-fallback label { display: block; margin-bottom: 8px; color: #fff; }
+    .copy-fallback textarea { width: 100%; padding: 12px; min-height: 140px; font: inherit; color: #fff; background: #101c2f; border: 1px solid #62718b; }
+    .related-reading { max-width: 80ch; margin: 28px auto; padding: 24px; border: 1px solid #62718b; border-radius: 10px; }
+    .related-reading ul { list-style: none; margin-top: 12px; }
+    .related-reading a { display: inline-block; min-height: 44px; padding: 10px 0; }
+    .footer { background: #152238; }
+    .footer-links a { display: inline-block; min-height: 44px; padding: 10px 0; }
+    .footer p:last-child { opacity: 1 !important; color: #d4dcea; font-size: 0.85rem !important; line-height: 1.7; }
+    @media (max-width: 600px) {
+        .header { padding: 20px 16px; }
+        .article { padding: 24px 18px; }
+        .toc ol { grid-template-columns: 1fr; }
+        .paired-table th, .paired-table td { padding: 12px 8px; }
+        .article .adoption-flow { padding: 16px; }
+        .article .reflection { padding: 18px; }
+        .editorial-nav { gap: 6px; }
+        .editorial-nav > a, .editorial-nav summary { padding: 12px; font-size: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+{% endblock %}
+
+{% block story_before %}
+    <a class="skip-link" href="#essay">Skip to the essay</a>
+    <progress class="reading-progress" id="reading-progress" max="100" value="0" aria-label="Essay reading progress" hidden></progress>
+{% endblock %}
+
+{% block story_navigation %}
+    <nav class="editorial-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <details><summary>Voyager 1</summary><div class="menu">
+            <a href="/facts">Facts</a><a href="/trajectory">Trajectory</a><a href="/plasma">Plasma Waves</a>
+            <a href="/density">Density</a><a href="/dashboard">Magnetometer</a>
+            <a href="/voyager-story">The Voyager Story</a><a href="/voyager-light-day">One Light-Day</a>
+        </div></details>
+        <details><summary>Space Intelligence</summary><div class="menu">
+            <a href="/space-intelligence">NEOs &amp; Space Weather</a><a href="/orbital-density">Orbital Density</a><a href="/live-orbit">Live Orbit 3D</a>
+        </div></details>
+        <details><summary>Deep Research</summary><div class="menu">
+            <a href="/atlas">3I/ATLAS</a><a href="/blackhole">Black Hole</a><a href="/andromeda">Andromeda</a><a href="/mars">Mars (1993)</a>
+        </div></details>
+    </nav>
+{% endblock %}
+
+{% block story_heading %}
+    <p class="eyebrow">LEADERSHIP INSIGHTS &middot; DEEP SPACE LABS</p>
+    <h1>Beyond Andromeda &mdash; The Courage to Reconsider</h1>
+    <p class="subtitle">What studying the future of two galaxies taught me about leading enterprise transformation.</p>
+    <p class="byline">By <a href="/#pdsl" rel="author">Prabhu Sadasivam</a><br>
+        <time datetime="{{ published }}">20 December 2026</time> &middot; {{ (word_count + 199) // 200 }} min read
+    </p>
+    <p class="editorial-disclosure">Personal leadership reflections &mdash; not scientific conclusions.</p>
+    <p class="byline"><a href="/andromeda/dr4-update">&larr; Explore the Andromeda research</a></p>
+    <div class="share-tools">
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical|urlencode }}" target="_blank" rel="noopener">Share on LinkedIn</a>
+        <button type="button" class="copy-button" id="copy-article" hidden>Copy article link</button>
+    </div>
+    <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+{% endblock %}
+
+{% block story_content %}
+    <main id="essay" tabindex="-1">
+        <figure class="essay-visual">
+            <a href="/images/andromeda_dr4_pericentre_large.png" aria-label="Open the full-size pericentre schematic">
+                <img src="/images/andromeda_dr4_pericentre.png" width="1500" height="1200" alt="Common-scale schematic: recorded median first-pericentre separations of 26.2 kpc for the original reference and 696.76 kpc for the primary M31-only update.">
+            </a>
+            <figcaption>Credit: Prabhu&rsquo;s Deep Space Labs, from the committed simulation summaries. Centre separations share one scale; galaxy shapes are schematic, not simulated trajectories or physically scaled galaxy sizes. Medians come from different finite subsets; detector limitations remain. <a href="/andromeda/dr4-update#encounter">Read the comparison and its caveats.</a></figcaption>
+        </figure>
+        <nav class="toc" aria-label="Article contents">
+            <details open><summary>In this essay</summary>
+                <ol>{% for id, label in sections %}<li><a href="#{{ id }}">{{ label }}</a></li>{% endfor %}<li><a href="/andromeda/dr4-update">Return to the scientific findings</a></li></ol>
+            </details>
+        </nav>
+        <article class="article" id="essay-content">{{ essay }}</article>
+        <nav class="related-reading" aria-label="Related reading">
+            <h2>Continue exploring</h2>
+            <ul>
+                <li><a href="/andromeda/dr4-update">Scientific findings, sources and reproducibility &rarr;</a></li>
+                <li><a href="/andromeda">Andromeda research overview &rarr;</a></li>
+                <li><a href="/voyager-story">The Voyager Story &rarr;</a></li>
+                <li><a href="/#pdsl">About Prabhu&rsquo;s Deep Space Labs &rarr;</a></li>
+            </ul>
+        </nav>
+    </main>
+    <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">Clipboard unavailable. Select and copy this text manually:</label>
+        <textarea id="copy-text" readonly></textarea>
+        <button type="button" class="copy-button" id="close-copy-fallback">Close copy text</button>
+    </div>
+{% endblock %}
+
+{% block story_footer %}
+    {% set data_links = [{'url': '/andromeda/dr4-update', 'label': 'Scientific findings and credits', 'external': false}] %}
+    {% set data_credit = 'Leadership commentary and schematic: Prabhu&rsquo;s Deep Space Labs' %}
+    {% set disclaimer = 'Personal interpretations of the research experience, not the views of the author&rsquo;s employer or the scientific organizations referenced. No scientific endorsement or independent validation is implied.' %}
+    {% include '_footer.html' %}
+{% endblock %}
+
+{% block story_scripts %}
+    <script>
+    (function () {
+        'use strict';
+        const canonical = document.querySelector('link[rel="canonical"]').href;
+        const essay = document.getElementById('essay-content');
+        const status = document.getElementById('copy-status');
+        const fallback = document.getElementById('copy-fallback');
+        const field = document.getElementById('copy-text');
+        let copyTrigger = null;
+        async function copy(text, trigger) {
+            copyTrigger = trigger;
+            status.textContent = '';
+            fallback.hidden = true;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    status.textContent = 'Copied to clipboard.';
+                    return;
+                } catch (error) {
+                    console.warn('Clipboard write failed; offering selectable text.', error);
+                }
+            }
+            trigger.after(fallback);
+            field.value = text;
+            fallback.hidden = false;
+            status.textContent = 'Clipboard unavailable. Select and copy the text manually.';
+            field.focus();
+            field.select();
+        }
+        const copyArticle = document.getElementById('copy-article');
+        copyArticle.hidden = false;
+        copyArticle.addEventListener('click', () => copy(canonical, copyArticle));
+        document.getElementById('close-copy-fallback').addEventListener('click', () => {
+            fallback.hidden = true;
+            if (copyTrigger) copyTrigger.focus();
+        });
+        essay.querySelectorAll('section').forEach(section => {
+            const heading = section.querySelector('h2');
+            if (heading) {
+                const link = document.createElement('a');
+                link.href = '#' + section.id;
+                link.className = 'section-link';
+                link.setAttribute('aria-label', 'Link to ' + heading.textContent);
+                link.textContent = '#';
+                heading.append(link);
+            }
+            section.querySelectorAll('.reflection').forEach(quote => {
+                const text = quote.querySelector('p').textContent.trim();
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'copy-button';
+                button.textContent = 'Copy quote';
+                button.setAttribute('aria-label', 'Copy quote: ' + text);
+                button.addEventListener('click', () => copy(text + '\n\n\u2014 Prabhu Sadasivam\n' + canonical + '#' + section.id, button));
+                quote.append(button);
+            });
+        });
+        const progress = document.getElementById('reading-progress');
+        progress.hidden = false;
+        function updateProgress() {
+            const rect = essay.getBoundingClientRect();
+            const distance = Math.max(1, rect.height - window.innerHeight);
+            progress.value = Math.round(Math.min(100, Math.max(0, -rect.top / distance * 100)));
+        }
+        window.addEventListener('scroll', updateProgress, {passive: true});
+        window.addEventListener('resize', updateProgress);
+        window.addEventListener('load', updateProgress);
+        updateProgress();
+        document.querySelectorAll('.editorial-nav details').forEach(menu => {
+            menu.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    menu.open = false;
+                    menu.querySelector('summary').focus();
+                }
+            });
+            menu.addEventListener('toggle', () => {
+                if (menu.open) document.querySelectorAll('.editorial-nav details').forEach(other => {
+                    if (other !== menu) other.open = false;
+                });
+            });
+        });
+    })();
+    </script>
+{% endblock %}

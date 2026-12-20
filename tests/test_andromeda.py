@@ -2,6 +2,7 @@
 
 import re
 import json
+from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
@@ -137,6 +138,93 @@ def test_dr4_plotting_source_can_be_downloaded(client):
     response = client.get("/images/andromeda_dr4_plot.py")
     assert response.status_code == 200
     assert b"def publication_data():" in response.data
+
+
+def test_leadership_article_contains_essay_not_implementation_brief(client):
+    response = client.get("/andromeda/leadership")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert len(re.findall(r"<h1\b", html)) == 1
+    article = re.search(r'<article[^>]*id="essay-content"[^>]*>(.*?)</article>', html, re.S)[1]
+    section_ids = re.findall(r'<section id="([^"]+)"', article)
+    assert section_ids == [
+        "introduction", "alignment", "challenge-success", "responsibility-of-speed",
+        "define-success", "reproducibility", "customer-co-development",
+        "leadership-culture", "leadership-paradox", "future-leaders",
+    ]
+    for section_id in section_ids:
+        assert f'href="#{section_id}"' in html
+    assert len(re.findall(r'<blockquote class="reflection">', article)) == 9
+    assert article.count('<table class="paired-table">') == 2
+    for expected in (
+        "zero and 122 events", "cannot establish that the galaxies will never merge",
+        "not that the original forecast was disproven",
+        "after the measurements were public and before running the new simulations",
+        "As execution accelerates, incorrect assumptions can propagate further",
+        "Independent validation feeds back to Product and Engineering partnership",
+        "Scale and adoption feeds back to customer discovery and co-design",
+        "do not represent the views of my employer",
+    ):
+        assert expected in article
+    for excluded in ("BEGIN COPY", "END COPY", "Agent instructions", "Acceptance checklist",
+                     "exponentially faster", 'href="/leadership"', "The Voyager Story: A Whisper From the Edge</h1>"):
+        assert excluded not in html
+
+
+def test_leadership_metadata_and_reading_time_use_only_rendered_essay(client):
+    class Text(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.parts = []
+
+        def handle_data(self, data):
+            self.parts.append(data)
+
+    html = client.get("/andromeda/leadership").get_data(as_text=True)
+    article = re.search(r'<article[^>]*id="essay-content"[^>]*>(.*?)</article>', html, re.S)[1]
+    parser = Text()
+    parser.feed(article)
+    words = len(" ".join(parser.parts).split())
+    metadata = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)[1])
+    assert metadata["wordCount"] == words
+    assert f"{(words + 199) // 200} min read" in html
+    assert metadata["genre"] == "Personal commentary"
+    canonical = "https://prabhusadasivam.com/andromeda/leadership"
+    assert metadata["url"] == metadata["mainEntityOfPage"] == canonical
+    assert f'<link rel="canonical" href="{canonical}">' in html
+    assert f'datetime="{metadata["datePublished"]}"' in html
+    assert metadata["image"]["creditText"] == "Prabhu's Deep Space Labs"
+    assert "linkedin.com/sharing/share-offsite/?url=https%3A" in html
+
+
+def test_research_context_and_editorial_summary_preserve_evidence_order(client):
+    html = client.get("/andromeda/dr4-update").get_data(as_text=True)
+    positions = [html.index(text) for text in (
+        "<h2>What the computational checks establish", 'id="forecast-context"',
+        'id="verify"', "<h2>Open evidence and reproducibility",
+        'id="leadership-insights"', "The research in five stages",
+    )]
+    assert positions == sorted(positions)
+    for expected in ("https://arxiv.org/abs/2612.10982v2", "94.3%", "10 billion years",
+                     "https://arxiv.org/abs/2612.04025v1", "9.77792221-billion-year",
+                     "which measurement best represents", "original M33 inputs",
+                     'href="/andromeda/leadership"', 'href="#results">Return',
+                     "not scientific conclusions"):
+        assert expected in html
+    assert '<link rel="canonical" href="https://prabhusadasivam.com/andromeda/dr4-update">' in html
+
+
+def test_leadership_discoverability_and_related_reading(client):
+    assert "/andromeda/leadership</loc>" in client.get("/sitemap.xml").get_data(as_text=True)
+    index = client.get("/ai-index").get_data(as_text=True)
+    assert 'href="/andromeda/leadership"' in index
+    assert "Personal Commentary" in index
+    robots = client.get("/robots.txt").get_data(as_text=True)
+    assert "Disallow: /api/" in robots and "Disallow: /andromeda" not in robots
+    html = client.get("/andromeda/leadership").get_data(as_text=True)
+    for path in ("/andromeda/dr4-update", "/andromeda", "/voyager-story", "/#pdsl"):
+        assert f'href="{path}"' in html
+    assert client.get("/leadership").status_code == 404
 
 
 @pytest.mark.parametrize("template", sorted(p.name for p in TEMPLATES.glob("*.html")

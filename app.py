@@ -592,6 +592,11 @@ def andromeda_dr4_update():
     results = json.loads(snapshot.read_text(encoding='utf-8'))
     return render_template('andromeda_dr4_update.html', results=results)
 
+@app.route('/andromeda/leadership')
+def andromeda_leadership():
+    """Personal leadership reflections, separate from the scientific evidence."""
+    return render_template('andromeda_leadership.html')
+
 @app.route('/voyager-light-day')
 def voyager_light_day():
     """Voyager 1 one light-day milestone explainer."""
@@ -628,6 +633,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/andromeda', 'priority': '0.9', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/andromeda/forecast', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/andromeda/dr4-update', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': '2026-12-20'},
+        {'loc': 'https://prabhusadasivam.com/andromeda/leadership', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': '2026-12-20'},
         {'loc': 'https://prabhusadasivam.com/mars', 'priority': '0.7', 'changefreq': 'yearly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/ai-index', 'priority': '0.6', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/architecture', 'priority': '0.7', 'changefreq': 'monthly', 'lastmod': today},
