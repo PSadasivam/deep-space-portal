@@ -1,4 +1,4 @@
-"""Tests for the Voyager 1 one light-day milestone: countdown banner, explainer page, story revision."""
+"""Tests for the Voyager 1 historical milestone, explainer page, and story revision."""
 
 import datetime as dt
 import re
@@ -9,7 +9,7 @@ import pytest
 import app as portal_app
 from app import app
 
-BANNER_PAGES = ["/", "/facts", "/voyager-story", "/voyager-light-day"]
+MILESTONE_PAGES = ["/", "/facts", "/voyager-story", "/voyager-light-day"]
 
 
 @pytest.fixture
@@ -19,26 +19,37 @@ def client():
         yield client
 
 
-@pytest.mark.parametrize("path", BANNER_PAGES)
-def test_banner_counts_down_before_the_milestone(client, monkeypatch, path):
-    monkeypatch.setattr(portal_app, "ONE_LIGHT_DAY_UTC", dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=3, hours=5))
-    html = client.get(path).get_data(as_text=True)
-    assert 'id="lightDayBanner"' in html
-    assert "Countdown to a milestone" in html
-    assert '<span class="ld-num" id="ldD">3</span>' in html
+@pytest.mark.parametrize("path", MILESTONE_PAGES)
+def test_retired_banner_absent_but_explainer_link_preserved(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert "lightDayBanner" not in html
+    assert "ldClock" not in html
+    assert "Countdown to a milestone" not in html
+    assert "Milestone reached" not in html
     assert 'href="/voyager-light-day"' in html
 
 
-@pytest.mark.parametrize("path", BANNER_PAGES)
-def test_banner_switches_after_the_milestone(client, monkeypatch, path):
-    monkeypatch.setattr(portal_app, "ONE_LIGHT_DAY_UTC", dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1))
+@pytest.mark.parametrize("days,one_way,round_trip", [
+    (3, "almost a full day", "nearly 2 full days"),
+    (-3, "more than a full day", "more than 2 full days"),
+])
+def test_light_time_wording_preserved(client, monkeypatch, days, one_way, round_trip):
+    monkeypatch.setattr(portal_app, "ONE_LIGHT_DAY_UTC", dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=days))
+    facts = client.get("/facts").get_data(as_text=True)
+    story = client.get("/voyager-story").get_data(as_text=True)
+    assert one_way in facts
+    assert round_trip in facts
+    assert one_way in story
+
+
+@pytest.mark.parametrize("path", ["/voyager-light-day", "/voyager-story", "/ai-index"])
+def test_milestone_is_historical(client, path):
     html = client.get(path).get_data(as_text=True)
-    assert "Milestone reached" in html
-    assert 'id="ldBefore" hidden' in html
-
-
-def test_banner_targets_nasa_time(client):
-    assert 'data-target="2026-11-18T10:16:07Z"' in client.get("/facts").get_data(as_text=True)
+    assert "Voyager 1 became the first human-made object" in html
+    assert "Voyager 1 becomes" not in html
+    assert "18 November 2026" in html
 
 
 def test_light_day_page_states_checked_findings(client):
@@ -60,9 +71,10 @@ def test_light_day_page_in_sitemap(client):
     assert "https://prabhusadasivam.com/voyager-light-day</loc>" in client.get("/sitemap.xml").get_data(as_text=True)
 
 
-def test_story_revision_three_and_history(client):
+def test_story_revision_four_and_history(client):
     html = client.get("/voyager-story").get_data(as_text=True)
-    for expected in ('id="revisions"', "Revision 3 &mdash; 1 November 2026", "Revision 2 &mdash; 11 May 2026",
+    for expected in ('id="revisions"', "Revision 4 &mdash; 20 December 2026",
+                     "Revision 3 &mdash; 1 November 2026", "Revision 2 &mdash; 11 May 2026",
                      "Revision 1 &mdash; 11 May 2026", "Big Bang", "October 18 and 19", "1.7 light-years",
                      "A faint ring system", 'href="/voyager-light-day"'):
         assert expected in html

@@ -92,14 +92,10 @@ def inject_globals():
     """Globals available to every Jinja template (e.g. current_year for the footer)."""
     from datetime import datetime, timezone
     now = datetime.now(timezone.utc)
-    remaining = max(0, int((ONE_LIGHT_DAY_UTC - now).total_seconds()))
     return {
         'current_year': now.year,
         'light_day': {
-            'iso': ONE_LIGHT_DAY_UTC.strftime('%Y-%m-%dT%H:%M:%SZ'),
-            'passed': remaining == 0,
-            'days': remaining // 86400,
-            'hours': remaining % 86400 // 3600,
+            'passed': now >= ONE_LIGHT_DAY_UTC,
         },
     }
 

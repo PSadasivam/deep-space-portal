@@ -1,7 +1,7 @@
 # The Voyager Story: A Whisper From the Edge
 ### What humanity's farthest machine teaches us about ambition, resilience, graceful decline, and building work that outlives us
 
-*Last updated: 1 November 2026 · Revision 3 (see [Revision history](#revision-history)). Live page: `/voyager-story` (`templates/voyager-story.html`); this file is its text source and must be kept in sync.*
+*Last updated: 20 December 2026 · Revision 4 (see [Revision history](#revision-history)). Live page: `/voyager-story` (`templates/voyager-story.html`); this file is its text source and must be kept in sync.*
 
 ---
 
@@ -126,9 +126,9 @@ There is no day. No night. No sound. Just motion.
 
 There is something the distance does to time itself.
 
-On **18 November 2026, at 10:16 UTC**, Voyager 1 becomes the first human-made object **one light-day** from Earth: about **25.9 billion kilometers**, the distance light covers in 24 hours. It took 49 years, two months and eleven days to get there. From then on, every signal we receive is more than a day old. The spacecraft that sent it has already moved more than a million kilometers further out. **We are not communicating with Voyager. We are communicating with where Voyager *was*.** Every reading is a postcard from the past.
+On **18 November 2026, at 10:16 UTC**, Voyager 1 became the first human-made object **one light-day** from Earth: about **25.9 billion kilometers**, the distance light covers in 24 hours. It took 49 years, two months and eleven days to get there. From then on, every signal we receive is more than a day old. The spacecraft that sent it has already moved more than a million kilometers further out. **We are not communicating with Voyager. We are communicating with where Voyager *was*.** Every reading is a postcard from the past.
 
-Even the milestone obeys that rule. Voyager crosses the line on the 18th, but the first signals that spend a full day in flight reach Earth early on the 19th. ([What one light-day means, checked against NASA's ephemeris](/voyager-light-day).)
+Even the milestone obeyed that rule. Voyager crossed the line on the 18th, but the first signals that spent a full day in flight reached Earth early on the 19th. ([What one light-day means, checked against NASA's ephemeris](/voyager-light-day).)
 
 Even here, inside our own solar system, we are already separated by time. Sunlight reaches us about 8 minutes after it leaves the Sun. A command to a Mars rover takes up to 22 minutes one way. With Voyager, the round trip is now **two full days**: send a message, go home, and wait.
 
@@ -288,6 +288,7 @@ The "Leadership Insights" callouts and the closing field guide are interpretive 
 
 ### Revision history
 
+- **Revision 4 — 20 December 2026.** Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.
 - **Revision 3 — 1 November 2026.** Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to "About time", with a live countdown and a link to the new light-day explainer; added the September 2026 "Big Bang" power swap and the October 18–20, 2026 communications pause. Corrections: Jupiter "four faint rings" changed to "a faint ring system"; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; "48 years" and "48-year mission" changed to 49; light-time wording updated now that the signal takes a full day.
 - **Revision 2 — 11 May 2026.** Added the Pale Blue Dot figure (2020 reprocessed, PIA23645), tightened the Leadership Insights callouts, and refined the epilogue.
 - **Revision 1 — 11 May 2026.** First published.
