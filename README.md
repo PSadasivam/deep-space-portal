@@ -60,7 +60,14 @@ finite-outcome denominators, and censoring from the same committed summaries.
 
 `/andromeda/leadership` is a first-person essay, explicitly labelled personal
 commentary rather than scientific evidence. A distinct executive summary follows
-the DR4 page's reproducibility materials. The essay extends the Voyager long-form
+the DR4 page's reproducibility materials. The homepage's `#leadership-insights`
+section links directly to the Andromeda essay and Voyager story, immediately
+after the hero, with a hero shortcut. The Scientist-Leader theme and its signature
+motto connect the homepage's research and personal leadership perspectives.
+The essay opens with the author's engineering-transformation experience and
+links to the official Spring Framework and AWS AI-DLC workflow sources.
+No standalone `/leadership` collection route is introduced.
+The essay extends the Voyager long-form
 template through named blocks, preserving that page's existing content. Native
 disclosure menus and article text remain usable without JavaScript; clipboard
 controls and reading progress progressively enhance the page. Clipboard failures

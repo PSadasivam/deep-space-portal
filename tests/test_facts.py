@@ -292,6 +292,22 @@ def test_home_research_narrative_spans_projects(client):
         assert phrase in narrative
 
 
+def test_home_features_leadership_insights_without_hiding_them_in_research(client):
+    html = client.get('/').get_data(as_text=True)
+    hero = re.search(r'<section\b[^>]*\bid="top"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    assert "The Scientist-Leader" in hero
+    assert "Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence." in hero
+    assert 'href="/#leadership-insights"' in hero
+    insights = re.search(r'<section\b[^>]*\bid="leadership-insights"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    assert html.index('id="leadership-insights"') < html.index('id="pdsl"')
+    for route in ("/andromeda/leadership", "/voyager-story"):
+        assert f'href="{route}"' in insights
+        assert client.get(route).status_code == 200
+    assert "not scientific conclusions" in insights
+    assert "Second Team Test" in insights
+    assert 'href="/leadership"' not in html
+
+
 # ---------------------------------------------------------------------------
 # /atlas — post-publication update section + Leadership Insight voice guard
 # (3I-ATLAS-research issue #2). The audit section makes an editorial claim
