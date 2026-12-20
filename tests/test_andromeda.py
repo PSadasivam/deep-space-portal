@@ -154,13 +154,22 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     ]
     for section_id in section_ids:
         assert f'href="#{section_id}"' in html
-    assert len(re.findall(r'<blockquote class="reflection">', article)) == 9
+    assert len(re.findall(r'<blockquote class="reflection">', article)) == 10
     assert article.count('<table class="paired-table">') == 2
+    assert article.index("For nearly two decades") < article.index("In November 2026")
     for expected in (
+        "from waterfall to agile delivery", "automated testing and shared enterprise libraries",
+        "https://spring.io/projects/spring-framework", "open-source ecosystem",
+        "https://github.com/awslabs/aidlc-workflows", "AWS AI-DLC extension",
+        "remain accountable for their intent, quality and customer outcomes",
         "zero and 122 events", "cannot establish that the galaxies will never merge",
         "not that the original forecast was disproven",
         "after the measurements were public and before running the new simulations",
         "As execution accelerates, incorrect assumptions can propagate further",
+        "The Second Team Test: reproducibility at enterprise scale",
+        "The first team demonstrates feasibility. The second team exposes what the organization has yet to institutionalize.",
+        "In an AI-SDLC transformation",
+        "not proof of enterprise readiness",
         "Independent validation feeds back to Product and Engineering partnership",
         "Scale and adoption feeds back to customer discovery and co-design",
         "do not represent the views of my employer",
