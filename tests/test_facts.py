@@ -247,10 +247,30 @@ def test_home_card_sections_removed(client):
 
 def test_home_where_to_next_block_present(client):
     """The replacement narrative pointer block must be live with curated entry points."""
-    body = client.get('/').data
+    html = client.get('/').get_data(as_text=True)
+    section = re.search(r'<section\b[^>]*\bid="explore"[^>]*>(.*?)</section>', html, re.DOTALL)
+    assert section is not None
+    body = section.group(1).encode()
     assert b'Where To Go Next' in body
-    for path in (b'/voyager-story', b'/space-intelligence', b'/atlas', b'/blackhole'):
+    for path in (b'/voyager-story', b'/andromeda', b'/space-intelligence', b'/atlas', b'/blackhole'):
         assert path in body, f'Curated entry point missing from Where-to-Next block: {path!r}'
+
+
+def test_home_research_narrative_spans_projects(client):
+    html = client.get('/').get_data(as_text=True)
+    section = re.search(r'<section\b[^>]*\bid="pdsl"[^>]*>(.*?)</section>', html, re.DOTALL)
+    assert section is not None
+    narrative = section.group(1)
+    for path in ("/atlas", "/space-intelligence", "/andromeda", "/blackhole"):
+        assert f'href="{path}"' in narrative
+    for phrase in (
+        "The research platform began with NASA's",
+        "what evidence would change my own",
+        "clearly distinguished from established observations",
+        "revise conclusions when the evidence changes",
+        "Leaders who can interpret signals",
+    ):
+        assert phrase in narrative
 
 
 # ---------------------------------------------------------------------------
