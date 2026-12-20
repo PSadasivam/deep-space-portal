@@ -189,10 +189,7 @@ def test_home_voyager_story_card_dynamic_age(client):
 
 # ---------------------------------------------------------------------------
 # Home — Leadership Philosophy voice integrity (issue #15)
-# Editorial pass tightened the section from 13 paragraphs + 3 bullets to 5
-# paragraphs. These tests guard the signature phrases Anthropic Claude
-# specifically singled out as the strong beats — losing any of them silently
-# would re-introduce exactly the dilution the edit was meant to remove.
+# Preserve the signature phrases as the narrative evolves to agentic engineering.
 # ---------------------------------------------------------------------------
 
 def test_home_preserves_signature_phrases(client):
@@ -227,6 +224,28 @@ def test_home_leadership_section_is_tightened(client):
     ]
     for phrase in must_be_absent:
         assert phrase not in body, f'Old diluted phrasing returned to home leadership section: {phrase!r}'
+
+
+def test_home_leadership_connects_agentic_engineering_to_first_principles(client):
+    html = client.get('/').get_data(as_text=True)
+    section = re.search(r'<section\b[^>]*\bid="leadership"[^>]*>(.*?)</section>', html, re.DOTALL)
+    assert section is not None
+    leadership = section.group(1)
+    for phrase in (
+        "Agentic ideation and engineering",
+        "Spec-driven development",
+        "AI-enabled software development lifecycle (AI-SDLC)",
+        "A specification is not proof of correctness",
+        "inventor when imagining possibilities",
+        "scientist when testing explanations",
+        "engineer when understanding trade-offs",
+        "doer when turning an idea into something real",
+        "not owning every decision",
+        "design tests that could prove us wrong",
+        "accountability for its consequences",
+    ):
+        assert phrase in leadership
+    assert "And finally, Voyager offers one enduring leadership insight." not in leadership
 
 
 # ---------------------------------------------------------------------------
