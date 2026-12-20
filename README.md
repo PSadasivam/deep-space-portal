@@ -65,6 +65,9 @@ template through named blocks, preserving that page's existing content. Native
 disclosure menus and article text remain usable without JavaScript; clipboard
 controls and reading progress progressively enhance the page. Clipboard failures
 offer selectable text instead of reporting success.
+The essay's outer panels share the header's width and dark surface, while the
+text retains a constrained reading width. The credited schematic stays an
+uncropped foreground image inside its own matching panel, not a background.
 
 Reading time uses only the server-rendered essay (including tables and its
 leadership flow), rounded up at 200 words/minute; navigation, sharing controls and

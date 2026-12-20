@@ -57,6 +57,10 @@
     body { color: #eef2f8; }
     .container { max-width: 1100px; }
     .header { padding: 24px 32px 36px; background: #152238; backdrop-filter: none; }
+    .header, .essay-visual, .toc, .article, .related-reading {
+        width: 100%; max-width: none; margin: 0 0 32px;
+        background: #152238; border: 0; border-radius: 15px;
+    }
     .header h1 { max-width: 850px; margin: 18px auto; font-size: clamp(2rem, 5vw, 3.3rem); color: #fff; background: none; -webkit-text-fill-color: currentColor; }
     .header .subtitle { opacity: 1; color: #d4dcea; line-height: 1.7; }
     .eyebrow { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.8; }
@@ -77,7 +81,10 @@
     .reading-progress::-webkit-progress-value { background: #80e5dc; }
     .reading-progress::-moz-progress-bar { background: #80e5dc; }
     [hidden] { display: none !important; }
-    .article { max-width: 80ch; margin: auto; padding: 32px 40px; background: #152238; backdrop-filter: none; }
+    .article { padding: 32px 40px; backdrop-filter: none; }
+    .article > section, .toc > details, .related-reading > h2, .related-reading > ul {
+        max-width: 70ch; margin-left: auto; margin-right: auto;
+    }
     .article p, .article li { opacity: 1; }
     .article p { line-height: 1.85; }
     .article a { color: #80e5dc; }
@@ -101,11 +108,12 @@
     .flow-steps li::before { content: counter(step) ". "; color: #80e5dc; font-weight: 700; }
     .flow-steps li:not(:last-child)::after { content: "\2193"; position: absolute; bottom: -27px; left: calc(50% - 6px); color: #80e5dc; }
     .article .feedback-path { font-size: 0.95rem; border-left: 2px dashed #80e5dc; padding-left: 14px; }
-    .toc { max-width: 80ch; margin: 0 auto 24px; padding: 18px 24px; border: 1px solid #62718b; border-radius: 10px; background: #152238; }
+    .toc { padding: 24px 40px; }
     .toc summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
     .toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; list-style: none; padding: 8px 0; }
     .toc a { display: inline-block; padding: 10px 0; min-height: 44px; }
-    .essay-visual { max-width: 80ch; margin: 0 auto 28px; }
+    .essay-visual { padding: 32px 40px; }
+    .essay-visual > a, .essay-visual figcaption { display: block; max-width: 700px; margin-left: auto; margin-right: auto; }
     .essay-visual img { width: 100%; height: auto; display: block; border-radius: 10px; }
     .essay-visual figcaption { color: #d4dcea; font-size: 0.85rem; line-height: 1.7; margin-top: 12px; }
     .share-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 22px 0; }
@@ -117,15 +125,15 @@
     .copy-fallback { margin-top: 16px; padding: 16px; border: 1px solid #ffd700; border-radius: 8px; }
     .copy-fallback label { display: block; margin-bottom: 8px; color: #fff; }
     .copy-fallback textarea { width: 100%; padding: 12px; min-height: 140px; font: inherit; color: #fff; background: #101c2f; border: 1px solid #62718b; }
-    .related-reading { max-width: 80ch; margin: 28px auto; padding: 24px; border: 1px solid #62718b; border-radius: 10px; }
+    .related-reading { padding: 32px 40px; }
     .related-reading ul { list-style: none; margin-top: 12px; }
     .related-reading a { display: inline-block; min-height: 44px; padding: 10px 0; }
-    .footer { background: #152238; }
+    .footer { background: #152238; border-radius: 15px; }
     .footer-links a { display: inline-block; min-height: 44px; padding: 10px 0; }
     .footer p:last-child { opacity: 1 !important; color: #d4dcea; font-size: 0.85rem !important; line-height: 1.7; }
     @media (max-width: 600px) {
         .header { padding: 20px 16px; }
-        .article { padding: 24px 18px; }
+        .article, .essay-visual, .toc, .related-reading { padding: 24px 18px; }
         .toc ol { grid-template-columns: 1fr; }
         .paired-table th, .paired-table td { padding: 12px 8px; }
         .article .adoption-flow { padding: 16px; }
