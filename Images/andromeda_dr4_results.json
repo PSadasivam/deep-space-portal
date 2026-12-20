@@ -1,0 +1,128 @@
+{
+  "results_commit": "7c45b1d958f73c6dc42ebfae39825a6fe1a9a354",
+  "model_commit": "b39e80f8eef0fb52e6f4c1bd91ed970045fb9ecb",
+  "runner_commit": "5acf77ab99afd28e1c12a2b4ba917cef2c2a628b",
+  "source": "https://arxiv.org/abs/2612.04025v1",
+  "protocol": "https://github.com/PSadasivam/andromeda-research/issues/1#issuecomment-7883270239",
+  "approval_utc": "2026-12-20T08:19:15.212+00:00",
+  "completed_utc": "2026-12-20T08:28:15.550524+00:00",
+  "horizon_gyr": 9.77792221,
+  "interval_method": "Wilson 95% Monte Carlo sampling interval; not systematic or model uncertainty",
+  "rows": [
+    {
+      "key": "reference",
+      "label": "Original reference",
+      "n": 10000,
+      "merged": 9010,
+      "percent": 90.10000000000001,
+      "interval_percent": [
+        89.49914473176729,
+        90.6700585984188
+      ],
+      "m31_pm": {
+        "pmra": [
+          45.9,
+          8.1
+        ],
+        "pmdec": [
+          -20.5,
+          6.6
+        ]
+      },
+      "decision": null
+    },
+    {
+      "key": "primary",
+      "label": "Primary update",
+      "n": 10000,
+      "merged": 0,
+      "percent": 0.0,
+      "interval_percent": [
+        0.0,
+        0.038399837673213
+      ],
+      "m31_pm": {
+        "pmra": [
+          19.0,
+          4.743416490252569
+        ],
+        "pmdec": [
+          -68.0,
+          10.51189802081432
+        ]
+      },
+      "decision": {
+        "category": "lower",
+        "delta_percentage_points": -90.10000000000001,
+        "coin_flip_or_worse": true,
+        "combined_sampling_se": 0.0029866201633284403,
+        "borderline": false,
+        "borderline_boundaries": [],
+        "map_prediction": null,
+        "map_prediction_reason": "New M31 declination/prior outside frozen scan support; no extrapolation."
+      }
+    },
+    {
+      "key": "sensitivity_sidewise_average",
+      "label": "Sensitivity A",
+      "n": 10000,
+      "merged": 0,
+      "percent": 0.0,
+      "interval_percent": [
+        0.0,
+        0.038399837673213
+      ],
+      "m31_pm": {
+        "pmra": [
+          19.0,
+          4.7580889333901535
+        ],
+        "pmdec": [
+          -68.0,
+          11.424707001853742
+        ]
+      },
+      "decision": {
+        "category": "lower",
+        "delta_percentage_points": -90.10000000000001,
+        "coin_flip_or_worse": true,
+        "combined_sampling_se": 0.0029866201633284403,
+        "borderline": false,
+        "borderline_boundaries": [],
+        "map_prediction": null,
+        "map_prediction_reason": "New M31 declination/prior outside frozen scan support; no extrapolation."
+      }
+    },
+    {
+      "key": "sensitivity_larger_side",
+      "label": "Sensitivity B",
+      "n": 10000,
+      "merged": 122,
+      "percent": 1.22,
+      "interval_percent": [
+        1.022798289928872,
+        1.454664591705115
+      ],
+      "m31_pm": {
+        "pmra": [
+          19.0,
+          7.280109889280518
+        ],
+        "pmdec": [
+          -68.0,
+          17.46424919657298
+        ]
+      },
+      "decision": {
+        "category": "lower",
+        "delta_percentage_points": -88.88000000000001,
+        "coin_flip_or_worse": true,
+        "combined_sampling_se": 0.0031819830294959146,
+        "borderline": false,
+        "borderline_boundaries": [],
+        "map_prediction": null,
+        "map_prediction_reason": "New M31 declination/prior outside frozen scan support; no extrapolation."
+      }
+    }
+  ]
+}

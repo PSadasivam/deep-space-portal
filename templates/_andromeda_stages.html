@@ -21,29 +21,29 @@
      'why': 'Re-run both studies and match their numbers. A forecast you cannot reproduce cannot be tested.'},
     {'name': 'Commit a forecast before Gaia DR4', 'when': 'Complete · 1 Nov 2026', 'url': '/andromeda/forecast',
      'why': 'Write down, before new data exist, what would raise, lower, or leave the forecast unchanged.'},
-    {'name': 'Stress-test the model', 'when': 'From Dec 2026', 'url': None,
+    {'name': 'Stress-test the model', 'when': 'Underway · bounded studies complete', 'url': None,
      'why': 'Find where the model could be wrong: dark-matter halos, friction at close range, the Sun’s frame.'},
-    {'name': 'Connect the consequences', 'when': 'From Dec 2026, alongside Stage 3', 'url': None,
+    {'name': 'Connect the consequences', 'when': 'Separate track · solar validation pending', 'url': None,
      'why': 'Put Earth, the Sun, and the galaxies on one timeline, including what happens before any collision.'},
-    {'name': 'Update against Gaia DR4', 'when': 'When DR4-based measurements appear', 'url': None,
+    {'name': 'Update against Gaia DR4', 'when': 'Computations complete · verification invited', 'url': '/andromeda/dr4-update',
      'why': 'Apply the fixed rule and publish the new forecast beside the old one, whatever it says.'},
 ] %}
 <section class="stage-roadmap" aria-label="Andromeda research stages">
     <h2>The research in five stages</h2>
     <p class="roadmap-intro">
-        Each stage answers one question, in an order chosen so that no claim gets ahead of its evidence: reproduce first, commit before the new data, then test and interpret, then update in public. Stages 1 and 2 had to finish before Gaia Data Release 4 on 2 December 2026. Andromeda&rsquo;s motion from DR4 must be derived by astronomers after the release, which may take weeks to months, so Stage 5 waits for it.
+        Reproduce first, commit before new data, then test and update in public. Stages 1 and 2 finished before Gaia Data Release 4 on 2 December 2026. The first M31-only update and two uncertainty sensitivities are now complete as computational research, with independent verification invited. Physical-model validation remains open; the solar-track and three-clock work continue separately.
     </p>
     <ol class="stage-list">
         {% for s in stages %}
         {% set n = loop.index %}
-        <li class="stage-card {{ 'current' if n == current_stage else ('done' if s.url else 'planned') }}">
+        <li class="stage-card {{ 'current' if n == current_stage else ('done' if n < 3 else 'planned') }}">
             <span class="stage-num">Stage {{ n }}</span>
             <span class="stage-name">{{ s.name }}</span>
             <span class="stage-when">{{ s.when }}</span>
             <p class="stage-why">{{ s.why }}</p>
             {% if n == current_stage %}<span class="stage-here">You are here</span>
             {% elif s.url %}<a class="stage-link" href="{{ s.url }}">Read Stage {{ n }} &rarr;</a>
-            {% else %}<span class="stage-later">Planned</span>{% endif %}
+            {% else %}<span class="stage-later">{{ 'In progress' if n == 3 else 'Separate research track' }}</span>{% endif %}
         </li>
         {% endfor %}
     </ol>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    {% block article_metadata %}
     <title>A Forecast With a Date on It: Andromeda Before Gaia DR4 — Prabhu's Deep Space Labs</title>
     <meta name="description" content="A dated, reproducible Milky Way-Andromeda merger forecast published before Gaia Data Release 4, stating in advance which new measurements of Andromeda's motion would raise, lower, or leave it unchanged.">
     <meta name="author" content="Prabhu Sadasivam">
@@ -31,6 +32,7 @@
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
     }
     </script>
+    {% endblock %}
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -223,6 +225,7 @@
             transition: transform 0.25s, box-shadow 0.25s; animation: glowPulse 3s ease-in-out infinite;
         }
         .scroll-top:hover { transform: translateY(-3px) scale(1.08); }
+        {% block article_styles %}{% endblock %}
     </style>
 </head>
 <body>
@@ -273,6 +276,12 @@
     </div>
 
     <article class="paper">
+        {% block article_content %}
+
+        <aside class="intro-box" aria-label="Link to the completed DR4 update">
+            <div class="intro-label">Update &middot; 20 December 2026</div>
+            <p><a href="/andromeda/dr4-update">Read the completed M31-only DR4 experiments and help independently verify them.</a> The dated forecast below remains the original 1 November record; &ldquo;today&rdquo; refers to that date.</p>
+        </aside>
 
         <nav class="breadcrumb" aria-label="Breadcrumb">
             <a class="back-link" href="/andromeda"><span class="arrow" aria-hidden="true">&larr;</span> Andromeda <span class="muted">&middot; Stage 1: How Certain Is Our Galactic Future?</span></a>
@@ -441,6 +450,7 @@
             &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
         </div>
 
+        {% endblock %}
     </article>
 
     <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
@@ -452,6 +462,7 @@
 
     {% set footer_class = 'site-footer' %}
     {% set wrap_container = false %}
+    {% block article_footer %}
     {% set data_links = [
         {'url': 'https://arxiv.org/abs/2603.22863', 'label': 'Wu et al. (2026)', 'external': True},
         {'url': 'https://github.com/PSadasivam/andromeda-research', 'label': 'Forecast code', 'external': True},
@@ -459,6 +470,7 @@
     ] %}
     {% set data_credit = 'Model: Sawala et al. (2025), public code; inputs: Wu et al. (2026); data: ESA Gaia, HST' %}
     {% include '_footer.html' %}
+    {% endblock %}
 
     <script>
         window.addEventListener('scroll', function() {
@@ -466,7 +478,8 @@
         });
 
         (function() {
-            var trigger = document.getElementById('mapZoom');
+            var trigger;
+            var triggers = document.querySelectorAll('.zoomable');
             var box = document.getElementById('lightbox');
             var img = document.getElementById('lightboxImg');
             var closeBtn = document.getElementById('lightboxClose');
@@ -475,16 +488,23 @@
                 box.classList.remove('open');
                 trigger.focus();
             }
-            trigger.addEventListener('click', function(e) {
-                e.preventDefault();
-                img.src = trigger.getAttribute('href');
-                img.alt = trigger.querySelector('img').alt;
-                box.classList.add('open');
-                closeBtn.focus();
+            triggers.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    trigger = link;
+                    img.src = trigger.getAttribute('href');
+                    img.alt = trigger.querySelector('img').alt;
+                    box.classList.add('open');
+                    closeBtn.focus();
+                });
             });
             box.addEventListener('click', close);
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape' && box.classList.contains('open')) close();
+                if (e.key === 'Tab' && box.classList.contains('open')) {
+                    e.preventDefault();
+                    closeBtn.focus();
+                }
             });
         })();
     </script>

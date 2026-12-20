@@ -17,6 +17,7 @@ Then open: http://localhost:5000
 """
 
 import io
+import json
 import base64
 import datetime
 import os
@@ -584,6 +585,13 @@ def andromeda_forecast():
     """Pre-Gaia DR4 Milky Way-Andromeda forecast note."""
     return render_template('andromeda_forecast.html')
 
+@app.route('/andromeda/dr4-update')
+def andromeda_dr4_update():
+    """Completed frozen-model experiments, published for independent verification."""
+    snapshot = Path(__file__).resolve().parent / 'Images' / 'andromeda_dr4_results.json'
+    results = json.loads(snapshot.read_text(encoding='utf-8'))
+    return render_template('andromeda_dr4_update.html', results=results)
+
 @app.route('/voyager-light-day')
 def voyager_light_day():
     """Voyager 1 one light-day milestone explainer."""
@@ -619,6 +627,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/blackhole', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/andromeda', 'priority': '0.9', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/andromeda/forecast', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/andromeda/dr4-update', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': '2026-12-20'},
         {'loc': 'https://prabhusadasivam.com/mars', 'priority': '0.7', 'changefreq': 'yearly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/ai-index', 'priority': '0.6', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/architecture', 'priority': '0.7', 'changefreq': 'monthly', 'lastmod': today},

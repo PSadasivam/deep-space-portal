@@ -1,6 +1,7 @@
 """Tests for the /andromeda Deep Research page."""
 
 import re
+import json
 from pathlib import Path
 
 import pytest
@@ -38,6 +39,7 @@ def test_andromeda_in_sitemap(client):
     sitemap = client.get("/sitemap.xml").get_data(as_text=True)
     assert "https://prabhusadasivam.com/andromeda</loc>" in sitemap
     assert "https://prabhusadasivam.com/andromeda/forecast</loc>" in sitemap
+    assert "https://prabhusadasivam.com/andromeda/dr4-update</loc>" in sitemap
 
 
 def test_forecast_page_states_threshold_and_rule(client):
@@ -54,7 +56,8 @@ def test_andromeda_page_links_to_forecast(client):
 
 
 @pytest.mark.parametrize("path, here, other", [("/andromeda", 1, "/andromeda/forecast"),
-                                               ("/andromeda/forecast", 2, "/andromeda")])
+                                               ("/andromeda/forecast", 2, "/andromeda"),
+                                               ("/andromeda/dr4-update", 5, "/andromeda")])
 def test_stage_roadmap_marks_current_stage_and_links_the_other(client, path, here, other):
     html = client.get(path).get_data(as_text=True)
     assert "The research in five stages" in html
@@ -68,6 +71,59 @@ def test_forecast_figure_is_served(client, name):
     resp = client.get(f"/images/{name}")
     assert resp.status_code == 200
     assert resp.mimetype == "image/png"
+
+
+def test_dr4_page_reports_every_convention_from_downloadable_snapshot(client):
+    response = client.get("/andromeda/dr4-update")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    data_response = client.get("/images/andromeda_dr4_results.json")
+    assert data_response.status_code == 200
+    data = json.loads(data_response.data)
+    assert [row["merged"] for row in data["rows"]] == [9010, 0, 0, 122]
+    for row in data["rows"]:
+        match = re.search(rf'<tr data-scenario="{row["key"]}".*?</tr>', html, re.S)
+        assert match is not None
+        assert f'{row["merged"]:,} / {row["n"]:,}' in match[0]
+        assert f'{row["percent"]:.2f}%' in match[0]
+    for expected in ("0&ndash;0.0384%", "1.023&ndash;1.455%", "-90.10 pp", "-88.88 pp",
+                     "Zero sampled events does not establish zero astrophysical probability",
+                     "Publication is an invitation to validation, not validation itself",
+                     "approved after the measurements became public",
+                     "No forecast-map extrapolation was performed",
+                     "https://github.com/PSadasivam/andromeda-research/issues/1",
+                     f'git checkout {data["runner_commit"]}',
+                     f'/blob/{data["results_commit"]}/docs/dr4-m31-only-update.md'):
+        assert expected in html
+    assert "solar-track and three-clock work continue separately" in html
+    assert len(re.findall(r'class="zoomable"', html)) == 2
+
+
+@pytest.mark.parametrize("path", ["/andromeda", "/andromeda/forecast"])
+def test_existing_pages_link_update_without_losing_reference(client, path):
+    html = client.get(path).get_data(as_text=True)
+    assert 'href="/andromeda/dr4-update"' in html
+    assert "90.1%" in html
+    if path.endswith("/forecast"):
+        assert "below remains the original 1 November record" in html
+        assert "95.1%" in html and "85.1%" in html
+
+
+@pytest.mark.parametrize("name", [
+    "andromeda_dr4_results.png", "andromeda_dr4_results_large.png",
+    "andromeda_dr4_inputs.png", "andromeda_dr4_inputs_large.png",
+])
+def test_dr4_generated_chart_is_served(client, name):
+    response = client.get(f"/images/{name}")
+    assert response.status_code == 200
+    assert response.mimetype == "image/png"
+    assert response.data.startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_dr4_plotting_source_can_be_downloaded(client):
+    response = client.get("/images/andromeda_dr4_plot.py")
+    assert response.status_code == 200
+    assert b"def publication_data():" in response.data
 
 
 @pytest.mark.parametrize("template", sorted(p.name for p in TEMPLATES.glob("*.html")

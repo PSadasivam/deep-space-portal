@@ -25,7 +25,7 @@
         "description": "A reproducible look at why the 2025 and 2026 Milky Way-Andromeda merger forecasts disagree, and a dated forecast published before Gaia Data Release 4.",
         "url": "https://prabhusadasivam.com/andromeda",
         "image": "https://prabhusadasivam.com/images/andromeda_futures.png",
-        "dateModified": "2026-11-01",
+        "dateModified": "2026-12-20",
         "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
     }
@@ -273,9 +273,15 @@
         </div>
 
         <div class="status-box">
-            <span><strong>Research in progress</strong> &middot; Stage 2 of 5 complete (1 November 2026)</span>
-            <span><a href="/andromeda/forecast" style="color:#ffd700;">The dated forecast</a> is published before <strong>Gaia Data Release 4</strong> (2 December 2026)</span>
+            <span><strong>Research in progress</strong> &middot; DR4 computations complete; independent verification invited</span>
+            <span><a href="/andromeda/dr4-update" style="color:#ffd700;">The 20 December DR4 update</a> &middot; <a href="/andromeda/forecast" style="color:#ffd700;">Original pre-DR4 forecast</a></span>
         </div>
+
+        <aside class="intro-box" aria-label="Latest Andromeda research">
+            <div class="intro-label">New: a frozen-model test, open for verification</div>
+            <p>Replacing only Andromeda&rsquo;s proper motion produced <strong>0 merger flags in 10,000 realizations</strong> under the primary convention, compared with the preserved <strong>90.1%</strong> reference. The two uncertainty sensitivities produced 0 and 122 flags. Zero sampled events does not establish zero astrophysical probability.</p>
+            <p><a href="/andromeda/dr4-update"><strong>Explore all three results, our generated graphics, and the reproduction record &rarr;</strong></a> The reproduction story below remains the foundation; these are completed computations, not independently validated conclusions.</p>
+        </aside>
 
         <div class="hero-figures">
             <div class="hero-figure">
@@ -458,7 +464,7 @@
             <li><strong>Model.</strong> A semi-analytic model from Sawala et al. (2025): four galaxies as softened point masses with NFW dark-matter halos, Chandrasekhar dynamical friction, and a merger declared when two galaxies come within 20&nbsp;kpc. Not a full simulation of stars and gas.</li>
             <li><strong>Reproduction.</strong> A vectorized port of the public code (commit <code>e04820e</code>), tested against the original notebook&rsquo;s own functions; 10,000 samples per configuration.</li>
             <li><strong>Time units.</strong> The published code&rsquo;s time unit is 0.978 billion years, labelled as one billion. This page reports physical years: the published &ldquo;10&nbsp;Gyr&rdquo; horizon is 9.8 billion years.</li>
-            <li><strong>Uncertainty shown.</strong> Monte Carlo sampling error on the merger fractions is under one percentage point. Model and systematic uncertainty is larger and is the subject of a later stage. For example, the model&rsquo;s friction term reverses sign at separations of about 20&ndash;32&nbsp;kpc, close to typical first passes, and its effect has not yet been tested.</li>
+            <li><strong>Uncertainty shown.</strong> Monte Carlo sampling error on the merger fractions is under one percentage point; it does not include model or systematic uncertainty. <a href="https://github.com/PSadasivam/andromeda-research/blob/7c45b1d958f73c6dc42ebfae39825a6fe1a9a354/docs/stage3-interactions.md" target="_blank" rel="noopener">Stage 3 diagnostics</a> now test friction and merger-threshold sensitivity. They do not physically validate the model, and none of those changes is folded into the frozen DR4 update.</li>
         </ul>
 
         <h2>Sources</h2>
@@ -473,7 +479,7 @@
         </ol>
 
         <div class="paper-footer">
-            Last updated 1 November 2026 &middot; Numbers on this page are reproductions of published models, not new predictions.<br>
+            Updated 20 December 2026 to link the DR4 experiments &middot; The original reproduction results remain below the dated update notice.<br>
             &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
         </div>
 
