@@ -121,7 +121,9 @@
     .share-tools a, .copy-button { font: 600 0.9rem/1.5 'Segoe UI', sans-serif; padding: 10px 14px; min-height: 44px; border: 1px solid #80e5dc; border-radius: 6px; background: #152238; color: #80e5dc; cursor: pointer; text-decoration: none; }
     .copy-button:hover { background: #263b57; }
     .article .copy-button { font-size: 0.85rem; }
-    .article .section-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; margin-left: 8px; font-size: 1rem; }
+    .article .linked-heading { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 8px; align-items: start; }
+    .article .section-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; border: 0; text-decoration: none; }
+    .section-link svg { width: 20px; height: 20px; }
     .copy-status { min-height: 1.6em; text-align: center; color: #d4dcea; }
     .copy-fallback { margin-top: 16px; padding: 16px; border: 1px solid #ffd700; border-radius: 8px; }
     .copy-fallback label { display: block; margin-bottom: 8px; color: #fff; }
@@ -263,12 +265,16 @@
         essay.querySelectorAll('section').forEach(section => {
             const heading = section.querySelector('h2');
             if (heading) {
+                const label = document.createElement('span');
+                label.textContent = heading.textContent;
                 const link = document.createElement('a');
                 link.href = '#' + section.id;
                 link.className = 'section-link';
                 link.setAttribute('aria-label', 'Link to ' + heading.textContent);
-                link.textContent = '#';
-                heading.append(link);
+                link.title = 'Link to this section';
+                link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 8l3-3a5 5 0 0 1 7 7l-3 3M15 16l-3 3a5 5 0 0 1-7-7l3-3M9 15l6-6"/></svg>';
+                heading.classList.add('linked-heading');
+                heading.replaceChildren(label, link);
             }
             section.querySelectorAll('.reflection').forEach(quote => {
                 const text = quote.querySelector('p').textContent.trim();
