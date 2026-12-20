@@ -189,10 +189,7 @@ def test_home_voyager_story_card_dynamic_age(client):
 
 # ---------------------------------------------------------------------------
 # Home — Leadership Philosophy voice integrity (issue #15)
-# Editorial pass tightened the section from 13 paragraphs + 3 bullets to 5
-# paragraphs. These tests guard the signature phrases Anthropic Claude
-# specifically singled out as the strong beats — losing any of them silently
-# would re-introduce exactly the dilution the edit was meant to remove.
+# Preserve the signature phrases as the narrative evolves to agentic engineering.
 # ---------------------------------------------------------------------------
 
 def test_home_preserves_signature_phrases(client):
@@ -229,6 +226,28 @@ def test_home_leadership_section_is_tightened(client):
         assert phrase not in body, f'Old diluted phrasing returned to home leadership section: {phrase!r}'
 
 
+def test_home_leadership_connects_agentic_engineering_to_first_principles(client):
+    html = client.get('/').get_data(as_text=True)
+    section = re.search(r'<section\b[^>]*\bid="leadership"[^>]*>(.*?)</section>', html, re.DOTALL)
+    assert section is not None
+    leadership = section.group(1)
+    for phrase in (
+        "Agentic ideation and engineering",
+        "Spec-driven development",
+        "AI-enabled software development lifecycle (AI-SDLC)",
+        "A specification is not proof of correctness",
+        "inventor when imagining possibilities",
+        "scientist when testing explanations",
+        "engineer when understanding trade-offs",
+        "doer when turning an idea into something real",
+        "not owning every decision",
+        "design tests that could prove us wrong",
+        "accountability for its consequences",
+    ):
+        assert phrase in leadership
+    assert "And finally, Voyager offers one enduring leadership insight." not in leadership
+
+
 # ---------------------------------------------------------------------------
 # Home — Card sections removed, replaced with "Where to Next" block (issue #18)
 # ---------------------------------------------------------------------------
@@ -247,10 +266,30 @@ def test_home_card_sections_removed(client):
 
 def test_home_where_to_next_block_present(client):
     """The replacement narrative pointer block must be live with curated entry points."""
-    body = client.get('/').data
+    html = client.get('/').get_data(as_text=True)
+    section = re.search(r'<section\b[^>]*\bid="explore"[^>]*>(.*?)</section>', html, re.DOTALL)
+    assert section is not None
+    body = section.group(1).encode()
     assert b'Where To Go Next' in body
-    for path in (b'/voyager-story', b'/space-intelligence', b'/atlas', b'/blackhole'):
+    for path in (b'/voyager-story', b'/andromeda', b'/space-intelligence', b'/atlas', b'/blackhole'):
         assert path in body, f'Curated entry point missing from Where-to-Next block: {path!r}'
+
+
+def test_home_research_narrative_spans_projects(client):
+    html = client.get('/').get_data(as_text=True)
+    section = re.search(r'<section\b[^>]*\bid="pdsl"[^>]*>(.*?)</section>', html, re.DOTALL)
+    assert section is not None
+    narrative = section.group(1)
+    for path in ("/atlas", "/space-intelligence", "/andromeda", "/blackhole"):
+        assert f'href="{path}"' in narrative
+    for phrase in (
+        "The research platform began with NASA's",
+        "what evidence would change my own",
+        "clearly distinguished from established observations",
+        "revise conclusions when the evidence changes",
+        "Leaders who can interpret signals",
+    ):
+        assert phrase in narrative
 
 
 # ---------------------------------------------------------------------------
