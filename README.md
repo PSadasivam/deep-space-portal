@@ -32,6 +32,30 @@ python app.py
 
 Open http://localhost:5000.
 
+## Andromeda publication
+
+`/andromeda/dr4-update` presents all three completed M31-only experiments beside
+the original reference and invites independent verification. It does not claim
+independent validation or extrapolate the frozen forecast map. The original
+`/andromeda/forecast` article is preserved with a dated link to the update.
+
+The page and scientific figures share the generated
+`Images/andromeda_dr4_results.json` snapshot of research commit `7c45b1d`.
+Regenerate the six PNGs, JSON, and downloadable plotting source from the sibling
+research checkout with:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\plot_dr4_update.py --out-dir ..\deep_space_portal\Images
+```
+
+Run that command **in the research repository**, not the portal. No simulation
+or research-repository import runs on a website request. Check the page and all three
+chart enlargements on desktop/mobile before publication. Solar-track and
+three-clock work remain separate.
+The first-pericentre schematic uses common-scale centre separations, not galaxy
+sizes or simulated trajectories. Its comparison table reports physical Gyr,
+finite-outcome denominators, and censoring from the same committed summaries.
+
 ## Related Repositories
 
 | Repository | Purpose |

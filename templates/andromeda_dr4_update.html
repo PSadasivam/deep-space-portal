@@ -1,0 +1,230 @@
+{% extends 'andromeda_forecast.html' %}
+{% set research = 'https://github.com/PSadasivam/andromeda-research/blob/' ~ results.results_commit %}
+
+{% block article_metadata %}
+    <title>Andromeda After Gaia DR4: Results Open for Verification — Prabhu's Deep Space Labs</title>
+    <meta name="description" content="Three completed, frozen-model M31-only experiments beside the original 90.1% reference. Explore generated charts, uncertainty conventions, reproducible results, and an invitation for independent verification.">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="https://prabhusadasivam.com/andromeda/dr4-update">
+    <meta property="og:title" content="Andromeda After Gaia DR4: Results Open for Verification">
+    <meta property="og:description" content="0, 0, and 122 merger flags in three 10,000-realization experiments. Conditional computational results, not proof of zero astrophysical probability.">
+    <meta property="og:url" content="https://prabhusadasivam.com/andromeda/dr4-update">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/andromeda_dr4_results.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Andromeda After Gaia DR4: Results Open for Verification">
+    <meta name="twitter:description" content="Completed frozen-model experiments, published for scrutiny. Zero sampled events does not establish zero astrophysical probability.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Andromeda After Gaia DR4: Results Open for Verification",
+        "description": "Completed computational research: three M31-only experiments with retrospective uncertainty conventions, open for independent verification.",
+        "url": "https://prabhusadasivam.com/andromeda/dr4-update",
+        "image": "https://prabhusadasivam.com/images/andromeda_dr4_results.png",
+        "datePublished": "2026-12-20",
+        "dateModified": "2026-12-20",
+        "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
+        "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
+    }
+    </script>
+{% endblock %}
+
+{% block article_styles %}
+    .review-callout { border: 2px solid #2563eb; border-radius: 10px; padding: 22px; margin: 28px 0; background: #f8faff; }
+    .review-callout h2 { margin-top: 0; }
+    .paper .review-link { display: inline-block; padding: 10px 16px; background: #1e40af; color: #fff; border-radius: 8px; font-weight: 600; text-decoration: none; }
+    .paper .review-link:hover { background: #1e3a8a; }
+    .paper a:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+    .figure-block img { height: auto; }
+    .publication-links { overflow-wrap: anywhere; }
+    .primary-row { background: #f8faff; font-weight: 600; }
+    .paper pre { overflow-x: auto; padding: 16px; background: #f1f5f9; font-size: 0.82rem; line-height: 1.7; }
+    table caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
+{% endblock %}
+
+{% block article_content %}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a class="back-link" href="/andromeda"><span class="arrow" aria-hidden="true">&larr;</span> Andromeda research</a>
+        <span class="stage-badge" aria-current="page">Stage 5: first update</span>
+    </nav>
+
+    <h1 class="paper-title">Andromeda After Gaia DR4</h1>
+    <p class="paper-subtitle">One frozen model. Three completed experiments. An open invitation to verify.</p>
+    <div class="author-block">
+        <strong>Prabhu Sadasivam</strong><br>
+        ORCID: <a href="https://orcid.org/0009-0008-0069-693X" target="_blank" rel="noopener">0009-0008-0069-693X</a>
+    </div>
+    <div class="status-box">
+        <span><strong>Computational research complete</strong> &middot; 20 December 2026</span>
+        <span><strong>Independent verification invited</strong> &middot; not independently validated</span>
+    </div>
+
+    <div class="intro-box">
+        <div class="intro-label">What changed &mdash; and what did not</div>
+        <p>In November, we committed a <a href="/andromeda/forecast">90.1% reference forecast</a> before Gaia Data Release 4. We have now substituted only Andromeda&rsquo;s measured proper motion and uncertainty into that same frozen model. The primary experiment recorded <strong>0 merger flags in 10,000 realizations</strong> within 9.77792221 billion years; two separately labelled uncertainty sensitivities recorded <strong>0 and 122</strong>.</p>
+        <p><strong>Zero sampled events does not establish zero astrophysical probability.</strong> These are conditional simulation results, not a claim that the galaxies will never merge. We are publishing the methods and all outcomes to make reproduction, criticism, and independent research possible. Publication is an invitation to validation, not validation itself.</p>
+        <p><a href="#results">See the results</a> &middot; <a href="#encounter">Compare the encounters</a> &middot; <a href="#inputs">Understand the inputs</a> &middot; <a href="#verify">Reproduce or challenge the work</a></p>
+    </div>
+
+    <h2 id="results">The new results beside the original</h2>
+    <p>Each row uses 10,000 realizations and the same frozen dynamical model. The three updates share the same new M31 central motion; only their approved uncertainty-conversion conventions differ. No outcome was selected or omitted after the runs.</p>
+    <figure class="figure-block">
+        <a href="/images/andromeda_dr4_results_large.png" class="zoomable" aria-label="Enlarge the DR4 merger-results chart">
+            <img src="/images/andromeda_dr4_results.png" alt="Original reference: 9,010 mergers out of 10,000, or 90.10%. Primary and sensitivity A: zero out of 10,000, with a 95% Wilson upper bound of 0.0384%. Sensitivity B: 122 out of 10,000, or 1.22%. The lower panel zooms to 0–2%, omitting the reference." width="1500" height="1140">
+            <span class="zoom-hint">Click to enlarge</span>
+        </a>
+        <figcaption class="figure-caption">Our computed results, with Wilson 95% sampling intervals. The top panel uses the full 0&ndash;100% scale; the bottom explicitly zooms to 0&ndash;2% and omits the reference. Whiskers do not include observational systematics or physical-model uncertainty.</figcaption>
+        <p class="figure-provenance">Generated by Prabhu&rsquo;s Deep Space Labs from the committed result summaries, not an illustration or a figure copied from a paper. <a href="/images/andromeda_dr4_results.json">Download the chart/table data (JSON)</a> &middot; <a href="/images/andromeda_dr4_plot.py" download>Download the plotting script</a>.</p>
+    </figure>
+
+    <div class="table-wrap" role="region" aria-label="Scrollable results table" tabindex="0">
+        <table id="dr4-results">
+            <caption>Merger flags within {{ '%.8f'|format(results.horizon_gyr) }} Gyr; intervals concern sampling only</caption>
+            <thead><tr><th scope="col">Experiment</th><th scope="col">Flags / draws</th><th scope="col">Fraction</th><th scope="col">Wilson 95% interval</th><th scope="col">Change from reference</th></tr></thead>
+            <tbody>
+            {% for row in results.rows %}
+                <tr data-scenario="{{ row.key }}" {% if row.key == 'primary' %}class="primary-row"{% endif %}>
+                    <th scope="row">{{ row.label }}</th>
+                    <td class="num">{{ '{:,}'.format(row.merged) }} / {{ '{:,}'.format(row.n) }}</td>
+                    <td class="num">{{ '%.2f'|format(row.percent) }}%</td>
+                    <td class="num">{% if row.merged == 0 %}0&ndash;{{ '%.4f'|format(row.interval_percent[1]) }}%{% else %}{{ '%.3f'|format(row.interval_percent[0]) }}&ndash;{{ '%.3f'|format(row.interval_percent[1]) }}%{% endif %}</td>
+                    <td class="num">{% if row.decision %}{{ '%+.2f'|format(row.decision.delta_percentage_points) }} pp{% else %}Reference{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p><strong>All three updates are &ldquo;lower&rdquo; and not borderline</strong> under the original rule: lower at or below 85.1%, raise at or above 95.1%, unchanged between those boundaries. Borderline still means within two combined sampling standard errors of a boundary. The preserved reference remains 90.1%; the wider sensitivity changes the low-probability tail by 1.22 percentage points without changing the category.</p>
+    <p>There is no merger-time estimate for the two empty merger sets. Among sensitivity B&rsquo;s 122 mergers, the median is <strong>8.291 Gyr</strong> (16th&ndash;84th percentiles: 7.114&ndash;9.448 Gyr), conditional on merger within the horizon. &ldquo;No merger within this horizon&rdquo; is not &ldquo;no merger ever.&rdquo;</p>
+
+    {% set original = results.rows[0] %}
+    {% set primary = results.rows[1] %}
+    <h2 id="encounter">A wider first encounter, not simply a later merger</h2>
+    <p>What does the change look like in distance? The model&rsquo;s recorded median first-pericentre distance moves from <strong>{{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc</strong> to <strong>{{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc</strong>. The schematic below places galaxy centres on the same distance scale in both rows; it does not trace any particular simulated future.</p>
+    <figure class="figure-block">
+        <a href="/images/andromeda_dr4_pericentre_large.png" class="zoomable" aria-label="Enlarge the common-scale first-pericentre schematic">
+            <img src="/images/andromeda_dr4_pericentre.png" alt="Common-scale comparison of median recorded first-pericentre separations: original reference {{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc, DR4 primary {{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc. Galaxy shapes are schematic, not simulated trajectories or to-scale galaxy sizes." width="1500" height="1200" loading="lazy">
+            <span class="zoom-hint">Click to enlarge</span>
+        </a>
+        <figcaption class="figure-caption">Our data-driven schematic, inspired by the comparison proposed during review. Only centre-to-centre separations share a physical scale. Galaxy shapes, sizes, and orientations are illustrative. Each row represents a separate finite-subset median, not a matched pair of trajectories.</figcaption>
+    </figure>
+    <p>That is approximately a <strong>{{ '%.1f'|format(results.pericentre_distance_ratio) }}-fold increase in median recorded first-pericentre distance</strong>, calculated from the unrounded values.</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable first-encounter comparison" tabindex="0">
+        <table id="dr4-encounter">
+            <caption>Original reference versus DR4 primary; finite first-pericentre outcomes</caption>
+            <thead><tr><th scope="col">Encounter characteristic</th><th scope="col">Original reference</th><th scope="col">DR4 primary</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Median first-pericentre time</th><td class="num">{{ '%.3f'|format(original.pericentre.median_time_gyr) }} Gyr</td><td class="num">{{ '%.3f'|format(primary.pericentre.median_time_gyr) }} Gyr</td></tr>
+                <tr><th scope="row">Median first-pericentre distance</th><td class="num">{{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc</td><td class="num">{{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc</td></tr>
+                <tr><th scope="row">Distance in light-years (approx.)</th><td class="num">{{ '{:,.0f}'.format(original.pericentre.median_distance_ly|round(-2)) }}</td><td class="num">{{ '%.2f'|format(primary.pericentre.median_distance_ly / 1000000) }} million</td></tr>
+                <tr><th scope="row">Finite pericentres / realizations</th><td class="num">{{ '{:,}'.format(original.pericentre.n_finite) }} / {{ '{:,}'.format(original.n) }}</td><td class="num">{{ '{:,}'.format(primary.pericentre.n_finite) }} / {{ '{:,}'.format(primary.n) }}</td></tr>
+                <tr><th scope="row">Undefined or censored pericentres</th><td>{{ original.pericentre.n_undefined_or_censored }}</td><td>{{ primary.pericentre.n_undefined_or_censored }}</td></tr>
+                <tr><th scope="row">Merger fraction (all 10,000 draws)</th><td>{{ '%.2f'|format(original.percent) }}%</td><td>{{ '%.2f'|format(primary.percent) }}%</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>The recorded median first encounter is <strong>earlier and much wider</strong> in the primary ensemble, suggesting different encounter geometry within this model rather than merely a delayed merger. These are marginal medians over different finite subsets; the distance ratio is not the median change between matched realizations, nor do the median distance and time necessarily describe the same orbit.</p>
+    <p class="note"><strong>Detector caveat:</strong> the first-pericentre detector uses a rebound criterion and operates after satellite absorption and centre reassignment. Those operations can affect recorded minima. If absorption precedes a rebound, it records the merger radius as an upper bound. Representative trajectory-level checks are still needed to distinguish physical close approaches from bookkeeping effects; independent investigation of this limitation is welcome.</p>
+
+    <h2 id="inputs">The measurement and the retrospective clarification</h2>
+    <p>The earliest qualifying paper located in our chronology audit is <a href="{{ results.source }}" target="_blank" rel="noopener">Gaia Collaboration / Jimenez-Arranz et al., arXiv:2612.04025v1</a>, dated 2 December 2026. Its adopted full stellar sample gives M31 proper motion <strong>(19, &minus;68) microarcseconds/year</strong>, in RA cosine-declination and declination. Its Table 4 and section 4.3 report asymmetric statistical and systematic percentile errors, with sample-selection and systematic cautions.</p>
+    <p><strong>The uncertainty convention was explicitly approved after the measurements became public.</strong> Approval on 20 December 2026 at 08:19 UTC preceded these runs, but does not make the conversion part of the original pre-DR4 preregistration. Central values were never shifted.</p>
+    <ol>
+        <li><strong>Primary:</strong> average each lower/upper statistical-error pair and each systematic-error pair, then combine those two widths in quadrature.</li>
+        <li><strong>Sensitivity A:</strong> combine statistical and systematic errors in quadrature separately on each side, then average the two sides.</li>
+        <li><strong>Sensitivity B:</strong> take the larger quadrature side. Wider uncertainty is not necessarily conservative for a nonlinear merger outcome.</li>
+    </ol>
+    <div class="table-wrap" role="region" aria-label="Scrollable proper-motion inputs" tabindex="0">
+        <table>
+            <caption>Symmetric sigmas used for the independent Gaussian draws (&micro;as/yr)</caption>
+            <thead><tr><th scope="col">Experiment</th><th scope="col">RA sigma</th><th scope="col">Declination sigma</th></tr></thead>
+            <tbody>{% for row in results.rows[1:] %}<tr><th scope="row">{{ row.label }}</th><td>{{ '%.8f'|format(row.m31_pm.pmra[1]) }}</td><td>{{ '%.8f'|format(row.m31_pm.pmdec[1]) }}</td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    <figure class="figure-block">
+        <a href="/images/andromeda_dr4_inputs_large.png" class="zoomable" aria-label="Enlarge the proper-motion inputs and map-support chart">
+            <img src="/images/andromeda_dr4_inputs.png" alt="Proper-motion sampling rectangles around the original centre (45.9, −20.5) and the new centre (19, −68), in microarcseconds/year. The new centre and parts of all three updated priors lie outside the shaded original scan support. These are input ranges, not merger probabilities." width="1350" height="1200" loading="lazy">
+            <span class="zoom-hint">Click to enlarge</span>
+        </a>
+        <figcaption class="figure-caption">Our visualization of the committed inputs. Rectangles show coordinatewise &plusmn;2-sigma sampling bounds, not two-dimensional confidence regions. Shading shows only the original scan&rsquo;s support, not a probability surface.</figcaption>
+    </figure>
+    <p><strong>No forecast-map extrapolation was performed.</strong> The original scan covers M31 declination &minus;53.5 to +12.5 &micro;as/yr; the new centre is &minus;68. There is no valid quantitative map prediction for these inputs. All three results come from direct frozen-model runs, not reweighting a partly covered prior.</p>
+
+    <h2>What the computational checks establish</h2>
+    <ul>
+        <li><strong>Frozen dynamics:</strong> the actual <code>pre-dr4-forecast-v1</code> checkout, unchanged timestep, 20-kpc softening and merger radius, proportional signed friction, original frame, other priors, independent draws, and &plusmn;2-sigma truncation.</li>
+        <li><strong>Matched realizations:</strong> all 18 unchanged observable arrays match the original 10,000-draw arrays exactly. Standardized M31 motion draws remain seed-matched.</li>
+        <li><strong>Execution checks:</strong> 16 focused tests and three smoke runs passed; a 1,000-realization baseline reproduced the original observable draws and merger times. Saved outputs, counts, decisions, module identities, and dependencies were checked.</li>
+        <li><strong>Not physical certification:</strong> rigid halos, close-range friction, event definitions, source selection, asymmetric-error approximations, and unmodelled systematics remain limitations. A narrow sampling interval does not remove them.</li>
+    </ul>
+    <p>M33-only, joint-input, later-measurement, and physical-model experiments are not folded into this update. Solar-track validation and the three-clock figure remain separate research work.</p>
+
+    <section class="review-callout publication-links" id="verify" aria-labelledby="verify-title">
+        <h2 id="verify-title">Reproduce, challenge, or improve this result</h2>
+        <p>We welcome astronomers, numerical modellers, statisticians, and interested independent researchers. The question to test is whether the documented source-to-input conversion and frozen model reproduce these counts&mdash;and whether the assumptions support any broader physical interpretation. Disagreement and negative findings are welcome.</p>
+        <ol>
+            <li><strong>Audit the source:</strong> check the full-sample selection, units, reference frame, uncertainty budget, and earliest-publication chronology.</li>
+            <li><strong>Reproduce all three runs:</strong> retain the reference and every convention; report software versions, seeds, settings, counts, and discrepancies.</li>
+            <li><strong>Separate reproduction from new hypotheses:</strong> label different measurements, covariance models, priors, or dynamics as new experiments rather than corrections silently substituted into this one.</li>
+        </ol>
+        <p><a class="review-link" href="https://github.com/PSadasivam/andromeda-research/issues/1" target="_blank" rel="noopener">Share an independent check or question on GitHub &rarr;</a></p>
+        <p class="note">Please include the code commit, environment, exact command, and result or discrepancy. This public record invites independent verification; no external replication or peer-review endorsement is claimed.</p>
+    </section>
+
+    <h2>Open evidence and reproducibility</h2>
+    <ul class="publication-links">
+        <li><a href="{{ research }}/docs/dr4-m31-only-update.md" target="_blank" rel="noopener">Full scientific report</a> and <a href="{{ research }}/runs/dr4_m31_only_n10000/report.json" target="_blank" rel="noopener">all three machine-readable results</a>, pinned to results commit <code>{{ results.results_commit[:7] }}</code>.</li>
+        <li><a href="{{ research }}/docs/dr4-uncertainty-proposal.md" target="_blank" rel="noopener">Retrospective convention, source errors, and PDF checksum</a>; <a href="{{ results.protocol }}" target="_blank" rel="noopener">approval and execution protocol recorded before the runs</a>.</li>
+        <li><a href="https://github.com/PSadasivam/andromeda-research/tree/{{ results.model_commit }}" target="_blank" rel="noopener">Exact frozen model</a> (<code>{{ results.model_commit[:7] }}</code>); <a href="{{ research }}/scripts/run_dr4_update.py" target="_blank" rel="noopener">execution wrapper</a> committed before the runs (<code>{{ results.runner_commit[:7] }}</code>).</li>
+        <li><a href="{{ research }}/docs/stage3-interactions.md" target="_blank" rel="noopener">Separate threshold/friction diagnostics and unresolved physical validation</a>.</li>
+        <li><a href="/images/andromeda_dr4_results.json">Download chart and table data</a>; <a href="/images/andromeda_dr4_plot.py" download>download our plotting code</a>. Save the plotting code under the research checkout&rsquo;s <code>scripts</code> directory and run it with <code>--out-dir</code> pointing to a chosen output folder.</li>
+    </ul>
+    <details class="explainer">
+        <summary>Reproduce from a fresh checkout (PowerShell)</summary>
+        <div class="explainer-body">
+            <p>Use the recorded Python 3.13.14 environment and pinned dependencies. Arrays are regenerated, not stored in Git. First generate the reference arrays in a temporary output folder without replacing the original committed reference summary. These commands require Git, network access to public dependencies, and local CPU time; they do not run in your browser.</p>
+            <pre><code>git clone https://github.com/PSadasivam/andromeda-research.git
+Set-Location andromeda-research
+git checkout {{ results.runner_commit }}
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -e .
+git worktree add --detach ..\andromeda-frozen pre-dr4-forecast-v1
+git -C ..\andromeda-frozen submodule update --init
+
+Push-Location ..\andromeda-frozen
+..\andromeda-research\.venv\Scripts\python.exe -m scripts.run_ensemble --config wu2026 --n 10000 --workers 2 --name reproduction_reference
+Pop-Location
+Move-Item ..\andromeda-frozen\runs\reproduction_reference\ensemble.npz .\runs\wu2026_fiducial_n10000\ensemble.npz
+Remove-Item ..\andromeda-frozen\runs\reproduction_reference\summary.json
+Remove-Item ..\andromeda-frozen\runs\reproduction_reference
+
+.\.venv\Scripts\python.exe -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root ..\andromeda-frozen --smoke --workers 2
+.\.venv\Scripts\python.exe -W error::RuntimeWarning scripts\run_dr4_update.py --frozen-root ..\andromeda-frozen --workers 2</code></pre>
+            <p>The runner-code checkout above predates the completed result directories, so nothing needs to be overwritten or deleted. The runner refuses existing output directories. Compare your new outputs with the separately linked, immutable results record at <code>{{ results.results_commit[:7] }}</code>.</p>
+        </div>
+    </details>
+
+    {% set current_stage = 5 %}
+    {% include '_andromeda_stages.html' %}
+
+    <div class="paper-footer">
+        Research completed 20 December 2026 &middot; Shared for independent verification<br>
+        Original reference and pre-DR4 commitment preserved &middot; No independent validation claimed<br>
+        &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
+    </div>
+{% endblock %}
+
+{% block article_footer %}
+    {% set footer_class = 'site-footer' %}
+    {% set wrap_container = false %}
+    {% set data_links = [
+        {'url': results.source, 'label': 'DR4 measurement (v1)', 'external': True},
+        {'url': research ~ '/docs/dr4-m31-only-update.md', 'label': 'Scientific report', 'external': True},
+        {'url': 'https://github.com/PSadasivam/andromeda-research/issues/1', 'label': 'Independent verification', 'external': True}
+    ] %}
+    {% set data_credit = 'Our computations; frozen Sawala model with Wu reference inputs; M31 measurement: Gaia Collaboration, arXiv:2612.04025v1' %}
+    {% include '_footer.html' %}
+{% endblock %}
