@@ -626,10 +626,15 @@
         .scientist-label { color: #80e5dc; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
         .scientist-motto { max-width: 48rem; color: #eef2f8; font-size: 1.2rem; line-height: 1.8; font-weight: 600; }
         .leadership-subtitle { color: #80e5dc; font-size: 1.2rem; line-height: 1.6; margin: -22px 0 30px; }
+        .philosophy-section { padding: 48px 0; background: #152238; color: #eef2f8; }
+        .philosophy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; }
+        .philosophy-grid li { border-left: 2px solid #4ecdc4; padding-left: 18px; }
+        .philosophy-grid h3 { color: #80e5dc; font-size: 1.15rem; line-height: 1.5; margin-bottom: 8px; }
+        .philosophy-grid p { color: #d4dcea; line-height: 1.8; }
         .leadership-insights { background: #0d1b2a; color: #eef2f8; scroll-margin-top: 24px; }
-        .leadership-insights .container { max-width: 1040px; }
-        .leadership-insights .section-title { color: #fff; text-align: left; margin-bottom: 28px; }
-        .leadership-insights .section-title::after { left: 0; transform: none; background: #4ecdc4; }
+        .leadership-insights .container, .philosophy-section .container { max-width: 1040px; }
+        .leadership-insights .section-title, .philosophy-section .section-title { color: #fff; text-align: left; margin-bottom: 28px; }
+        .leadership-insights .section-title::after, .philosophy-section .section-title::after { left: 0; transform: none; background: #4ecdc4; }
         .insights-intro { max-width: 70ch; color: #d4dcea; line-height: 1.8; font-size: 1.1rem; }
         .leadership-insights .project-grid { margin-top: 30px; }
         .leadership-insights .project-card { background: #152238; border: 1px solid #62718b; border-radius: 15px; display: flex; flex-direction: column; }
@@ -723,6 +728,7 @@
 
             .section-title { font-size: 2rem; }
             .project-grid { grid-template-columns: 1fr; gap: 20px; }
+            .philosophy-grid { grid-template-columns: 1fr; gap: 22px; }
             .project-card { padding: 22px; }
 
             .floating-element { display: none; }
@@ -821,27 +827,6 @@
         </div>
     </section>
 
-    <section class="content-section leadership-insights" id="leadership-insights" aria-labelledby="leadership-insights-title" tabindex="-1">
-        <div class="container">
-            <h2 class="section-title" id="leadership-insights-title">Leadership Insights</h2>
-            <p class="insights-intro">Personal essays connecting scientific inquiry with technology leadership, enterprise transformation and the craft of engineering. The research is cited; the leadership lessons are my interpretations, not scientific conclusions.</p>
-            <div class="project-grid">
-                <article class="project-card">
-                    <p class="insight-label">ANDROMEDA &middot; EVIDENCE AND TRANSFORMATION</p>
-                    <h3 class="project-title">Beyond Andromeda &mdash; The Courage to Reconsider</h3>
-                    <p class="project-description">From nearly two decades of engineering change to AI-SDLC: seven lessons on alignment, challenging assumptions and scaling beyond a proof of concept with the Second Team Test.</p>
-                    <a class="project-link" href="/andromeda/leadership">Read the Andromeda leadership essay &rarr;</a>
-                </article>
-                <article class="project-card">
-                    <p class="insight-label">VOYAGER &middot; ENGINEERING FOR THE LONG HORIZON</p>
-                    <h3 class="project-title">The Voyager Story &mdash; A Whisper From the Edge</h3>
-                    <p class="project-description">A mission still teaching us about resilience, stewardship and consequential engineering decisions. A cited mission narrative with personal reflections on leading systems and teams that endure.</p>
-                    <a class="project-link" href="/voyager-story">Read the Voyager story &rarr;</a>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <!-- PDSL Narrative -->
     <section class="pdsl-section" id="pdsl">
         <div class="pdsl-content">
@@ -875,6 +860,26 @@
                     Leaders who can interpret signals &mdash; from spacecraft, markets, or systems &mdash; will define the next era.
                 </p>
             </div>
+        </div>
+    </section>
+
+    <section class="content-section philosophy-section" id="philosophy" aria-labelledby="philosophy-title">
+        <div class="container">
+            <h2 class="section-title" id="philosophy-title">Our Philosophy</h2>
+            <ul class="philosophy-grid">
+                <li>
+                    <h3>Disciplined analysis</h3>
+                    <p>Distinguish evidence from assumptions.</p>
+                </li>
+                <li>
+                    <h3>Lifelong curiosity</h3>
+                    <p>Keep asking questions and learning.</p>
+                </li>
+                <li>
+                    <h3>Long-horizon thinking</h3>
+                    <p>Build beyond the immediate milestone.</p>
+                </li>
+            </ul>
         </div>
     </section>
 
@@ -920,6 +925,27 @@
             <div style="margin-top: 30px;">
                 <a href="https://www.linkedin.com/in/prabhusadasivam/" target="_blank" rel="noopener" style="color: #4ecdc4; text-decoration: none; margin-right: 24px; font-size: 1rem;">LinkedIn &rarr;</a>
                 <a href="https://councils.forbes.com/profile/Prabhu-Sadasivam-Vice-President-Technology-LexisNexis-Risk-Solutions/efcbadf9-2afc-4f56-a110-c9846de3be19" target="_blank" rel="noopener" style="color: #4ecdc4; text-decoration: none; font-size: 1rem;">Forbes Council &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section leadership-insights" id="leadership-insights" aria-labelledby="leadership-insights-title" tabindex="-1">
+        <div class="container">
+            <h2 class="section-title" id="leadership-insights-title">Leadership Insights</h2>
+            <p class="insights-intro">Personal essays connecting scientific inquiry with technology leadership, enterprise transformation and the craft of engineering. The research is cited; the leadership lessons are my interpretations, not scientific conclusions.</p>
+            <div class="project-grid">
+                <article class="project-card">
+                    <p class="insight-label">ANDROMEDA &middot; EVIDENCE AND TRANSFORMATION</p>
+                    <h3 class="project-title">Beyond Andromeda &mdash; The Courage to Reconsider</h3>
+                    <p class="project-description">From nearly two decades of engineering change to AI-SDLC: seven lessons on alignment, challenging assumptions and scaling beyond a proof of concept with the Second Team Test.</p>
+                    <a class="project-link" href="/andromeda/leadership">Read the Andromeda leadership essay &rarr;</a>
+                </article>
+                <article class="project-card">
+                    <p class="insight-label">VOYAGER &middot; ENGINEERING FOR THE LONG HORIZON</p>
+                    <h3 class="project-title">The Voyager Story &mdash; A Whisper From the Edge</h3>
+                    <p class="project-description">A mission still teaching us about resilience, stewardship and consequential engineering decisions. A cited mission narrative with personal reflections on leading systems and teams that endure.</p>
+                    <a class="project-link" href="/voyager-story">Read the Voyager story &rarr;</a>
+                </article>
             </div>
         </div>
     </section>

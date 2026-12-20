@@ -299,7 +299,12 @@ def test_home_features_leadership_insights_without_hiding_them_in_research(clien
     assert "Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence." in hero
     assert 'href="/#leadership-insights"' in hero
     insights = re.search(r'<section\b[^>]*\bid="leadership-insights"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    assert html.index('id="leadership-insights"') < html.index('id="pdsl"')
+    section_order = ["top", "pdsl", "philosophy", "leadership", "leadership-insights", "explore"]
+    positions = [html.index(f'id="{section_id}"') for section_id in section_order]
+    assert positions == sorted(positions)
+    philosophy = re.search(r'<section\b[^>]*\bid="philosophy"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    for principle in ("Disciplined analysis", "Lifelong curiosity", "Long-horizon thinking"):
+        assert principle in philosophy
     for route in ("/andromeda/leadership", "/voyager-story"):
         assert f'href="{route}"' in insights
         assert client.get(route).status_code == 200
