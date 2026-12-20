@@ -42,6 +42,23 @@
     .primary-row { background: #f8faff; font-weight: 600; }
     .paper pre { overflow-x: auto; padding: 16px; background: #f1f5f9; font-size: 0.82rem; line-height: 1.7; }
     table caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
+    .leadership-bridge { margin: 44px 0 32px; padding: 30px; background: #152238; color: #eef2f8; border-radius: 12px; border-top: 4px solid #4ecdc4; }
+    .paper .leadership-bridge p, .paper .leadership-bridge li { color: #eef2f8; }
+    .paper .leadership-bridge h2 { color: #fff; border: 0; margin-top: 10px; }
+    .paper .leadership-bridge a { color: #80e5dc; }
+    .paper .leadership-bridge a:focus-visible { outline-color: #ffd700; }
+    .paper .leadership-bridge .editorial-label { font: 700 0.8rem/1.6 'Segoe UI', sans-serif; letter-spacing: 0.1em; color: #80e5dc; }
+    .leadership-bridge blockquote { margin: 30px 0; padding-left: 22px; border-left: 3px solid #4ecdc4; font-size: 1.25rem; }
+    .leadership-bridge blockquote footer { margin-top: 10px; font-size: 0.9rem; }
+    .leadership-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; padding: 0; list-style: none; }
+    .leadership-highlights li { margin: 0; }
+    .leadership-highlights strong { display: block; color: #fff; }
+    .paper .leadership-bridge .leadership-cta { display: inline-block; padding: 12px 18px; margin-top: 16px; background: #80e5dc; color: #152238; border-radius: 6px; font-weight: 700; }
+    #results, #leadership-insights, #forecast-context { scroll-margin-top: 24px; }
+    @media (max-width: 600px) {
+        .leadership-bridge { padding: 22px 18px; }
+        .leadership-highlights { grid-template-columns: 1fr; }
+    }
 {% endblock %}
 
 {% block article_content %}
@@ -161,6 +178,15 @@
     </ul>
     <p>M33-only, joint-input, later-measurement, and physical-model experiments are not folded into this update. Solar-track validation and the three-clock figure remain separate research work.</p>
 
+    <section id="forecast-context" aria-labelledby="forecast-context-title">
+        <h2 id="forecast-context-title">Why do published forecasts differ?</h2>
+        <p><a href="https://arxiv.org/abs/2612.10982v2" target="_blank" rel="noopener">Wu, Huang and Zhang (version 2)</a> report a <strong>94.3%</strong> probability of a Milky Way&ndash;Andromeda merger within 10 billion years. Their Gaia DR4 analysis updates the measured motions of both Andromeda (M31) and Triangulum (M33).</p>
+        <p>Our experiment asks a narrower question. What happens when we update only Andromeda&rsquo;s proper motion and its uncertainties in the model we froze before Gaia DR4?</p>
+        <p>We used the full stellar sample from the <a href="https://arxiv.org/abs/2612.04025v1" target="_blank" rel="noopener">Gaia Collaboration paper by Jim&eacute;nez-Arranz and colleagues, Table 4 and Section 4.3 (version 1)</a>, the earliest qualifying measurement identified in our review. We retained the original M33 inputs and the 9.77792221-billion-year simulation horizon.</p>
+        <p>The two studies use different inputs. Their results alone cannot tell us which measurement best represents Andromeda&rsquo;s motion or how much each difference contributes. Stellar sample selection, foreground contamination, uncertainty estimates and modelling assumptions all warrant further investigation.</p>
+        <p>We welcome independent work that helps explain the difference.</p>
+    </section>
+
     <section class="review-callout publication-links" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">Reproduce, challenge, or improve this result</h2>
         <p>We welcome astronomers, numerical modellers, statisticians, and interested independent researchers. The question to test is whether the documented source-to-input conversion and frozen model reproduce these counts&mdash;and whether the assumptions support any broader physical interpretation. Disagreement and negative findings are welcome.</p>
@@ -206,6 +232,26 @@ Remove-Item ..\andromeda-frozen\runs\reproduction_reference
             <p>The runner-code checkout above predates the completed result directories, so nothing needs to be overwritten or deleted. The runner refuses existing output directories. Compare your new outputs with the separately linked, immutable results record at <code>{{ results.results_commit[:7] }}</code>.</p>
         </div>
     </details>
+
+    <aside class="leadership-bridge" id="leadership-insights" aria-labelledby="leadership-title">
+        <p class="editorial-label">FROM DEEP SPACE TO TECHNOLOGY LEADERSHIP</p>
+        <h2 id="leadership-title">The Courage to Reconsider</h2>
+        <p><em>Personal leadership reflections &mdash; not scientific conclusions.</em></p>
+        <p>In November 2026, I recorded a 90.1% reference forecast. A few weeks later, after updating Andromeda&rsquo;s measured motion and its uncertainty, the same model recorded zero mergers in 10,000 runs of the primary experiment.</p>
+        <p>Both results remain public. Both deserve scrutiny.</p>
+        <p>These conditional results demonstrate sensitivity to the inputs, not that the original forecast was disproven or that the newer measurement is definitively better.</p>
+        <p>The experience brought me back to a question I face as a technology leader. How do we bring people together around a shared direction while giving them the freedom to question the assumptions behind it?</p>
+        <blockquote><strong>Be unwavering in your commitment to the mission. Be courageous enough to reconsider the path.</strong><footer>&mdash; Prabhu Sadasivam</footer></blockquote>
+        <ul class="leadership-highlights">
+            <li><strong>Strategic conviction.</strong> Reassess even a successful strategy when new evidence emerges.</li>
+            <li><strong>Organizational alignment.</strong> Agree on the outcome and make room for people to challenge the approach.</li>
+            <li><strong>The responsibility of speed.</strong> As AI accelerates execution, invest more attention in intent, specifications and assumptions.</li>
+            <li><strong>Scaling innovation.</strong> Give another team the means to repeat a breakthrough and invite customers to shape what comes next.</li>
+        </ul>
+        <p><a class="leadership-cta" href="/andromeda/leadership">Explore the Leadership Insights &rarr;</a></p>
+        <p>Seven lessons from Andromeda for technology leaders navigating AI and organizational change.</p>
+        <p><a href="#results">Return to the scientific findings &uarr;</a></p>
+    </aside>
 
     {% set current_stage = 5 %}
     {% include '_andromeda_stages.html' %}

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    {% block story_metadata %}
     <title>The Voyager Story: A Whisper From the Edge | Prabhu's Deep Space Labs</title>
     <meta name="description" content="What humanity's farthest machine teaches us about ambition, resilience, graceful decline, and building work that outlives us.">
     <meta name="author" content="Prabhu Sadasivam">
@@ -29,6 +30,7 @@
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
     }
     </script>
+    {% endblock %}
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -427,11 +429,14 @@
             .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
             .footer-links a { margin: 0; font-size: 0.9em; }
         }
+        {% block story_styles %}{% endblock %}
     </style>
 </head>
 <body>
+    {% block story_before %}{% endblock %}
     <div class="container">
         <div class="header">
+            {% block story_navigation %}
             <nav class="main-nav" id="mainNav">
                 <button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
                 <div class="nav-links">
@@ -467,11 +472,15 @@
                     </div>
                 </div>
             </nav>
+            {% endblock %}
+            {% block story_heading %}
             <h1>The Voyager Story: A Whisper From the Edge</h1>
             <p class="subtitle">What humanity's farthest machine teaches us about ambition, resilience, graceful decline, and building work that outlives us.</p>
             <div class="updated">Last updated: 20 December 2026 &middot; Revision 4 &middot; <a href="#revisions" style="color:inherit;">Revision history</a></div>
+            {% endblock %}
         </div>
 
+        {% block story_content %}
         <div class="v1-subnav">
             <a href="/facts">Facts</a>
             <a href="/trajectory">Trajectory</a>
@@ -793,6 +802,8 @@
             </div>
         </div>
 
+        {% endblock %}
+        {% block story_footer %}
         {% set data_links = [
             {'url': 'https://voyager.jpl.nasa.gov/', 'label': 'NASA Voyager Mission', 'external': True},
             {'url': 'https://spdf.gsfc.nasa.gov/', 'label': 'NASA SPDF Data', 'external': True}
@@ -800,8 +811,10 @@
         {% set data_credit = 'Data courtesy of NASA JPL &amp; SPDF' %}
         {% set disclaimer = 'Independent research and reflection by Prabhu Sadasivam. Not affiliated with or endorsed by NASA. All NASA data used under public domain.' %}
         {% include '_footer.html' %}
+        {% endblock %}
     </div>
 
+    {% block story_scripts %}
     <!-- Lightbox overlay -->
     <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
         <div class="lightbox-content" role="document">
@@ -855,5 +868,6 @@
         })();
     </script>
     {% include '_scroll_top.html' %}
+    {% endblock %}
 </body>
 </html>
