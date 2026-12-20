@@ -66,6 +66,11 @@ About, Our Philosophy and Scientist-Leader sections, with a direct hero shortcut
 Our Philosophy briefly introduces disciplined analysis, lifelong curiosity and
 long-horizon thinking. The Scientist-Leader theme and its signature
 motto connect the homepage's research and personal leadership perspectives.
+These five content sections share a 1040px outer container, aligned headings and
+responsive gutters; narrative text stays left-aligned within a narrower reading
+width, while the short Leadership Insights introduction spans its card grid.
+Philosophy remains a compact three-column band above the leadership essay
+cards, with both grids stacking on mobile.
 The essay opens with the author's engineering-transformation experience and
 links to the official Spring Framework and AWS AI-DLC workflow sources.
 No standalone `/leadership` collection route is introduced.
