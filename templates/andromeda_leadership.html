@@ -82,7 +82,8 @@
     .reading-progress::-moz-progress-bar { background: #80e5dc; }
     [hidden] { display: none !important; }
     .article { padding: 32px 40px; backdrop-filter: none; }
-    .article > section, .toc > details, .related-reading > h2, .related-reading > ul {
+    .article > section { max-width: 80ch; margin-left: auto; margin-right: auto; }
+    .related-reading > h2, .related-reading > ul {
         max-width: 70ch; margin-left: auto; margin-right: auto;
     }
     .article p, .article li { opacity: 1; }
