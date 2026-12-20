@@ -96,7 +96,19 @@ def test_dr4_page_reports_every_convention_from_downloadable_snapshot(client):
                      f'/blob/{data["results_commit"]}/docs/dr4-m31-only-update.md'):
         assert expected in html
     assert "solar-track and three-clock work continue separately" in html
-    assert len(re.findall(r'class="zoomable"', html)) == 2
+    assert len(re.findall(r'class="zoomable"', html)) == 3
+
+
+def test_pericentre_comparison_includes_physical_times_and_finite_denominators(client):
+    html = client.get("/andromeda/dr4-update").get_data(as_text=True)
+    table = re.search(r'<table id="dr4-encounter">.*?</table>', html, re.S)[0]
+    for expected in ("5.222 Gyr", "1.624 Gyr", "26.2 kpc", "696.76 kpc",
+                     "85,400", "2.27 million", "9,952 / 10,000", "9,996 / 10,000",
+                     "90.10%", "0.00%", ">48<", ">4<"):
+        assert expected in table
+    for expected in ("26.6-fold increase", "not a matched pair of trajectories",
+                     "centre reassignment", "Representative trajectory-level checks"):
+        assert expected in html
 
 
 @pytest.mark.parametrize("path", ["/andromeda", "/andromeda/forecast"])
@@ -112,6 +124,7 @@ def test_existing_pages_link_update_without_losing_reference(client, path):
 @pytest.mark.parametrize("name", [
     "andromeda_dr4_results.png", "andromeda_dr4_results_large.png",
     "andromeda_dr4_inputs.png", "andromeda_dr4_inputs_large.png",
+    "andromeda_dr4_pericentre.png", "andromeda_dr4_pericentre_large.png",
 ])
 def test_dr4_generated_chart_is_served(client, name):
     response = client.get(f"/images/{name}")

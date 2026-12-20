@@ -8,6 +8,7 @@
   "completed_utc": "2026-12-20T08:28:15.550524+00:00",
   "horizon_gyr": 9.77792221,
   "interval_method": "Wilson 95% Monte Carlo sampling interval; not systematic or model uncertainty",
+  "pericentre_distance_ratio": 26.609300876885253,
   "rows": [
     {
       "key": "reference",
@@ -29,7 +30,14 @@
           6.6
         ]
       },
-      "decision": null
+      "decision": null,
+      "pericentre": {
+        "n_finite": 9952,
+        "n_undefined_or_censored": 48,
+        "median_distance_kpc": 26.184876336808294,
+        "median_distance_ly": 85403.6441697426,
+        "median_time_gyr": 5.222388252361
+      }
     },
     {
       "key": "primary",
@@ -60,6 +68,13 @@
         "borderline_boundaries": [],
         "map_prediction": null,
         "map_prediction_reason": "New M31 declination/prior outside frozen scan support; no extrapolation."
+      },
+      "pericentre": {
+        "n_finite": 9996,
+        "n_undefined_or_censored": 4,
+        "median_distance_kpc": 696.7612528701649,
+        "median_distance_ly": 2272531.2636951283,
+        "median_time_gyr": 1.624112879081
       }
     },
     {
@@ -91,6 +106,13 @@
         "borderline_boundaries": [],
         "map_prediction": null,
         "map_prediction_reason": "New M31 declination/prior outside frozen scan support; no extrapolation."
+      },
+      "pericentre": {
+        "n_finite": 9994,
+        "n_undefined_or_censored": 6,
+        "median_distance_kpc": 696.8950660923934,
+        "median_distance_ly": 2272967.704053655,
+        "median_time_gyr": 1.6202017101969999
       }
     },
     {
@@ -122,6 +144,13 @@
         "borderline_boundaries": [],
         "map_prediction": null,
         "map_prediction_reason": "New M31 declination/prior outside frozen scan support; no extrapolation."
+      },
+      "pericentre": {
+        "n_finite": 9977,
+        "n_undefined_or_censored": 23,
+        "median_distance_kpc": 697.85892321739,
+        "median_distance_ly": 2276111.3855389087,
+        "median_time_gyr": 1.590867943567
       }
     }
   ]
