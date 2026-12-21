@@ -57,7 +57,7 @@
     body { color: #eef2f8; }
     .container { max-width: 1100px; }
     .header { padding: 24px 32px 36px; background: #152238; backdrop-filter: none; }
-    .header, .essay-visual, .toc, .article, .related-reading {
+    .header, .toc, .article, .related-reading {
         width: 100%; max-width: none; margin: 0 0 32px;
         background: #152238; border: 0; border-radius: 15px;
     }
@@ -108,10 +108,6 @@
     .toc summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
     .toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; list-style: none; padding: 8px 0; }
     .toc a { display: inline-block; padding: 10px 0; min-height: 44px; }
-    .essay-visual { padding: 32px 40px; }
-    .essay-visual > a, .essay-visual figcaption { display: block; max-width: 700px; margin-left: auto; margin-right: auto; }
-    .essay-visual img { width: 100%; height: auto; display: block; border-radius: 10px; }
-    .essay-visual figcaption { color: #d4dcea; font-size: 0.85rem; line-height: 1.7; margin-top: 12px; }
     .copy-button { font: 600 0.9rem/1.5 'Segoe UI', sans-serif; padding: 10px 14px; min-height: 44px; border: 1px solid #80e5dc; border-radius: 6px; background: #152238; color: #80e5dc; cursor: pointer; text-decoration: none; }
     .copy-button:hover { background: #263b57; }
     .article .copy-button { font-size: 0.85rem; }
@@ -131,7 +127,7 @@
     .footer p:last-child { opacity: 1 !important; color: #d4dcea; font-size: 0.85rem !important; line-height: 1.7; }
     @media (max-width: 600px) {
         .header { padding: 20px 16px; }
-        .article, .essay-visual, .toc, .related-reading { padding: 24px 18px; }
+        .article, .toc, .related-reading { padding: 24px 18px; }
         .toc ol { grid-template-columns: 1fr; }
         .paired-table th, .paired-table td { padding: 12px 8px; }
         .article .adoption-flow { padding: 16px; }
@@ -196,12 +192,6 @@
 
 {% block story_content %}
     <main id="essay" tabindex="-1">
-        <figure class="essay-visual">
-            <a href="/images/andromeda_dr4_pericentre_large.png" aria-label="Open the full-size pericentre schematic">
-                <img src="/images/andromeda_dr4_pericentre.png" width="1500" height="1200" alt="Common-scale schematic: recorded median first-pericentre separations of 26.2 kpc for the original reference and 696.76 kpc for the primary M31-only update.">
-            </a>
-            <figcaption>Credit: Prabhu&rsquo;s Deep Space Labs, from the committed simulation summaries. Centre separations share one scale; galaxy shapes are schematic, not simulated trajectories or physically scaled galaxy sizes. Medians come from different finite subsets; detector limitations remain. <a href="/andromeda/dr4-update#encounter">Read the comparison and its caveats.</a></figcaption>
-        </figure>
         <nav class="toc" aria-label="Article contents">
             <details open><summary>In this essay</summary>
                 <ol>{% for id, label in sections %}<li><a href="#{{ id }}">{{ label }}</a></li>{% endfor %}<li><a href="/andromeda/dr4-update">Return to the scientific findings</a></li></ol>
@@ -227,7 +217,7 @@
 
 {% block story_footer %}
     {% set data_links = [{'url': '/andromeda/dr4-update', 'label': 'Scientific findings and credits', 'external': false}] %}
-    {% set data_credit = 'Leadership commentary and schematic: Prabhu&rsquo;s Deep Space Labs' %}
+    {% set data_credit = 'Leadership commentary: Prabhu&rsquo;s Deep Space Labs' %}
     {% set disclaimer = 'Personal interpretations of the research experience, not the views of the author&rsquo;s employer or the scientific organizations referenced. No scientific endorsement or independent validation is implied.' %}
     {% include '_footer.html' %}
 {% endblock %}

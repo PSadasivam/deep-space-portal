@@ -87,12 +87,12 @@ contents and article text remain usable without JavaScript; quote-copy
 controls and reading progress progressively enhance the page. Clipboard failures
 offer selectable text instead of reporting success.
 The essay's outer panels share the header's width and dark surface, while the
-text retains a constrained reading width. The credited schematic stays an
-uncropped foreground image inside its own matching panel, not a background.
+text retains a constrained reading width. The credited pericentre schematic is
+not shown in the essay; it remains on `/andromeda/dr4-update` with its caveats
+and serves only as the essay's social-sharing preview image.
 
 Reading time uses only the server-rendered essay (including tables and its
-leadership flow), rounded up at 200 words/minute; navigation and the image
-caption are excluded. Publication/modification dates are editorial
+leadership flow), rounded up at 200 words/minute; navigation is excluded. Publication/modification dates are editorial
 values in the article template and sitemap, not the request date. Confirm these
 against the actual release date before publishing a later-reviewed batch.
 
