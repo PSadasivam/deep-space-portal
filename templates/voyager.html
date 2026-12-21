@@ -237,7 +237,7 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
-    {% include '_voyager_theme.html' %}
+    {% include '_editorial_theme.html' %}
     <section class="vh-hero" aria-labelledby="voyager-title">
         <div class="vh-hero-inner">
             <p class="vh-eyebrow">Mission hub &middot; launched 5 September 1977</p>
@@ -247,7 +247,7 @@
                 <div><dt>From the Sun</dt><dd>{{ facts.distance_au }} <small>AU</small></dd></div>
                 <div><dt>Signal travel time</dt><dd>{{ facts.light_time_one_way_hours }} <small>hours</small></dd></div>
                 <div><dt>Speed</dt><dd>17 <small>km/s</small></dd></div>
-                <div><dt>Mission age</dt><dd>{{ facts.mission_age_years }} <small>years</small></dd></div>
+                <div><dt>Mission age</dt><dd>{{ facts.mission_age_years }}<small>y</small> {{ facts.mission_age_months }}<small>m</small> {{ facts.mission_age_days }}<small>d</small></dd></div>
             </dl>
             <p class="vh-note">~{{ facts.distance_km_billions }} billion km; radio signals take {% if light_day.passed %}more than a full day{% else %}almost a full day{% endif %} at the speed of light. Distance and light time from a calibrated linear model, reconciled annually against NASA JPL Horizons &middot; as of {{ facts.as_of_utc }}.</p>
         </div>
@@ -353,7 +353,7 @@
             <h3 class="category-title">Engineering Marvels</h3>
             <div class="facts-grid">
                 <div class="fact-card">
-                    <div class="fact-highlight">{{ facts.mission_age_years }} years</div>
+                    <div class="fact-highlight">{{ '{:,}'.format(facts.mission_days) }} days</div>
                     <div class="fact-text">Launched <strong>September 5, 1977</strong> — still transmitting data. Most software gets deprecated in 5 years; Voyager keeps going.</div>
                 </div>
                 <div class="fact-card">

@@ -84,7 +84,7 @@ quantity, and must keep a colour bar.
 
 | Piece | Responsibility |
 |---|---|
-| `templates/_voyager_theme.html` | Theme and shared components for all Voyager pages: header, perspective, panels, chart notes, stat strip (`.v-stats`), section with intro (`.v-section`), three-step explainer (`.v-steps`) and long-form essay rules. Included after the page's stylesheet; selectors are prefixed with `body` so they override page and responsive rules of the same class. `andromeda_leadership.html` opts out through an empty `voyager_theme` block |
+| `templates/_editorial_theme.html` | Theme and shared components for all Voyager pages: header, perspective, panels, chart notes, stat strip (`.v-stats`), section with intro (`.v-section`), three-step explainer (`.v-steps`) and long-form essay rules. Included after the page's stylesheet; selectors are prefixed with `body` so they override page and responsive rules of the same class. `andromeda_leadership.html` opts out through an empty `voyager_theme` block |
 | `templates/dashboard.html` | Reference implementation of a data page (`/voyager/magnetic-field`): header, section bar, stat strip, perspective, chart, comparison ladder, three-step explainer, journey links |
 | `templates/voyager.html` | Hub: hero (simulated magnetometer record from `scripts/make_voyager_hero.py`), stat rows, evidence, cards, essays |
 | `templates/_voyager_nav.html` | Section bar with chevrons and essay divider |
@@ -111,10 +111,10 @@ Before merging a UI change to a research page:
 
 - Pages look consistent with the homepage and with each other; the data, not the chrome, draws the eye.
 - Meaning is carried by colour, so readers learn that amber means "simulated" and gold means "today".
-- Legacy styles remain in older templates and are overridden by `_voyager_theme.html`; they should be
+- Legacy styles remain in older templates and are overridden by `_editorial_theme.html`; they should be
   removed as each page is next rebuilt.
-- **Adoption roadmap:** Space Intelligence, 3I/ATLAS, Black Hole and Mars pages move to this system as they
-  are next revised.
+- **Adoption roadmap:** 3I/ATLAS, Space Intelligence, Orbital Density and Live Orbit use `_editorial_theme.html`
+  (December 2026); Black Hole, Mars and the Andromeda papers move to this system as they are next revised.
 
 ## Baseline
 

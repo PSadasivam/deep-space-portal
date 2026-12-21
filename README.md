@@ -153,7 +153,7 @@ type, thin rules instead of boxes, gold only for reference points (today, the
 Sun, the current page) and amber only for simulated data. Every chart states
 whether it shows measured, model or simulated data. The Voyager 1 hub
 (`templates/voyager.html`) is the reference implementation; the Voyager data
-pages apply it through `templates/_voyager_theme.html`. Review UI changes
+pages apply it through `templates/_editorial_theme.html`. Review UI changes
 against the checklist in the ADR as well as the ADR-005 viewport matrix.
 
 ## Related Repositories

@@ -71,7 +71,7 @@ def test_live_stats_shape_and_types():
     expected_keys = {
         'distance_au', 'distance_km_billions', 'distance_miles_billions',
         'light_time_one_way_hours', 'light_time_round_trip_hours',
-        'mission_age_years', 'as_of_utc',
+        'mission_age_years', 'mission_age_months', 'mission_age_days', 'mission_days', 'as_of_utc',
     }
     assert set(stats.keys()) == expected_keys
     assert isinstance(stats['distance_au'], float)
@@ -378,3 +378,13 @@ def test_atlas_preserves_leadership_insight_phrase(client):
     )
 
 
+
+
+@pytest.mark.parametrize("today, expected", [
+    (datetime.date(2026, 12, 21), (49, 3, 16)),
+    (datetime.date(2026, 12, 4), (49, 2, 29)),
+    (datetime.date(2027, 9, 5), (50, 0, 0)),
+])
+def test_mission_age_is_calendar_exact(today, expected):
+    stats = _voyager1_live_stats(today)
+    assert (stats['mission_age_years'], stats['mission_age_months'], stats['mission_age_days']) == expected

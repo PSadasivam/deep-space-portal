@@ -571,6 +571,14 @@ def _voyager1_live_stats(today: datetime.date | None = None) -> dict:
     mission_age_years = today.year - VOYAGER1_LAUNCH.year - (
         1 if (today.month, today.day) < (VOYAGER1_LAUNCH.month, VOYAGER1_LAUNCH.day) else 0
     )
+    # Calendar-exact remainder: whole months after the last anniversary, then days.
+    months = (today.year - VOYAGER1_LAUNCH.year) * 12 + today.month - VOYAGER1_LAUNCH.month
+    if today.day < VOYAGER1_LAUNCH.day:
+        months -= 1
+    month_start_y, month_start_m = divmod(VOYAGER1_LAUNCH.month - 1 + months, 12)
+    month_start = datetime.date(VOYAGER1_LAUNCH.year + month_start_y, month_start_m + 1, VOYAGER1_LAUNCH.day)
+    mission_age_months = months % 12
+    mission_age_days = (today - month_start).days
     return {
         'distance_au': round(distance_au, 1),
         'distance_km_billions': round(distance_km / 1e9, 1),
@@ -578,6 +586,9 @@ def _voyager1_live_stats(today: datetime.date | None = None) -> dict:
         'light_time_one_way_hours': round(light_one_way_s / 3600.0, 1),
         'light_time_round_trip_hours': round(2 * light_one_way_s / 3600.0, 1),
         'mission_age_years': mission_age_years,
+        'mission_age_months': mission_age_months,
+        'mission_age_days': mission_age_days,
+        'mission_days': (today - VOYAGER1_LAUNCH).days,
         'as_of_utc': today.strftime('%B %Y'),
     }
 

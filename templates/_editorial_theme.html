@@ -38,8 +38,11 @@
     body .method-block, body .instrument-block { background: none; border-left: 2px solid rgba(78,205,196,0.5); border-radius: 0; color: #c5cfdf; }
     body .method-block strong, body .instrument-block strong { color: #80e5dc; }
 
-    body .journey-nav { padding: 20px 0; background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); border-radius: 0; }
-    body .journey-nav a { color: #fff; font-weight: 600; }
+    body .journey-nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 30px 0; padding: 20px 0; background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); border-radius: 0; }
+    body .journey-nav a { color: #fff; font-weight: 600; text-decoration: none; border: 0; }
+    body .journey-prev, body .journey-next { max-width: 45%; }
+    body .journey-next { text-align: right; }
+    body .journey-label { margin-bottom: 4px; text-transform: uppercase; }
     body .journey-nav a:hover { color: #80e5dc; }
     body .journey-label { color: #80e5dc; opacity: 1; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; }
     body .journey-teaser { color: #8b97ab; opacity: 1; }
@@ -88,6 +91,25 @@
     body .power-cell { background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; }
     body .power-cell .value { color: #fff; }
     body .pullquote .author { color: #80e5dc; }
+
+    /* Legacy research-page components (3I/ATLAS, Space Intelligence, Orbital Density, Live Orbit). */
+    body .hero-stat .hero-number, body .hero-number, body .param-value, body .finding-highlight, body .obs-stat-value, body .stat-value { background: none; -webkit-text-fill-color: currentColor; color: #fff; }
+    body .section-title { color: #fff; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    body .abstract, body .viz-panel, body .param-card, body .finding-card, body .obs-stat, body .data-sources, body .stat-card, body .how-to-read, body .highlight-card { background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; backdrop-filter: none; box-shadow: none; transform: none; }
+    body .param-card, body .finding-card, body .obs-stat, body .stat-card { padding: 16px 0 4px; text-align: left; }
+    body .abstract, body .viz-panel, body .data-sources { padding: 20px 0 0; }
+    body .abstract h2, body .viz-panel h3, body .finding-card h4, body .data-sources h3, body .how-to-read-body h3 { color: #fff; }
+    body .param-card:hover, body .finding-card:hover { transform: none; }
+    body .quote-block { padding: 4px 0 4px 22px; background: none; border: 0; border-left: 3px solid #4ecdc4; border-radius: 0; text-align: left; }
+    body .quote-block .author { color: #80e5dc; }
+    body .postpub-intro strong, body .compare-table td:first-child { color: #fff; }
+    body .compare-table thead th { background: none; color: #8b97ab; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    body .audit-list .verdict.unsupported { background: rgba(255,197,110,0.14); color: #ffc56e; }
+    body .audit-list li.unsupported-row { border-left-color: #ffc56e; }
+    body .dr-subnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: max-content; max-width: 100%; margin: 20px auto 8px; padding: 6px; background: #152238; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; }
+    body .dr-subnav a { min-width: 0; padding: 8px 14px; background: none; border: 1px solid transparent; border-radius: 10px; box-shadow: none; transform: none; color: #d4dcea; font-size: 0.88rem; font-weight: 600; }
+    body .dr-subnav a:hover { color: #fff; background: rgba(78,205,196,0.12); border-color: rgba(78,205,196,0.4); transform: none; box-shadow: none; }
+    body .dr-subnav a.active { color: #ffd700; background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.5); box-shadow: none; }
 
     @media (max-width: 640px) {
         body .container { padding: 12px 18px; }
