@@ -606,7 +606,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <h3>7.3 Caching Architecture</h3>
         <table>
             <tr><th>Layer</th><th>Strategy</th><th>TTL</th><th>Scope</th></tr>
-            <tr><td>Space Intelligence APIs</td><td>In-memory Python dict</td><td>15 minutes</td><td>Per-worker process</td></tr>
+            <tr><td>Near-Earth Space APIs</td><td>In-memory Python dict</td><td>15 minutes</td><td>Per-worker process</td></tr>
             <tr><td>Space-Track satellite catalog</td><td>In-memory session + catalog cache</td><td>2 hours (under the 300/hr quota)</td><td>Per-worker process</td></tr>
             <tr><td>Failed upstream responses</td><td>Negative cache / host circuit breaker</td><td>5 minutes</td><td>Per-worker process</td></tr>
             <tr><td>Voyager 1 live statistics</td><td>Date-keyed <code>lru_cache</code></td><td>1 day</td><td>Per-worker process</td></tr>
@@ -619,7 +619,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p>All 19 page templates plus 9 shared partials (<code>_site_bar.html</code>, <code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_nav.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>, <code>_voyager_nav.html</code>, <code>_editorial_theme.html</code>, <code>_data_badge.html</code>) share:</p>
         <ul>
             <li>A dark background (<code>#0c0c0c → #1a1a2e → #16213e</code>). Research pages follow the editorial visual system of ADR-006: one teal accent, white type, thin rules instead of boxes, gold for reference points (today, the Sun, the current page) and amber for simulated data. The Voyager data pages apply it through <code>_editorial_theme.html</code>; <code>voyager.html</code> is the reference implementation.</li>
-            <li>One sticky site bar (<code>_site_bar.html</code>: avatar and brand; Research · Voyager 1 · Space Intelligence menus; Leadership; About) and one multi-column footer (<code>_footer.html</code>). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from <code>request.path</code>.</li>
+            <li>One sticky site bar (<code>_site_bar.html</code>: avatar and brand; Research · Voyager 1 · Near-Earth Space menus; Leadership; About) and one multi-column footer (<code>_footer.html</code>). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from <code>request.path</code>.</li>
             <li>SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)</li>
             <li>Consistent <code>&lt;header&gt;</code> → <code>&lt;main&gt;</code> → journey navigation → <code>&lt;footer&gt;</code> structure</li>
         </ul>
@@ -638,7 +638,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
   → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
   (Stage 3 stress tests underway; Stage 4 on a separate research track)</pre>
         <p><code>/andromeda/dr4-update</code> reads its numbers from a committed results snapshot (<code>Images/andromeda_dr4_results.json</code>) and offers the data and plotting code for download. <code>/andromeda/leadership</code> is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.</p>
-        <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Space Intelligence and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
+        <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Near-Earth Space and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
 
         <h3>7.5 Shared Scientific Models (ADR-002)</h3>
         <p>A small set of scientific constants — Voyager 1's heliopause anchor (<code>121.0 AU</code> on <code>2012-08-25</code>), post-heliopause drift rate (<code>3.6 AU/yr</code>), and J2000 pointing direction (RA <code>17.22 h</code>, Dec <code>12.08°</code>) — are exposed by a single Python module, <code>voyager1_project/voyager1_position_model.py</code>. Every consumer routes through it.</p>
@@ -682,7 +682,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><strong>Voyager 1 Telemetry</strong></td><td>Time-series instrument readings</td><td>Sparse (daily/hourly resolution from ~170 AU heliocentric)</td><td>NASA SPDF, PDS, JPL HORIZONS</td></tr>
             <tr><td><strong>3I/ATLAS Tracking</strong></td><td>Positional ephemerides + archival observations</td><td>Batch (periodic notebook runs)</td><td>JPL HORIZONS, MAST, MPC</td></tr>
             <tr><td><strong>Black Hole Simulation</strong></td><td>Physical constants + derived quantities</td><td>Static (recomputed on demand)</td><td>Planck 2018 parameters</td></tr>
-            <tr><td><strong>Space Intelligence</strong></td><td>NEO approaches + solar activity</td><td>Streaming-like (15-min refresh)</td><td>NASA NeoWs, DONKI, NOAA SWPC</td></tr>
+            <tr><td><strong>Near-Earth Space</strong></td><td>NEO approaches + solar activity</td><td>Streaming-like (15-min refresh)</td><td>NASA NeoWs, DONKI, NOAA SWPC</td></tr>
             <tr><td><strong>Orbital Population</strong></td><td>Active satellite catalog (OMM records)</td><td>Fetched on demand; cached 2 hours; not persisted</td><td>Space-Track.org, CelesTrak</td></tr>
             <tr><td><strong>Andromeda Forecasts</strong></td><td>Monte Carlo summary statistics and figures</td><td>Batch; immutable, versioned run summaries</td><td><code>andromeda-research</code> (<code>runs/</code>, <code>scripts/</code>), published proper-motion measurements including Gaia DR4</td></tr>
             <tr><td><strong>Historical Baselines</strong></td><td>Multi-year event distributions for percentile ranking</td><td>Bulk backfill, resumable ingest (~308k rows locally)</td><td>NOAA SWPC Kp, JPL SBDB close approaches; GOES X-ray and Space-Track decay tables defined but not yet loaded</td></tr>
@@ -778,7 +778,7 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
         <p>The <code>data_source</code> field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the <strong>provenance principle</strong> from the database layer to the API layer. Every Voyager data API (<code>/api/position</code>, <code>/api/trajectory</code>, <code>/api/magnetometer</code>, <code>/api/plasma</code>, <code>/api/density</code>) exposes it, together with <code>data_kind</code> (<code>measured</code>, <code>model</code> or <code>simulated</code>), from one <code>PROVENANCE</code> table in <code>app.py</code>. <code>/api/live-orbit-data</code> reports provenance through <code>data_status.satellites_source</code> (<code>spacetrack</code> or <code>celestrak</code>).</p>
 
         <h3>9.3 Error Handling Contract</h3>
-        <p>The Voyager and Space Intelligence endpoints degrade rather than fail. Their hierarchy is:</p>
+        <p>The Voyager and Near-Earth Space endpoints degrade rather than fail. Their hierarchy is:</p>
         <ol>
             <li><strong>Real data</strong> (preferred) — external API succeeded</li>
             <li><strong>Cached data</strong> — external API failed, in-memory cache is fresh (&lt; 15 min)</li>
@@ -1044,7 +1044,7 @@ Layer 6: Cloud
             <li>Voyager Story long-form narrative page (<code>/voyager-story</code>)</li>
             <li>Single source of truth for Voyager 1 position (ADR-002) — <code>voyager1_position_model.py</code> consumed by <code>/facts</code>, <code>/</code>, <code>/trajectory</code>, and <code>verify_voyager_position.py</code></li>
             <li>Dynamic <code>/facts</code> page with calibrated linear position model and annual JPL Horizons reconciliation</li>
-            <li>Space Intelligence (NEOs + space weather), Orbital Density, Live Orbit 3D</li>
+            <li>Near-Earth Space (NEOs + space weather), Orbital Density, Live Orbit 3D</li>
             <li>3I/ATLAS Jupyter research pipeline</li>
             <li>Black hole bouncing cosmology simulation</li>
             <li>Andromeda Deep Research page (<code>/andromeda</code>): reproduced Sawala (2025) and Wu (2026) merger forecasts from the <code>andromeda-research</code> repository</li>
@@ -1076,7 +1076,7 @@ Layer 6: Cloud
         <ul class="checklist">
             <li class="pending">Scheduled historical-baseline ingest (Kp, GOES X-ray, NEO close approach, satellite decay)</li>
             <li class="pending">Scheduled ingestion from Flask <code>/api/*</code> endpoints into database</li>
-            <li class="pending">Space intelligence data persistence (NEOs, solar events)</li>
+            <li class="pending">Near-Earth space data persistence (NEOs, solar events)</li>
             <li class="pending">Staleness detection and alerting on aged data</li>
             <li class="pending">Data quality dashboards in Jupyter</li>
         </ul>

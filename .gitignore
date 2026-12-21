@@ -32,3 +32,6 @@ PDSL_Ideation/
 *.db
 *.db-wal
 *.db-shm
+
+# Runtime state (e.g. last good near-Earth summary)
+instance/

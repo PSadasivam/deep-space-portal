@@ -105,7 +105,7 @@
         /* Content centres in the free space; the credit row sits in normal flow beneath it, so they never overlap. */
         .hero .wrap { position: relative; z-index: 2; width: 100%; margin: auto; padding-top: 72px; padding-bottom: 32px; }
         .eyebrow { color: var(--accent-2); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
-        .hero h1 { max-width: 19ch; font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+        .hero h1 { max-width: 28ch; font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
         .hero .lede { max-width: 38rem; margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; color: #d4dcea; }
         .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 34px; }
         .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 10px; background: var(--accent); color: #06231f; font-weight: 700; text-decoration: none; transition: background 0.2s, transform 0.2s; }
@@ -128,15 +128,16 @@
         .hero-pause.is-paused .i-play { display: inline; }
         .hero-pause.is-paused .i-pause { display: none; }
 
-        /* Signals */
-        .signals { position: relative; margin-top: -48px; z-index: 2; }
-        .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-        .signal { background: var(--panel); padding: 22px 22px 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; transition: background 0.2s; }
-        a.signal:hover { background: var(--panel-2); color: inherit; }
-        .signal-label { color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-        .signal-value { font-family: var(--mono); font-size: clamp(1.5rem, 2.4vw, 1.95rem); font-weight: 600; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
-        .signal-value small { font-size: 0.55em; color: var(--accent-2); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
-        .signal-note { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+        /* Signals: ADR-006 stat row (white figure, grey unit and note, thin top rule, no panel) */
+        .signals { position: relative; padding-top: 40px; }
+        .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+        .signal { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color 0.2s; }
+        a.signal:hover, a.signal:focus-visible { border-top-color: var(--accent-2); color: inherit; }
+        a.signal:hover .signal-label, a.signal:focus-visible .signal-label { color: var(--accent-2); }
+        .signal-label { color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+        .signal-value { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 700; color: #fff; letter-spacing: -0.01em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+        .signal-value small { margin-left: 6px; color: var(--muted); font-size: 0.5em; font-weight: 500; letter-spacing: 0; }
+        .signal-note { color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
 
         /* Bands */
         .band { padding: 96px 0 24px; }
@@ -254,7 +255,7 @@
         </div>
         <div class="wrap">
             <p class="eyebrow">Prabhu&rsquo;s Deep Space Labs</p>
-            <h1 id="hero-title">Independent research on our cosmic neighbourhood</h1>
+            <h1 id="hero-title">Independent research<br> on our cosmic neighbourhood</h1>
             <p class="lede">From Voyager&nbsp;1&rsquo;s measurements beyond the heliopause to the future of the Milky Way and Andromeda &mdash; real data, reproducible simulations and openly stated uncertainty.</p>
             <div class="hero-ctas">
                 <a class="btn-primary" href="#research">Explore the research</a>
@@ -281,22 +282,22 @@
                 <a class="signal" href="/voyager">
                     <span class="signal-label">Voyager 1 today</span>
                     <span class="signal-value">{{ facts.distance_km_billions }}<small>billion km</small></span>
-                    <span class="signal-note">{{ facts.distance_au }} AU &middot; calibrated model, reconciled annually with JPL Horizons</span>
-                </a>
-                <a class="signal" href="/voyager-light-day">
-                    <span class="signal-label">Signal travel time</span>
-                    <span class="signal-value">{{ facts.light_time_one_way_hours }}<small>hours</small></span>
-                    <span class="signal-note">One-way radio light time between Earth and Voyager&nbsp;1</span>
+                    <span class="signal-note">{{ facts.light_time_one_way_hours }} light-hours from Earth &middot; transmitting for {{ facts.mission_age_years }} years. Calibrated model, reconciled annually with JPL Horizons.</span>
                 </a>
                 <a class="signal" href="/andromeda/dr4-update">
                     <span class="signal-label">Andromeda after Gaia DR4</span>
-                    <span class="signal-value">{{ '{:,}'.format(reference.merged) }} &rarr; {{ '{:,}'.format(primary.merged) }}</span>
-                    <span class="signal-note">Simulated mergers per {{ '{:,}'.format(primary.n) }} within {{ '%.1f'|format(dr4.horizon_gyr) }} Gyr, frozen model &middot; verification invited</span>
+                    <span class="signal-value">{{ reference.percent|round|int }}% &rarr; {{ primary.percent|round|int }}%</span>
+                    <span class="signal-note">Share of {{ '{:,}'.format(primary.n) }} simulated futures that merge within {{ '%.1f'|format(dr4.horizon_gyr) }} billion years, before and after Gaia DR4. Frozen model; verification invited.</span>
                 </a>
-                <a class="signal" href="/voyager-story">
-                    <span class="signal-label">Still transmitting</span>
-                    <span class="signal-value">{{ facts.mission_age_years }}<small>years</small></span>
-                    <span class="signal-note">Since Voyager&nbsp;1&rsquo;s launch on 5&nbsp;September 1977</span>
+                <a class="signal" href="/atlas">
+                    <span class="signal-label">3I/ATLAS</span>
+                    <span class="signal-value">6.14<small>eccentricity</small></span>
+                    <span class="signal-note">The most hyperbolic orbit yet seen: a visitor from another star, passing through once. &lsquo;Oumuamua was 1.20; Borisov 3.36.</span>
+                </a>
+                <a class="signal" href="/near-earth" id="signal-neo">
+                    <span class="signal-label">Near-Earth asteroids</span>
+                    <span class="signal-value" data-neo="value"{% if not neo %} hidden{% endif %}><span data-neo="count">{{ neo.count if neo }}</span><small>this week</small></span>
+                    <span class="signal-note" data-neo="note">{% if neo %}Asteroids passing Earth in the next 7 days; the closest, {{ neo.closest_name }}, at {{ neo.closest_lunar }} lunar distances. {{ neo.source }}, as of {{ neo.as_of_label }}.{% else %}Asteroids passing Earth in the next 7 days, from NASA&rsquo;s live feed.{% endif %}</span>
                 </a>
             </div>
         </div>
@@ -336,13 +337,13 @@
                         <p>What the third known interstellar object reveals about material from beyond our solar system.</p>
                     </div>
                 </a>
-                <a class="card" href="/space-intelligence">
+                <a class="card" href="/near-earth">
                     <div class="card-body">
                         <span class="tag tag--live">Live data</span>
-                        <h3>Space Intelligence</h3>
-                        <p>Situational awareness of near-Earth space from public NASA, NOAA and orbital catalogues.</p>
+                        <h3>Near-Earth Space</h3>
+                        <p>Asteroids passing Earth, space weather and the satellites around us, live from public NASA, NOAA and orbital catalogues.</p>
                         <ul class="card-list">
-                            <li>Near-Earth objects &amp; space weather</li>
+                            <li>Asteroids &amp; space weather</li>
                             <li>Orbital density</li>
                             <li>Live Orbit 3D</li>
                         </ul>
@@ -411,7 +412,7 @@
                     The research platform began with NASA's <a href="https://voyager.jpl.nasa.gov/mission/status/" target="_blank" rel="noopener">Voyager&nbsp;1</a>&mdash;humanity's farthest-reaching spacecraft. Working with magnetic-field measurements, plasma-wave observations, and trajectory data, I built an end-to-end analysis pipeline to explore what this remarkable mission continues to teach us about interstellar space.
                 </p>
                 <p>
-                    Since then, the questions have expanded in scale and scope: what an interstellar visitor such as <a href="/atlas">3I/ATLAS</a> reveals about material beyond our solar system; how <a href="/space-intelligence">near-Earth objects and space weather</a> shape our immediate environment; and what the latest measurements tell us about the possible future of the <a href="/andromeda">Milky Way and Andromeda</a>. The Andromeda research asks not just what might happen, but why forecasts change&mdash;and what evidence would change my own.
+                    Since then, the questions have expanded in scale and scope: what an interstellar visitor such as <a href="/atlas">3I/ATLAS</a> reveals about material beyond our solar system; how <a href="/near-earth">near-Earth objects and space weather</a> shape our immediate environment; and what the latest measurements tell us about the possible future of the <a href="/andromeda">Milky Way and Andromeda</a>. The Andromeda research asks not just what might happen, but why forecasts change&mdash;and what evidence would change my own.
                 </p>
                 <p>
                     Alongside this data-driven work, I explore a more speculative question: <a href="/blackhole">could our universe exist within a black hole?</a> That hypothesis is a separate strand of inquiry, grounded in general relativity but clearly distinguished from established observations.
@@ -550,6 +551,25 @@
             }
             window.addEventListener('hashchange', openStory);
             openStory();
+        })();
+    </script>
+    <script>
+        // Near-Earth figure refreshes after render so a cold NASA fetch never delays the page.
+        (function () {
+            var card = document.getElementById('signal-neo');
+            if (!card || !window.fetch) return;
+            var value = card.querySelector('[data-neo="value"]');
+            var note = card.querySelector('[data-neo="note"]');
+            fetch('/api/near-earth-summary').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+                if (!d) {
+                    // Keep a server-rendered figure if there is one; otherwise say so plainly, never a bare dash.
+                    if (value.hidden) note.textContent = 'NASA\u2019s live asteroid feed is unavailable right now. Open Near-Earth Space for this week\u2019s flybys and space weather.';
+                    return;
+                }
+                card.querySelector('[data-neo="count"]').textContent = d.count;
+                value.hidden = false;
+                note.textContent = 'Asteroids passing Earth in the next 7 days; the closest, ' + d.closest_name + ', at ' + d.closest_lunar + ' lunar distances. ' + d.source + (d.stale ? ', as of ' + d.as_of_label : '') + '.';
+            }).catch(function () {});
         })();
     </script>
     {% include '_scroll_top.html' %}

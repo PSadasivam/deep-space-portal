@@ -116,7 +116,7 @@ Before merging a UI change to a research page:
 - Meaning is carried by colour, so readers learn that amber means "simulated" and gold means "today".
 - Legacy styles remain in older templates and are overridden by `_editorial_theme.html`; they should be
   removed as each page is next rebuilt.
-- **Adoption roadmap:** 3I/ATLAS, Space Intelligence, Orbital Density and Live Orbit use `_editorial_theme.html`
+- **Adoption roadmap:** 3I/ATLAS, Near-Earth Space, Orbital Density and Live Orbit use `_editorial_theme.html`
   (December 2026); Black Hole, Mars and the Andromeda papers move to this system as they are next revised.
 
 ## Baseline

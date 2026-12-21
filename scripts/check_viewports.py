@@ -36,7 +36,7 @@ VIEWPORTS = [
 ]
 
 PAGES = ["/", "/voyager", "/voyager/trajectory", "/voyager/plasma", "/voyager/magnetic-field", "/voyager-story",
-         "/voyager-light-day", "/space-intelligence", "/orbital-density", "/live-orbit",
+         "/voyager-light-day", "/near-earth", "/near-earth/orbital-density", "/near-earth/live-orbit",
          "/andromeda", "/andromeda/forecast", "/andromeda/dr4-update", "/andromeda/leadership",
          "/atlas", "/blackhole", "/mars", "/ai-index", "/architecture"]
 

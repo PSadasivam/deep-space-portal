@@ -186,7 +186,7 @@ def test_home_voyager_story_card_dynamic_age(client):
     today = datetime.datetime.now(datetime.timezone.utc).date()
     expected_years = _voyager1_live_stats(today)['mission_age_years']
     resp = client.get('/')
-    assert f'{expected_years}<small>years</small>'.encode() in resp.data
+    assert f'transmitting for {expected_years} years'.encode() in resp.data
 
 
 # ---------------------------------------------------------------------------
@@ -272,14 +272,14 @@ def test_home_research_grid_links_every_programme(client):
     """The research grid replaces the Where-to-Next block as the curated entry point."""
     html = client.get('/').get_data(as_text=True)
     research = re.search(r'<section\b[^>]*\bid="research"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    for path in ('/andromeda', '/voyager', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
+    for path in ('/andromeda', '/voyager', '/atlas', '/near-earth', '/blackhole', '/mars'):
         assert f'href="{path}"' in research, f'Research entry point missing: {path}'
     assert 'Hypothesis' in research
 
 
 def test_home_research_narrative_spans_projects(client):
     narrative = _home_full_story(client.get('/').get_data(as_text=True))
-    for path in ("/atlas", "/space-intelligence", "/andromeda", "/blackhole"):
+    for path in ("/atlas", "/near-earth", "/andromeda", "/blackhole"):
         assert f'href="{path}"' in narrative
     for phrase in (
         "The research platform began with NASA's",
@@ -329,7 +329,7 @@ def test_home_hero_gallery_credits_every_image(client):
     assert 'href="https://creativecommons.org/licenses/by/4.0/"' in hero
     assert hero.count('NASA/JPL-Caltech') >= 3
     rows = json.loads((images / 'andromeda_dr4_results.json').read_text(encoding='utf-8'))['rows']
-    assert f"{rows[0]['merged']:,} &rarr; {rows[1]['merged']:,}" in html
+    assert f"{round(rows[0]['percent'])}% &rarr; {round(rows[1]['percent'])}%" in html
 
 
 # ---------------------------------------------------------------------------
@@ -388,3 +388,41 @@ def test_atlas_preserves_leadership_insight_phrase(client):
 def test_mission_age_is_calendar_exact(today, expected):
     stats = _voyager1_live_stats(today)
     assert (stats['mission_age_years'], stats['mission_age_months'], stats['mission_age_days']) == expected
+
+
+# ---------------------------------------------------------------------------
+# Homepage near-Earth figure
+# ---------------------------------------------------------------------------
+
+def test_near_earth_summary_reports_count_and_closest(client, monkeypatch, tmp_path):
+    import app as portal_app
+    monkeypatch.setattr(portal_app, '_NEO_SNAPSHOT_PATH', str(tmp_path / 'neo.json'))
+    neos = [
+        {'name': '(2026 XA)', 'is_hazardous': False, 'miss_lunar': '3.46'},
+        {'name': '(2019 YB)', 'is_hazardous': True, 'miss_lunar': '41.20'},
+    ]
+    monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: neos)
+    body = client.get('/api/near-earth-summary').get_json()
+    assert (body['count'], body['hazardous'], body['closest_name'], body['closest_lunar'], body['stale']) == \
+        (2, 1, '(2026 XA)', 3.5, False)
+    assert (tmp_path / 'neo.json').exists()
+
+
+def test_near_earth_summary_falls_back_to_last_good_figure(client, monkeypatch, tmp_path):
+    import app as portal_app
+    monkeypatch.setattr(portal_app, '_NEO_SNAPSHOT_PATH', str(tmp_path / 'neo.json'))
+    monkeypatch.setattr(portal_app, '_fetch_neo_data',
+                        lambda: [{'name': '(2026 XA)', 'is_hazardous': False, 'miss_lunar': '3.46'}])
+    client.get('/api/near-earth-summary')
+    monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: [])
+    body = client.get('/api/near-earth-summary').get_json()
+    assert body['count'] == 1 and body['stale'] is True
+    assert '>1</span><small>this week</small>' in client.get('/').get_data(as_text=True)
+
+
+def test_near_earth_summary_unavailable_returns_503(client, monkeypatch, tmp_path):
+    import app as portal_app
+    monkeypatch.setattr(portal_app, '_NEO_SNAPSHOT_PATH', str(tmp_path / 'missing.json'))
+    monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: [])
+    assert client.get('/api/near-earth-summary').status_code == 503
+    assert 'data-neo="value" hidden' in client.get('/').get_data(as_text=True)

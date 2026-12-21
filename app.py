@@ -5,7 +5,7 @@ app.py — Deep Space Portal
 
 Flask web application serving the Deep Space Research Platform.
 Presents Voyager 1 analysis, 3I/ATLAS research, black hole cosmology,
-and real-time space intelligence under a unified web portal.
+and live near-Earth space data under a unified web portal.
 
 Scientific analysis modules live in the sibling voyager1_project/.
 This portal handles presentation, routing, and deployment concerns.
@@ -479,7 +479,7 @@ def index():
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
     return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
-                           dr4=_andromeda_dr4_results())
+                           dr4=_andromeda_dr4_results(), neo=_near_earth_snapshot())
 
 @app.route('/voyager/magnetic-field')
 def voyager_magnetic_field():
@@ -646,7 +646,14 @@ def _redirect_view(target):
     return lambda: redirect(target, code=301)
 
 
-for _old, _new in VOYAGER_REDIRECTS.items():
+# The Near-Earth Space section (asteroids, space weather, orbits) was first published as "Space Intelligence".
+NEAR_EARTH_REDIRECTS = {
+    '/space-intelligence': '/near-earth',
+    '/orbital-density': '/near-earth/orbital-density',
+    '/live-orbit': '/near-earth/live-orbit',
+}
+
+for _old, _new in {**VOYAGER_REDIRECTS, **NEAR_EARTH_REDIRECTS}.items():
     app.add_url_rule(_old, endpoint='redirect' + _old.replace('/', '_').replace('-', '_'), view_func=_redirect_view(_new))
 
 @app.route('/atlas')
@@ -717,9 +724,9 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/voyager/magnetic-field', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/space-intelligence', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/orbital-density', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/live-orbit', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/near-earth', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/near-earth/orbital-density', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/near-earth/live-orbit', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/atlas', 'priority': '0.8', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/blackhole', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/andromeda', 'priority': '0.9', 'changefreq': 'weekly', 'lastmod': today},
@@ -1430,9 +1437,9 @@ def _build_highlights(neos, flares, kp_info, storms):
     return highlights[:3]
 
 
-@app.route('/space-intelligence')
+@app.route('/near-earth')
 def space_intelligence():
-    """Real-Time Space Intelligence page — shell loads instantly, data via API."""
+    """Near-Earth Space: asteroids and space weather — shell loads instantly, data via API."""
     return render_template('space-intelligence.html')
 
 
@@ -1459,6 +1466,69 @@ def api_space_intelligence():
         highlights=highlights,
         refreshed=refreshed,
     )
+
+
+@app.route('/api/near-earth-summary')
+@limiter.limit('30/minute')
+def api_near_earth_summary():
+    """Homepage figure: asteroids passing Earth in the next 7 days (NASA NeoWs, cached 15 min).
+
+    Loaded by the homepage after render so a cold upstream fetch never delays the page.
+    When NASA is unreachable, the last good figure is returned with ``stale`` set.
+    """
+    summary = _near_earth_summary()
+    if not summary:
+        return jsonify(error='Near-Earth object feed temporarily unavailable'), 503
+    return jsonify(summary)
+
+
+# Last good near-Earth summary, on disk so it survives restarts and is shared by all workers.
+_NEO_SNAPSHOT_PATH = os.path.join(app.instance_path, 'near_earth_summary.json')
+_NEO_SNAPSHOT_MAX_AGE = datetime.timedelta(days=2)  # older than this, "this week" would mislead
+
+
+def _near_earth_snapshot():
+    """Read the last good summary without any network call; None if missing or too old."""
+    try:
+        with open(_NEO_SNAPSHOT_PATH, encoding='utf-8') as fh:
+            snap = json.load(fh)
+        as_of = datetime.datetime.fromisoformat(snap['as_of'])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if datetime.datetime.now(datetime.timezone.utc) - as_of > _NEO_SNAPSHOT_MAX_AGE:
+        return None
+    return snap
+
+
+def _near_earth_summary():
+    """Live summary from NASA NeoWs, falling back to the last good snapshot (marked stale)."""
+    neos = _fetch_neo_data()
+    if neos:
+        now = datetime.datetime.now(datetime.timezone.utc)
+        closest = neos[0]
+        summary = {
+            'count': len(neos),
+            'hazardous': sum(1 for n in neos if n.get('is_hazardous')),
+            'closest_name': closest['name'],
+            'closest_lunar': round(float(closest['miss_lunar']), 1),
+            'source': 'NASA NeoWs',
+            'as_of': now.isoformat(),
+            'as_of_label': now.strftime('%d %b %H:%M UTC').lstrip('0'),
+            'stale': False,
+        }
+        try:
+            os.makedirs(os.path.dirname(_NEO_SNAPSHOT_PATH), exist_ok=True)
+            tmp = _NEO_SNAPSHOT_PATH + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as fh:
+                json.dump(summary, fh)
+            os.replace(tmp, _NEO_SNAPSHOT_PATH)
+        except OSError as exc:
+            print(f"[near-earth] could not save snapshot: {exc}")
+        return summary
+    snap = _near_earth_snapshot()
+    if snap:
+        snap['stale'] = True
+    return snap
 
 
 # ---------------------------------------------------------------------------
@@ -1777,7 +1847,7 @@ def _process_orbital_data(satellites):
     }
 
 
-@app.route('/orbital-density')
+@app.route('/near-earth/orbital-density')
 def orbital_density():
     """Orbital Density Intelligence page — shell loads instantly, data via API."""
     return render_template('orbital-density.html')
@@ -2049,14 +2119,14 @@ def _generate_scene_narrative(stats, neos, kp_info):
 
 
 def _fetch_neo_data_safe():
-    """Fetch NEO data, returning [] on any failure (used by /live-orbit)."""
+    """Fetch NEO data, returning [] on any failure (used by /near-earth/live-orbit)."""
     try:
         return _fetch_neo_data()
     except Exception:
         return []
 
 
-@app.route('/live-orbit')
+@app.route('/near-earth/live-orbit')
 def live_orbit():
     """Live Orbit 3D page — shell loads instantly, scene populated via API."""
     return render_template('live-orbit.html')

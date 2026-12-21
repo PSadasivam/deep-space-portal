@@ -86,7 +86,7 @@ Open http://localhost:5000 in your browser.
 | `/atlas` | 3I/ATLAS Research |
 | `/blackhole` | Black Hole Cosmology |
 | `/mars` | Mars |
-| `/space-intelligence` | Real-Time Space Intelligence |
+| `/near-earth` | Near-Earth Space: asteroids and space weather (old `/space-intelligence` redirects) |
 | `/architecture` | Platform Architecture |
 | `/ai-index.html` | AI/Search Sitemap |
 
