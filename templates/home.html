@@ -93,6 +93,8 @@
         a:hover { color: #ffe580; }
         a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
         .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+        /* Keep in-page link targets clear of the sticky site bar. */
+        [id] { scroll-margin-top: 84px; }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
         /* Site bar */
@@ -100,7 +102,7 @@
         .site-bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 24px; }
         .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.04em; font-size: 0.95rem; white-space: nowrap; }
         .brand-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(128,229,220,0.45); box-shadow: 0 0 0 3px rgba(78,205,196,0.08); flex-shrink: 0; }
-        .brand span { color: var(--accent-2); font-weight: 600; }
+        .brand-name span { color: var(--accent-2); font-weight: 600; }
         .site-nav { display: flex; align-items: center; gap: 4px; list-style: none; }
         .site-nav > li { position: relative; }
         .site-nav a, .site-nav summary { display: block; padding: 10px 14px; color: #d4dcea; text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 8px; cursor: pointer; list-style: none; }
@@ -112,12 +114,13 @@
         .nav-toggle { display: none; background: none; border: 1px solid var(--line); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 1.1rem; cursor: pointer; }
 
         /* Hero */
-        .hero { position: relative; min-height: min(78vh, 760px); display: flex; align-items: center; overflow: hidden; background-color: var(--bg); }
+        .hero { position: relative; min-height: min(78vh, 760px); display: flex; flex-direction: column; overflow: hidden; background-color: var(--bg); }
         .hero-slides { position: absolute; inset: 0; z-index: 0; }
         .hero-slide { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 1.4s ease; }
         .hero-slide.is-active { opacity: 1; }
         .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(6,11,24,0.94) 0%, rgba(6,11,24,0.78) 38%, rgba(6,11,24,0.25) 70%, rgba(6,11,24,0.10) 100%), linear-gradient(180deg, rgba(6,11,24,0.55) 0%, rgba(6,11,24,0) 22%, rgba(6,11,24,0) 72%, var(--bg) 100%); }
-        .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 72px; padding-bottom: 96px; }
+        /* Content centres in the free space; the credit row sits in normal flow beneath it, so they never overlap. */
+        .hero .wrap { position: relative; z-index: 2; width: 100%; margin: auto; padding-top: 72px; padding-bottom: 32px; }
         .eyebrow { color: var(--accent-2); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
         .hero h1 { max-width: 19ch; font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
         .hero .lede { max-width: 38rem; margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; color: #d4dcea; }
@@ -128,8 +131,8 @@
         .text-link:hover { color: #ffe580; }
         .link-arrow { transition: transform 0.2s ease; }
         a:hover > .link-arrow { transform: translateX(3px); }
-        .hero-meta { position: absolute; z-index: 2; right: 24px; bottom: 64px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: 46ch; }
-        .hero-credit { font-size: 0.72rem; line-height: 1.5; color: rgba(212,220,234,0.78); text-align: right; }
+        .hero-meta { position: relative; z-index: 2; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px 68px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+        .hero-credit { max-width: 46ch; font-size: 0.72rem; line-height: 1.5; color: rgba(212,220,234,0.78); text-align: right; }
         .hero-credit a { color: inherit; }
         .hero-controls { display: flex; align-items: center; gap: 2px; }
         .hero-controls[hidden] { display: none; }
@@ -228,14 +231,21 @@
         }
         @media (max-width: 640px) {
             .hero { min-height: auto; }
-            .hero .wrap { padding-top: 56px; padding-bottom: 84px; }
+            .hero .wrap { padding-top: 48px; padding-bottom: 24px; }
             .hero::before { background: linear-gradient(180deg, rgba(6,11,24,0.72) 0%, rgba(6,11,24,0.86) 60%, var(--bg) 100%); }
-            .hero-meta { left: 18px; right: 18px; align-items: flex-start; max-width: none; }
+            .hero-meta { padding: 0 18px 64px; align-items: flex-start; }
             .hero-credit { text-align: left; }
             .signal-grid, .research-grid, .insights .project-grid, .pillars { grid-template-columns: 1fr; }
             .card--feature { grid-column: auto; }
             .band { padding-top: 72px; }
             .wrap { padding: 0 18px; }
+        }
+        @media (max-width: 400px) {
+            /* Stack the brand name so avatar, name and menu button fit at 320px. */
+            .brand { white-space: normal; line-height: 1.15; font-size: 0.82rem; gap: 8px; }
+            .brand-name span { display: block; }
+            .brand-avatar { width: 32px; height: 32px; }
+            .site-bar .wrap { gap: 12px; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -247,7 +257,7 @@
 <body>
     <header class="site-bar" id="site-bar">
         <div class="wrap">
-            <a class="brand" href="/"><img class="brand-avatar" src="/images/avatar-96.jpg" alt="" width="36" height="36">Prabhu&rsquo;s <span>Deep Space Labs</span></a>
+            <a class="brand" href="/"><img class="brand-avatar" src="/images/avatar-96.jpg" alt="" width="36" height="36"><span class="brand-name">Prabhu&rsquo;s <span>Deep Space Labs</span></span></a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">&#9776;</button>
             <ul class="site-nav" id="site-nav">
                 <li><details><summary>Research</summary><div class="menu">
