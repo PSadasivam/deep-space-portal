@@ -392,7 +392,10 @@ Each analytical page includes "Previous" / "Next" links, creating a guided resea
 The Andromeda pages follow a five-stage research roadmap rendered by `_andromeda_stages.html`:
 
 ```
-/andromeda → /andromeda/forecast (Stage 2, tag pre-dr4-forecast-v1) → /andromeda/dr4-update (frozen-model DR4 M31-only update)
+/andromeda                 Stage 1: reproduced published forecasts
+  → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
+  → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
+  (Stage 3 stress tests underway; Stage 4 on a separate research track)
 ```
 
 `/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/leadership` is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
@@ -841,7 +844,7 @@ These are architectural invariants that hold regardless of scale:
 - [x] 3I/ATLAS Jupyter research pipeline
 - [x] Black hole bouncing cosmology simulation
 - [x] Andromeda Deep Research page (`/andromeda`): reproduced Sawala (2025) and Wu (2026) merger forecasts from the `andromeda-research` repository
-- [x] Andromeda Stage 2 pre-DR4 forecast (`/andromeda/forecast`, tag `pre-dr4-forecast-v1`) and Stage 3 robustness screening
+- [x] Andromeda Stage 2 pre-DR4 forecast (`/andromeda/forecast`, tag `pre-dr4-forecast-v1`) and Stage 3 bounded robustness studies (stress-testing continues)
 - [x] Frozen-model Gaia DR4 M31-only update (`/andromeda/dr4-update`) with downloadable results and plotting code for independent verification
 - [x] Leadership Insights: *Beyond Andromeda* essay (`/andromeda/leadership`) and The Scientist-Leader homepage
 - [x] One light-day explainer (`/voyager-light-day`); countdown banner retired after the milestone

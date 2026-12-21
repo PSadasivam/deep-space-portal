@@ -206,6 +206,7 @@
             color: #4ecdc4;
         }
         pre code { background: none; padding: 0; color: inherit; }
+        td code { overflow-wrap: anywhere; }
 
         /* Lists */
         ul, ol { padding-left: 24px; margin-bottom: 14px; }
@@ -677,7 +678,10 @@ proxy_pass http://127.0.0.1:8000;</pre>
 <pre>Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS</pre>
         <p>Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.</p>
         <p>The Andromeda pages follow a five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
-<pre>/andromeda → /andromeda/forecast (Stage 2, tag pre-dr4-forecast-v1) → /andromeda/dr4-update (frozen-model DR4 M31-only update)</pre>
+<pre>/andromeda                 Stage 1: reproduced published forecasts
+  → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
+  → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
+  (Stage 3 stress tests underway; Stage 4 on a separate research track)</pre>
         <p><code>/andromeda/dr4-update</code> reads its numbers from a committed results snapshot (<code>Images/andromeda_dr4_results.json</code>) and offers the data and plotting code for download. <code>/andromeda/leadership</code> is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.</p>
         <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation) and a direct Leadership Insights shortcut. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections share one 1040px editorial container, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
 
@@ -1086,7 +1090,7 @@ Layer 6: Cloud
             <li>3I/ATLAS Jupyter research pipeline</li>
             <li>Black hole bouncing cosmology simulation</li>
             <li>Andromeda Deep Research page (<code>/andromeda</code>): reproduced Sawala (2025) and Wu (2026) merger forecasts from the <code>andromeda-research</code> repository</li>
-            <li>Andromeda Stage 2 pre-DR4 forecast (<code>/andromeda/forecast</code>, tag <code>pre-dr4-forecast-v1</code>) and Stage 3 robustness screening</li>
+            <li>Andromeda Stage 2 pre-DR4 forecast (<code>/andromeda/forecast</code>, tag <code>pre-dr4-forecast-v1</code>) and Stage 3 bounded robustness studies (stress-testing continues)</li>
             <li>Frozen-model Gaia DR4 M31-only update (<code>/andromeda/dr4-update</code>) with downloadable results and plotting code for independent verification</li>
             <li>Leadership Insights: <em>Beyond Andromeda</em> essay (<code>/andromeda/leadership</code>) and The Scientist-Leader homepage</li>
             <li>One light-day explainer (<code>/voyager-light-day</code>); countdown banner retired after the milestone</li>
