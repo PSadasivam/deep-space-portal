@@ -16,6 +16,17 @@
     body .perspective h2, body .perspective h3 { margin-bottom: 10px; color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
     body .perspective p { max-width: 52rem; margin-bottom: 12px; color: #d4dcea; font-size: 1.02rem; line-height: 1.85; opacity: 1; }
     body .perspective p:last-child { margin-bottom: 0; }
+    /* Essay pages (.container.v-essay): one centred reading column, header included. */
+    body .container.v-essay .header, body .container.v-essay .article, body .container.v-essay .journey-nav { max-width: 46rem; margin-left: auto; margin-right: auto; }
+    body .container.v-essay .article > * { max-width: none; }
+    /* Wide screens: the empty space beside a page-level perspective carries the author byline. */
+    @media (min-width: 1100px) {
+        body .container > .perspective { display: grid; grid-template-columns: minmax(0, 52rem) 200px; column-gap: 56px; }
+        body .container > .perspective > * { grid-column: 1; }
+        body .container > .perspective::before, body .container > .perspective::after { grid-column: 2; grid-row: 2; align-self: start; }
+        body .container > .perspective::before { content: ""; width: 52px; height: 52px; margin-top: 4px; background: url('/images/avatar-96.jpg') center / cover no-repeat; border: 1px solid rgba(128,229,220,0.45); border-radius: 50%; }
+        body .container > .perspective::after { content: "Prabhu Sadasivam\A Prabhu\2019s Deep Space Labs"; padding-top: 68px; color: #9aa8bd; font-size: 0.85rem; line-height: 1.55; white-space: pre-line; }
+    }
 
     body .panel, body .plot-section, body .main-plot { margin-bottom: 36px; padding: 24px 0 0; background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; backdrop-filter: none; box-shadow: none; text-align: left; }
     body .panel h2, body .plot-section h2 { margin-bottom: 16px; color: #fff; font-size: 1.35rem; }

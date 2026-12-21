@@ -49,6 +49,8 @@ quantity, and must keep a colour bar.
 - Section labels are small, uppercase, letter-spaced teal text above a white heading.
 - Sections are separated by **thin rules and whitespace, not boxes or panels**.
 - Long-form text keeps a 45–80 character measure (ADR-005).
+- **Data pages** keep text left-aligned with the charts. Where a measured block leaves empty space beside it, that space carries meaning (the perspective byline) rather than staying blank.
+- **Essay pages** (`.container.v-essay`: `/voyager-story`, `/voyager-light-day`) centre one 46rem reading column, header and journey links included; a wide figure may break out of it (`.story-figure--wide`).
 
 ### 3. Components
 
@@ -57,7 +59,8 @@ quantity, and must keep a colour bar.
 | Hero | Full-bleed image, dark side for the headline, credit line beneath that states exactly what the image is | `voyager.html` |
 | Section bar | Pill bar with chevron arrows for the reading path and a divider before essays; the current page is highlighted in gold | `_voyager_nav.html`, `_andromeda_nav.html` |
 | Stat rows | Large white figure, short grey explanation, thin top rule; 4 → 2 → 1 columns | hub facts, magnetometer "at a glance", trajectory status |
-| Perspective | Pull quote: teal side rule, small "MY PERSPECTIVE" label, no card | all data pages |
+| Perspective | Pull quote: teal side rule, small "MY PERSPECTIVE" label, no card. At ≥1100 px a page-level perspective shows the author byline (avatar, name, lab) in the space to its right | all data pages |
+| Poem | Flush-left stanzas in an indented column with a thin rule; no centring, colour or mixed styles | `/voyager-story` epilogue |
 | Chart note | Muted text with a thin teal side rule and a teal lead-in | under every chart |
 | Evidence / process steps | Three columns, each under a teal top rule with a small label (Expected / Observed / Resolved) | hub heliopause evidence, field-direction puzzle |
 | Timeline | Vertical rail, chapters, dated milestones with distance and a bar scaled to today; gold marks "today", dashed marks the future | `/voyager/trajectory` |

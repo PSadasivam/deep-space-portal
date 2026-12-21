@@ -308,25 +308,11 @@
         .power-cell .label { font-size: 0.82em; opacity: 0.6; letter-spacing: 1px; text-transform: uppercase; }
         .power-cell .value { font-size: 1.4em; font-weight: 700; color: #ffd700; margin-top: 4px; }
 
-        /* Closing epilogue */
-        .epilogue-lines {
-            text-align: center; line-height: 2.1; font-size: 1.1em;
-            margin: 18px 0 24px;
-        }
-        .epilogue-lines em { color: #4ecdc4; font-style: normal; font-weight: 600; }
-
-        /* Whisper line: stripped-down italic verse used in the epilogue */
-        .epilogue-whisper {
-            text-align: center;
-            font-style: italic;
-            font-size: 0.98em;
-            line-height: 1.85;
-            opacity: 0.78;
-            margin: 36px auto;
-            max-width: 720px;
-            color: rgba(255,255,255,0.92);
-        }
-
+        /* Closing epilogue: one poem, set flush-left in its own indented column */
+        body .article .poem { margin: 8px 0 8px 1.5rem; padding-left: 1.5rem; border-left: 1px solid rgba(255,255,255,0.14); }
+        body .article .poem p { margin: 0 0 1.3em; color: #e8edf6; font-size: 1.12rem; line-height: 1.85; }
+        body .article .poem p:last-child { margin-bottom: 0; }
+        @media (max-width: 640px) { body .article .poem { margin-left: 0; padding-left: 1rem; } body .article .poem p { font-size: 1.02rem; } }
         .closing-line {
             text-align: center; font-size: 1.18em; line-height: 1.7; font-weight: 600;
             margin: 40px 0 8px;
@@ -373,9 +359,10 @@
             .footer-links a { margin: 0; font-size: 0.9em; }
         }
         /* Revision 6 editorial components */
+        body .article .poem + .closing-line { margin-top: 36px; text-align: left; }
         body .article p.standfirst { margin: 4px 0 8px; color: #e8edf6; font-size: 1.2rem; line-height: 1.6; }
         body .article .lesson p.insight { margin-bottom: 8px; color: #fff; font-size: 1.1em; font-style: italic; line-height: 1.5; }
-        .story-figure.story-figure--wide { float: none; width: 100%; max-width: 100%; margin: 28px 0 30px; padding: 0; background: none; border: 0; border-radius: 0; }
+        .story-figure.story-figure--wide { float: none; position: relative; left: 50%; width: min(70rem, calc(100vw - 64px)); max-width: none; margin: 28px 0 30px; padding: 0; background: none; border: 0; border-radius: 0; transform: translateX(-50%); }
         .story-figure--wide img { border-radius: 10px; }
         .story-figure--wide figcaption { max-width: 46rem; margin-top: 12px; color: #b8c2d4; font-size: 0.9rem; }
         .field-guide li { margin-bottom: 10px; }
@@ -387,7 +374,7 @@
     {% include '_site_bar.html' %}
     {% block voyager_theme %}{% include '_editorial_theme.html' %}{% endblock %}
     {% block story_before %}{% endblock %}
-    <div class="container">
+    <div class="container v-essay">
         <div class="header">
             {% block story_navigation %}
             {% endblock %}
@@ -564,29 +551,27 @@
             </ol>
 
             <h2>Epilogue &mdash; Still moving</h2>
-            <p>One day, the last signal will leave Voyager.</p>
-            <p>More than a day later, it will reach Earth.</p>
-            <p>And then there will be silence.</p>
-            <p>But Voyager will not stop.</p>
-            <div class="epilogue-lines">
-                It will keep moving after every engineer who touched it is gone.<br>
-                It will keep moving after every reader of this page is gone.<br>
-                It will keep moving after our cities have changed beyond recognition.<br>
-                It will keep moving after the Earth itself is no longer the Earth we know.
+            <div class="poem" role="group" aria-label="Epilogue poem">
+                <p>One day the last signal will leave Voyager.<br>
+                A little more than a day later, it will reach us.<br>
+                Then the great antennas will listen<br>
+                and hear nothing at all.</p>
+                <p>Voyager will not stop.</p>
+                <p>It will keep moving<br>
+                after the last engineer who touched it,<br>
+                after everyone who reads these words,<br>
+                after our cities have changed past knowing,<br>
+                after the Earth is no longer the Earth we know.</p>
+                <p>A small machine.<br>
+                A human artifact.<br>
+                A record of a species that looked up,<br>
+                listened carefully,<br>
+                and sent a whisper into the dark.</p>
+                <p>For a brief moment, we were here.<br>
+                Voyager carries the proof.</p>
             </div>
-            <div class="epilogue-lines">
-                <em>A small machine.</em><br>
-                <em>A human artifact.</em><br>
-                <em>A record of a species that once looked up, listened carefully, and chose to send a whisper into the dark.</em>
-            </div>
-            <div class="epilogue-whisper">
-                For a brief moment in the darkness, we were here.<br>
-                And Voyager carried our proof.
-            </div>
-            <div class="closing-line">
-                Voyager is not only a story about how far a spacecraft can travel.<br>
-                It is a story about how long a mission can matter.
-            </div>
+            <p class="closing-line">Voyager is not only a story about how far a spacecraft can travel.<br>
+                It is a story about how long a mission can matter.</p>
 
             <hr>
 
@@ -627,7 +612,7 @@
 
                 <h3 id="revisions">Revision history</h3>
                 <ul>
-                    <li><strong>Revision 6 &mdash; 21 December 2026.</strong> Editorial revision in the author&rsquo;s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure. Updates: distance and mission age now computed daily; the November&ndash;December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa&rsquo;s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA&rsquo;s account (one-way signal time about 22&frac12; hours; science data back by June 2024), replacing unverified details; Voyager&nbsp;2&rsquo;s receiver workaround dated to 1978 and described once.</li>
+                    <li><strong>Revision 6 &mdash; 21 December 2026.</strong> Editorial revision in the author&rsquo;s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure; the epilogue recast as a single poem; the essay set in one centred reading column. Updates: distance and mission age now computed daily; the November&ndash;December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa&rsquo;s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA&rsquo;s account (one-way signal time about 22&frac12; hours; science data back by June 2024), replacing unverified details; Voyager&nbsp;2&rsquo;s receiver workaround dated to 1978 and described once.</li>
                     <li><strong>Revision 5 &mdash; 21 December 2026.</strong> Corrected two physical figures in &ldquo;Where Voyager is now&rdquo;: sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).</li>
                     <li><strong>Revision 4 &mdash; 20 December 2026.</strong> Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.</li>
                     <li><strong>Revision 3 &mdash; 1 November 2026.</strong> Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to &ldquo;About time&rdquo;, with a live countdown and a link to the new light-day explainer; added the September 2026 &ldquo;Big Bang&rdquo; power swap and the October 18&ndash;20, 2026 communications pause. Corrections: Jupiter &ldquo;four faint rings&rdquo; changed to &ldquo;a faint ring system&rdquo;; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; &ldquo;48 years&rdquo; and &ldquo;48-year mission&rdquo; changed to 49; light-time wording updated now that the signal takes a full day.</li>

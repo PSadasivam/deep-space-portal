@@ -206,25 +206,27 @@ A short field guide, drawn from a mission still in progress:
 
 ## Epilogue — Still moving
 
-One day, the last signal will leave Voyager.
-
-More than a day later, it will reach Earth.
-
-And then there will be silence.
-
-But Voyager will not stop.
-
-It will keep moving after every engineer who touched it is gone.  
-It will keep moving after every reader of this page is gone.  
-It will keep moving after our cities have changed beyond recognition.  
-It will keep moving after the Earth itself is no longer the Earth we know. 
-
-_A small machine._  
-_A human artifact._  
-_A record of a species that once looked up, listened carefully, and chose to send a whisper into the dark._
-
-For a brief moment in the darkness, we were here.  
-And Voyager carried our proof. 
+> One day the last signal will leave Voyager.  
+> A little more than a day later, it will reach us.  
+> Then the great antennas will listen  
+> and hear nothing at all.
+>
+> Voyager will not stop.
+>
+> It will keep moving  
+> after the last engineer who touched it,  
+> after everyone who reads these words,  
+> after our cities have changed past knowing,  
+> after the Earth is no longer the Earth we know.
+>
+> A small machine.  
+> A human artifact.  
+> A record of a species that looked up,  
+> listened carefully,  
+> and sent a whisper into the dark.
+>
+> For a brief moment, we were here.  
+> Voyager carries the proof.
 
 Voyager is not only a story about how far a spacecraft can travel.  
 It is a story about how long a mission can matter. 
@@ -266,7 +268,7 @@ The leadership reflections and the closing field guide are my own interpretation
 
 ### Revision history
 
-  * **Revision 6 — 21 December 2026.** Editorial revision in the author’s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure. Updates: distance and mission age now computed daily; the November–December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa’s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA’s account (one-way signal time about 22½ hours; science data back by June 2024), replacing unverified details; Voyager 2’s receiver workaround dated to 1978 and described once.
+  * **Revision 6 — 21 December 2026.** Editorial revision in the author’s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure; the epilogue recast as a single poem; the essay set in one centred reading column. Updates: distance and mission age now computed daily; the November–December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa’s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA’s account (one-way signal time about 22½ hours; science data back by June 2024), replacing unverified details; Voyager 2’s receiver workaround dated to 1978 and described once.
   * **Revision 5 — 21 December 2026.** Corrected two physical figures in “Where Voyager is now”: sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).
   * **Revision 4 — 20 December 2026.** Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.
   * **Revision 3 — 1 November 2026.** Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to “About time”, with a live countdown and a link to the new light-day explainer; added the September 2026 “Big Bang” power swap and the October 18–20, 2026 communications pause. Corrections: Jupiter “four faint rings” changed to “a faint ring system”; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; “48 years” and “48-year mission” changed to 49; light-time wording updated now that the signal takes a full day.
