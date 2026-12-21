@@ -109,11 +109,12 @@
         .nav-toggle { display: none; background: none; border: 1px solid var(--line); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 1.1rem; cursor: pointer; }
 
         /* Hero */
-        .hero { position: relative; min-height: min(78vh, 760px); display: flex; align-items: center; overflow: hidden; background-color: var(--bg); background-size: cover; background-position: center; }
-        .hero--hubble { background-image: url('/images/hero_andromeda_hubble.jpg'); background-position: 62% 50%; }
-        .hero--tracks { background-image: url('/images/hero_andromeda_tracks.jpg'); background-position: right center; }
-        .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,11,24,0.94) 0%, rgba(6,11,24,0.78) 38%, rgba(6,11,24,0.25) 70%, rgba(6,11,24,0.10) 100%), linear-gradient(180deg, rgba(6,11,24,0.55) 0%, rgba(6,11,24,0) 22%, rgba(6,11,24,0) 72%, var(--bg) 100%); }
-        .hero .wrap { position: relative; width: 100%; padding-top: 72px; padding-bottom: 96px; }
+        .hero { position: relative; min-height: min(78vh, 760px); display: flex; align-items: center; overflow: hidden; background-color: var(--bg); }
+        .hero-slides { position: absolute; inset: 0; z-index: 0; }
+        .hero-slide { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 1.4s ease; }
+        .hero-slide.is-active { opacity: 1; }
+        .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(6,11,24,0.94) 0%, rgba(6,11,24,0.78) 38%, rgba(6,11,24,0.25) 70%, rgba(6,11,24,0.10) 100%), linear-gradient(180deg, rgba(6,11,24,0.55) 0%, rgba(6,11,24,0) 22%, rgba(6,11,24,0) 72%, var(--bg) 100%); }
+        .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 72px; padding-bottom: 96px; }
         .eyebrow { color: var(--accent-2); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
         .hero h1 { max-width: 19ch; font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
         .hero .lede { max-width: 38rem; margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; color: #d4dcea; }
@@ -124,8 +125,19 @@
         .text-link:hover { color: #ffe580; }
         .link-arrow { transition: transform 0.2s ease; }
         a:hover > .link-arrow { transform: translateX(3px); }
-        .hero-credit { position: absolute; right: 24px; bottom: 64px; max-width: 46ch; font-size: 0.72rem; line-height: 1.5; color: rgba(212,220,234,0.75); text-align: right; }
+        .hero-meta { position: absolute; z-index: 2; right: 24px; bottom: 64px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: 46ch; }
+        .hero-credit { font-size: 0.72rem; line-height: 1.5; color: rgba(212,220,234,0.78); text-align: right; }
         .hero-credit a { color: inherit; }
+        .hero-controls { display: flex; align-items: center; gap: 2px; }
+        .hero-controls[hidden] { display: none; }
+        .hero-dot, .hero-pause { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; color: rgba(255,255,255,0.7); }
+        .hero-dot::before { content: ''; width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.35); transition: width 0.3s ease, background 0.3s ease; }
+        .hero-dot:hover::before { background: rgba(255,255,255,0.7); }
+        .hero-dot[aria-current="true"]::before { width: 22px; background: var(--accent); }
+        .hero-pause:hover { color: #fff; }
+        .hero-pause .i-play { display: none; }
+        .hero-pause.is-paused .i-play { display: inline; }
+        .hero-pause.is-paused .i-pause { display: none; }
 
         /* Signals */
         .signals { position: relative; margin-top: -48px; z-index: 2; }
@@ -215,7 +227,8 @@
             .hero { min-height: auto; }
             .hero .wrap { padding-top: 56px; padding-bottom: 84px; }
             .hero::before { background: linear-gradient(180deg, rgba(6,11,24,0.72) 0%, rgba(6,11,24,0.86) 60%, var(--bg) 100%); }
-            .hero-credit { left: 24px; right: 24px; text-align: left; }
+            .hero-meta { left: 18px; right: 18px; align-items: flex-start; max-width: none; }
+            .hero-credit { text-align: left; }
             .signal-grid, .research-grid, .insights .project-grid, .pillars { grid-template-columns: 1fr; }
             .card--feature { grid-column: auto; }
             .band { padding-top: 72px; }
@@ -223,7 +236,7 @@
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .card, .btn-primary, .link-arrow { transition: none; }
+            .card, .btn-primary, .link-arrow, .hero-slide, .hero-dot::before { transition: none; }
             .card:hover, .btn-primary:hover, a:hover > .link-arrow { transform: none; }
         }
     </style>
@@ -249,7 +262,27 @@
         </div>
     </header>
 
-    <section class="hero hero--{{ hero }}" id="top" aria-labelledby="hero-title">
+    {# Hero gallery: our research first, alternating with credited NASA/JPL and ESA/Hubble imagery. #}
+    {% set hero_slides = [
+        {'src': 'hero_andromeda_tracks.jpg', 'pos': 'right center', 'label': 'Our research: Andromeda futures, 2026 inputs',
+         'credit': '600 simulated futures of the Milky Way&ndash;Andromeda distance, 2026 inputs. <a href="/andromeda">Our research &middot; Prabhu&rsquo;s Deep Space Labs</a>'},
+        {'src': 'hero_andromeda_hubble.jpg', 'pos': '62% 50%', 'label': 'Hubble mosaic of the Andromeda galaxy',
+         'credit': 'Andromeda (M31), Hubble&rsquo;s largest photomosaic, cropped. Image: <a href="https://esahubble.org/images/heic2501a/" target="_blank" rel="noopener">NASA, ESA, B. Williams (University of Washington)</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>'},
+        {'src': 'hero_pale_blue_dot.jpg', 'pos': 'center', 'label': 'The Pale Blue Dot, photographed by Voyager 1',
+         'credit': 'The Pale Blue Dot: Earth from Voyager&nbsp;1, 1990 (2020 reprocessing), cropped. Image: <a href="https://science.nasa.gov/photojournal/pale-blue-dot-revisited/" target="_blank" rel="noopener">NASA/JPL-Caltech &middot; PIA23645</a>'},
+        {'src': 'hero_andromeda_tracks_2025.jpg', 'pos': 'right center', 'label': 'Our research: Andromeda futures, 2025 inputs',
+         'credit': 'The same model with 2025 inputs: far fewer of these 600 futures merge. <a href="/andromeda">Our research &middot; Prabhu&rsquo;s Deep Space Labs</a>'},
+        {'src': 'hero_heliosphere.jpg', 'pos': 'right center', 'label': 'Voyager 1 and 2 beyond the heliosphere',
+         'credit': 'Voyager&nbsp;1 and&nbsp;2 beyond the heliosphere (illustration). Image: <a href="https://science.nasa.gov/photojournal/two-interstellar-travelers/" target="_blank" rel="noopener">NASA/JPL-Caltech &middot; PIA22835</a>'},
+        {'src': 'hero_voyager_spacecraft.jpg', 'pos': 'right center', 'label': 'Voyager in space, artist concept',
+         'credit': 'Voyager in space (artist concept). Image: <a href="https://science.nasa.gov/photojournal/voyager-in-space-artist-concept/" target="_blank" rel="noopener">NASA/JPL-Caltech &middot; PIA17049</a>'},
+    ] %}
+    <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-slides" aria-hidden="true">
+            {% for s in hero_slides %}
+            <div class="hero-slide{% if loop.first %} is-active{% endif %}" style="background-position: {{ s.pos }};{% if loop.first %} background-image: url('/images/{{ s.src }}');{% endif %}" data-bg="/images/{{ s.src }}"></div>
+            {% endfor %}
+        </div>
         <div class="wrap">
             <p class="eyebrow">Prabhu&rsquo;s Deep Space Labs</p>
             <h1 id="hero-title">Independent research on our cosmic neighbourhood</h1>
@@ -259,11 +292,17 @@
                 <a class="text-link" href="/andromeda/dr4-update">Latest: Andromeda after Gaia DR4<svg class="link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             </div>
         </div>
-        {% if hero == 'hubble' %}
-        <p class="hero-credit">Andromeda (M31), Hubble&rsquo;s largest photomosaic, cropped. Image: <a href="https://esahubble.org/images/heic2501a/" target="_blank" rel="noopener">NASA, ESA, B. Williams (University of Washington)</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a></p>
-        {% else %}
-        <p class="hero-credit">600 simulated futures of the Milky Way&ndash;Andromeda distance from our own 2026-input Monte Carlo ensemble. <a href="/andromeda">Prabhu&rsquo;s Deep Space Labs</a></p>
-        {% endif %}
+        <div class="hero-meta">
+            {% for s in hero_slides %}
+            <p class="hero-credit"{% if not loop.first %} hidden{% endif %}>{{ s.credit|safe }}</p>
+            {% endfor %}
+            <div class="hero-controls" role="group" aria-label="Background image" hidden>
+                <button type="button" class="hero-pause" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+                {% for s in hero_slides %}
+                <button type="button" class="hero-dot" aria-label="Image {{ loop.index }} of {{ hero_slides|length }}: {{ s.label }}"{% if loop.first %} aria-current="true"{% endif %}></button>
+                {% endfor %}
+            </div>
+        </div>
     </section>
 
     {% set reference = dr4.rows[0] %}{% set primary = dr4.rows[1] %}
@@ -473,6 +512,55 @@
             </div>
         </div>
     </section>
+
+    <script>
+        // Hero gallery: crossfade every 9s; pauses on hover/focus; manual-only for reduced motion.
+        (function () {
+            var hero = document.getElementById('top');
+            var slides = hero.querySelectorAll('.hero-slide');
+            var credits = hero.querySelectorAll('.hero-credit');
+            var dots = hero.querySelectorAll('.hero-dot');
+            var pauseBtn = hero.querySelector('.hero-pause');
+            var controls = hero.querySelector('.hero-controls');
+            if (slides.length < 2) return;
+            controls.hidden = false;
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var current = 0, timer = null, userPaused = reduce, hovering = false;
+            function load(i) {
+                var s = slides[i];
+                if (!s.style.backgroundImage) s.style.backgroundImage = "url('" + s.dataset.bg + "')";
+            }
+            function show(i) {
+                i = (i + slides.length) % slides.length;
+                load(i); load((i + 1) % slides.length);
+                slides[current].classList.remove('is-active');
+                credits[current].hidden = true;
+                dots[current].removeAttribute('aria-current');
+                current = i;
+                slides[current].classList.add('is-active');
+                credits[current].hidden = false;
+                dots[current].setAttribute('aria-current', 'true');
+            }
+            function schedule() {
+                clearInterval(timer);
+                if (!userPaused && !hovering) timer = setInterval(function () { show(current + 1); }, 9000);
+            }
+            function setPaused(p) {
+                userPaused = p;
+                pauseBtn.classList.toggle('is-paused', p);
+                pauseBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+                schedule();
+            }
+            dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); schedule(); }); });
+            pauseBtn.addEventListener('click', function () { setPaused(!userPaused); });
+            hero.addEventListener('mouseenter', function () { hovering = true; schedule(); });
+            hero.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+            hero.addEventListener('focusin', function () { hovering = true; schedule(); });
+            hero.addEventListener('focusout', function () { hovering = false; schedule(); });
+            window.addEventListener('load', function () { load(1); });
+            setPaused(userPaused);
+        })();
+    </script>
 
     <p class="closing">&ldquo;Thinking in decades. Building for the long horizon.&rdquo;</p>
 

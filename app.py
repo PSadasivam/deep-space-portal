@@ -467,12 +467,8 @@ def index():
     Andromeda figures come from the committed DR4 snapshot. No network calls.
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
-    # Review-only switch between the two candidate hero images.
-    hero = request.args.get('hero', 'hubble')
-    if hero not in ('hubble', 'tracks'):
-        hero = 'hubble'
     return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
-                           dr4=_andromeda_dr4_results(), hero=hero)
+                           dr4=_andromeda_dr4_results())
 
 @app.route('/dashboard')
 def dashboard():

@@ -314,17 +314,22 @@ def test_home_leads_with_research_then_scientist_leader(client):
     assert 'href="/leadership"' not in html
 
 
-def test_home_hero_credit_and_dr4_signal_come_from_sources(client):
-    hubble = client.get('/?hero=hubble').get_data(as_text=True)
-    assert 'href="https://esahubble.org/images/heic2501a/"' in hubble
-    assert 'NASA, ESA, B. Williams (University of Washington)' in hubble
-    assert 'href="https://creativecommons.org/licenses/by/4.0/"' in hubble
-    tracks = client.get('/?hero=tracks').get_data(as_text=True)
-    assert 'hero--tracks' in tracks and 'esahubble.org' not in tracks
-    assert 'hero--hubble' in client.get('/?hero=unexpected').get_data(as_text=True)
-    rows = json.loads((Path(__file__).resolve().parents[1] / 'Images' / 'andromeda_dr4_results.json')
-                      .read_text(encoding='utf-8'))['rows']
-    assert f"{rows[0]['merged']:,} &rarr; {rows[1]['merged']:,}" in hubble
+def test_home_hero_gallery_credits_every_image(client):
+    html = client.get('/').get_data(as_text=True)
+    hero = re.search(r'<section\b[^>]*\bid="top"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    slides = re.findall(r'data-bg="/images/([^"]+)"', hero)
+    assert slides[0] == 'hero_andromeda_tracks.jpg'
+    credits = re.findall(r'<p class="hero-credit"[^>]*>(.*?)</p>', hero, re.DOTALL)
+    dots = re.findall(r'class="hero-dot"', hero)
+    assert len(slides) == len(credits) == len(dots) >= 5
+    images = Path(__file__).resolve().parents[1] / 'Images'
+    for name in slides:
+        assert (images / name).is_file(), name
+    assert 'NASA, ESA, B. Williams (University of Washington)' in hero
+    assert 'href="https://creativecommons.org/licenses/by/4.0/"' in hero
+    assert hero.count('NASA/JPL-Caltech') >= 3
+    rows = json.loads((images / 'andromeda_dr4_results.json').read_text(encoding='utf-8'))['rows']
+    assert f"{rows[0]['merged']:,} &rarr; {rows[1]['merged']:,}" in html
 
 
 # ---------------------------------------------------------------------------
