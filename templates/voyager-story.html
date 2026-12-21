@@ -388,241 +388,261 @@
         {% block story_content %}
         {% with voyager_page = 'story' %}{% include '_voyager_nav.html' %}{% endwith %}
 
-        <article class="article">
+        <div class="essay-layout">
+            <article class="article">
 
-            <p class="standfirst">Built for five years, still talking after {{ facts.mission_age_years }}. A personal reading of Voyager&nbsp;1, and what it has taught me about building things that last.</p>
+                <p class="standfirst">Built for five years, still talking after {{ facts.mission_age_years }}. A personal reading of Voyager&nbsp;1, and what it has taught me about building things that last.</p>
 
-            <h2>Prologue &mdash; A whisper from the edge</h2>
-            <p>I was a child when Voyager&nbsp;1 launched. Today it is more than {{ facts.distance_miles_billions }} billion miles from Earth, still moving away at about 38,000 miles per hour, and still sending measurements from a place no instrument had reached before it.</p>
-            <p>Its transmitter runs on about 22 watts, less than a household light bulb. By the time the signal reaches Earth, {{ 'more than a full day' if light_day.passed else 'almost a full day' }} later, it has faded to roughly a tenth of a billionth of a billionth of a watt (~10<sup>&minus;19</sup>&nbsp;W). Only the largest antennas on our planet can hear it.</p>
-            <p>And yet we are still listening.</p>
-            <p>Voyager was designed for a five-year mission. I keep returning to it not for the distance, but for what it shows about building things that last: precision, patience, careful documentation, honest trade-offs, and a purpose strong enough to outlive the people who started it.</p>
-            <p>This essay follows the mission chapter by chapter. After each, I note what it has taught me about leading long-lived systems and the teams who run them. Those reflections are mine, not NASA&rsquo;s.</p>
+                <h2 id="prologue">Prologue &mdash; A whisper from the edge</h2>
+                <p>I was a child when Voyager&nbsp;1 launched. Today it is more than {{ facts.distance_miles_billions }} billion miles from Earth, still moving away at about 38,000 miles per hour, and still sending measurements from a place no instrument had reached before it.</p>
+                <p>Its transmitter runs on about 22 watts, less than a household light bulb. By the time the signal reaches Earth, {{ 'more than a full day' if light_day.passed else 'almost a full day' }} later, it has faded to roughly a tenth of a billionth of a billionth of a watt (~10<sup>&minus;19</sup>&nbsp;W). Only the largest antennas on our planet can hear it.</p>
+                <p>And yet we are still listening.</p>
+                <p>Voyager was designed for a five-year mission. I keep returning to it not for the distance, but for what it shows about building things that last: precision, patience, careful documentation, honest trade-offs, and a purpose strong enough to outlive the people who started it.</p>
+                <p>This essay follows the mission chapter by chapter. After each, I note what it has taught me about leading long-lived systems and the teams who run them. Those reflections are mine, not NASA&rsquo;s.</p>
 
-            <h2>01. 1977 &mdash; A door that opens once every 175 years</h2>
-            <p>In the mid-1970s, Jupiter, Saturn, Uranus and Neptune were moving into an alignment that recurs roughly once every 175 years. A spacecraft launched in that window could use each planet&rsquo;s gravity to swing on to the next. Miss it, and the opportunity would pass to a generation not yet born.</p>
-            <p>NASA built two spacecraft. Voyager&nbsp;2 launched on 20 August 1977. Voyager&nbsp;1 followed on 5 September, on a faster path that overtook its twin by December, which is why it carries the number one.</p>
-            <p>Each carried cameras, spectrometers, a magnetometer and particle and plasma instruments, fitted into a tight mass budget. The plan was five years, perhaps ten: reach Jupiter, reach Saturn, send the data home.</p>
-            <p>That was {{ facts.mission_age_years }} years ago.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">Ship to the window that exists, not the one we wish we had.</p>
-                <p>The Grand Tour was not built when the technology was ready. It was built when the planets were ready. The team accepted a deadline set by physics and shaped every other decision around it. In my experience, the deadlines that matter most are set the same way: by customers, markets and rare alignments, not by our internal calendars.</p>
-            </div>
+                <h2 id="ch01">01. 1977 &mdash; A door that opens once every 175 years</h2>
+                <p>In the mid-1970s, Jupiter, Saturn, Uranus and Neptune were moving into an alignment that recurs roughly once every 175 years. A spacecraft launched in that window could use each planet&rsquo;s gravity to swing on to the next. Miss it, and the opportunity would pass to a generation not yet born.</p>
+                <p>NASA built two spacecraft. Voyager&nbsp;2 launched on 20 August 1977. Voyager&nbsp;1 followed on 5 September, on a faster path that overtook its twin by December, which is why it carries the number one.</p>
+                <p>Each carried cameras, spectrometers, a magnetometer and particle and plasma instruments, fitted into a tight mass budget. The plan was five years, perhaps ten: reach Jupiter, reach Saturn, send the data home.</p>
+                <p>That was {{ facts.mission_age_years }} years ago.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">Ship to the window that exists, not the one we wish we had.</p>
+                    <p>The Grand Tour was not built when the technology was ready. It was built when the planets were ready. The team accepted a deadline set by physics and shaped every other decision around it. In my experience, the deadlines that matter most are set the same way: by customers, markets and rare alignments, not by our internal calendars.</p>
+                </div>
 
-            <h2>02. The Golden Record &mdash; the part that isn&rsquo;t on the spec sheet</h2>
-            <p>Bolted to Voyager&rsquo;s side, inside an aluminum cover, is something that measures nothing.</p>
-            <p>It is a 12-inch gold-plated copper record carrying 116 images, 90 minutes of music, the sounds of Earth and greetings in 55 languages. A committee chaired by Carl Sagan chose not only the facts of our world but something of what it feels like to be human: Bach and Chuck Berry, Bulgarian folk song and a Navajo night chant; wind, rain, a heartbeat, a kiss, a mother and her child; even the recorded brainwaves of a young woman in love.</p>
-            <p>The cover shows how to play the record, where our Sun sits relative to 14 pulsars, and a unit of time taken from the hydrogen atom. The images are encoded as sound. Anyone, or anything, patient enough to follow the instructions can rebuild what we sent.</p>
-            <div class="pullquote">We were here, we wondered, and we wanted to be known.</div>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">Make room for the part that isn&rsquo;t on the spec sheet.</p>
-                <p>The record returned no data and added mass to a tight budget. Its purpose was to make the mission mean something even if every instrument failed. Most of the serious work I have been part of had an equivalent: the part with no metric attached that explains why the rest of the work matters.</p>
-            </div>
+                <h2 id="ch02">02. The Golden Record &mdash; the part that isn&rsquo;t on the spec sheet</h2>
+                <p>Bolted to Voyager&rsquo;s side, inside an aluminum cover, is something that measures nothing.</p>
+                <p>It is a 12-inch gold-plated copper record carrying 116 images, 90 minutes of music, the sounds of Earth and greetings in 55 languages. A committee chaired by Carl Sagan chose not only the facts of our world but something of what it feels like to be human: Bach and Chuck Berry, Bulgarian folk song and a Navajo night chant; wind, rain, a heartbeat, a kiss, a mother and her child; even the recorded brainwaves of a young woman in love.</p>
+                <p>The cover shows how to play the record, where our Sun sits relative to 14 pulsars, and a unit of time taken from the hydrogen atom. The images are encoded as sound. Anyone, or anything, patient enough to follow the instructions can rebuild what we sent.</p>
+                <div class="pullquote">We were here, we wondered, and we wanted to be known.</div>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">Make room for the part that isn&rsquo;t on the spec sheet.</p>
+                    <p>The record returned no data and added mass to a tight budget. Its purpose was to make the mission mean something even if every instrument failed. Most of the serious work I have been part of had an equivalent: the part with no metric attached that explains why the rest of the work matters.</p>
+                </div>
 
-            <h2>03. The Grand Tour &mdash; what two spacecraft saw</h2>
-            <h3>Jupiter, 1979</h3>
-            <p>Voyager&nbsp;1 passed about 174,000 miles above Jupiter&rsquo;s cloud tops in March 1979, with Voyager&nbsp;2 following in July. The Great Red Spot resolved into a churning storm larger than Earth. There was lightning on the night side and a faint ring system no one had expected. On Io, Voyager found active volcanoes, the first ever seen beyond Earth. Europa&rsquo;s cracked ice hinted at the ocean that later missions would infer beneath it.</p>
-            <h3>Saturn, 1980&ndash;81</h3>
-            <p>Saturn&rsquo;s rings resolved into thousands of ringlets, shaped by small shepherd moons and crossed by dark radial spokes that resisted easy explanation. Voyager&nbsp;1 passed about 4,000 miles from Titan and confirmed its thick, nitrogen-rich atmosphere. That close flyby bent its path north, out of the plane of the planets, and ended its planetary tour. Decades later, Cassini&ndash;Huygens would find methane lakes on Titan and water plumes on Enceladus.</p>
-            <h3>Uranus, 1986, and Neptune, 1989 &mdash; Voyager&nbsp;2</h3>
-            <p>Voyager&nbsp;2 continued alone. Uranus turned out to be tipped on its side, with a magnetic field tilted a further 59&deg; from its spin axis, new moons and the fractured, patchwork surface of Miranda. At Neptune it measured the fastest winds in the solar system, about 2,400&nbsp;km/h, and found active geysers on the moon Triton at around &minus;235&nbsp;&deg;C.</p>
-            <p>In twelve years, two spacecraft rewrote what we knew about four planets.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">The mission you planned is the floor, not the ceiling.</p>
-                <p>The primary mission ended at Saturn. Uranus, Neptune, the heliopause and interstellar space were earned by people who did not declare success and move on. Many of the most valuable outcomes I have seen came after the original scope, in work no one had promised to deliver.</p>
-            </div>
+                <h2 id="ch03">03. The Grand Tour &mdash; what two spacecraft saw</h2>
+                <h3>Jupiter, 1979</h3>
+                <p>Voyager&nbsp;1 passed about 174,000 miles above Jupiter&rsquo;s cloud tops in March 1979, with Voyager&nbsp;2 following in July. The Great Red Spot resolved into a churning storm larger than Earth. There was lightning on the night side and a faint ring system no one had expected. On Io, Voyager found active volcanoes, the first ever seen beyond Earth. Europa&rsquo;s cracked ice hinted at the ocean that later missions would infer beneath it.</p>
+                <h3>Saturn, 1980&ndash;81</h3>
+                <p>Saturn&rsquo;s rings resolved into thousands of ringlets, shaped by small shepherd moons and crossed by dark radial spokes that resisted easy explanation. Voyager&nbsp;1 passed about 4,000 miles from Titan and confirmed its thick, nitrogen-rich atmosphere. That close flyby bent its path north, out of the plane of the planets, and ended its planetary tour. Decades later, Cassini&ndash;Huygens would find methane lakes on Titan and water plumes on Enceladus.</p>
+                <h3>Uranus, 1986, and Neptune, 1989 &mdash; Voyager&nbsp;2</h3>
+                <p>Voyager&nbsp;2 continued alone. Uranus turned out to be tipped on its side, with a magnetic field tilted a further 59&deg; from its spin axis, new moons and the fractured, patchwork surface of Miranda. At Neptune it measured the fastest winds in the solar system, about 2,400&nbsp;km/h, and found active geysers on the moon Triton at around &minus;235&nbsp;&deg;C.</p>
+                <p>In twelve years, two spacecraft rewrote what we knew about four planets.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">The mission you planned is the floor, not the ceiling.</p>
+                    <p>The primary mission ended at Saturn. Uranus, Neptune, the heliopause and interstellar space were earned by people who did not declare success and move on. Many of the most valuable outcomes I have seen came after the original scope, in work no one had promised to deliver.</p>
+                </div>
 
-            <h2>04. The Pale Blue Dot &mdash; looking back</h2>
-            <p>In February 1990, thirteen years after launch and with its cameras about to be switched off to save power, Voyager&nbsp;1 was asked to do one more thing. At Carl Sagan&rsquo;s urging, NASA turned it around to photograph the planets, and home.</p>
-            <figure class="story-figure story-figure--wide">
-                <a href="{{ url_for('serve_image', filename='pale_blue_dot_story.jpg') }}"
-                   class="lightbox-trigger"
-                   data-caption="The Pale Blue Dot: Earth, circled, from about 3.7 billion miles. Photographed by Voyager 1 on 14 February 1990 and reprocessed by JPL in 2020. Image: NASA / JPL-Caltech (PIA23645); cropped, with the circle added by Prabhu's Deep Space Labs."
-                   aria-label="Enlarge the Pale Blue Dot image">
-                    <img src="{{ url_for('serve_image', filename='pale_blue_dot_story.jpg') }}"
-                         alt="The Pale Blue Dot: a single bright pixel, circled, inside a faint diagonal ray of scattered sunlight against dark blue space. Earth, photographed by Voyager 1 on 14 February 1990 from about 3.7 billion miles away."
-                         width="2000" height="1000" loading="lazy" decoding="async">
-                </a>
-                <figcaption>
-                    Earth, circled, from about 3.7 billion miles: less than a pixel, caught in a ray of scattered sunlight.                     Photographed by Voyager&nbsp;1 on 14 February 1990 and reprocessed in 2020. Select the image to enlarge it.
-                                        <span class="credit">Image: NASA / JPL-Caltech &middot; <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">PIA23645</a> (full frame). Cropped, with the circle added by Prabhu&rsquo;s Deep Space Labs.</span>
-                </figcaption>
-            </figure>
-            <p>Earth came back as a fraction of a pixel. Every war, every empire, every love and every loss in human history sits inside that speck.</p>
-            <div class="pullquote">
-                &ldquo;Look again at that dot. That&rsquo;s here. That&rsquo;s home. That&rsquo;s us.&rdquo;
-                <span class="author">&mdash; Carl Sagan, <em>Pale Blue Dot</em> (1994)</span>
-            </div>
-            <p>Thirty-four minutes after the last of those images, Voyager&nbsp;1&rsquo;s cameras were switched off for good. There was nothing ahead left to photograph.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">Take the photograph looking back.</p>
-                <p>The image was not on the science plan. It was an act of perspective at the edge of the budget. I try to build the same moment into long programs: stop, turn around, and show the team how far it has come. It changes how everyone understands the work still ahead.</p>
-            </div>
+                <h2 id="ch04">04. The Pale Blue Dot &mdash; looking back</h2>
+                <p>In February 1990, thirteen years after launch and with its cameras about to be switched off to save power, Voyager&nbsp;1 was asked to do one more thing. At Carl Sagan&rsquo;s urging, NASA turned it around to photograph the planets, and home.</p>
+                <figure class="story-figure story-figure--wide">
+                    <a href="{{ url_for('serve_image', filename='pale_blue_dot_story.jpg') }}"
+                       class="lightbox-trigger"
+                       data-caption="The Pale Blue Dot: Earth, circled, from about 3.7 billion miles. Photographed by Voyager 1 on 14 February 1990 and reprocessed by JPL in 2020. Image: NASA / JPL-Caltech (PIA23645); cropped, with the circle added by Prabhu's Deep Space Labs."
+                       aria-label="Enlarge the Pale Blue Dot image">
+                        <img src="{{ url_for('serve_image', filename='pale_blue_dot_story.jpg') }}"
+                             alt="The Pale Blue Dot: a single bright pixel, circled, inside a faint diagonal ray of scattered sunlight against dark blue space. Earth, photographed by Voyager 1 on 14 February 1990 from about 3.7 billion miles away."
+                             width="2000" height="1000" loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>
+                        Earth, circled, from about 3.7 billion miles: less than a pixel, caught in a ray of scattered sunlight.                     Photographed by Voyager&nbsp;1 on 14 February 1990 and reprocessed in 2020. Select the image to enlarge it.
+                                            <span class="credit">Image: NASA / JPL-Caltech &middot; <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">PIA23645</a> (full frame). Cropped, with the circle added by Prabhu&rsquo;s Deep Space Labs.</span>
+                    </figcaption>
+                </figure>
+                <p>Earth came back as a fraction of a pixel. Every war, every empire, every love and every loss in human history sits inside that speck.</p>
+                <div class="pullquote">
+                    &ldquo;Look again at that dot. That&rsquo;s here. That&rsquo;s home. That&rsquo;s us.&rdquo;
+                    <span class="author">&mdash; Carl Sagan, <em>Pale Blue Dot</em> (1994)</span>
+                </div>
+                <p>Thirty-four minutes after the last of those images, Voyager&nbsp;1&rsquo;s cameras were switched off for good. There was nothing ahead left to photograph.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">Take the photograph looking back.</p>
+                    <p>The image was not on the science plan. It was an act of perspective at the edge of the budget. I try to build the same moment into long programs: stop, turn around, and show the team how far it has come. It changes how everyone understands the work still ahead.</p>
+                </div>
 
-            <h2>05. 25 August 2012 &mdash; Crossing the heliopause</h2>
-            <p>The Sun&rsquo;s wind blows a bubble around the solar system called the heliosphere. Its edge, the heliopause, is where the Sun&rsquo;s influence gives way to the material between the stars.</p>
-            <p>On 25 August 2012, Voyager&nbsp;1 crossed it, about 121 astronomical units from the Sun, and became the first human-made object in interstellar space. Voyager&nbsp;2 followed in 2018, through a different part of the boundary.</p>
-            <p>Proving the crossing took time. Particle counts changed sharply, but the magnetic field barely changed direction, which made the boundary hard to call. The decisive evidence came from the plasma wave instrument, which in 2013 measured a forty-fold jump in the density of the surrounding plasma. (<a href="/voyager/plasma">How that measurement works</a>.)</p>
-            <p>Where Voyager is now, sunlight is about 1/30,000 as bright as on Earth. The Sun is still the brightest star in the sky, but it gives almost no warmth. Interstellar space there holds less than one atom per cubic centimeter; Voyager&nbsp;1 measures about 0.1 free electrons in each.</p>
-            <p>There is no day, no night and no sound. Just motion.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">Big conclusions deserve independent evidence.</p>
-                <p>The team did not announce the crossing on the strength of one instrument whose data looked ambiguous. They waited for a second, independent measurement. I value that discipline more than any single result: say what you know, say what you don&rsquo;t, and let the evidence decide when.</p>
-            </div>
+                <h2 id="ch05">05. 25 August 2012 &mdash; Crossing the heliopause</h2>
+                <p>The Sun&rsquo;s wind blows a bubble around the solar system called the heliosphere. Its edge, the heliopause, is where the Sun&rsquo;s influence gives way to the material between the stars.</p>
+                <p>On 25 August 2012, Voyager&nbsp;1 crossed it, about 121 astronomical units from the Sun, and became the first human-made object in interstellar space. Voyager&nbsp;2 followed in 2018, through a different part of the boundary.</p>
+                <p>Proving the crossing took time. Particle counts changed sharply, but the magnetic field barely changed direction, which made the boundary hard to call. The decisive evidence came from the plasma wave instrument, which in 2013 measured a forty-fold jump in the density of the surrounding plasma. (<a href="/voyager/plasma">How that measurement works</a>.)</p>
+                <p>Where Voyager is now, sunlight is about 1/30,000 as bright as on Earth. The Sun is still the brightest star in the sky, but it gives almost no warmth. Interstellar space there holds less than one atom per cubic centimeter; Voyager&nbsp;1 measures about 0.1 free electrons in each.</p>
+                <p>There is no day, no night and no sound. Just motion.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">Big conclusions deserve independent evidence.</p>
+                    <p>The team did not announce the crossing on the strength of one instrument whose data looked ambiguous. They waited for a second, independent measurement. I value that discipline more than any single result: say what you know, say what you don&rsquo;t, and let the evidence decide when.</p>
+                </div>
 
-            <h2>06. About time</h2>
-            <p>Distance does something strange to time.</p>
-            <p>On 18 November 2026, at 10:16 UTC, Voyager 1 became the first human-made object one light-day from Earth: about 25.9 billion kilometers, the distance light travels in 24 hours. It had taken 49 years, two months and eleven days. Every signal we receive is now more than a day old, and by the time it arrives the spacecraft has moved about 1.5 million kilometers further on. We are not hearing from Voyager. We are hearing from where Voyager was.</p>
-            <p>Even the milestone obeyed that rule. Voyager crossed the line on the 18th; the first signals to spend a full day in flight reached Earth early on the 19th. (<a href="/voyager-light-day">What one light-day means, checked against NASA&rsquo;s ephemeris</a>.)</p>
-            <p>Sunlight reaches us eight minutes after it leaves the Sun. A command to a Mars rover can take 22 minutes. A command to Voyager and its reply now take two full days: send the message, go home, and wait.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">Decisions arrive from the past; commands land in the future.</p>
-                <p>Most of the data on my desk describes a system that has already moved on, and most of the decisions I make will land in a future that has not yet arrived. The Voyager team has worked inside that gap for decades: act on the best evidence available, allow for what will have changed by the time a decision lands, and never confuse the message with the current state of whoever sent it.</p>
-            </div>
+                <h2 id="ch06">06. About time</h2>
+                <p>Distance does something strange to time.</p>
+                <p>On 18 November 2026, at 10:16 UTC, Voyager 1 became the first human-made object one light-day from Earth: about 25.9 billion kilometers, the distance light travels in 24 hours. It had taken 49 years, two months and eleven days. Every signal we receive is now more than a day old, and by the time it arrives the spacecraft has moved about 1.5 million kilometers further on. We are not hearing from Voyager. We are hearing from where Voyager was.</p>
+                <p>Even the milestone obeyed that rule. Voyager crossed the line on the 18th; the first signals to spend a full day in flight reached Earth early on the 19th. (<a href="/voyager-light-day">What one light-day means, checked against NASA&rsquo;s ephemeris</a>.)</p>
+                <p>Sunlight reaches us eight minutes after it leaves the Sun. A command to a Mars rover can take 22 minutes. A command to Voyager and its reply now take two full days: send the message, go home, and wait.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">Decisions arrive from the past; commands land in the future.</p>
+                    <p>Most of the data on my desk describes a system that has already moved on, and most of the decisions I make will land in a future that has not yet arrived. The Voyager team has worked inside that gap for decades: act on the best evidence available, allow for what will have changed by the time a decision lands, and never confuse the message with the current state of whoever sent it.</p>
+                </div>
 
-            <h2>07. When the voice went quiet</h2>
-            <p>In November 2023, after 46 years of readable telemetry, Voyager&nbsp;1&rsquo;s data turned into a repeating pattern of nonsense. The spacecraft was still talking, but no one could understand it.</p>
-            <p>Engineers traced the problem to a single failed chip in the flight data subsystem, the computer that packages Voyager&rsquo;s data for transmission. With no spare and no way to reach the hardware, they rewrote the software. Working from decades-old documentation, they split the affected code into pieces and moved it to other parts of a memory measured in kilobytes. Each command took about 22&frac12; hours to arrive, and the reply as long again.</p>
-            <p>Five months later, in April 2024, readable engineering data returned. Science data followed by June.</p>
-            <p>The people who saved Voyager were not the people who built it. They inherited the architecture, the documentation, the constraints and the responsibility, and they refused to let it go quiet on their watch.</p>
-            <p>It was not the first save of its kind. In 1978, Voyager&nbsp;2&rsquo;s primary receiver failed and its backup lost the ability to follow changing frequencies. Ever since, engineers have predicted the exact frequency it will hear, allowing for Doppler shifts and temperature, and talked to it anyway.</p>
-            <p>In October 2026, Voyager&nbsp;1 saved itself. The Deep Space Network heard nothing at scheduled contacts on October 18 and 19. One set of thrusters had gone offline; the spacecraft&rsquo;s fault protection had switched to the backups, put it into a safe state and waited. The signal returned on October 20, before the team had sent a single command. Fault-protection routines take up roughly a tenth of its command computer&rsquo;s memory.</p>
-            <p>Then, in mid-November 2026, just as it reached one light-day, Voyager&nbsp;1 stopped returning data while still sending its carrier signal. The team reset the flight data subsystem and corrected misconfigured settings, guided in part by records from a similar fault in 1981. Engineering data resumed on 8 December 2026; science data is paused while NASA confirms the spacecraft&rsquo;s health.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <ul class="lesson-points">
-                    <li>
-                        <span class="point-title">Design for the people who are not yet in the room</span>
-                        <p>The architecture has to outlive the team, and the documentation has to outlive the memory. Voyager has been saved repeatedly because someone, decades earlier, wrote things down carefully enough to be useful to strangers.</p>
-                    </li>
-                    <li>
-                        <span class="point-title">Resilience is a culture, not a component</span>
-                        <p>These saves are not stories about clever code. They are about engineers who treat a 1970s spacecraft as a colleague worth saving, and about predecessors who built fault protection and kept records for a future they would never see. Resilience is invested quietly, for decades, before the crisis arrives.</p>
-                    </li>
-                </ul>
-            </div>
+                <h2 id="ch07">07. When the voice went quiet</h2>
+                <p>In November 2023, after 46 years of readable telemetry, Voyager&nbsp;1&rsquo;s data turned into a repeating pattern of nonsense. The spacecraft was still talking, but no one could understand it.</p>
+                <p>Engineers traced the problem to a single failed chip in the flight data subsystem, the computer that packages Voyager&rsquo;s data for transmission. With no spare and no way to reach the hardware, they rewrote the software. Working from decades-old documentation, they split the affected code into pieces and moved it to other parts of a memory measured in kilobytes. Each command took about 22&frac12; hours to arrive, and the reply as long again.</p>
+                <p>Five months later, in April 2024, readable engineering data returned. Science data followed by June.</p>
+                <p>The people who saved Voyager were not the people who built it. They inherited the architecture, the documentation, the constraints and the responsibility, and they refused to let it go quiet on their watch.</p>
+                <p>It was not the first save of its kind. In 1978, Voyager&nbsp;2&rsquo;s primary receiver failed and its backup lost the ability to follow changing frequencies. Ever since, engineers have predicted the exact frequency it will hear, allowing for Doppler shifts and temperature, and talked to it anyway.</p>
+                <p>In October 2026, Voyager&nbsp;1 saved itself. The Deep Space Network heard nothing at scheduled contacts on October 18 and 19. One set of thrusters had gone offline; the spacecraft&rsquo;s fault protection had switched to the backups, put it into a safe state and waited. The signal returned on October 20, before the team had sent a single command. Fault-protection routines take up roughly a tenth of its command computer&rsquo;s memory.</p>
+                <p>Then, in mid-November 2026, just as it reached one light-day, Voyager&nbsp;1 stopped returning data while still sending its carrier signal. The team reset the flight data subsystem and corrected misconfigured settings, guided in part by records from a similar fault in 1981. Engineering data resumed on 8 December 2026; science data is paused while NASA confirms the spacecraft&rsquo;s health.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <ul class="lesson-points">
+                        <li>
+                            <span class="point-title">Design for the people who are not yet in the room</span>
+                            <p>The architecture has to outlive the team, and the documentation has to outlive the memory. Voyager has been saved repeatedly because someone, decades earlier, wrote things down carefully enough to be useful to strangers.</p>
+                        </li>
+                        <li>
+                            <span class="point-title">Resilience is a culture, not a component</span>
+                            <p>These saves are not stories about clever code. They are about engineers who treat a 1970s spacecraft as a colleague worth saving, and about predecessors who built fault protection and kept records for a future they would never see. Resilience is invested quietly, for decades, before the crisis arrives.</p>
+                        </li>
+                    </ul>
+                </div>
 
-            <h2>08. The slow goodbye &mdash; choosing what to turn off</h2>
-            <p>The hardest part of Voyager&rsquo;s mission now is not discovery, or even survival. It is choosing what to turn off.</p>
-            <p>Voyager runs on three radioisotope thermoelectric generators, which turn heat from decaying plutonium-238 into electricity. Their output falls by about 4 watts every year.</p>
-            <div class="power-table">
-                <div class="power-cell"><div class="label">1977</div><div class="value">~470 W</div></div>
-                <div class="power-cell"><div class="label">2026</div><div class="value">~215 W</div></div>
-                <div class="power-cell"><div class="label">Loss rate</div><div class="value">~4 W / yr</div></div>
-                <div class="power-cell"><div class="label">2030 (proj.)</div><div class="value">~200 W</div></div>
-            </div>
-            <p>The cameras went off in 1990, after the Pale Blue Dot; the plasma science instrument in 2007; the planetary radio astronomy instrument in 2008. In February 2025 the cosmic ray subsystem was switched off, not because it failed but to keep the mission going. On 17 April 2026 the low-energy charged particle instrument followed.</p>
-            <p>In September 2026 the team carried out a maneuver they called the &ldquo;Big Bang&rdquo;: switching three devices off and three lower-power replacements on at the same moment, because the same devices also keep the spacecraft warm. Without it, another instrument could have gone dark as early as summer 2027.</p>
-            <p>Voyager&nbsp;1 now has two working science instruments, the magnetometer and the plasma wave subsystem. Engineers hope to keep at least one running into the 2030s, and the spacecraft may stay in contact until about 2036.</p>
-            <p>Then one day a signal will not arrive. We will wait the usual day. Then another. Then a week. And we will know.</p>
-            <div class="lesson">
-                <div class="lesson-title">Leadership reflection</div>
-                <p class="insight">Growth requires ambition; longevity requires pruning.</p>
-                <p>Every watt competes with every other watt. Keeping everything alive is no longer the job; keeping the mission alive is. The same is true of long-lived platforms and organizations. The discipline is deciding what must end so that the core can continue, and making that decision before it is made for you.</p>
-            </div>
+                <h2 id="ch08">08. The slow goodbye &mdash; choosing what to turn off</h2>
+                <p>The hardest part of Voyager&rsquo;s mission now is not discovery, or even survival. It is choosing what to turn off.</p>
+                <p>Voyager runs on three radioisotope thermoelectric generators, which turn heat from decaying plutonium-238 into electricity. Their output falls by about 4 watts every year.</p>
+                <div class="power-table">
+                    <div class="power-cell"><div class="label">1977</div><div class="value">~470 W</div></div>
+                    <div class="power-cell"><div class="label">2026</div><div class="value">~215 W</div></div>
+                    <div class="power-cell"><div class="label">Loss rate</div><div class="value">~4 W / yr</div></div>
+                    <div class="power-cell"><div class="label">2030 (proj.)</div><div class="value">~200 W</div></div>
+                </div>
+                <p>The cameras went off in 1990, after the Pale Blue Dot; the plasma science instrument in 2007; the planetary radio astronomy instrument in 2008. In February 2025 the cosmic ray subsystem was switched off, not because it failed but to keep the mission going. On 17 April 2026 the low-energy charged particle instrument followed.</p>
+                <p>In September 2026 the team carried out a maneuver they called the &ldquo;Big Bang&rdquo;: switching three devices off and three lower-power replacements on at the same moment, because the same devices also keep the spacecraft warm. Without it, another instrument could have gone dark as early as summer 2027.</p>
+                <p>Voyager&nbsp;1 now has two working science instruments, the magnetometer and the plasma wave subsystem. Engineers hope to keep at least one running into the 2030s, and the spacecraft may stay in contact until about 2036.</p>
+                <p>Then one day a signal will not arrive. We will wait the usual day. Then another. Then a week. And we will know.</p>
+                <div class="lesson">
+                    <div class="lesson-title">Leadership reflection</div>
+                    <p class="insight">Growth requires ambition; longevity requires pruning.</p>
+                    <p>Every watt competes with every other watt. Keeping everything alive is no longer the job; keeping the mission alive is. The same is true of long-lived platforms and organizations. The discipline is deciding what must end so that the core can continue, and making that decision before it is made for you.</p>
+                </div>
 
-            <h2>09. After the signal stops</h2>
-            <p>When the last transmission ends, Voyager will not stop. It will keep moving at about 38,000 miles per hour, through space so empty that it could travel for many thousands of years without striking anything solid.</p>
-            <ul>
-                <li>In about 40,000 years, Voyager&nbsp;1 will pass within 1.7 light-years of the star Gliese&nbsp;445.</li>
-                <li>In about 296,000 years, Voyager&nbsp;2 will pass within 4.3 light-years of Sirius, the brightest star in our night sky.</li>
-            </ul>
-            <p>By then, ice ages will have come and gone and the continents will have moved. Whatever human civilization has become, the Golden Record will still be bolted to Voyager&rsquo;s side, its music, greetings and heartbeat intact.</p>
-            <p>In about five billion years the Sun will swell into a red giant and scorch the planet that built Voyager. The spacecraft will still be out there: a small machine that outlived the star that made it possible.</p>
-
-            <h2>10. What Voyager has taught me</h2>
-            <p>A short field guide, drawn from a mission still in progress:</p>
-            <ol class="field-guide">
-                <li><strong>Ship to the window that exists.</strong> The deadlines that matter are set by physics, customers and rare alignments.</li>
-                <li><strong>Build the Golden Record.</strong> Include the part with no metric attached that carries the meaning.</li>
-                <li><strong>Treat the planned mission as the floor.</strong> The largest returns often come after the original scope.</li>
-                <li><strong>Take the photograph looking back.</strong> Create perspective before the chance is gone.</li>
-                <li><strong>Wait for independent evidence.</strong> Big conclusions deserve a second measurement.</li>
-                <li><strong>Document for people who have not been hired yet.</strong> Your records may be the only colleague they have.</li>
-                <li><strong>When the standard channel fails, change the frequency.</strong> Many impossible problems are interface problems.</li>
-                <li><strong>Prune so the core can continue.</strong> Longevity is a series of deliberate endings.</li>
-                <li><strong>Invest in resilience before you need it.</strong> It is a culture, built quietly over decades.</li>
-            </ol>
-
-            <h2>Epilogue &mdash; Still moving</h2>
-            <div class="poem" role="group" aria-label="Epilogue poem">
-                <p>One day the last signal will leave Voyager.<br>
-                A little more than a day later, it will reach us.<br>
-                Then the great antennas will listen<br>
-                and hear nothing at all.</p>
-                <p>Voyager will not stop.</p>
-                <p>It will keep moving<br>
-                after the last engineer who touched it,<br>
-                after everyone who reads these words,<br>
-                after our cities have changed past knowing,<br>
-                after the Earth is no longer the Earth we know.</p>
-                <p>A small machine.<br>
-                A human artifact.<br>
-                A record of a species that looked up,<br>
-                listened carefully,<br>
-                and sent a whisper into the dark.</p>
-                <p>For a brief moment, we were here.<br>
-                Voyager carries the proof.</p>
-            </div>
-            <p class="closing-line">Voyager is not only a story about how far a spacecraft can travel.<br>
-                It is a story about how long a mission can matter.</p>
-
-            <hr>
-
-            <div class="sources">
-                <h2>Sources and credits</h2>
-                <p>This essay draws on NASA mission material, peer-reviewed results and Carl Sagan&rsquo;s writing. Mission facts are stated to the best of public knowledge as of <strong>December 2026</strong>; later discoveries (notably by <strong>Cassini&ndash;Huygens</strong> at Saturn and Titan) are credited to that mission. The leadership reflections are my own.</p>
-
-                <h3>Primary sources</h3>
+                <h2 id="ch09">09. After the signal stops</h2>
+                <p>When the last transmission ends, Voyager will not stop. It will keep moving at about 38,000 miles per hour, through space so empty that it could travel for many thousands of years without striking anything solid.</p>
                 <ul>
-                    <li><strong>NASA / Jet Propulsion Laboratory &mdash; Voyager Mission</strong> &mdash; official mission status, instrument logs, RTG power profile, distance and velocity telemetry. <a href="https://voyager.jpl.nasa.gov/" target="_blank" rel="noopener">voyager.jpl.nasa.gov</a></li>
-                    <li><strong>NASA Deep Space Network (DSN)</strong> &mdash; tracking, antenna configuration, signal-strength references. <a href="https://www.nasa.gov/communicating-with-missions/dsn/" target="_blank" rel="noopener">nasa.gov/dsn</a></li>
-                    <li><strong>NASA / JPL Voyager status updates</strong> &mdash; Nov 2023&ndash;Apr 2024 Flight Data System anomaly and recovery; Feb 2025 Cosmic Ray Subsystem shutdown; Apr 17, 2026 LECP shutdown; current MAG + PWS operating configuration.</li>
-                    <li><strong>NASA (Oct 29, 2026)</strong>, <em>NASA&rsquo;s Voyager 1 Conserves Power, Resolves Brief Communications Pause</em> &mdash; September 2026 &ldquo;Big Bang&rdquo; power swap; October 18&ndash;20 communications pause; one light-day milestone. <a href="https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                    <li><strong>NASA</strong>, <em>What Is a Light-Day?</em> &mdash; milestone time and distance. <a href="https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                    <li><strong>NASA</strong>, <em>Voyager Frequently Asked Questions</em> &mdash; Jupiter ring discovery, AC+79 3888 (Gliese 445) encounter distance, fault-protection share of computer memory. <a href="https://science.nasa.gov/mission/voyager/frequently-asked-questions/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                    <li><strong>NASA (Dec 10, 2026)</strong>, <em>NASA&rsquo;s Voyager 1 Sending Data to Earth Again</em> &mdash; November&ndash;December 2026 data interruption and recovery. <a href="https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                    <li><strong>Gurnett, D.A. et al. (2013)</strong>, <em>In situ observations of interstellar plasma with Voyager 1</em>, Science 341, 1489. <a href="https://doi.org/10.1126/science.1241681" target="_blank" rel="noopener">doi:10.1126/science.1241681</a></li>
-                    <li><strong>Burlaga, L.F., Ness, N.F. &amp; Stone, E.C. (2013)</strong>, <em>Magnetic field observations as Voyager 1 entered the heliosheath depletion region</em>, Science 341, 147. <a href="https://doi.org/10.1126/science.1235451" target="_blank" rel="noopener">doi:10.1126/science.1235451</a></li>
-                    <li><strong>Carl Sagan</strong>, <em>Pale Blue Dot: A Vision of the Human Future in Space</em> (Random House, 1994).</li>
-                    <li><strong>NASA Voyager Golden Record materials (1977)</strong> &mdash; committee chaired by Carl Sagan, with Ann Druyan, Frank Drake, Jon Lomberg, Timothy Ferris, Linda Salzman Sagan, and colleagues.</li>
+                    <li>In about 40,000 years, Voyager&nbsp;1 will pass within 1.7 light-years of the star Gliese&nbsp;445.</li>
+                    <li>In about 296,000 years, Voyager&nbsp;2 will pass within 4.3 light-years of Sirius, the brightest star in our night sky.</li>
                 </ul>
+                <p>By then, ice ages will have come and gone and the continents will have moved. Whatever human civilization has become, the Golden Record will still be bolted to Voyager&rsquo;s side, its music, greetings and heartbeat intact.</p>
+                <p>In about five billion years the Sun will swell into a red giant and scorch the planet that built Voyager. The spacecraft will still be out there: a small machine that outlived the star that made it possible.</p>
 
-                <h3>Further viewing</h3>
-                <ul>
-                    <li><em>Voyager 1: The Last Signal From Interstellar Space</em></li>
-                    <li><em>The Voyager Mission &mdash; Grand Tour of the Outer Planets</em> (encounter chronology)</li>
-                    <li><em>The Story of Voyager 1 | Space Legends</em></li>
-                    <li><em>What Powers the Voyager Spacecraft / How Do Teams Fix Deep Space Communication Errors</em></li>
-                </ul>
+                <h2 id="field-guide">10. What Voyager has taught me</h2>
+                <p>A short field guide, drawn from a mission still in progress:</p>
+                <ol class="field-guide">
+                    <li><strong>Ship to the window that exists.</strong> The deadlines that matter are set by physics, customers and rare alignments.</li>
+                    <li><strong>Build the Golden Record.</strong> Include the part with no metric attached that carries the meaning.</li>
+                    <li><strong>Treat the planned mission as the floor.</strong> The largest returns often come after the original scope.</li>
+                    <li><strong>Take the photograph looking back.</strong> Create perspective before the chance is gone.</li>
+                    <li><strong>Wait for independent evidence.</strong> Big conclusions deserve a second measurement.</li>
+                    <li><strong>Document for people who have not been hired yet.</strong> Your records may be the only colleague they have.</li>
+                    <li><strong>When the standard channel fails, change the frequency.</strong> Many impossible problems are interface problems.</li>
+                    <li><strong>Prune so the core can continue.</strong> Longevity is a series of deliberate endings.</li>
+                    <li><strong>Invest in resilience before you need it.</strong> It is a culture, built quietly over decades.</li>
+                </ol>
 
-                <h3>Image credits</h3>
-                <ul>
-                    <li><strong>Pale Blue Dot (2020 reprocessed)</strong> &mdash; <em>Image credit: NASA / JPL-Caltech.</em> The in-text figure is cropped, with a circle added around Earth by Prabhu&rsquo;s Deep Space Labs; the uncropped frame is at the source link. Source: <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">JPL Photojournal PIA23645</a>. Used in accordance with <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener noreferrer">NASA's Media Usage Guidelines</a>: NASA imagery is generally not subject to copyright in the United States, may be used for editorial and educational purposes with appropriate credit, and such use does not imply NASA endorsement.</li>
-                </ul>
+                <h2 id="epilogue">Epilogue &mdash; Still moving</h2>
+                <div class="poem" role="group" aria-label="Epilogue poem">
+                    <p>One day the last signal will leave Voyager.<br>
+                    A little more than a day later, it will reach us.<br>
+                    Then the great antennas will listen<br>
+                    and hear nothing at all.</p>
+                    <p>Voyager will not stop.</p>
+                    <p>It will keep moving<br>
+                    after the last engineer who touched it,<br>
+                    after everyone who reads these words,<br>
+                    after our cities have changed past knowing,<br>
+                    after the Earth is no longer the Earth we know.</p>
+                    <p>A small machine.<br>
+                    A human artifact.<br>
+                    A record of a species that looked up,<br>
+                    listened carefully,<br>
+                    and sent a whisper into the dark.</p>
+                    <p>For a brief moment, we were here.<br>
+                    Voyager carries the proof.</p>
+                </div>
+                <p class="closing-line">Voyager is not only a story about how far a spacecraft can travel.<br>
+                    It is a story about how long a mission can matter.</p>
 
-                <h3>A note on the leadership commentary</h3>
-                <p>The leadership reflections and the closing field guide are my own interpretations, not NASA positions. They are written for builders, engineers and leaders of long-lived systems, drawing on the public record of the Voyager program.</p>
+                <hr>
 
-                <h3 id="revisions">Revision history</h3>
-                <ul>
-                    <li><strong>Revision 6 &mdash; 21 December 2026.</strong> Editorial revision in the author&rsquo;s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure; the epilogue recast as a single poem; the essay set in one centred reading column. Updates: distance and mission age now computed daily; the November&ndash;December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa&rsquo;s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA&rsquo;s account (one-way signal time about 22&frac12; hours; science data back by June 2024), replacing unverified details; Voyager&nbsp;2&rsquo;s receiver workaround dated to 1978 and described once.</li>
-                    <li><strong>Revision 5 &mdash; 21 December 2026.</strong> Corrected two physical figures in &ldquo;Where Voyager is now&rdquo;: sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).</li>
-                    <li><strong>Revision 4 &mdash; 20 December 2026.</strong> Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.</li>
-                    <li><strong>Revision 3 &mdash; 1 November 2026.</strong> Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to &ldquo;About time&rdquo;, with a live countdown and a link to the new light-day explainer; added the September 2026 &ldquo;Big Bang&rdquo; power swap and the October 18&ndash;20, 2026 communications pause. Corrections: Jupiter &ldquo;four faint rings&rdquo; changed to &ldquo;a faint ring system&rdquo;; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; &ldquo;48 years&rdquo; and &ldquo;48-year mission&rdquo; changed to 49; light-time wording updated now that the signal takes a full day.</li>
-                    <li><strong>Revision 2 &mdash; 11 May 2026.</strong> Added the Pale Blue Dot figure (2020 reprocessed, PIA23645), tightened the Leadership Insights callouts, and refined the epilogue.</li>
-                    <li><strong>Revision 1 &mdash; 11 May 2026.</strong> First published.</li>
-                </ul>
-                <p style="font-size:0.85em; opacity:0.7;">Site-wide navigation, footer, and scroll-button changes (May and October 2026) did not alter the text and are not listed.</p>
-            </div>
+                <div class="sources">
+                    <h2 id="sources">Sources and credits</h2>
+                    <p>This essay draws on NASA mission material, peer-reviewed results and Carl Sagan&rsquo;s writing. Mission facts are stated to the best of public knowledge as of <strong>December 2026</strong>; later discoveries (notably by <strong>Cassini&ndash;Huygens</strong> at Saturn and Titan) are credited to that mission. The leadership reflections are my own.</p>
 
-        </article>
+                    <h3>Primary sources</h3>
+                    <ul>
+                        <li><strong>NASA / Jet Propulsion Laboratory &mdash; Voyager Mission</strong> &mdash; official mission status, instrument logs, RTG power profile, distance and velocity telemetry. <a href="https://voyager.jpl.nasa.gov/" target="_blank" rel="noopener">voyager.jpl.nasa.gov</a></li>
+                        <li><strong>NASA Deep Space Network (DSN)</strong> &mdash; tracking, antenna configuration, signal-strength references. <a href="https://www.nasa.gov/communicating-with-missions/dsn/" target="_blank" rel="noopener">nasa.gov/dsn</a></li>
+                        <li><strong>NASA / JPL Voyager status updates</strong> &mdash; Nov 2023&ndash;Apr 2024 Flight Data System anomaly and recovery; Feb 2025 Cosmic Ray Subsystem shutdown; Apr 17, 2026 LECP shutdown; current MAG + PWS operating configuration.</li>
+                        <li><strong>NASA (Oct 29, 2026)</strong>, <em>NASA&rsquo;s Voyager 1 Conserves Power, Resolves Brief Communications Pause</em> &mdash; September 2026 &ldquo;Big Bang&rdquo; power swap; October 18&ndash;20 communications pause; one light-day milestone. <a href="https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                        <li><strong>NASA</strong>, <em>What Is a Light-Day?</em> &mdash; milestone time and distance. <a href="https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                        <li><strong>NASA</strong>, <em>Voyager Frequently Asked Questions</em> &mdash; Jupiter ring discovery, AC+79 3888 (Gliese 445) encounter distance, fault-protection share of computer memory. <a href="https://science.nasa.gov/mission/voyager/frequently-asked-questions/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                        <li><strong>NASA (Dec 10, 2026)</strong>, <em>NASA&rsquo;s Voyager 1 Sending Data to Earth Again</em> &mdash; November&ndash;December 2026 data interruption and recovery. <a href="https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                        <li><strong>Gurnett, D.A. et al. (2013)</strong>, <em>In situ observations of interstellar plasma with Voyager 1</em>, Science 341, 1489. <a href="https://doi.org/10.1126/science.1241681" target="_blank" rel="noopener">doi:10.1126/science.1241681</a></li>
+                        <li><strong>Burlaga, L.F., Ness, N.F. &amp; Stone, E.C. (2013)</strong>, <em>Magnetic field observations as Voyager 1 entered the heliosheath depletion region</em>, Science 341, 147. <a href="https://doi.org/10.1126/science.1235451" target="_blank" rel="noopener">doi:10.1126/science.1235451</a></li>
+                        <li><strong>Carl Sagan</strong>, <em>Pale Blue Dot: A Vision of the Human Future in Space</em> (Random House, 1994).</li>
+                        <li><strong>NASA Voyager Golden Record materials (1977)</strong> &mdash; committee chaired by Carl Sagan, with Ann Druyan, Frank Drake, Jon Lomberg, Timothy Ferris, Linda Salzman Sagan, and colleagues.</li>
+                    </ul>
+
+                    <h3>Further viewing</h3>
+                    <ul>
+                        <li><em>Voyager 1: The Last Signal From Interstellar Space</em></li>
+                        <li><em>The Voyager Mission &mdash; Grand Tour of the Outer Planets</em> (encounter chronology)</li>
+                        <li><em>The Story of Voyager 1 | Space Legends</em></li>
+                        <li><em>What Powers the Voyager Spacecraft / How Do Teams Fix Deep Space Communication Errors</em></li>
+                    </ul>
+
+                    <h3>Image credits</h3>
+                    <ul>
+                        <li><strong>Pale Blue Dot (2020 reprocessed)</strong> &mdash; <em>Image credit: NASA / JPL-Caltech.</em> The in-text figure is cropped, with a circle added around Earth by Prabhu&rsquo;s Deep Space Labs; the uncropped frame is at the source link. Source: <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">JPL Photojournal PIA23645</a>. Used in accordance with <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener noreferrer">NASA's Media Usage Guidelines</a>: NASA imagery is generally not subject to copyright in the United States, may be used for editorial and educational purposes with appropriate credit, and such use does not imply NASA endorsement.</li>
+                    </ul>
+
+                    <h3>A note on the leadership commentary</h3>
+                    <p>The leadership reflections and the closing field guide are my own interpretations, not NASA positions. They are written for builders, engineers and leaders of long-lived systems, drawing on the public record of the Voyager program.</p>
+
+                    <h3 id="revisions">Revision history</h3>
+                    <ul>
+                        <li><strong>Revision 6 &mdash; 21 December 2026.</strong> Editorial revision in the author&rsquo;s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure; the epilogue recast as a single poem; the essay set in one centred reading column. Updates: distance and mission age now computed daily; the November&ndash;December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa&rsquo;s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA&rsquo;s account (one-way signal time about 22&frac12; hours; science data back by June 2024), replacing unverified details; Voyager&nbsp;2&rsquo;s receiver workaround dated to 1978 and described once.</li>
+                        <li><strong>Revision 5 &mdash; 21 December 2026.</strong> Corrected two physical figures in &ldquo;Where Voyager is now&rdquo;: sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).</li>
+                        <li><strong>Revision 4 &mdash; 20 December 2026.</strong> Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.</li>
+                        <li><strong>Revision 3 &mdash; 1 November 2026.</strong> Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to &ldquo;About time&rdquo;, with a live countdown and a link to the new light-day explainer; added the September 2026 &ldquo;Big Bang&rdquo; power swap and the October 18&ndash;20, 2026 communications pause. Corrections: Jupiter &ldquo;four faint rings&rdquo; changed to &ldquo;a faint ring system&rdquo;; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; &ldquo;48 years&rdquo; and &ldquo;48-year mission&rdquo; changed to 49; light-time wording updated now that the signal takes a full day.</li>
+                        <li><strong>Revision 2 &mdash; 11 May 2026.</strong> Added the Pale Blue Dot figure (2020 reprocessed, PIA23645), tightened the Leadership Insights callouts, and refined the epilogue.</li>
+                        <li><strong>Revision 1 &mdash; 11 May 2026.</strong> First published.</li>
+                    </ul>
+                    <p style="font-size:0.85em; opacity:0.7;">Site-wide navigation, footer, and scroll-button changes (May and October 2026) did not alter the text and are not listed.</p>
+                </div>
+
+            </article>
+            <aside class="essay-rail" aria-label="In this essay">
+                <p class="rail-label">In this essay</p>
+                <ol>
+                    <li><a href="#prologue">Prologue</a></li>
+                    <li><a href="#ch01">01 &middot; A door every 175 years</a></li>
+                    <li><a href="#ch02">02 &middot; The Golden Record</a></li>
+                    <li><a href="#ch03">03 &middot; The Grand Tour</a></li>
+                    <li><a href="#ch04">04 &middot; The Pale Blue Dot</a></li>
+                    <li><a href="#ch05">05 &middot; Crossing the heliopause</a></li>
+                    <li><a href="#ch06">06 &middot; About time</a></li>
+                    <li><a href="#ch07">07 &middot; When the voice went quiet</a></li>
+                    <li><a href="#ch08">08 &middot; The slow goodbye</a></li>
+                    <li><a href="#ch09">09 &middot; After the signal stops</a></li>
+                    <li><a href="#field-guide">10 &middot; What Voyager taught me</a></li>
+                    <li><a href="#epilogue">Epilogue</a></li>
+                    <li><a href="#sources">Sources and credits</a></li>
+                </ol>
+            </aside>
+        </div>
 
         <div class="journey-nav">
             <div class="journey-prev">

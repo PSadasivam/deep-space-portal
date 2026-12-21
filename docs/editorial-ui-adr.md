@@ -50,7 +50,7 @@ quantity, and must keep a colour bar.
 - Sections are separated by **thin rules and whitespace, not boxes or panels**.
 - Long-form text keeps a 45–80 character measure (ADR-005).
 - **Data pages** keep text left-aligned with the charts. Where a measured block leaves empty space beside it, that space carries meaning (the perspective byline) rather than staying blank.
-- **Essay pages** (`.container.v-essay`: `/voyager-story`, `/voyager-light-day`) centre one 46rem reading column, header and journey links included; a wide figure may break out of it (`.story-figure--wide`).
+- **Essay pages** (`.container.v-essay`: `/voyager-story`, `/voyager-light-day`) use the same frame and left edge as data pages so nothing shifts between pages: a 46rem reading column plus a sticky right rail (`.essay-rail`: chapter list or key dates, current section highlighted). Below 1100 px the rail is hidden and the column fills the width.
 
 ### 3. Components
 
