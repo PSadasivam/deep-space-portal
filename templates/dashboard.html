@@ -430,13 +430,14 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_data_badge.html' %}
     <div class="container">
         <div class="header">
             <h1>Voyager 1 Deep Space Analysis Dashboard</h1>
             <p>Real-time analysis of humanity's most distant spacecraft</p>
             <div class="status-bar">
                 <div class="status-item" id="system-status">System: Loading...</div>
-                <div class="status-item" id="data-status">Source: NASA JPL & SPDF</div>
+                <div class="status-item" id="data-status">Source: Loading...</div>
                 <div class="status-item" id="update-time">Last refreshed: Loading...</div>
             </div>
         </div>
@@ -572,8 +573,6 @@
                 .then(data => {
                     document.getElementById('system-status').textContent = 
                         `System: ${data.status.toUpperCase()}`;
-                    document.getElementById('data-status').textContent = 
-                        `Source: NASA JPL & SPDF`;
                     updateTimestamp();
                 })
                 .catch(error => {
@@ -613,6 +612,10 @@
 
                     // Display info
                     info.innerHTML = `
+                        <div class="info-item">
+                            <div class="info-label">Position source</div>
+                            <div class="info-value">${data.data_source}</div>
+                        </div>
                         <div class="info-item">
                             <div class="info-label">Distance from Sun</div>
                             <div class="info-value">${data.distance} AU</div>
@@ -673,6 +676,7 @@
 
                     // Display plot
                     plot.innerHTML = `<img src="data:image/png;base64,${data.plot}" alt="Voyager 1 Magnetometer Plot">`;
+                    renderDataBadge(document.getElementById('data-status'), data);
 
                     // Display info
                     info.innerHTML = `

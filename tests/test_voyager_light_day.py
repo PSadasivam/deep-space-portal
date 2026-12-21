@@ -73,7 +73,8 @@ def test_light_day_page_in_sitemap(client):
 
 def test_story_revision_four_and_history(client):
     html = client.get("/voyager-story").get_data(as_text=True)
-    for expected in ('id="revisions"', "Revision 4 &mdash; 20 December 2026",
+    for expected in ('id="revisions"', "Revision 5 &mdash; 21 December 2026", "1/30,000",
+                     "Revision 4 &mdash; 20 December 2026",
                      "Revision 3 &mdash; 1 November 2026", "Revision 2 &mdash; 11 May 2026",
                      "Revision 1 &mdash; 11 May 2026", "Big Bang", "October 18 and 19", "1.7 light-years",
                      "A faint ring system", 'href="/voyager-light-day"'):

@@ -323,6 +323,7 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_data_badge.html' %}
     <div class="container">
         <div class="header">
             <h1>Plasma Wave Analysis</h1>
@@ -364,10 +365,10 @@
         <div class="perspective">
             <h2>My Perspective</h2>
             <p>
-                If the trajectory page shows you <em>where</em> Voyager is, this page lets you <em>hear</em> where it is. When Voyager crossed the heliopause in 2012, the plasma wave instrument detected a sharp rise in oscillation frequency — and from that frequency, scientists could calculate the density of the medium around the spacecraft. It was the acoustic proof that Voyager had left the Sun's bubble and entered the ocean between the stars.
+                If the trajectory page shows you <em>where</em> Voyager is, this page lets you <em>hear</em> where it is. After Voyager crossed the heliopause in August 2012, the plasma wave instrument caught electron oscillations, set ringing by outbursts from the Sun, at about 2.6 kHz. From that frequency, scientists calculated a plasma density roughly 40 times higher than in the outer heliosphere (Gurnett et al. 2013). It was the acoustic proof that Voyager had left the Sun's bubble and entered the ocean between the stars.
             </p>
             <p>
-                What fascinates me most is the instrument itself — a 10-meter dipole antenna, designed in the mid-1970s, still picking up electric field fluctuations 160+ AU from home. That's like using a 1970s AM radio to tune into a station no one knew existed. The PWS wasn't built to detect interstellar plasma. It was built for planetary magnetospheres. And yet here it is, doing science its designers never imagined. That's what great engineering does — it outlives its original purpose.
+                What fascinates me most is the instrument itself — a 10-meter dipole antenna, designed in the mid-1970s, still picking up electric field fluctuations more than 170 AU from home. That's like using a 1970s AM radio to tune into a station no one knew existed. The PWS wasn't built to detect interstellar plasma. It was built for planetary magnetospheres. And yet here it is, doing science its designers never imagined. That's what great engineering does — it outlives its original purpose.
             </p>
         </div>
 
@@ -378,7 +379,7 @@
             <div id="spectrogram-plot"></div>
             <div class="error" id="plot-error"></div>
             <div class="chart-annotation">
-                <strong>What you're seeing:</strong> This is a spectrogram — think of it as a heat map of sound frequencies over time. The bright horizontal band in the 2–4 kHz range is the plasma frequency line. In the heliosheath, this line sat around 300 Hz. After crossing the heliopause, it jumped to 2–3 kHz. That single shift told us: Voyager is swimming in denser water now.
+                <strong>What you're seeing:</strong> This is a spectrogram — think of it as a heat map of sound frequencies over time. The bright horizontal band near 3 kHz is the plasma frequency line. In the outer heliosheath (about 0.002 cm⁻³) it would sit near 400 Hz; beyond the heliopause Voyager 1 measured 2.6&ndash;3.1 kHz. That single shift told us: Voyager is swimming in denser water now.
             </div>
         </div>
 
@@ -508,7 +509,7 @@
                         '<img src="data:image/png;base64,' + data.timeseries_plot + '" alt="Time Series">';
 
                     // Status bar
-                    document.getElementById('data-source').textContent = 'Source: NASA SPDF · ' + data.duration_hours + ' hrs | ' + data.freq_channels + ' channels';
+                    renderDataBadge(document.getElementById('data-source'), data, data.duration_hours + ' hrs | ' + data.freq_channels + ' channels');
                     document.getElementById('update-time').textContent = 'Last refreshed: ' + new Date().toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'}) + ' ' + new Date().toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
 
                     // Stats grid

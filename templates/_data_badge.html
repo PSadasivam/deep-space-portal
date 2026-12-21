@@ -1,0 +1,27 @@
+{#
+    Data provenance badge. Include once per page, then call
+    renderDataBadge(element, apiResponse) after each Voyager API response.
+    data_kind is 'measured', 'model' or 'simulated' (see PROVENANCE in app.py).
+#}
+<style>
+    .data-badge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.85rem; line-height: 1.4; }
+    .data-badge-kind { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid currentColor; white-space: nowrap; }
+    .data-badge--measured .data-badge-kind { color: #6ee7a8; background: rgba(110,231,168,0.10); }
+    .data-badge--model .data-badge-kind { color: #80c8ff; background: rgba(128,200,255,0.10); }
+    .data-badge--simulated .data-badge-kind { color: #ffc56e; background: rgba(255,197,110,0.12); }
+</style>
+<script>
+    window.renderDataBadge = function (el, data, extra) {
+        if (!el || !data || !data.data_kind) return;
+        var names = { measured: 'Measured data', model: 'Model', simulated: 'Simulated' };
+        el.className = (el.className.replace(/\bdata-badge[^ ]*/g, '') + ' data-badge data-badge--' + data.data_kind).trim();
+        el.textContent = '';
+        var kind = document.createElement('span');
+        kind.className = 'data-badge-kind';
+        kind.textContent = names[data.data_kind] || data.data_kind;
+        var label = document.createElement('span');
+        label.textContent = data.data_source + (extra ? ' · ' + extra : '');
+        el.appendChild(kind);
+        el.appendChild(label);
+    };
+</script>

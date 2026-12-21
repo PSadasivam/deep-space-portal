@@ -397,6 +397,7 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_data_badge.html' %}
     <div class="container">
         <div class="header">
             <h1>Voyager 1 Trajectory Visualization</h1>
@@ -496,7 +497,7 @@
                         '" alt="Voyager 1 Trajectory">';
 
                     // Status bar
-                    document.getElementById('data-source').textContent = 'Source: ' + data.data_source;
+                    renderDataBadge(document.getElementById('data-source'), data);
                     document.getElementById('update-time').textContent = 'Last refreshed: ' +
                         new Date().toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'}) + ' ' + new Date().toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
 

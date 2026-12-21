@@ -1,7 +1,7 @@
 # The Voyager Story: A Whisper From the Edge
 ### What humanity's farthest machine teaches us about ambition, resilience, graceful decline, and building work that outlives us
 
-*Last updated: 20 December 2026 · Revision 4 (see [Revision history](#revision-history)). Live page: `/voyager-story` (`templates/voyager-story.html`); this file is its text source and must be kept in sync.*
+*Last updated: 21 December 2026 · Revision 5 (see [Revision history](#revision-history)). Live page: `/voyager-story` (`templates/voyager-story.html`); this file is its text source and must be kept in sync.*
 
 ---
 
@@ -116,7 +116,7 @@ On **August 25, 2012**, Voyager 1 crossed it.
 
 For the first time in the history of our species, a human-made object had entered the space **between the stars**. Voyager 2 followed in 2018, through a different patch of the boundary, giving us — by accident of geometry — two independent measurements of where the Sun's influence finally lets go.
 
-Where Voyager is now, sunlight is about **1/130,000** as bright as on Earth. The Sun is still the brightest point in the sky, but no warmer than any other star. The temperature outside is around **-250°C**. The density of interstellar space is roughly **one atom per cubic centimeter**. Cosmic rays — high-energy particles from exploded stars and distant galaxies — flip bits in its memory constantly, and onboard error correction quietly fixes what it can.
+Where Voyager is now, sunlight is about **1/30,000** as bright as on Earth. The Sun is still the brightest point in the sky, but no warmer than any other star. The temperature outside is around **-250°C**. Interstellar space there holds **less than one atom per cubic centimeter**; Voyager 1 measures about 0.1 free electrons in each. Cosmic rays — high-energy particles from exploded stars and distant galaxies — flip bits in its memory constantly, and onboard error correction quietly fixes what it can.
 
 There is no day. No night. No sound. Just motion.
 
@@ -288,6 +288,7 @@ The "Leadership Insights" callouts and the closing field guide are interpretive 
 
 ### Revision history
 
+- **Revision 5 — 21 December 2026.** Corrected two physical figures in "Where Voyager is now": sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).
 - **Revision 4 — 20 December 2026.** Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.
 - **Revision 3 — 1 November 2026.** Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to "About time", with a live countdown and a link to the new light-day explainer; added the September 2026 "Big Bang" power swap and the October 18–20, 2026 communications pause. Corrections: Jupiter "four faint rings" changed to "a faint ring system"; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; "48 years" and "48-year mission" changed to 49; light-time wording updated now that the signal takes a full day.
 - **Revision 2 — 11 May 2026.** Added the Pale Blue Dot figure (2020 reprocessed, PIA23645), tightened the Leadership Insights callouts, and refined the epilogue.

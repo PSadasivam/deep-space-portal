@@ -322,6 +322,7 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_data_badge.html' %}
     <div class="container">
         <div class="header">
             <h1>Electron Density Extraction</h1>
@@ -360,7 +361,7 @@
                 This is the page where the plasma wave data transforms from sound into substance. The density extraction takes the plasma frequency we saw on the previous page and converts it into something physical: <em>how many electrons are in each cubic centimeter of space around Voyager</em>. It's an astonishingly elegant measurement. You listen for a frequency, and from that single number, you calculate the density of the medium — a medium so thin that a cubic centimeter of it contains fewer than one electron.
             </p>
             <p>
-                What caught my attention during this analysis was the density jump around 2013, when Voyager crossed the heliopause. The electron density went from roughly 0.06 cm⁻³ to about 0.13 cm⁻³. For context, that's like walking from a room with 6 people into a room with 13. Not dramatic in absolute terms — but after 36 years of steadily declining density, <em>any</em> increase was extraordinary. It was the environment telling Voyager: you're not in the Sun's territory anymore.
+                What caught my attention during this analysis was the density jump at the heliopause. Voyager 1 crossed it in August 2012; when its plasma wave instrument caught clear oscillations in April 2013, they implied about 0.08 cm⁻³ — roughly 40 times the ~0.002 cm⁻³ of the outer heliosphere (Gurnett et al. 2013). After 35 years of thinning solar wind, the medium had suddenly thickened. It was the environment telling Voyager: you're not in the Sun's territory anymore.
             </p>
         </div>
 
@@ -378,7 +379,7 @@
         <!-- NASA-style plot -->
         <div class="plot-section">
             <h2>NASA-Style Electron Density Plot</h2>
-            <p style="font-style: italic; color: rgba(255,255,255,0.6); margin-top: -8px;">Derived from NASA PWS data</p>
+            <p style="font-style: italic; color: rgba(255,255,255,0.6); margin-top: -8px;">The same method, applied to simulated spectra</p>
             <div class="loading" id="nasa-loading" style="display:none;">Rendering...</div>
             <div id="nasa-plot"></div>
             <div class="chart-annotation">
@@ -395,7 +396,7 @@
                 </div>
                 <div class="method-block" style="margin-top:18px;">
                     <strong>Perspective &amp; Findings</strong><br>
-                    The density values above are derived from real plasma wave data — not measured directly, but <em>inferred</em> from sound. Voyager's direct plasma detector (PLS) failed in 1980 after the Saturn flyby, so this indirect method is the only way we can "feel" the medium around the spacecraft. The values you see (~0.01 cm⁻³) place Voyager squarely in the transition zone between the heliosheath and the Local Interstellar Medium — the thin, warm cloud of partially ionized gas our solar system is moving through. The gradual density fluctuations we observe tell us that even "empty" interstellar space has structure — regions of slightly thicker and thinner gas, shaped by ancient supernova shockwaves and stellar winds from nearby stars. Voyager is, in effect, mapping the weather between the stars.
+                    The density values above come from simulated spectra that mimic what Voyager's Plasma Wave Subsystem records; the extraction method is the one scientists apply to the real data. Density is not measured directly but <em>inferred</em> from sound. Voyager's direct plasma detector (PLS) failed in 1980 after the Saturn flyby, so this indirect method is the only way we can "feel" the medium around the spacecraft. Applied to real Voyager 1 data, it gives about 0.08 cm⁻³ in 2013 (Gurnett et al. 2013) and a mean of about 0.12 cm⁻³ in later persistent emission (Ocker et al. 2021), clearly in the very local interstellar medium. The fluctuations in that real record tell us that even "empty" interstellar space has structure. Voyager is, in effect, mapping the weather between the stars.
                 </div>
             </div>
 
@@ -406,8 +407,8 @@
                         <tr><th>Region</th><th>Density (cm⁻³)</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><span class="ref-dot" style="background:orange"></span>Heliosheath</td><td>0.01 – 0.1</td></tr>
-                        <tr><td><span class="ref-dot" style="background:deepskyblue"></span>Local ISM</td><td>0.1 – 1</td></tr>
+                        <tr><td><span class="ref-dot" style="background:orange"></span>Outer heliosheath</td><td>~0.002</td></tr>
+                        <tr><td><span class="ref-dot" style="background:deepskyblue"></span>Voyager 1, interstellar (measured)</td><td>0.08 – 0.12</td></tr>
                         <tr><td><span class="ref-dot" style="background:gold"></span>Solar Wind (1 AU)</td><td>5 – 10</td></tr>
                     </tbody>
                 </table>
@@ -480,7 +481,7 @@
                         '<img src="data:image/png;base64,' + data.nasa_plot + '" alt="NASA-Style Electron Density Plot">';
 
                     // Status bar
-                    document.getElementById('data-source').textContent = 'Source: NASA SPDF · ' + data.duration_hours + ' hrs';
+                    renderDataBadge(document.getElementById('data-source'), data, data.duration_hours + ' hrs');
                     document.getElementById('update-time').textContent = 'Last refreshed: ' + new Date().toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'}) + ' ' + new Date().toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
 
                     // Stats grid

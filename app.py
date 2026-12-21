@@ -51,7 +51,6 @@ import matplotlib.dates as mdates
 
 # Import science modules from voyager1_project
 from voyager1_magneticfield_nTS_analysis import (
-    fetch_ephemeris, 
     fetch_real_voyager_data, 
     fetch_real_voyager_data_alternative,
     plot_csv as original_plot_csv,
@@ -68,10 +67,13 @@ from voyager1_density_extraction import PlasmaFrequencyTracker
 from voyager1_plasma_wave_analysis import VoyagerPWSData
 from voyager1_position_model import (
     AU_KM,
+    DIRECTION_DEC_DEGREES,
+    DIRECTION_RA_HOURS,
     KM_MILES,
     LIGHT_SECONDS_PER_AU,
     ONE_LIGHT_DAY_UTC,
     VOYAGER1_LAUNCH,
+    _earth_heliocentric_equatorial_au,
     voyager1_distance_au,
     voyager1_earth_distance_au,
 )
@@ -132,11 +134,37 @@ def plot_to_base64(fig):
     plt.close(fig)
     return plot_url
 
+# Every Voyager data API states what its numbers are, so pages never present a
+# model or simulation as a spacecraft measurement.
+PROVENANCE = {
+    'horizons': ('measured', 'NASA JPL Horizons ephemeris'),
+    'position_model': ('model', 'Calibrated position model · reconciled annually with JPL Horizons'),
+    'trajectory_model': ('model', 'Approximate trajectory model (not JPL Horizons)'),
+    'spdf_mag': ('measured', 'NASA SPDF · Voyager 1 magnetometer (MAG)'),
+    'simulated_mag': ('simulated', 'Simulated magnetometer data · illustrative model, not a NASA measurement'),
+    'simulated_pws': ('simulated', 'Simulated plasma-wave spectra · illustrative model, not a NASA measurement'),
+}
+
+
+def provenance(key):
+    """Return the data_kind / data_source fields for an API response."""
+    kind, label = PROVENANCE[key]
+    return {'data_kind': kind, 'data_source': label}
+
+def _voyager1_position_xyz(now):
+    """Voyager 1 and Earth heliocentric J2000 equatorial positions (AU) from the shared position model (ADR-002)."""
+    r = voyager1_distance_au(now.date())
+    ra = np.radians(DIRECTION_RA_HOURS * 15.0)
+    dec = np.radians(DIRECTION_DEC_DEGREES)
+    v_pos = r * np.array([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)])
+    return v_pos, np.array(_earth_heliocentric_equatorial_au(now))
+
+
 def create_position_plot():
     """Create 3D position plot and return as base64 string."""
     try:
         now = datetime.datetime.now(datetime.timezone.utc)
-        v_pos, e_pos = fetch_ephemeris(now)
+        v_pos, e_pos = _voyager1_position_xyz(now)
         
         fig = plt.figure(figsize=(10, 8))
         ax = fig.add_subplot(111, projection='3d')
@@ -191,7 +219,8 @@ def create_position_plot():
                 'z': f"{v_pos[2]:.2f}"
             },
             'galactic': galactic_info,
-            'timestamp': now.strftime("%Y-%m-%d %H:%M:%S UTC")
+            'timestamp': now.strftime("%Y-%m-%d %H:%M:%S UTC"),
+            **provenance('position_model'),
         }
         
     except Exception as e:
@@ -205,7 +234,7 @@ def create_magnetometer_plot(days_back=7):
         # Try to fetch real data first
         try:
             data_path = fetch_real_voyager_data(days_back)
-            data_source = "NASA SPDF Archives"
+            prov = provenance('spdf_mag')
             
             if str(data_path).endswith('.cdf') and _CDFLIB_AVAILABLE:
                 # Process CDF file
@@ -241,7 +270,7 @@ def create_magnetometer_plot(days_back=7):
             print(f"Real data fetch failed: {e}")
             print("Using realistic synthetic data...")
             data_path = fetch_real_voyager_data_alternative()
-            data_source = "Realistic Synthetic Data"
+            prov = provenance('simulated_mag')
             df = pd.read_csv(data_path, parse_dates=['time'])
         
         # Create the plot
@@ -252,7 +281,7 @@ def create_magnetometer_plot(days_back=7):
         
         ax.set_xlabel('Time (UTC)', fontsize=12)
         ax.set_ylabel('Magnetic Field Strength (nT)', fontsize=12)
-        ax.set_title(f'Voyager 1 Magnetometer Data\nSource: {data_source}', 
+        ax.set_title(f'Voyager 1 Magnetometer Data\nSource: {prov["data_source"]}', 
                     fontsize=14, fontweight='bold')
         ax.grid(True, alpha=0.3)
         
@@ -280,7 +309,7 @@ def create_magnetometer_plot(days_back=7):
         
         return {
             'plot': plot_url,
-            'data_source': data_source,
+            **prov,
             'data_points': len(df),
             'time_range': f"{df['time'].min().strftime('%Y-%m-%d %H:%M')} to {df['time'].max().strftime('%Y-%m-%d %H:%M')}",
             'statistics': {
@@ -309,10 +338,10 @@ def create_trajectory_plot():
         # Try real data first, fall back to synthetic
         try:
             trajectory, dates = fetch_trajectory_real(start_date, end_date, 30)
-            data_source = "NASA JPL HORIZONS"
+            prov = provenance('horizons')
         except Exception:
             trajectory, dates = fetch_trajectory_synthetic(start_date, end_date, 30)
-            data_source = "Synthetic Model"
+            prov = provenance('trajectory_model')
 
         # --- Build figure ---
         fig = plt.figure(figsize=(12, 9))
@@ -428,7 +457,7 @@ def create_trajectory_plot():
 
         return {
             'plot': plot_url,
-            'data_source': data_source,
+            **prov,
             'distance_au': f"{total_distance:.1f}",
             'trajectory_points': len(trajectory),
             'years_since_heliopause': f"{years_since_hp:.1f}",
@@ -785,6 +814,7 @@ def create_plasma_plots(duration_hours=24, freq_range=(10, 10000)):
             'freq_range': list(freq_range),
             'data_points': len(pws_data.time),
             'freq_channels': len(pws_data.frequencies),
+            **provenance('simulated_pws'),
             'statistics': {
                 'mean_intensity': f"{mean_intensity:.3f}",
                 'max_intensity': f"{max_intensity:.3f}",
@@ -811,9 +841,9 @@ def api_density():
 def create_density_plots(duration_hours=48):
     """Run density extraction and return process + NASA-style plots with metadata."""
     try:
-        # Load synthetic PWS data
+        # Simulated PWS spectra; the grid must reach above the ~3 kHz plasma line.
         pws_data = VoyagerPWSData()
-        pws_data.load_synthetic_data(duration_hours)
+        pws_data.load_synthetic_data(duration_hours, (10, 10000))
 
         # Extract plasma frequency ridge
         tracker = PlasmaFrequencyTracker()
@@ -851,7 +881,7 @@ def create_density_plots(duration_hours=48):
         # Panel 2 – plasma frequency
         ax2 = fig1.add_subplot(3, 1, 2)
         ax2.plot(pws_data.time, plasma_frequencies, '#4ecdc4', linewidth=1.5)
-        ax2.axhspan(1000, 3000, alpha=0.15, color='orange', label='Typical ISM range')
+        ax2.axhspan(2540, 3110, alpha=0.15, color='orange', label='Voyager 1 interstellar, measured')
         ax2.set_ylabel('Plasma Frequency (Hz)', color='white')
         ax2.set_title('Extracted Plasma Frequency', color='white', fontsize=13, fontweight='bold')
         ax2.legend(facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
@@ -864,8 +894,8 @@ def create_density_plots(duration_hours=48):
         # Panel 3 – electron density
         ax3 = fig1.add_subplot(3, 1, 3)
         ax3.semilogy(pws_data.time, densities, '#ffd700', linewidth=1.5)
-        ax3.axhspan(0.01, 0.1, alpha=0.12, color='red', label='Heliosheath')
-        ax3.axhspan(0.1, 1.0, alpha=0.12, color='deepskyblue', label='Local ISM')
+        ax3.axhspan(0.001, 0.005, alpha=0.12, color='red', label='Outer heliosheath (~0.002)')
+        ax3.axhspan(0.08, 0.12, alpha=0.12, color='deepskyblue', label='Voyager 1 interstellar, measured')
         ax3.set_ylabel('Electron Density (cm⁻³)', color='white')
         ax3.set_xlabel('Time (UTC)', color='white')
         ax3.set_title('Derived Electron Density', color='white', fontsize=13, fontweight='bold')
@@ -885,7 +915,7 @@ def create_density_plots(duration_hours=48):
         ax.set_facecolor('#0c0c0c')
 
         ax.semilogy(pws_data.time, densities, '#4ecdc4', linewidth=1.2, alpha=0.8,
-                    label='Raw measurements')
+                    label='Derived from simulated spectra')
 
         # Running average
         window = min(len(densities) // 10, 20)
@@ -894,13 +924,13 @@ def create_density_plots(duration_hours=48):
             ax.semilogy(pws_data.time, running_avg, '#ff6b6b', linewidth=2.5,
                         label=f'{window}-pt running average')
 
-        ax.axhspan(0.005, 0.05, alpha=0.12, color='orange', label='Heliosheath')
-        ax.axhspan(0.05, 0.5, alpha=0.12, color='deepskyblue', label='Local ISM')
-        ax.axhspan(0.5, 2.0, alpha=0.12, color='lightgreen', label='Dense ISM')
+        # Reference bands from published Voyager 1 PWS results (Gurnett et al. 2013; Ocker et al. 2021).
+        ax.axhspan(0.001, 0.005, alpha=0.12, color='orange', label='Outer heliosheath (~0.002)')
+        ax.axhspan(0.08, 0.12, alpha=0.12, color='deepskyblue', label='Voyager 1 interstellar, measured')
 
         ax.set_ylabel('Electron Density (cm⁻³)', fontsize=12, color='white')
         ax.set_xlabel('Time (UTC)', fontsize=12, color='white')
-        ax.set_title('Voyager 1 Electron Density — Plasma Wave Analysis\n'
+        ax.set_title('Voyager 1 Electron Density Method — Simulated Spectra\n'
                      f'Mean: {stats["mean_density"]:.4f} ± {stats["std_density"]:.4f} cm⁻³',
                      fontsize=14, fontweight='bold', color='white')
         ax.grid(True, alpha=0.2, color='white')
@@ -920,6 +950,7 @@ def create_density_plots(duration_hours=48):
         return {
             'process_plot': process_plot,
             'nasa_plot': nasa_plot,
+            **provenance('simulated_pws'),
             'duration_hours': duration_hours,
             'data_points': int(stats['n_points']),
             'statistics': {
@@ -931,8 +962,8 @@ def create_density_plots(duration_hours=48):
             },
             'time_range': f"{pws_data.time[0].strftime('%Y-%m-%d %H:%M')} to {pws_data.time[-1].strftime('%Y-%m-%d %H:%M')}",
             'reference': {
-                'heliosheath': '0.01 – 0.1 cm⁻³',
-                'local_ism': '0.1 – 1 cm⁻³',
+                'outer_heliosheath': '~0.002 cm⁻³ (Gurnett et al. 2013)',
+                'voyager1_interstellar': '0.08 – 0.12 cm⁻³ (Gurnett et al. 2013; Ocker et al. 2021)',
                 'solar_wind_1au': '5 – 10 cm⁻³',
             },
             'timestamp': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC'),
