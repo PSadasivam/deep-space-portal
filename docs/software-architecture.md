@@ -375,8 +375,8 @@ Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/ap
 
 ### 7.4 Template Architecture
 
-All 20 page templates plus 6 shared partials (`_site_bar.html`, `_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
-- Dark mission-control theme (`#0c0c0c → #1a1a2e → #16213e`)
+All 19 page templates plus 9 shared partials (`_site_bar.html`, `_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`, `_voyager_nav.html`, `_voyager_theme.html`, `_data_badge.html`) share:
+- A dark background (`#0c0c0c → #1a1a2e → #16213e`). Research pages follow the editorial visual system of ADR-006: one teal accent, white type, thin rules instead of boxes, gold for reference points (today, the Sun, the current page) and amber for simulated data. The Voyager data pages apply it through `_voyager_theme.html`; `voyager.html` is the reference implementation.
 - One sticky site bar (`_site_bar.html`: avatar and brand; Research · Voyager 1 · Space Intelligence menus; Leadership; About) and one multi-column footer (`_footer.html`). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from `request.path`.
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
 - Consistent `<header>` → `<main>` → journey navigation → `<footer>` structure
@@ -444,6 +444,7 @@ ADRs are captured inline in the ticket that introduced them rather than in a ded
 | **003** | No live JPL Horizons / network calls on the request path of storytelling pages (`/`, `/facts`) | Horizons is a *validation* concern, not a serving concern. Real-time queries would couple every page render to an external service with no value to the visitor. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **004** | Server-rendered values; no client-side ticking counters | Spinning digits trivialise the achievement. A single rendered number reads as fact, not as decoration. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **005** | Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200 % zoom) | Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. | [`docs/responsive-viewport-adr.md`](./responsive-viewport-adr.md) |
+| **006** | Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data | Pages are read by scientists and executives; dashboard-style colour competed with the data and obscured provenance. | [`docs/editorial-ui-adr.md`](./editorial-ui-adr.md) |
 
 ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by `scripts/check_viewports.py` before every UI pull request. When a future decision rises to the level of *“we will not revisit this without a written reason”*, append it to this table.
 

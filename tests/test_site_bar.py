@@ -84,3 +84,12 @@ def test_magnetic_field_page_compares_field_strengths(client):
     for name in ("Earth&rsquo;s surface", "Fridge magnet", "MRI scanner", "Magnetar"):
         assert f'data-name="{name}"' in ladder
     assert 'id="position-plot"' not in html and "/api/position" not in html
+
+
+@pytest.mark.parametrize("path", ["/voyager/trajectory", "/voyager/magnetic-field", "/voyager/plasma"])
+def test_voyager_data_pages_follow_editorial_system(client, path):
+    """ADR-006: shared theme, section bar and provenance badge on every Voyager data page."""
+    html = client.get(path).get_data(as_text=True)
+    assert "body .header h1 { margin-bottom: 10px; background: none;" in html  # _voyager_theme.html
+    assert '<nav class="voyager-nav"' in html
+    assert "window.renderDataBadge" in html

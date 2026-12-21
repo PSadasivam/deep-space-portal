@@ -145,6 +145,17 @@ orientations, short laptops, large and ultrawide monitors, and 200 % zoom.
 .\.venv\Scripts\python.exe scripts\check_viewports.py
 ```
 
+### Editorial visual system (ADR-006)
+
+Research pages follow the editorial visual system in
+[docs/editorial-ui-adr.md](docs/editorial-ui-adr.md): one teal accent, white
+type, thin rules instead of boxes, gold only for reference points (today, the
+Sun, the current page) and amber only for simulated data. Every chart states
+whether it shows measured, model or simulated data. The Voyager 1 hub
+(`templates/voyager.html`) is the reference implementation; the Voyager data
+pages apply it through `templates/_voyager_theme.html`. Review UI changes
+against the checklist in the ADR as well as the ADR-005 viewport matrix.
+
 ## Related Repositories
 
 | Repository | Purpose |
