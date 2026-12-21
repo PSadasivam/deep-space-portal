@@ -70,7 +70,9 @@ Our Philosophy briefly introduces disciplined analysis, lifelong curiosity and
 long-horizon thinking. The Scientist-Leader theme and its signature
 motto connect the homepage's research and personal leadership perspectives.
 These five content sections share a 1040px outer container, aligned headings and
-responsive gutters; narrative text stays left-aligned within a narrower reading
+responsive gutters. On desktop the hero uses the same column, so the profile photo
+aligns with the section headings and the hero text ends at the same right edge;
+back-to-top markers sit beside their heading text. Narrative text stays left-aligned within a narrower reading
 width, while the short Leadership Insights introduction spans its card grid.
 Philosophy remains a compact three-column band above the leadership essay
 cards, with both grids stacking on mobile.
