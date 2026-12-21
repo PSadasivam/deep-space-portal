@@ -31,3 +31,23 @@ def test_position_api_uses_shared_position_model(client):
     data = client.get("/api/position").get_json()
     assert data["data_kind"] == "model"
     assert float(data["distance"]) == pytest.approx(portal_app.voyager1_distance_au(), abs=0.1)
+
+
+def test_concurrent_chart_rendering_does_not_fail():
+    """/voyager/plasma requests two charts at once; matplotlib must not be raced."""
+    import threading
+    errors = []
+
+    def render(fn):
+        for _ in range(2):
+            result = fn(6)
+            if "error" in result:
+                errors.append(result["error"])
+
+    threads = [threading.Thread(target=render, args=(fn,)) for fn in
+               (portal_app.create_plasma_plots, portal_app.create_density_plots, portal_app.create_plasma_plots)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert errors == []

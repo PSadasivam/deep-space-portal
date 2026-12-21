@@ -24,6 +24,8 @@ import os
 import sys
 import tempfile
 import time
+import threading
+import functools
 from pathlib import Path
 
 # Add sibling voyager1 science project to import path.
@@ -125,6 +127,19 @@ def favicon():
     return send_from_directory(Path(__file__).resolve().parent / 'Images', 'favicon.ico',
                                mimetype='image/x-icon', max_age=86400)
 
+# Matplotlib (including its mathtext tick-label parser) is not thread-safe. Pages such as
+# /voyager/plasma request two charts at once, so rendering is serialised; data fetching is not.
+_MPL_LOCK = threading.Lock()
+
+
+def _matplotlib_serialized(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with _MPL_LOCK:
+            return fn(*args, **kwargs)
+    return wrapper
+
+
 def plot_to_base64(fig):
     """Convert matplotlib figure to base64 string for web display."""
     img = io.BytesIO()
@@ -160,6 +175,7 @@ def _voyager1_position_xyz(now):
     return v_pos, np.array(_earth_heliocentric_equatorial_au(now))
 
 
+@_matplotlib_serialized
 def create_position_plot():
     """Create 3D position plot and return as base64 string."""
     try:
@@ -273,39 +289,40 @@ def create_magnetometer_plot(days_back=7):
             prov = provenance('simulated_mag')
             df = pd.read_csv(data_path, parse_dates=['time'])
         
-        # Create the plot
-        fig, ax = plt.subplots(figsize=(12, 6))
+        with _MPL_LOCK:
+            # Create the plot
+            fig, ax = plt.subplots(figsize=(12, 6))
         
-        # Plot magnetic field data
-        ax.plot(df['time'], df.iloc[:, 1], 'b-', linewidth=1, alpha=0.8)
+            # Plot magnetic field data
+            ax.plot(df['time'], df.iloc[:, 1], 'b-', linewidth=1, alpha=0.8)
         
-        ax.set_xlabel('Time (UTC)', fontsize=12)
-        ax.set_ylabel('Magnetic Field Strength (nT)', fontsize=12)
-        ax.set_title(f'Voyager 1 Magnetometer Data\nSource: {prov["data_source"]}', 
-                    fontsize=14, fontweight='bold')
-        ax.grid(True, alpha=0.3)
+            ax.set_xlabel('Time (UTC)', fontsize=12)
+            ax.set_ylabel('Magnetic Field Strength (nT)', fontsize=12)
+            ax.set_title(f'Voyager 1 Magnetometer Data\nSource: {prov["data_source"]}', 
+                        fontsize=14, fontweight='bold')
+            ax.grid(True, alpha=0.3)
         
-        # Format x-axis
-        ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d\n%H:%M'))
-        ax.xaxis.set_major_locator(mdates.HourLocator(interval=6))
-        plt.xticks(rotation=0)
+            # Format x-axis
+            ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d\n%H:%M'))
+            ax.xaxis.set_major_locator(mdates.HourLocator(interval=6))
+            plt.xticks(rotation=0)
         
-        # Add statistics
-        field_data = df.iloc[:, 1].dropna()
-        stats_text = f'Mean: {field_data.mean():.3f} nT\n'
-        stats_text += f'Std: {field_data.std():.3f} nT\n'
-        stats_text += f'Range: {field_data.min():.3f} - {field_data.max():.3f} nT'
+            # Add statistics
+            field_data = df.iloc[:, 1].dropna()
+            stats_text = f'Mean: {field_data.mean():.3f} nT\n'
+            stats_text += f'Std: {field_data.std():.3f} nT\n'
+            stats_text += f'Range: {field_data.min():.3f} - {field_data.max():.3f} nT'
         
-        ax.text(0.02, 0.98, stats_text, transform=ax.transAxes, 
-               fontsize=10, verticalalignment='top',
-               bbox=dict(boxstyle="round,pad=0.3", facecolor='lightgreen', alpha=0.8))
+            ax.text(0.02, 0.98, stats_text, transform=ax.transAxes, 
+                   fontsize=10, verticalalignment='top',
+                   bbox=dict(boxstyle="round,pad=0.3", facecolor='lightgreen', alpha=0.8))
         
-        # Add reference lines for typical ISM values
-        ax.axhspan(0.3, 0.5, alpha=0.1, color='orange', label='Typical ISM Range')
-        ax.legend()
+            # Add reference lines for typical ISM values
+            ax.axhspan(0.3, 0.5, alpha=0.1, color='orange', label='Typical ISM Range')
+            ax.legend()
         
-        plt.tight_layout()
-        plot_url = plot_to_base64(fig)
+            plt.tight_layout()
+            plot_url = plot_to_base64(fig)
         
         return {
             'plot': plot_url,
@@ -343,102 +360,103 @@ def create_trajectory_plot():
             trajectory, dates = fetch_trajectory_synthetic(start_date, end_date, 30)
             prov = provenance('trajectory_model')
 
-        # --- Build figure ---
-        fig = plt.figure(figsize=(12, 9))
-        ax = fig.add_subplot(111, projection='3d')
+        with _MPL_LOCK:
+            # --- Build figure ---
+            fig = plt.figure(figsize=(12, 9))
+            ax = fig.add_subplot(111, projection='3d')
 
-        # Trajectory path
-        ax.plot(trajectory[:, 0], trajectory[:, 1], trajectory[:, 2],
-                'w-', linewidth=2, alpha=0.8, label='Trajectory')
+            # Trajectory path
+            ax.plot(trajectory[:, 0], trajectory[:, 1], trajectory[:, 2],
+                    'w-', linewidth=2, alpha=0.8, label='Trajectory')
 
-        # Mission event markers
-        event_colors = {
-            "Launch": ("#1f77b4", "lightsteelblue", "navy"),
-            "Jupiter Flyby": ("#ff7f0e", "moccasin", "darkorange"),
-            "Saturn Flyby": ("#2ca02c", "lightgreen", "darkgreen"),
-            "Pale Blue Dot": ("#17becf", "lightcyan", "darkcyan"),
-            "Termination Shock": ("#e377c2", "mistyrose", "mediumvioletred"),
-            "Heliopause": ("#d62728", "lightcoral", "darkred"),
-            "Current": ("#9467bd", "plum", "purple"),
-        }
-        for event in events:
-            time_diffs = [abs((d - event.date).total_seconds()) for d in dates]
-            closest_idx = int(np.argmin(time_diffs))
-            pos = trajectory[closest_idx]
-            c, face, edge = event_colors.get(event.name, (event.color, "white", "gray"))
-            ax.scatter(pos[0], pos[1], pos[2],
-                       c=c, marker=event.marker, s=event.size,
-                       label=event.name, edgecolors='black', linewidth=1, zorder=5)
+            # Mission event markers
+            event_colors = {
+                "Launch": ("#1f77b4", "lightsteelblue", "navy"),
+                "Jupiter Flyby": ("#ff7f0e", "moccasin", "darkorange"),
+                "Saturn Flyby": ("#2ca02c", "lightgreen", "darkgreen"),
+                "Pale Blue Dot": ("#17becf", "lightcyan", "darkcyan"),
+                "Termination Shock": ("#e377c2", "mistyrose", "mediumvioletred"),
+                "Heliopause": ("#d62728", "lightcoral", "darkred"),
+                "Current": ("#9467bd", "plum", "purple"),
+            }
+            for event in events:
+                time_diffs = [abs((d - event.date).total_seconds()) for d in dates]
+                closest_idx = int(np.argmin(time_diffs))
+                pos = trajectory[closest_idx]
+                c, face, edge = event_colors.get(event.name, (event.color, "white", "gray"))
+                ax.scatter(pos[0], pos[1], pos[2],
+                           c=c, marker=event.marker, s=event.size,
+                           label=event.name, edgecolors='black', linewidth=1, zorder=5)
 
-            # Annotation offset
-            dist_from_origin = np.linalg.norm(pos)
-            if dist_from_origin < 15:
-                offset_base = 10.0
-                if event.name == "Launch":
-                    offset = np.array([offset_base, offset_base, offset_base])
-                elif event.name == "Jupiter Flyby":
-                    offset = np.array([offset_base, -offset_base, 0])
-                elif event.name == "Saturn Flyby":
-                    offset = np.array([-offset_base, offset_base, 0])
+                # Annotation offset
+                dist_from_origin = np.linalg.norm(pos)
+                if dist_from_origin < 15:
+                    offset_base = 10.0
+                    if event.name == "Launch":
+                        offset = np.array([offset_base, offset_base, offset_base])
+                    elif event.name == "Jupiter Flyby":
+                        offset = np.array([offset_base, -offset_base, 0])
+                    elif event.name == "Saturn Flyby":
+                        offset = np.array([-offset_base, offset_base, 0])
+                    else:
+                        offset = np.array([offset_base, 0, offset_base])
                 else:
-                    offset = np.array([offset_base, 0, offset_base])
-            else:
-                offset = pos * 0.25
-            text_pos = pos + offset
-            ax.text(text_pos[0], text_pos[1], text_pos[2],
-                    f'{event.name}\n{event.date.strftime("%Y-%m-%d")}',
-                    fontsize=9, ha='center', va='center', color='white', weight='bold',
-                    bbox=dict(boxstyle="round,pad=0.4", facecolor=face, alpha=0.85, edgecolor=edge))
-            ax.plot([pos[0], text_pos[0]], [pos[1], text_pos[1]], [pos[2], text_pos[2]],
-                    color=edge, linewidth=1.2, alpha=0.6, linestyle='--')
+                    offset = pos * 0.25
+                text_pos = pos + offset
+                ax.text(text_pos[0], text_pos[1], text_pos[2],
+                        f'{event.name}\n{event.date.strftime("%Y-%m-%d")}',
+                        fontsize=9, ha='center', va='center', color='white', weight='bold',
+                        bbox=dict(boxstyle="round,pad=0.4", facecolor=face, alpha=0.85, edgecolor=edge))
+                ax.plot([pos[0], text_pos[0]], [pos[1], text_pos[1]], [pos[2], text_pos[2]],
+                        color=edge, linewidth=1.2, alpha=0.6, linestyle='--')
 
-        # Sun
-        ax.scatter(0, 0, 0, c='yellow', s=200, marker='*',
-                   label='Sun', edgecolors='orange', linewidth=2, zorder=5)
+            # Sun
+            ax.scatter(0, 0, 0, c='yellow', s=200, marker='*',
+                       label='Sun', edgecolors='orange', linewidth=2, zorder=5)
 
-        # Sun-to-Voyager dashed line
-        current_pos = trajectory[-1]
-        ax.plot([0, current_pos[0]], [0, current_pos[1]], [0, current_pos[2]],
-                linestyle='--', color='gray', alpha=0.4, linewidth=1.5)
+            # Sun-to-Voyager dashed line
+            current_pos = trajectory[-1]
+            ax.plot([0, current_pos[0]], [0, current_pos[1]], [0, current_pos[2]],
+                    linestyle='--', color='gray', alpha=0.4, linewidth=1.5)
 
-        # Earth
-        earth_pos = fetch_current_earth_position()
-        if earth_pos is not None:
-            ax.scatter(earth_pos[0], earth_pos[1], earth_pos[2],
-                       c='deepskyblue', s=80, marker='o', label='Earth',
-                       edgecolors='darkblue', linewidth=1, zorder=5)
+            # Earth
+            earth_pos = fetch_current_earth_position()
+            if earth_pos is not None:
+                ax.scatter(earth_pos[0], earth_pos[1], earth_pos[2],
+                           c='deepskyblue', s=80, marker='o', label='Earth',
+                           edgecolors='darkblue', linewidth=1, zorder=5)
 
-        # Style for dark background
-        fig.patch.set_facecolor('#0c0c0c')
-        ax.set_facecolor('#0c0c0c')
-        ax.xaxis.pane.fill = False
-        ax.yaxis.pane.fill = False
-        ax.zaxis.pane.fill = False
-        ax.xaxis.pane.set_edgecolor('#333')
-        ax.yaxis.pane.set_edgecolor('#333')
-        ax.zaxis.pane.set_edgecolor('#333')
-        for axis in [ax.xaxis, ax.yaxis, ax.zaxis]:
-            axis.label.set_color('white')
-            axis.set_tick_params(colors='white')
-        ax.set_xlabel('X (AU)', fontsize=11, color='white')
-        ax.set_ylabel('Y (AU)', fontsize=11, color='white')
-        ax.set_zlabel('Z (AU)', fontsize=11, color='white')
-        ax.set_title('Voyager 1 Complete Outbound Trajectory\n(Heliocentric Coordinates)',
-                     fontsize=14, fontweight='bold', color='white')
-        ax.grid(True, alpha=0.15, color='white')
+            # Style for dark background
+            fig.patch.set_facecolor('#0c0c0c')
+            ax.set_facecolor('#0c0c0c')
+            ax.xaxis.pane.fill = False
+            ax.yaxis.pane.fill = False
+            ax.zaxis.pane.fill = False
+            ax.xaxis.pane.set_edgecolor('#333')
+            ax.yaxis.pane.set_edgecolor('#333')
+            ax.zaxis.pane.set_edgecolor('#333')
+            for axis in [ax.xaxis, ax.yaxis, ax.zaxis]:
+                axis.label.set_color('white')
+                axis.set_tick_params(colors='white')
+            ax.set_xlabel('X (AU)', fontsize=11, color='white')
+            ax.set_ylabel('Y (AU)', fontsize=11, color='white')
+            ax.set_zlabel('Z (AU)', fontsize=11, color='white')
+            ax.set_title('Voyager 1 Complete Outbound Trajectory\n(Heliocentric Coordinates)',
+                         fontsize=14, fontweight='bold', color='white')
+            ax.grid(True, alpha=0.15, color='white')
 
-        # Equal aspect ratio
-        max_range = np.max(np.ptp(trajectory, axis=0))
-        mid_point = np.mean(trajectory, axis=0)
-        ax.set_xlim(mid_point[0] - max_range / 2, mid_point[0] + max_range / 2)
-        ax.set_ylim(mid_point[1] - max_range / 2, mid_point[1] + max_range / 2)
-        ax.set_zlim(mid_point[2] - max_range / 2, mid_point[2] + max_range / 2)
+            # Equal aspect ratio
+            max_range = np.max(np.ptp(trajectory, axis=0))
+            mid_point = np.mean(trajectory, axis=0)
+            ax.set_xlim(mid_point[0] - max_range / 2, mid_point[0] + max_range / 2)
+            ax.set_ylim(mid_point[1] - max_range / 2, mid_point[1] + max_range / 2)
+            ax.set_zlim(mid_point[2] - max_range / 2, mid_point[2] + max_range / 2)
 
-        leg = ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left',
-                        facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
-        plt.tight_layout()
+            leg = ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left',
+                            facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
+            plt.tight_layout()
 
-        plot_url = plot_to_base64(fig)
+            plot_url = plot_to_base64(fig)
 
         total_distance = float(np.linalg.norm(current_pos))
         heliopause_date = datetime.datetime(2012, 8, 25, tzinfo=datetime.timezone.utc)
@@ -699,6 +717,7 @@ def api_plasma():
     freq_max = request.args.get('freq_max', default=10000, type=int)
     return jsonify(create_plasma_plots(duration, (freq_min, freq_max)))
 
+@_matplotlib_serialized
 def create_plasma_plots(duration_hours=24, freq_range=(10, 10000)):
     """Generate plasma wave analysis plots and return as base64 with metadata."""
     try:
@@ -846,6 +865,7 @@ def api_density():
     duration = max(6, min(duration, 72))
     return jsonify(create_density_plots(duration))
 
+@_matplotlib_serialized
 def create_density_plots(duration_hours=48):
     """Run density extraction and return process + NASA-style plots with metadata."""
     try:

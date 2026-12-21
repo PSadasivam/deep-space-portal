@@ -29,12 +29,13 @@
     .vn-essay { font-style: italic; }
     .voyager-nav li { display: flex; align-items: center; }
     .vn-arrow { flex-shrink: 0; width: 16px; height: 16px; margin: 0 2px; color: #4ecdc4; opacity: 0.55; }
+    .vn-divider { flex-shrink: 0; width: 1px; height: 26px; margin: 0 8px 0 6px; background: rgba(255,255,255,0.18); }
 </style>
 <nav class="voyager-nav" aria-label="Voyager 1">
     <div class="voyager-nav-inner">
         <ol>
             {% for key, label, url, essay in _steps %}
-            <li>{% if not loop.first %}<svg class="vn-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}<a class="vn-link{% if essay %} vn-essay{% endif %}" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
+            <li>{% if not loop.first %}{% if essay and not loop.previtem[3] %}<span class="vn-divider" aria-hidden="true"></span>{% else %}<svg class="vn-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}{% endif %}<a class="vn-link{% if essay %} vn-essay{% endif %}" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
             {% endfor %}
         </ol>
     </div>
