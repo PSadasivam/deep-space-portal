@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <title>Voyager 1 Trajectory Visualization</title>
-    <meta name="description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, based on NASA JPL Horizons ephemeris data.">
+    <meta name="description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labelled trajectory model.">
     <meta name="author" content="Prabhu Sadasivam">
-    <link rel="canonical" href="https://prabhusadasivam.com/trajectory">
+    <link rel="canonical" href="https://prabhusadasivam.com/voyager/trajectory">
     <meta property="og:title" content="Voyager 1 Trajectory Visualization | Prabhu's Deep Space Labs">
-    <meta property="og:description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space using NASA JPL Horizons data.">
-    <meta property="og:url" content="https://prabhusadasivam.com/trajectory">
+    <meta property="og:description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, with its data source labelled.">
+    <meta property="og:url" content="https://prabhusadasivam.com/voyager/trajectory">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
     <meta name="twitter:card" content="summary">
@@ -21,8 +21,8 @@
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Voyager 1 Trajectory Visualization",
-        "description": "Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, based on NASA JPL Horizons ephemeris data.",
-        "url": "https://prabhusadasivam.com/trajectory",
+        "description": "Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labelled trajectory model.",
+        "url": "https://prabhusadasivam.com/voyager/trajectory",
         "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
     }
@@ -312,41 +312,6 @@
             color: #3498db;
         }
 
-        .v1-subnav {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin: 24px 0 18px;
-        }
-        .v1-subnav a {
-            display: inline-block;
-            padding: 10px 22px;
-            min-width: 140px;
-            text-align: center;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.08) inset;
-            transform: perspective(600px) rotateX(2deg);
-            transition: all 0.25s ease;
-        }
-        .v1-subnav a:hover {
-            color: #fff;
-            transform: perspective(600px) rotateX(0deg) translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(78,205,196,0.35), 0 1px 0 rgba(255,255,255,0.10) inset;
-            border-color: rgba(78,205,196,0.4);
-        }
-        .v1-subnav a.active {
-            color: #ffd700;
-            border-color: rgba(255,215,0,0.4);
-            background: linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 14px rgba(255,215,0,0.25), 0 1px 0 rgba(255,255,255,0.08) inset;
-        }
 
         @media (max-width: 768px) {
             .info-panels { grid-template-columns: 1fr; }
@@ -362,8 +327,6 @@
 
             .status-bar { flex-wrap: wrap; gap: 8px; }
 
-            .v1-subnav { gap: 10px; }
-            .v1-subnav a { min-width: 120px; padding: 8px 16px; font-size: 0.85rem; }
 
             .container { padding: 12px; }
             .panel { padding: 18px; }
@@ -408,15 +371,7 @@
             </div>
         </div>
 
-        <div class="v1-subnav">
-            <a href="/facts">Facts</a>
-            <a href="/trajectory" class="active">Trajectory</a>
-            <a href="/plasma">Plasma Waves</a>
-            <a href="/density">Density</a>
-            <a href="/dashboard">Magnetometer</a>
-            <a href="/voyager-story">The Voyager Story</a>
-            <a href="/voyager-light-day">One Light-Day</a>
-        </div>
+        {% with voyager_page = 'trajectory' %}{% include '_voyager_nav.html' %}{% endwith %}
 
         <div class="perspective">
             <h2>My Perspective</h2>
@@ -424,7 +379,7 @@
                 Of everything on this site, the trajectory plot is the one that humbles me the most. We launched a 722-kilogram spacecraft in 1977 — before most of us had a personal computer — and it is still out there, still transmitting, still teaching us. When I trace the line from Earth through Jupiter, Saturn, and out past the heliopause, what strikes me isn't the distance. It's the <em>intention</em>. Someone decided to throw a bottle into an ocean we couldn't see the other side of, and trusted that the math would hold.
             </p>
             <p>
-                That's the part that resonates with my work in technology leadership. The best systems aren't the ones that solve today's problem — they're the ones engineered to keep working long after the people who built them have moved on. Voyager's trajectory is a 48-year proof that long-horizon thinking works.
+                That's the part that resonates with my work in technology leadership. The best systems aren't the ones that solve today's problem — they're the ones engineered to keep working long after the people who built them have moved on. Voyager's trajectory is a nearly five-decade proof that long-horizon thinking works.
             </p>
         </div>
 
@@ -433,7 +388,7 @@
             <div id="trajectory-plot"></div>
             <div class="error" id="plot-error"></div>
             <div class="chart-annotation">
-                <strong>What to look for:</strong> The gravity assists at Jupiter (1979) and Saturn (1980) are where Voyager's story pivots. Each flyby bent the trajectory and accelerated the spacecraft — Jupiter alone added roughly 35,700 mph. Without those two slingshots, Voyager would still be inside the solar system today. After Saturn, the path curves upward out of the ecliptic plane and straightens into interstellar space — a one-way road with no more planetary encounters, ever.
+                <strong>What to look for:</strong> The gravity assists at Jupiter (1979) and Saturn (1980) are where Voyager's story pivots. Each flyby bent the trajectory and accelerated the spacecraft by tens of thousands of miles per hour. Without those two slingshots, Voyager would still be inside the solar system today. After Saturn, the path curves upward out of the ecliptic plane and straightens into interstellar space — a one-way road with no more planetary encounters, ever.
             </div>
         </div>
 
@@ -453,12 +408,12 @@
         <div class="journey-nav">
             <div class="journey-prev">
                 <div class="journey-label">← Previous</div>
-                <a href="/facts">Voyager Facts</a>
+                <a href="/voyager">Voyager 1 overview</a>
                 <div class="journey-teaser">The numbers that make Voyager extraordinary</div>
             </div>
             <div class="journey-next">
                 <div class="journey-label">Continue the Journey →</div>
-                <a href="/plasma">Plasma Waves</a>
+                <a href="/voyager/plasma">Interstellar plasma</a>
                 <div class="journey-teaser">Listen to the sound of interstellar space</div>
             </div>
         </div>

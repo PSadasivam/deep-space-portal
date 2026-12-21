@@ -4,29 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>Voyager 1 Plasma Wave Analysis</title>
-    <meta name="description" content="Analysis of Voyager 1 plasma wave data from NASA's Plasma Wave System (PWS), revealing electron density measurements in the interstellar medium.">
+    <title>Interstellar Plasma: How Voyager 1 Measures Density | Prabhu&rsquo;s Deep Space Labs</title>
+    <meta name="description" content="How Voyager 1's Plasma Wave Subsystem turns a radio tone into a density measurement: spectrogram, plasma frequency, and electrons per cubic centimetre beyond the heliopause.">
     <meta name="author" content="Prabhu Sadasivam">
-    <link rel="canonical" href="https://prabhusadasivam.com/plasma">
-    <meta property="og:title" content="Voyager 1 Plasma Wave Analysis | Prabhu's Deep Space Labs">
-    <meta property="og:description" content="Analysis of Voyager 1 plasma wave data from NASA's PWS instrument, revealing electron density in the interstellar medium.">
-    <meta property="og:url" content="https://prabhusadasivam.com/plasma">
+    <link rel="canonical" href="https://prabhusadasivam.com/voyager/plasma">
+    <meta property="og:title" content="Interstellar Plasma: How Voyager 1 Measures Density">
+    <meta property="og:description" content="From spectrogram to plasma frequency to electron density, with published Voyager 1 values.">
+    <meta property="og:url" content="https://prabhusadasivam.com/voyager/plasma">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Voyager 1 Plasma Wave Analysis | Prabhu's Deep Space Labs">
-    <meta name="twitter:description" content="Plasma wave data analysis from Voyager 1's PWS instrument in interstellar space.">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Voyager 1 Plasma Wave Analysis",
-        "description": "Analysis of Voyager 1 plasma wave data from NASA's Plasma Wave System, revealing electron density measurements in the interstellar medium.",
-        "url": "https://prabhusadasivam.com/plasma",
-        "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
-        "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
-    }
-    </script>
+    <meta name="twitter:title" content="Interstellar Plasma: How Voyager 1 Measures Density">
+    <meta name="twitter:description" content="From spectrogram to plasma frequency to electron density, with published Voyager 1 values.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -162,7 +151,7 @@
         .journey-next { text-align: right; }
 
         /* Info panels */
-        .info-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px; }
+        .info-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 25px; margin-bottom: 30px; }
         .panel {
             background: rgba(255,255,255,0.08); border-radius: 15px; padding: 25px;
             backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.15);
@@ -232,44 +221,9 @@
             color: #3498db;
         }
 
-        .v1-subnav {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin: 24px 0 18px;
-        }
-        .v1-subnav a {
-            display: inline-block;
-            padding: 10px 22px;
-            min-width: 140px;
-            text-align: center;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.08) inset;
-            transform: perspective(600px) rotateX(2deg);
-            transition: all 0.25s ease;
-        }
-        .v1-subnav a:hover {
-            color: #fff;
-            transform: perspective(600px) rotateX(0deg) translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(78,205,196,0.35), 0 1px 0 rgba(255,255,255,0.10) inset;
-            border-color: rgba(78,205,196,0.4);
-        }
-        .v1-subnav a.active {
-            color: #ffd700;
-            border-color: rgba(255,215,0,0.4);
-            background: linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 14px rgba(255,215,0,0.25), 0 1px 0 rgba(255,255,255,0.08) inset;
-        }
 
         @media (max-width: 768px) {
-            .info-panels { grid-template-columns: 1fr; }
+            .info-panels { grid-template-columns: minmax(0, 1fr); }
             .info-grid { grid-template-columns: 1fr; }
             .header h1 { font-size: 1.8em; }
             .header p { font-size: 1em; }
@@ -279,8 +233,6 @@
 
             .status-bar { flex-wrap: wrap; gap: 8px; }
 
-            .v1-subnav { gap: 10px; }
-            .v1-subnav a { min-width: 120px; padding: 8px 16px; font-size: 0.85rem; }
 
             .container { padding: 12px; }
             .panel { padding: 18px; }
@@ -319,6 +271,36 @@
         /* Grouped nav */
         @media (max-width:768px) {
         }
+        .method-block {
+            background: rgba(255,255,255,0.06); border-radius: 10px; padding: 16px 20px;
+            font-size: 0.95em; line-height: 1.7; margin-top: 12px; border-left: 3px solid #ffd700;
+        }
+        .method-block code {
+            background: rgba(78,205,196,0.15); padding: 2px 6px; border-radius: 4px; color: #4ecdc4;
+        }
+        @media (max-width: 480px) { .method-block { padding: 12px 14px; font-size: 0.9em; } }
+        .ref-dot {
+            display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px;
+        }
+        .ref-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .ref-table th, .ref-table td {
+            padding: 10px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .ref-table th { opacity: 0.7; font-size: 0.85em; font-weight: 600; }
+        .ref-table td { font-size: 0.95em; }
+        @media (max-width: 768px) { .ref-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+        /* Two-step layout */
+        .data-note { margin: 8px 0 28px; padding: 16px 20px; border: 1px solid rgba(255,197,110,0.35); border-left: 4px solid #ffc56e; border-radius: 10px; background: rgba(255,197,110,0.06); line-height: 1.65; color: #e8edf6; }
+        .data-note strong { color: #ffc56e; }
+        .data-note a { color: #80e5dc; }
+        .step-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+        .step-links a { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(78,205,196,0.4); color: #d4dcea; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .step-links a:hover { color: #fff; background: rgba(78,205,196,0.12); }
+        .step { scroll-margin-top: 90px; }
+        .step-heading { display: flex; align-items: baseline; gap: 14px; margin: 48px 0 18px; padding-bottom: 10px; border-bottom: 2px solid rgba(255,255,255,0.1); }
+        .step-heading span { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+        .step-heading h2 { font-size: 1.6rem; }
     </style>
 </head>
 <body>
@@ -326,23 +308,15 @@
     {% include '_data_badge.html' %}
     <div class="container">
         <div class="header">
-            <h1>Plasma Wave Analysis</h1>
-            <p>Spectrograms, frequency spectra &amp; time series from the Plasma Wave Subsystem (PWS)</p>
+            <h1>Interstellar Plasma</h1>
+            <p>How Voyager 1&rsquo;s Plasma Wave Subsystem turns a radio tone into a density measurement</p>
             <div class="status-bar">
                 <div class="status-item" id="data-source">Source: Loading...</div>
                 <div class="status-item" id="update-time">Last refreshed: Loading...</div>
             </div>
         </div>
 
-        <div class="v1-subnav">
-            <a href="/facts">Facts</a>
-            <a href="/trajectory">Trajectory</a>
-            <a href="/plasma" class="active">Plasma Waves</a>
-            <a href="/density">Density</a>
-            <a href="/dashboard">Magnetometer</a>
-            <a href="/voyager-story">The Voyager Story</a>
-            <a href="/voyager-light-day">One Light-Day</a>
-        </div>
+        {% with voyager_page = 'plasma' %}{% include '_voyager_nav.html' %}{% endwith %}
 
         <div class="controls">
             <label for="hours-select">Duration:</label>
@@ -359,7 +333,7 @@
                 <option value="10,10000" selected>10 – 10 000 Hz</option>
                 <option value="100,50000">100 – 50 000 Hz</option>
             </select>
-            <button onclick="loadPlasma()">Run Analysis</button>
+            <button onclick="loadAll()">Run Analysis</button>
         </div>
 
         <div class="perspective">
@@ -371,6 +345,16 @@
                 What fascinates me most is the instrument itself — a 10-meter dipole antenna, designed in the mid-1970s, still picking up electric field fluctuations more than 170 AU from home. That's like using a 1970s AM radio to tune into a station no one knew existed. The PWS wasn't built to detect interstellar plasma. It was built for planetary magnetospheres. And yet here it is, doing science its designers never imagined. That's what great engineering does — it outlives its original purpose.
             </p>
         </div>
+
+        <p class="data-note" role="note"><strong>About this data.</strong> The charts on this page run on <strong>simulated</strong> spectra that mimic what Voyager 1&rsquo;s Plasma Wave Subsystem records, with the plasma line placed at the values Voyager actually measured (2.6&ndash;3.1 kHz). The analysis method is the one scientists apply to the real data, which NASA publishes on <a href="https://cdaweb.gsfc.nasa.gov/misc/NotesV.html" target="_blank" rel="noopener">CDAWeb</a> (dataset VG1_PWS_LR).</p>
+
+        <nav class="step-links" aria-label="On this page">
+            <a href="#spectrogram">Step 1 &middot; Listen: the spectrogram</a>
+            <a href="#density">Step 2 &middot; Measure: frequency to density</a>
+        </nav>
+
+        <section class="step" id="spectrogram" aria-labelledby="step1-heading">
+        <div class="step-heading"><span>Step 1 &middot; Listen</span><h2 id="step1-heading">The spectrogram</h2></div>
 
         <!-- Spectrogram -->
         <div class="plot-section">
@@ -414,25 +398,26 @@
 
             <div class="panel">
                 <h2>Frequency Bands</h2>
+                <p style="opacity:0.75; font-size:0.9em; margin-bottom:10px;">Beyond the heliopause the magnetic field is only about 0.5 nT, so the electron cyclotron frequency is ~14 Hz and the plasma frequency dominates.</p>
                 <table class="band-table">
                     <thead>
                         <tr><th>Band</th><th>Range</th><th>Source</th></tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="band-dot" style="background:#f44336"></span>Low-freq Turbulence</td>
-                            <td>10 – 100 Hz</td>
-                            <td>Alfv&eacute;n / ion-cyclotron waves</td>
+                            <td><span class="band-dot" style="background:#f44336"></span>Outer heliosheath plasma line</td>
+                            <td>~0.4 kHz</td>
+                            <td>f<sub>pe</sub> for ~0.002 cm&#8315;&sup3; (Gurnett et al. 2013)</td>
                         </tr>
                         <tr>
-                            <td><span class="band-dot" style="background:#ff9800"></span>Plasma Frequency</td>
-                            <td>1 – 5 kHz</td>
-                            <td>Langmuir / electron plasma oscillations</td>
+                            <td><span class="band-dot" style="background:#ff9800"></span>Interstellar plasma oscillations</td>
+                            <td>2.6 &ndash; 3.1 kHz</td>
+                            <td>Electron plasma oscillations beyond the heliopause, 0.08&ndash;0.12 cm&#8315;&sup3;</td>
                         </tr>
                         <tr>
-                            <td><span class="band-dot" style="background:#4caf50"></span>Upper Hybrid</td>
-                            <td>10 – 50 kHz</td>
-                            <td>Upper hybrid resonance</td>
+                            <td><span class="band-dot" style="background:#4caf50"></span>Heliospheric radio emissions</td>
+                            <td>~2 &ndash; 3 kHz</td>
+                            <td>Radio bursts from the outer heliosphere, heard by both Voyagers since 1983</td>
                         </tr>
                     </tbody>
                 </table>
@@ -444,16 +429,94 @@
             </div>
         </div>
 
+        </section>
+
+        <section class="step" id="density" aria-labelledby="step2-heading">
+        <div class="step-heading"><span>Step 2 &middot; Measure</span><h2 id="step2-heading">From frequency to density</h2></div>
+
+        <div class="perspective">
+            <h3>From sound to substance</h3>
+            <p>
+                This is where the plasma wave data transforms from sound into substance. The density extraction takes the plasma frequency from Step 1 and converts it into something physical: <em>how many electrons are in each cubic centimeter of space around Voyager</em>. It's an astonishingly elegant measurement. You listen for a frequency, and from that single number, you calculate the density of the medium — a medium so thin that a cubic centimeter of it contains fewer than one electron.
+            </p>
+            <p>
+                What caught my attention during this analysis was the density jump at the heliopause. Voyager 1 crossed it in August 2012; when its plasma wave instrument caught clear oscillations in April 2013, they implied about 0.08 cm⁻³ — roughly 40 times the ~0.002 cm⁻³ of the outer heliosphere (Gurnett et al. 2013). After 35 years of thinning solar wind, the medium had suddenly thickened. It was the environment telling Voyager: you're not in the Sun's territory anymore.
+            </p>
+        </div>
+
+<!-- Process plot -->
+        <div class="plot-section">
+            <h2>Density Extraction Process</h2>
+            <div class="loading" id="process-loading">Running plasma frequency ridge detection...</div>
+            <div id="process-plot"></div>
+            <div class="error" id="process-error"></div>
+            <div class="chart-annotation">
+                <strong>The three-panel pipeline:</strong> This visualization shows how we go from raw data to a measurement. The top panel is the spectrogram — the same kind of frequency-vs-time heat map as Step 1. The middle panel extracts the "ridge" — the dominant plasma frequency at each time step, traced using peak prominence analysis. The bottom panel converts that frequency into electron density using the plasma frequency formula. Three steps: listen, trace, calculate.
+            </div>
+        </div>
+
+        <!-- NASA-style plot -->
+        <div class="plot-section">
+            <h2>Electron Density, NASA-Style</h2>
+            <p style="font-style: italic; color: rgba(255,255,255,0.6); margin-top: -8px;">The same method, applied to simulated spectra</p>
+            <div class="loading" id="nasa-loading" style="display:none;">Rendering...</div>
+            <div id="nasa-plot"></div>
+            <div class="chart-annotation">
+                <strong>Reading this chart:</strong> This NASA-style presentation puts density on a logarithmic scale, which is how space physicists typically view it. The shaded bands mark published values: about 0.002 cm⁻³ in the outer heliosheath and 0.08&ndash;0.12 cm⁻³ measured by Voyager 1 beyond the heliopause. Where a density falls relative to these bands tells you which "neighborhood" the spacecraft is in. The step pattern is frequency resolution: the ridge can only sit on one of the spectrum's channels, a limit real instruments share.
+            </div>
+        </div>
+
+        <!-- Info panels -->
+        <div class="info-panels">
+            <div class="panel">
+                <h2>Extraction Statistics</h2>
+                <div class="info-grid" id="density-stats-info">
+                    <div class="info-item"><div class="info-label">Loading...</div><div class="info-value">—</div></div>
+                </div>
+                <div class="method-block" style="margin-top:18px;">
+                    <strong>Perspective &amp; Findings</strong><br>
+                    The density values above come from simulated spectra that mimic what Voyager's Plasma Wave Subsystem records; the extraction method is the one scientists apply to the real data. Density is not measured directly but <em>inferred</em> from sound. Voyager's direct plasma detector (PLS) failed in 1980 after the Saturn flyby, so this indirect method is the only way we can "feel" the medium around the spacecraft. Applied to real Voyager 1 data, it gives about 0.08 cm⁻³ in 2013 (Gurnett et al. 2013) and a mean of about 0.12 cm⁻³ in later persistent emission (Ocker et al. 2021), clearly in the very local interstellar medium. The fluctuations in that real record tell us that even "empty" interstellar space has structure. Voyager is, in effect, mapping the weather between the stars.
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Reference Environments</h2>
+                <table class="ref-table" id="ref-table">
+                    <thead>
+                        <tr><th>Region</th><th>Density (cm⁻³)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="ref-dot" style="background:orange"></span>Outer heliosheath</td><td>~0.002</td></tr>
+                        <tr><td><span class="ref-dot" style="background:deepskyblue"></span>Voyager 1, interstellar (measured)</td><td>0.08 – 0.12</td></tr>
+                        <tr><td><span class="ref-dot" style="background:gold"></span>Solar Wind (1 AU)</td><td>5 – 10</td></tr>
+                    </tbody>
+                </table>
+                <div class="method-block" style="margin-top:18px;">
+                    <strong>Method:</strong><br>
+                    <code>n<sub>e</sub> = (ε₀ m<sub>e</sub> / e²) × (2π f<sub>pe</sub>)²</code><br>
+                    Ridge detected via peak prominence analysis in the 500–8,000 Hz band, then smoothed with Savitzky–Golay filtering.<br><br>
+                    <strong>Why this method:</strong><br>
+                    This is the plasma frequency equation, rearranged to solve for electron density (n<sub>e</sub>). Because Voyager's direct plasma instrument is dead, we listen instead — the Plasma Wave Subsystem (PWS) picks up natural oscillations in the surrounding plasma, and the loudest, most persistent frequency is the <em>plasma frequency</em> (f<sub>pe</sub>) — the rate at which displaced electrons naturally vibrate back toward equilibrium. More electrons means a higher frequency; fewer electrons means a lower one. One number gives you the other.<br><br>
+                    <strong>How we extract it:</strong><br>
+                    We trace the brightest frequency ridge in the spectrogram using peak prominence analysis in the 500–8,000 Hz band, then smooth it with a Savitzky–Golay filter to remove noise spikes. The smoothed ridge gives us f<sub>pe</sub> over time, and the formula above converts each value into an electron density measurement.<br><br>
+                    <strong>Reference:</strong><br>
+                    Gurnett, D.A., Kurth, W.S., Burlaga, L.F. &amp; Ness, N.F. (2013). <em>In Situ Observations of Interstellar Plasma With Voyager 1.</em> Science, 341(6153), 1489–1492. <a href="https://doi.org/10.1126/science.1241681" target="_blank" style="color:#4ecdc4;">doi:10.1126/science.1241681</a>
+                </div>
+            </div>
+        </div>
+
+                </section>
+
         <div class="journey-nav">
             <div class="journey-prev">
                 <div class="journey-label">← Previous</div>
-                <a href="/trajectory">Trajectory</a>
+                <a href="/voyager/trajectory">Where it is</a>
                 <div class="journey-teaser">How far we've thrown a bottle into the ocean</div>
             </div>
             <div class="journey-next">
                 <div class="journey-label">Continue the Journey →</div>
-                <a href="/density">Electron Density</a>
-                <div class="journey-teaser">How we know the water is different now</div>
+                <a href="/voyager/magnetic-field">Magnetic field</a>
+                <div class="journey-teaser">The compass confirming we've crossed the shore</div>
             </div>
         </div>
 
@@ -466,7 +529,58 @@
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', loadPlasma);
+        document.addEventListener('DOMContentLoaded', loadAll);
+
+        function loadAll() { loadPlasma(); loadDensity(); }
+
+        function loadDensity() {
+            var hours = document.getElementById('hours-select').value;
+            var processLoading = document.getElementById('process-loading');
+            var nasaLoading = document.getElementById('nasa-loading');
+            var errorDiv = document.getElementById('process-error');
+
+            processLoading.style.display = 'block';
+            nasaLoading.style.display = 'block';
+            errorDiv.style.display = 'none';
+            document.getElementById('process-plot').innerHTML = '';
+            document.getElementById('nasa-plot').innerHTML = '';
+
+            fetch('/api/density?hours=' + hours)
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    processLoading.style.display = 'none';
+                    nasaLoading.style.display = 'none';
+
+                    if (data.error) {
+                        errorDiv.textContent = data.error;
+                        errorDiv.style.display = 'block';
+                        return;
+                    }
+
+                    // Render plots
+                    document.getElementById('process-plot').innerHTML =
+                        '<img src="data:image/png;base64,' + data.process_plot + '" alt="Density Extraction Process">';
+                    document.getElementById('nasa-plot').innerHTML =
+                        '<img src="data:image/png;base64,' + data.nasa_plot + '" alt="NASA-Style Electron Density Plot">';
+
+                    // Stats grid
+                    var s = data.statistics;
+                    document.getElementById('density-stats-info').innerHTML =
+                        '<div class="info-item"><div class="info-label">Mean Density</div><div class="info-value">' + s.mean + ' cm⁻³</div></div>' +
+                        '<div class="info-item"><div class="info-label">Std Deviation</div><div class="info-value">' + s.std + ' cm⁻³</div></div>' +
+                        '<div class="info-item"><div class="info-label">Min Density</div><div class="info-value">' + s.min + ' cm⁻³</div></div>' +
+                        '<div class="info-item"><div class="info-label">Max Density</div><div class="info-value">' + s.max + ' cm⁻³</div></div>' +
+                        '<div class="info-item"><div class="info-label">Median Density</div><div class="info-value">' + s.median + ' cm⁻³</div></div>' +
+                        '<div class="info-item"><div class="info-label">Data Points</div><div class="info-value">' + data.data_points.toLocaleString() + '</div></div>' +
+                        '<div class="info-item" style="grid-column:1/-1"><div class="info-label">Time Range</div><div class="info-value" style="font-size:0.9em">' + data.time_range + '</div></div>';
+                })
+                .catch(function(err) {
+                    processLoading.style.display = 'none';
+                    nasaLoading.style.display = 'none';
+                    errorDiv.textContent = 'Failed to load density data: ' + err.message;
+                    errorDiv.style.display = 'block';
+                });
+        }
 
         function loadPlasma() {
             var hours = document.getElementById('hours-select').value;

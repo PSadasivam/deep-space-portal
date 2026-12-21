@@ -1,0 +1,76 @@
+{#
+  Voyager 1 section navigation, matching the Andromeda section bar.
+  Include with the current page set, e.g.
+    {% with voyager_page = 'plasma' %}{% include '_voyager_nav.html' %}{% endwith %}
+  Values: 'overview', 'trajectory', 'plasma', 'magnetic', 'story', 'light-day'.
+#}
+{% set _sections = [
+    ('overview', 'Overview', '/voyager'),
+    ('trajectory', 'Where it is', '/voyager/trajectory'),
+    ('plasma', 'Interstellar plasma', '/voyager/plasma'),
+    ('magnetic', 'Magnetic field', '/voyager/magnetic-field'),
+] %}
+{% set _essays = [
+    ('story', 'The Voyager Story', '/voyager-story'),
+    ('light-day', 'One Light-Day', '/voyager-light-day'),
+] %}
+<style>
+    .voyager-nav { --fade-l: 0px; --fade-r: 0px; position: relative; max-width: 1120px; margin: 20px auto 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); }
+    .voyager-nav::-webkit-scrollbar { display: none; }
+    .voyager-nav.fade-left { --fade-l: 40px; }
+    .voyager-nav.fade-right { --fade-r: 40px; }
+    .voyager-nav-inner { display: flex; align-items: center; gap: 4px; width: max-content; margin: 0 auto; padding: 6px; background: #152238; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+    .voyager-nav ul { display: flex; gap: 4px; list-style: none; margin: 0 !important; padding: 0 !important; }
+    .voyager-nav li { margin: 0 !important; }
+    .vn-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid transparent; border-radius: 10px; color: #d4dcea; font: 600 0.88rem/1.2 'Segoe UI', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+    .vn-link:hover { color: #fff; background: rgba(78,205,196,0.12); border-color: rgba(78,205,196,0.4); }
+    .vn-link:focus-visible { outline: 3px solid #ffd700; outline-offset: 2px; }
+    .vn-link[aria-current="page"] { color: #ffd700; border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.1); }
+    .vn-essay { font-style: italic; }
+    .vn-divider { width: 1px; align-self: stretch; margin: 6px 4px; background: rgba(255,255,255,0.18); }
+</style>
+<nav class="voyager-nav" aria-label="Voyager 1">
+    <div class="voyager-nav-inner">
+        <ul>
+            {% for key, label, url in _sections %}
+            <li><a class="vn-link" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
+            {% endfor %}
+        </ul>
+        <span class="vn-divider" aria-hidden="true"></span>
+        <ul aria-label="Essays">
+            {% for key, label, url in _essays %}
+            <li><a class="vn-link vn-essay" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</nav>
+<script>
+    (function () {
+        var nav = document.currentScript.previousElementSibling;
+        function update() {
+            var max = nav.scrollWidth - nav.clientWidth;
+            nav.classList.toggle('fade-left', nav.scrollLeft > 2);
+            nav.classList.toggle('fade-right', nav.scrollLeft < max - 2);
+        }
+        var current = nav.querySelector('[aria-current="page"]');
+        function centreCurrent() {
+            if (!current || nav.scrollWidth <= nav.clientWidth) return;
+            var c = current.getBoundingClientRect(), n = nav.getBoundingClientRect();
+            nav.scrollLeft += (c.left + c.width / 2) - (n.left + n.width / 2);
+            update();
+        }
+        centreCurrent();
+        window.addEventListener('load', centreCurrent);
+        nav.addEventListener('scroll', update, {passive: true});
+        // Re-centre only on width changes; mobile height-only resizes must not undo a reader's swipe.
+        var lastWidth = window.innerWidth;
+        window.addEventListener('resize', function () {
+            if (window.innerWidth !== lastWidth) {
+                lastWidth = window.innerWidth;
+                centreCurrent();
+            }
+            update();
+        });
+        update();
+    })();
+</script>

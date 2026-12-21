@@ -55,15 +55,6 @@
         @media (max-width:768px) {
         }
 
-        .v1-subnav { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 24px 0 8px; }
-        .v1-subnav a {
-            display: inline-block; padding: 10px 22px; min-width: 140px; text-align: center;
-            color: #ccc; text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-            border: 1px solid rgba(255,255,255,0.12);
-        }
-        .v1-subnav a:hover { color: #fff; border-color: rgba(78,205,196,0.4); }
-        .v1-subnav a.active { color: #ffd700; border-color: rgba(255,215,0,0.4); background: linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%); }
 
         .article { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px 48px; }
         @media (max-width: 720px) { .article { padding: 26px 20px; } .header h1 { font-size: 2em; } }
@@ -119,15 +110,7 @@
             <div class="updated">Published 1 November 2026</div>
         </div>
 
-        <div class="v1-subnav">
-            <a href="/facts">Facts</a>
-            <a href="/trajectory">Trajectory</a>
-            <a href="/plasma">Plasma Waves</a>
-            <a href="/density">Density</a>
-            <a href="/dashboard">Magnetometer</a>
-            <a href="/voyager-story">The Voyager Story</a>
-            <a href="/voyager-light-day" class="active">One Light-Day</a>
-        </div>
+        {% with voyager_page = 'light-day' %}{% include '_voyager_nav.html' %}{% endwith %}
 
         <article class="article">
 
@@ -187,7 +170,7 @@
             <ul>
                 <li><strong>Data.</strong> JPL Horizons ephemeris for Voyager 1 (target &minus;31), seen from Earth&rsquo;s centre, one point per day from January 2026 to January 2028: distance from the Sun, distance from Earth, and one-way light-time. The data and script are in the <a href="https://github.com/PSadasivam/voyager1-analysis" target="_blank" rel="noopener">voyager1-analysis repository</a> (<code>voyager1_light_day.py</code>), so anyone can re-run it.</li>
                 <li><strong>NASA&rsquo;s date.</strong> 18 November 2026, 10:16:07 UTC (5:16:07 a.m. EST), from NASA&rsquo;s light-day page.</li>
-                <li><strong>This site&rsquo;s own numbers.</strong> The distance and light-time on <a href="/facts">/facts</a> come from a simple linear model, now corrected for Earth&rsquo;s position. It agrees with Horizons to within about 0.15 astronomical units, a little over a minute of light-time.</li>
+                <li><strong>This site&rsquo;s own numbers.</strong> The distance and light-time on the <a href="/voyager">Voyager 1 hub</a> come from a simple linear model, now corrected for Earth&rsquo;s position. It agrees with Horizons to within about 0.15 astronomical units, a little over a minute of light-time.</li>
             </ul>
 
             <h2>Sources</h2>

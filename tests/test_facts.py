@@ -132,14 +132,14 @@ def client():
 
 
 def test_facts_route_returns_200(client):
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     assert resp.status_code == 200
     assert b'Voyager 1' in resp.data
 
 
 def test_facts_route_renders_dynamic_distance(client):
     """Page body must contain the computed AU value, not a hard-coded one."""
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     today = datetime.datetime.now(datetime.timezone.utc).date()
     expected_au = round(voyager1_distance_au(today), 1)
     assert f'{expected_au} AU'.encode() in resp.data
@@ -147,14 +147,14 @@ def test_facts_route_renders_dynamic_distance(client):
 
 def test_facts_route_has_no_stale_refresh_string(client):
     """The hard-coded 'April 2026' staleness must be gone."""
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     assert b'April 2026' not in resp.data
     assert b'Last refreshed' not in resp.data  # replaced with "As of"
 
 
 def test_facts_route_carries_honesty_footer(client):
     """Per acceptance criteria: footer must disclose the synthetic model."""
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     assert b'calibrated linear model' in resp.data
     assert b'JPL Horizons' in resp.data
 
@@ -272,7 +272,7 @@ def test_home_research_grid_links_every_programme(client):
     """The research grid replaces the Where-to-Next block as the curated entry point."""
     html = client.get('/').get_data(as_text=True)
     research = re.search(r'<section\b[^>]*\bid="research"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    for path in ('/andromeda', '/facts', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
+    for path in ('/andromeda', '/voyager', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
         assert f'href="{path}"' in research, f'Research entry point missing: {path}'
     assert 'Hypothesis' in research
 

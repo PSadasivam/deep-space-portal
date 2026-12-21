@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>Voyager 1 Deep Space Analysis Dashboard</title>
-    <meta name="description" content="Real-time Voyager 1 magnetometer dashboard analyzing magnetic field strength in nanotesla (nT) as the spacecraft traverses interstellar space.">
+    <title>Voyager 1 Magnetic Field | Prabhu&rsquo;s Deep Space Labs</title>
+    <meta name="description" content="Voyager 1 magnetic field: what the magnetometer measures beyond the heliopause, with every chart labelled as measured, model or simulated.">
     <meta name="author" content="Prabhu Sadasivam">
-    <link rel="canonical" href="https://prabhusadasivam.com/dashboard">
-    <meta property="og:title" content="Voyager 1 Magnetometer Dashboard | Prabhu's Deep Space Labs">
+    <link rel="canonical" href="https://prabhusadasivam.com/voyager/magnetic-field">
+    <meta property="og:title" content="Voyager 1 Magnetic Field | Prabhu's Deep Space Labs">
     <meta property="og:description" content="Real-time Voyager 1 magnetometer dashboard analyzing magnetic field strength in nanotesla in interstellar space.">
-    <meta property="og:url" content="https://prabhusadasivam.com/dashboard">
+    <meta property="og:url" content="https://prabhusadasivam.com/voyager/magnetic-field">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Voyager 1 Magnetometer Dashboard | Prabhu's Deep Space Labs">
+    <meta name="twitter:title" content="Voyager 1 Magnetic Field | Prabhu's Deep Space Labs">
     <meta name="twitter:description" content="Real-time magnetic field analysis from Voyager 1's magnetometer in interstellar space.">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Voyager 1 Deep Space Analysis Dashboard",
+        "headline": "Voyager 1 Magnetic Field",
         "description": "Real-time Voyager 1 magnetometer dashboard analyzing magnetic field strength in nanotesla as the spacecraft traverses interstellar space.",
-        "url": "https://prabhusadasivam.com/dashboard",
+        "url": "https://prabhusadasivam.com/voyager/magnetic-field",
         "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
     }
@@ -328,41 +328,6 @@
             margin-top: 15px;
         }
 
-        .v1-subnav {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin: 24px 0 18px;
-        }
-        .v1-subnav a {
-            display: inline-block;
-            padding: 10px 22px;
-            min-width: 140px;
-            text-align: center;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.08) inset;
-            transform: perspective(600px) rotateX(2deg);
-            transition: all 0.25s ease;
-        }
-        .v1-subnav a:hover {
-            color: #fff;
-            transform: perspective(600px) rotateX(0deg) translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(78,205,196,0.35), 0 1px 0 rgba(255,255,255,0.10) inset;
-            border-color: rgba(78,205,196,0.4);
-        }
-        .v1-subnav a.active {
-            color: #ffd700;
-            border-color: rgba(255,215,0,0.4);
-            background: linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 14px rgba(255,215,0,0.25), 0 1px 0 rgba(255,255,255,0.08) inset;
-        }
 
         @media (max-width: 768px) {
             .dashboard {
@@ -391,8 +356,6 @@
                 gap: 8px;
             }
 
-            .v1-subnav { gap: 10px; }
-            .v1-subnav a { min-width: 120px; padding: 8px 16px; font-size: 0.85rem; }
 
             .header p { font-size: 1em; }
             .panel { padding: 18px; }
@@ -433,8 +396,8 @@
     {% include '_data_badge.html' %}
     <div class="container">
         <div class="header">
-            <h1>Voyager 1 Deep Space Analysis Dashboard</h1>
-            <p>Real-time analysis of humanity's most distant spacecraft</p>
+            <h1>Magnetic Field</h1>
+            <p>What Voyager 1&rsquo;s magnetometer measures beyond the heliopause</p>
             <div class="status-bar">
                 <div class="status-item" id="system-status">System: Loading...</div>
                 <div class="status-item" id="data-status">Source: Loading...</div>
@@ -442,20 +405,12 @@
             </div>
         </div>
 
-        <div class="v1-subnav">
-            <a href="/facts">Facts</a>
-            <a href="/trajectory">Trajectory</a>
-            <a href="/plasma">Plasma Waves</a>
-            <a href="/density">Density</a>
-            <a href="/dashboard" class="active">Magnetometer</a>
-            <a href="/voyager-story">The Voyager Story</a>
-            <a href="/voyager-light-day">One Light-Day</a>
-        </div>
+        {% with voyager_page = 'magnetic' %}{% include '_voyager_nav.html' %}{% endwith %}
 
         <div class="perspective">
             <h2>My Perspective</h2>
             <p>
-                The magnetometer is Voyager's compass — and it's the instrument that closed the case. When Voyager crossed into interstellar space, the plasma wave instrument heard the change and the density measurements confirmed it. But it was the magnetometer that mapped the <em>direction</em> of the magnetic field and proved that Voyager was embedded in a fundamentally different magnetic environment: no longer the Sun's field, dragged outward by the solar wind, but the galactic magnetic field of the Milky Way itself.
+                The magnetometer is Voyager's compass, and at the heliopause it delivered a surprise. When Voyager 1 crossed in August 2012, the field grew stronger, but its <em>direction</em> barely changed (Burlaga, Ness &amp; Stone 2013). Many had expected a clear swing from the Sun's spiral field to the galaxy's, so the crossing was debated until the plasma wave instrument measured a 40-fold jump in density (Gurnett et al. 2013). The leading explanation today is that the interstellar field drapes around the heliosphere, so just outside the boundary it still runs nearly parallel to the Sun's field. Surprises like this are how the boundary of our solar system was mapped.
             </p>
             <p>
                 What I find remarkable is the scale of what we're measuring. The interstellar magnetic field around Voyager is roughly 0.4–0.5 nanotesla. A refrigerator magnet is about 5 millitesla — that's ten million times stronger. Voyager is detecting a whisper of magnetism from across the galaxy, using an instrument built nearly five decades ago. Every data point on the chart below is a small miracle of engineering sensitivity.
@@ -472,7 +427,7 @@
                 <div class="loading" id="position-loading">Loading position data...</div>
                 <div class="plot-container" id="position-plot"></div>
                 <div class="chart-annotation">
-                    <strong>Reading the 3D plot:</strong> This shows Voyager's current position in three-dimensional space relative to the Sun. The spacecraft is heading "up and out" — north of the ecliptic plane and away from the solar system. At 160+ AU, Voyager is farther from the Sun than any human-made object, and the gap grows by about 3.6 AU every year.
+                    <strong>Reading the 3D plot:</strong> This shows Voyager's current position in three-dimensional space relative to the Sun. The spacecraft is heading "up and out" — north of the ecliptic plane and away from the solar system. At more than 170 AU, Voyager is farther from the Sun than any human-made object, and the gap grows by about 3.6 AU every year.
                 </div>
                 <div class="info-grid" id="position-info"></div>
                 <div class="error" id="position-error" style="display: none;"></div>
@@ -506,8 +461,8 @@
             <h2 style="color: #ffd700; margin-bottom: 15px;">Mission Overview</h2>
             <p style="margin-bottom: 15px;">
                 Voyager 1, launched on September 5, 1977, is currently humanity's most distant artificial object, 
-                traveling through interstellar space at over 160 AU from the Sun. This dashboard provides 
-                real-time analysis of its position and magnetic field measurements from NASA's archives.
+                traveling through interstellar space more than 170 AU from the Sun. This page shows its position from
+                the site's calibrated model and magnetometer charts labelled as measured or simulated.
             </p>
             <div class="mission-stats">
                 <div class="info-item">
@@ -532,7 +487,7 @@
         <div class="journey-nav">
             <div class="journey-prev">
                 <div class="journey-label">← Previous</div>
-                <a href="/density">Electron Density</a>
+                <a href="/voyager/plasma">Interstellar plasma</a>
                 <div class="journey-teaser">What the interstellar medium is made of</div>
             </div>
             <div class="journey-next">

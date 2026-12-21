@@ -623,9 +623,15 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <li>SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)</li>
             <li>Consistent <code>&lt;header&gt;</code> → <code>&lt;main&gt;</code> → journey navigation → <code>&lt;footer&gt;</code> structure</li>
         </ul>
-        <p>Voyager 1 analytical pages are connected through a <strong>sequential journey navigation</strong>:</p>
-<pre>Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS</pre>
-        <p>Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.</p>
+        <p>Voyager 1 is organised as a hub with a shared section bar (<code>_voyager_nav.html</code>), matching the Andromeda pattern:</p>
+<pre>/voyager                    Overview: live figures, mission status, timeline, heliopause evidence, facts
+  → /voyager/trajectory     Where it is
+  → /voyager/plasma         Interstellar plasma: Step 1 spectrogram, Step 2 density (#density)
+  → /voyager/magnetic-field Magnetic field and position
+  Essays: /voyager-story, /voyager-light-day</pre>
+        <p>The pre-hub addresses (<code>/facts</code>, <code>/trajectory</code>, <code>/plasma</code>, <code>/plasma-waves</code>, <code>/density</code>, <code>/dashboard</code>) answer with 301 redirects (<code>VOYAGER_REDIRECTS</code> in <code>app.py</code>) so shared links and search rankings carry over.</p>
+        <p><strong>Data provenance.</strong> Every Voyager data API returns <code>data_kind</code> (<code>measured</code>, <code>model</code> or <code>simulated</code>) and a <code>data_source</code> label from one <code>PROVENANCE</code> table in <code>app.py</code>; pages render them with <code>_data_badge.html</code>. The plasma and density charts use simulated Plasma Wave Subsystem spectra whose plasma line sits at Voyager 1&rsquo;s published interstellar values (2.6&ndash;3.1 kHz, 0.08&ndash;0.12 cm&#8315;&sup3;; Gurnett et al. 2013, Ocker et al. 2021). <code>tests/test_provenance.py</code> keeps the labels and values honest.</p>
+        <p>Each Voyager data page also keeps "Previous" / "Next" links, creating a guided research narrative through the data.</p>
         <p>The Andromeda pages share a section bar (<code>_andromeda_nav.html</code>) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
 <pre>/andromeda                 Stage 1: reproduced published forecasts
   → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
@@ -638,9 +644,10 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p>A small set of scientific constants — Voyager 1's heliopause anchor (<code>121.0 AU</code> on <code>2012-08-25</code>), post-heliopause drift rate (<code>3.6 AU/yr</code>), and J2000 pointing direction (RA <code>17.22 h</code>, Dec <code>12.08°</code>) — are exposed by a single Python module, <code>voyager1_project/voyager1_position_model.py</code>. Every consumer routes through it.</p>
         <table>
             <tr><th>Consumer</th><th>Use</th></tr>
-            <tr><td><code>app.py:_voyager1_live_stats()</code></td><td>Distance, light-time, mission-age on <code>/facts</code> and <code>/</code> (date-keyed <code>lru_cache</code>)</td></tr>
+            <tr><td><code>app.py:_voyager1_live_stats()</code></td><td>Distance, light-time, mission-age on <code>/voyager</code> and <code>/</code> (date-keyed <code>lru_cache</code>)</td></tr>
+            <tr><td><code>app.py:_voyager1_position_xyz()</code></td><td>Voyager 1 and Earth positions for the <code>/voyager/magnetic-field</code> position chart</td></tr>
             <tr><td><code>templates/home.html</code> (server-rendered)</td><td>Hero distance and "X-year journey" line</td></tr>
-            <tr><td><code>voyager1_outbound_trajectory.fetch_trajectory_synthetic()</code></td><td>Synthetic trajectory points and direction vector for <code>/trajectory</code></td></tr>
+            <tr><td><code>voyager1_outbound_trajectory.fetch_trajectory_synthetic()</code></td><td>Synthetic trajectory points and direction vector for <code>/voyager/trajectory</code></td></tr>
             <tr><td><code>verify_voyager_position.py</code></td><td>Annual reconciliation against JPL Horizons</td></tr>
         </table>
         <p><strong>Why it matters.</strong> <em>Consistency of message</em> is a product principle and an architectural one. Two implementations of the same constant inevitably drift; a visitor who notices the inconsistency loses trust in every number on the site. The single-module approach makes drift impossible — a re-anchor against JPL Horizons updates every public surface in one commit. The pattern (constants in one pure-arithmetic module; all consumers import) generalises to any future scientific model the platform exposes.</p>
@@ -650,7 +657,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td>Bound check</td><td>Every pre-deploy test run</td><td><code>tests/test_facts.py</code> asserts <code>150 ≤ AU ≤ 250</code> for any date 2025–2035</td></tr>
             <tr><td>End-point agreement</td><td>Every pre-deploy test run</td><td><code>voyager1_project/tests/test_outbound_trajectory_position.py</code> asserts the synthetic-trajectory endpoint equals <code>voyager1_distance_au()</code> exactly when the step grid lands on <code>end_date</code>, and within rounding otherwise</td></tr>
             <tr><td>Annual reconciliation</td><td>Once per year (next: May 2027)</td><td><code>verify_voyager_position.py</code> against JPL Horizons; re-anchor if &#124;Δ&#124; &gt; 1.0 AU</td></tr>
-            <tr><td>Public-facing transparency</td><td>Always</td><td><code>/facts</code> page footer discloses the model and reconciliation schedule</td></tr>
+            <tr><td>Public-facing transparency</td><td>Always</td><td><code>/voyager</code> hero discloses the model and reconciliation schedule</td></tr>
         </table>
 
         <h3>7.6 Architectural Decision Records</h3>

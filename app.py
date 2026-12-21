@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 import requests as http_requests
 
-from flask import Flask, render_template, jsonify, request, Response
+from flask import Flask, render_template, jsonify, request, Response, redirect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -485,14 +485,14 @@ def index():
     return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
                            dr4=_andromeda_dr4_results())
 
-@app.route('/dashboard')
-def dashboard():
-    """Main analysis dashboard with Voyager 1 data visualization."""
+@app.route('/voyager/magnetic-field')
+def voyager_magnetic_field():
+    """Voyager 1 magnetic field and position dashboard."""
     return render_template('dashboard.html')
 
-@app.route('/trajectory')
-def trajectory():
-    """Trajectory visualization page."""
+@app.route('/voyager/trajectory')
+def voyager_trajectory():
+    """Voyager 1 trajectory visualization page."""
     return render_template('trajectory.html')
 
 @app.route('/api/trajectory')
@@ -501,11 +501,6 @@ def api_trajectory():
     """API endpoint for trajectory data."""
     return jsonify(create_trajectory_plot())
 
-@app.route('/plasma-waves')
-def plasma_waves():
-    """Plasma wave analysis page (placeholder for now)."""
-    return jsonify({'message': 'Plasma wave analysis coming soon!', 
-                   'redirect': '/dashboard'})
 
 
 def _voyager1_live_stats(today: datetime.date | None = None) -> dict:
@@ -549,9 +544,9 @@ def _voyager1_live_stats_cached(date_key: str) -> dict:
     return _voyager1_live_stats()
 
 
-@app.route('/facts')
-def facts():
-    """Voyager 1 amazing facts page for presentations.
+@app.route('/voyager')
+def voyager():
+    """Voyager 1 mission hub: live figures, data pages, heliopause evidence and facts.
 
     Distance/light-time/age values are computed at request time from the
     shared synthetic position model (see voyager1_position_model.py).
@@ -559,22 +554,36 @@ def facts():
     object without recomputing. See docs/facts-dynamic-ticket.md.
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
-    return render_template('facts.html', facts=_voyager1_live_stats_cached(today_key))
+    return render_template('voyager.html', facts=_voyager1_live_stats_cached(today_key))
 
 @app.route('/voyager-story')
 def voyager_story():
     """The Voyager Story — narrative, leadership reflections, and credits."""
     return render_template('voyager-story.html')
 
-@app.route('/density')
-def density():
-    """Density extraction page."""
-    return render_template('density.html')
+@app.route('/voyager/plasma')
+def voyager_plasma():
+    """Interstellar plasma: PWS spectrogram (step 1) and density extraction (step 2)."""
+    return render_template('voyager_plasma.html')
 
-@app.route('/plasma')
-def plasma():
-    """Plasma wave analysis page."""
-    return render_template('plasma.html')
+
+# Pre-hub Voyager addresses, kept alive with permanent redirects so shared links and search rankings carry over.
+VOYAGER_REDIRECTS = {
+    '/facts': '/voyager',
+    '/trajectory': '/voyager/trajectory',
+    '/plasma': '/voyager/plasma',
+    '/plasma-waves': '/voyager/plasma',
+    '/density': '/voyager/plasma#density',
+    '/dashboard': '/voyager/magnetic-field',
+}
+
+
+def _redirect_view(target):
+    return lambda: redirect(target, code=301)
+
+
+for _old, _new in VOYAGER_REDIRECTS.items():
+    app.add_url_rule(_old, endpoint='redirect' + _old.replace('/', '_').replace('-', '_'), view_func=_redirect_view(_new))
 
 @app.route('/atlas')
 def atlas():
@@ -638,11 +647,10 @@ def sitemap():
     today = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
     pages = [
         {'loc': 'https://prabhusadasivam.com/', 'priority': '1.0', 'changefreq': 'weekly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/facts', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/trajectory', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/plasma', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/density', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/dashboard', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager/trajectory', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager/plasma', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager/magnetic-field', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/space-intelligence', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},

@@ -8,8 +8,8 @@ from app import app
 
 SECTIONS = {
     "/": None,
-    "/facts": "Voyager 1", "/trajectory": "Voyager 1", "/plasma": "Voyager 1", "/density": "Voyager 1",
-    "/dashboard": "Voyager 1", "/voyager-story": "Voyager 1", "/voyager-light-day": "Voyager 1",
+    "/voyager": "Voyager 1", "/voyager/trajectory": "Voyager 1", "/voyager/plasma": "Voyager 1",
+    "/voyager/magnetic-field": "Voyager 1", "/voyager-story": "Voyager 1", "/voyager-light-day": "Voyager 1",
     "/space-intelligence": "Space Intelligence", "/orbital-density": "Space Intelligence",
     "/live-orbit": "Space Intelligence",
     "/andromeda": "Research", "/andromeda/forecast": "Research", "/andromeda/dr4-update": "Research",
@@ -44,3 +44,23 @@ def test_every_page_uses_shared_site_bar_and_footer(client, path, section):
     assert re.findall(r'href="([^"]+)"', research)[0] == "/andromeda"
     voyager = re.search(r'<summary>Voyager 1</summary>(.*?)</div>', bar, re.S)[1]
     assert 'href="/voyager-light-day"' in voyager
+
+
+@pytest.mark.parametrize("old, new", [
+    ("/facts", "/voyager"), ("/trajectory", "/voyager/trajectory"), ("/plasma", "/voyager/plasma"),
+    ("/plasma-waves", "/voyager/plasma"), ("/density", "/voyager/plasma#density"),
+    ("/dashboard", "/voyager/magnetic-field"),
+])
+def test_pre_hub_voyager_addresses_redirect_permanently(client, old, new):
+    resp = client.get(old)
+    assert resp.status_code == 301
+    assert resp.headers["Location"] == new
+
+
+@pytest.mark.parametrize("path", ["/voyager", "/voyager/trajectory", "/voyager/plasma",
+                                  "/voyager/magnetic-field", "/voyager-story", "/voyager-light-day"])
+def test_voyager_section_nav_marks_current_page(client, path):
+    html = client.get(path).get_data(as_text=True)
+    nav = re.search(r'<nav class="voyager-nav"[^>]*>(.*?)</nav>', html, re.S)[1]
+    assert re.findall(r'href="([^"]+)"[^>]*aria-current="page"', nav) == [path]
+    assert 'class="v1-subnav"' not in html

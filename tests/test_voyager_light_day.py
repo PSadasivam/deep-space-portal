@@ -9,7 +9,7 @@ import pytest
 import app as portal_app
 from app import app
 
-MILESTONE_PAGES = ["/", "/facts", "/voyager-story", "/voyager-light-day"]
+MILESTONE_PAGES = ["/", "/voyager", "/voyager-story", "/voyager-light-day"]
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def test_retired_banner_absent_but_explainer_link_preserved(client, path):
 ])
 def test_light_time_wording_preserved(client, monkeypatch, days, one_way, round_trip):
     monkeypatch.setattr(portal_app, "ONE_LIGHT_DAY_UTC", dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=days))
-    facts = client.get("/facts").get_data(as_text=True)
+    facts = client.get("/voyager").get_data(as_text=True)
     story = client.get("/voyager-story").get_data(as_text=True)
     assert one_way in facts
     assert round_trip in facts
