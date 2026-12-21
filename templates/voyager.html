@@ -98,61 +98,18 @@
         .hero-label { font-size: 1.4em; opacity: 0.8; margin-top: 6px; }
         .hero-sub { font-size: 1em; opacity: 0.55; margin-top: 8px; }
 
-        /* Category */
-        .category {
-            margin-bottom: 36px;
-        }
-        .category-title {
-            font-size: 1.5em; font-weight: 700; margin-bottom: 18px; padding-bottom: 10px;
-            border-bottom: 2px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 12px;
-        }
-        .category-icon { font-size: 1.4em; }
-
-        /* Fact cards */
-        .facts-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-        }
-        .fact-card {
-            background: rgba(255,255,255,0.06); border-radius: 14px; padding: 22px 24px;
-            border: 1px solid rgba(255,255,255,0.08); transition: all 0.3s ease;
-            position: relative; overflow: hidden;
-        }
-        .fact-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-        }
-        .fact-card:hover {
-            transform: translateY(-4px); border-color: rgba(78,205,196,0.3);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-        }
-
-        .cat-distance .fact-card::before { background: linear-gradient(90deg, #4ecdc4, #45b7aa); }
-        .cat-engineering .fact-card::before { background: linear-gradient(90deg, #ffd700, #f0c030); }
-        .cat-science .fact-card::before { background: linear-gradient(90deg, #ff6b6b, #e05555); }
-        .cat-golden .fact-card::before { background: linear-gradient(90deg, #daa520, #b8860b); }
-        .cat-fun .fact-card::before { background: linear-gradient(90deg, #9b59b6, #8e44ad); }
-
-        .fact-highlight {
-            font-size: 1.7em; font-weight: 800; color: #4ecdc4; margin-bottom: 6px; line-height: 1.15;
-        }
-        .cat-engineering .fact-highlight { color: #ffd700; }
-        .cat-science .fact-highlight { color: #ff6b6b; }
-        .cat-golden .fact-highlight { color: #daa520; }
-        .cat-fun .fact-highlight { color: #9b59b6; }
-
-        .fact-text { font-size: 0.98em; line-height: 1.6; opacity: 0.85; }
-        .fact-text strong { color: #fff; opacity: 1; }
+        /* Voyager 1 in numbers: editorial stat rows, one accent colour, no boxes. */
+        .category { margin: 0 0 44px; }
+        .category-title { margin-bottom: 4px; color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+        .fact-card { padding: 18px 0 4px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .fact-highlight { margin-bottom: 8px; color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+        .fact-text { color: #b8c2d4; font-size: 0.95rem; line-height: 1.65; }
+        .fact-text strong { color: #e8edf6; font-weight: 600; }
 
         /* Quote */
-        .quote-block {
-            text-align: center; margin: 40px 0; padding: 32px 40px;
-            background: rgba(218,165,32,0.08); border-radius: 16px;
-            border: 1px solid rgba(218,165,32,0.2);
-            font-style: italic; font-size: 1.2em; line-height: 1.6;
-        }
-        .quote-block .author {
-            display: block; margin-top: 12px; font-style: normal;
-            font-weight: 600; color: #daa520; font-size: 0.85em;
-        }
+        .quote-block { max-width: 46rem; margin: 8px 0 52px; padding: 4px 0 4px 24px; border-left: 3px solid #4ecdc4; color: #e8edf6; font-style: italic; font-size: 1.2rem; line-height: 1.65; }
+        .quote-block .author { display: block; margin-top: 10px; color: #80e5dc; font-style: normal; font-weight: 600; font-size: 0.9rem; }
 
         .footer {
             background: #2c3e50;
@@ -178,7 +135,6 @@
 
 
         @media (max-width: 768px) {
-            .facts-grid { grid-template-columns: 1fr; }
             .hero-number { font-size: 3.5em; }
             .header h1 { font-size: 1.8em; }
             .header p { font-size: 1em; }
@@ -193,12 +149,7 @@
             .hero-label { font-size: 1.1em; }
             .hero-sub { font-size: 0.9em; }
 
-            .category-title { font-size: 1.3em; }
-            .fact-card { padding: 18px 20px; }
-            .fact-highlight { font-size: 1.5em; }
-            .fact-text { font-size: 0.93em; }
 
-            .quote-block { padding: 24px 20px; font-size: 1.05em; }
 
             .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
             .footer-links a { margin: 0; font-size: 0.9em; }
@@ -212,10 +163,6 @@
             .hero-sub { font-size: 0.8em; }
             .container { padding: 8px; }
             .hero-stat { padding: 20px 12px; }
-            .category-title { font-size: 1.15em; }
-            .fact-card { padding: 14px 16px; }
-            .fact-highlight { font-size: 1.3em; }
-            .quote-block { padding: 18px 14px; font-size: 0.95em; }
             .footer-links a { font-size: 0.85em; }
         }
 
@@ -261,13 +208,14 @@
         .vh-timeline span { color: #a8b3c7; font-size: 0.88rem; line-height: 1.5; }
         .vh-timeline a { color: #80e5dc; }
         .vh-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-        .vh-evidence article { padding: 22px; border-radius: 14px; background: rgba(78,205,196,0.06); border: 1px solid rgba(78,205,196,0.2); }
+        .vh-evidence article { padding: 18px 0 0; border-top: 2px solid rgba(78,205,196,0.55); }
         .vh-evidence h3 { font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
         .vh-evidence p { color: #c5cfdf; line-height: 1.65; font-size: 0.95rem; }
         .vh-evidence .vh-cite { margin-top: 10px; font-size: 0.8rem; color: #a8b3c7; }
         .vh-evidence .vh-cite a, .vh-evidence p a { color: #80e5dc; }
         .vh-essays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
         @media (max-width: 960px) {
+            .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .vh-cards, .vh-evidence { grid-template-columns: 1fr 1fr; }
             .vh-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
             .vh-timeline::before { display: none; }
@@ -277,7 +225,7 @@
             .vh-hero::before { background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.9) 60%, #0c0c0c 100%); }
         }
         @media (max-width: 640px) {
-            .vh-cards, .vh-evidence, .vh-essays { grid-template-columns: 1fr; }
+            .facts-grid, .vh-cards, .vh-evidence, .vh-essays { grid-template-columns: 1fr; }
             .vh-timeline { grid-template-columns: 1fr 1fr; }
             .vh-hero-inner { padding: 48px 18px 24px; }
             .vh-credit { padding: 0 18px 16px; text-align: left; }
@@ -368,13 +316,13 @@
             </div>
         </section>
 
-        <section class="vh-section" aria-labelledby="facts-heading">
+        <section class="vh-section" aria-labelledby="facts-heading" style="margin-bottom: 20px;">
             <h2 id="facts-heading">Voyager 1 in numbers</h2>
         </section>
 
         <!-- Distance & Speed -->
-        <div class="category cat-distance">
-            <h3 class="category-title"><span class="category-icon"></span> Distance &amp; Speed</h3>
+        <div class="category">
+            <h3 class="category-title">Distance &amp; Speed</h3>
             <div class="facts-grid">
                 <div class="fact-card">
                     <div class="fact-highlight">17 km/s</div>
@@ -396,8 +344,8 @@
         </div>
 
         <!-- Engineering -->
-        <div class="category cat-engineering">
-            <h3 class="category-title"><span class="category-icon"></span> Engineering Marvels</h3>
+        <div class="category">
+            <h3 class="category-title">Engineering Marvels</h3>
             <div class="facts-grid">
                 <div class="fact-card">
                     <div class="fact-highlight">{{ facts.mission_age_years }} years</div>
@@ -419,8 +367,8 @@
         </div>
 
         <!-- Scientific Firsts -->
-        <div class="category cat-science">
-            <h3 class="category-title"><span class="category-icon"></span> Scientific Firsts</h3>
+        <div class="category">
+            <h3 class="category-title">Scientific Firsts</h3>
             <div class="facts-grid">
                 <div class="fact-card">
                     <div class="fact-highlight">Interstellar Space</div>
@@ -442,8 +390,8 @@
         </div>
 
         <!-- Golden Record -->
-        <div class="category cat-golden">
-            <h3 class="category-title"><span class="category-icon"></span> The Golden Record</h3>
+        <div class="category">
+            <h3 class="category-title">The Golden Record</h3>
             <div class="facts-grid">
                 <div class="fact-card">
                     <div class="fact-highlight">55 Languages</div>
@@ -472,8 +420,8 @@
         </div>
 
         <!-- Fun Comparisons -->
-        <div class="category cat-fun">
-            <h3 class="category-title"><span class="category-icon"></span> Fun Comparisons</h3>
+        <div class="category">
+            <h3 class="category-title">Fun Comparisons</h3>
             <div class="facts-grid">
                 <div class="fact-card">
                     <div class="fact-highlight">Older than most colleagues</div>
