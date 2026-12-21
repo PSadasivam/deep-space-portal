@@ -609,7 +609,7 @@ def ai_index():
 
 @app.route('/architecture')
 def architecture():
-    """Software architecture document for the Deep Space Research Platform."""
+    """Solution architecture document for the Deep Space Research Platform."""
     return render_template('architecture.html')
 
 @app.route('/sitemap.xml')
