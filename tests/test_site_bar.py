@@ -10,8 +10,8 @@ SECTIONS = {
     "/": None,
     "/voyager": "Voyager 1", "/voyager/trajectory": "Voyager 1", "/voyager/plasma": "Voyager 1",
     "/voyager/magnetic-field": "Voyager 1", "/voyager-story": "Voyager 1", "/voyager-light-day": "Voyager 1",
-    "/space-intelligence": "Space Intelligence", "/orbital-density": "Space Intelligence",
-    "/live-orbit": "Space Intelligence",
+    "/near-earth": "Near-Earth Space", "/near-earth/orbital-density": "Near-Earth Space",
+    "/near-earth/live-orbit": "Near-Earth Space",
     "/andromeda": "Research", "/andromeda/forecast": "Research", "/andromeda/dr4-update": "Research",
     "/atlas": "Research", "/blackhole": "Research", "/mars": "Research",
     "/andromeda/leadership": "Leadership",
@@ -50,8 +50,10 @@ def test_every_page_uses_shared_site_bar_and_footer(client, path, section):
     ("/facts", "/voyager"), ("/trajectory", "/voyager/trajectory"), ("/plasma", "/voyager/plasma"),
     ("/plasma-waves", "/voyager/plasma"), ("/density", "/voyager/plasma#density"),
     ("/dashboard", "/voyager/magnetic-field"),
+    ("/space-intelligence", "/near-earth"), ("/orbital-density", "/near-earth/orbital-density"),
+    ("/live-orbit", "/near-earth/live-orbit"),
 ])
-def test_pre_hub_voyager_addresses_redirect_permanently(client, old, new):
+def test_renamed_addresses_redirect_permanently(client, old, new):
     resp = client.get(old)
     assert resp.status_code == 301
     assert resp.headers["Location"] == new

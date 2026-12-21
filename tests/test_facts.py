@@ -272,14 +272,14 @@ def test_home_research_grid_links_every_programme(client):
     """The research grid replaces the Where-to-Next block as the curated entry point."""
     html = client.get('/').get_data(as_text=True)
     research = re.search(r'<section\b[^>]*\bid="research"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    for path in ('/andromeda', '/voyager', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
+    for path in ('/andromeda', '/voyager', '/atlas', '/near-earth', '/blackhole', '/mars'):
         assert f'href="{path}"' in research, f'Research entry point missing: {path}'
     assert 'Hypothesis' in research
 
 
 def test_home_research_narrative_spans_projects(client):
     narrative = _home_full_story(client.get('/').get_data(as_text=True))
-    for path in ("/atlas", "/space-intelligence", "/andromeda", "/blackhole"):
+    for path in ("/atlas", "/near-earth", "/andromeda", "/blackhole"):
         assert f'href="{path}"' in narrative
     for phrase in (
         "The research platform began with NASA's",

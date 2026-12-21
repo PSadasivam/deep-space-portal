@@ -128,7 +128,7 @@ The Deep Space Research Platform comprises six interconnected projects published
 | Space-Track.org | REST JSON (session login) | Account (`SPACETRACK_USER` / `SPACETRACK_PASS`) | Login rejected / host unreachable | 2-hour catalog cache; fall back to CelesTrak |
 | CelesTrak | REST JSON (GP API) | None | 403 throttling; cloud-IP blocking | Short negative cache, host circuit breaker, explicit 503 JSON |
 
-**Key design decision:** Every external dependency has an explicit fallback path. HTML pages never fail because of an upstream outage. The two satellite-catalog APIs have no synthetic substitute; when neither Space-Track nor CelesTrak is reachable they return a 503 JSON response, which `/orbital-density` and `/live-orbit` render as a "temporarily unavailable" state.
+**Key design decision:** Every external dependency has an explicit fallback path. HTML pages never fail because of an upstream outage. The two satellite-catalog APIs have no synthetic substitute; when neither Space-Track nor CelesTrak is reachable they return a 503 JSON response, which `/near-earth/orbital-density` and `/near-earth/live-orbit` render as a "temporarily unavailable" state.
 
 ### 3.2 Downstream Consumers
 
@@ -174,7 +174,7 @@ These principles govern all design decisions across the platform:
 | Backup storage | AWS S3 | Versioned, private |
 | Process management | systemd | `Restart=always` |
 | Scientific computing | NumPy, SciPy, Matplotlib, Astropy, Astroquery, pandas, cdflib | Listed in `requirements.txt` (unpinned; WA-7) |
-| Client-side visualization | Chart.js (`/orbital-density`), Three.js (`/live-orbit`), KaTeX (`/blackhole`) | 4.4.7, 0.160.0, 0.16.11 (pinned CDN versions) |
+| Client-side visualization | Chart.js (`/near-earth/orbital-density`), Three.js (`/near-earth/live-orbit`), KaTeX (`/blackhole`) | 4.4.7, 0.160.0, 0.16.11 (pinned CDN versions) |
 | Operator cloud access | AWS IAM Identity Center (SSO) | Short-lived sessions; no long-lived root keys |
 
 ### 5.2 Key Technology Decisions
@@ -358,13 +358,13 @@ This approach guarantees:
 - **SEO-friendly** — content is in the initial HTML response
 - **Cacheable** — API responses can be cached at any layer
 
-Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/api/orbital-density` and draws with Chart.js; `/live-orbit` fetches `/api/live-orbit-data` and renders a Three.js scene. The page shell loads immediately and the data arrives asynchronously.
+Two interactive pages are deliberate exceptions. `/near-earth/orbital-density` fetches `/api/orbital-density` and draws with Chart.js; `/near-earth/live-orbit` fetches `/api/live-orbit-data` and renders a Three.js scene. The page shell loads immediately and the data arrives asynchronously.
 
 ### 7.3 Caching Architecture
 
 | Layer | Strategy | TTL | Scope |
 |-------|----------|-----|-------|
-| Space Intelligence APIs | In-memory Python dict | 15 minutes | Per-worker process |
+| Near-Earth Space APIs | In-memory Python dict | 15 minutes | Per-worker process |
 | Space-Track satellite catalog | In-memory session + catalog cache | 2 hours (under the 300/hr quota) | Per-worker process |
 | Failed upstream responses | Negative cache / host circuit breaker | 5 minutes | Per-worker process |
 | Voyager 1 live statistics | Date-keyed `lru_cache` | 1 day | Per-worker process |
@@ -377,7 +377,7 @@ Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/ap
 
 All 19 page templates plus 9 shared partials (`_site_bar.html`, `_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`, `_voyager_nav.html`, `_editorial_theme.html`, `_data_badge.html`) share:
 - A dark background (`#0c0c0c → #1a1a2e → #16213e`). Research pages follow the editorial visual system of ADR-006: one teal accent, white type, thin rules instead of boxes, gold for reference points (today, the Sun, the current page) and amber for simulated data. The Voyager data pages apply it through `_editorial_theme.html`; `voyager.html` is the reference implementation.
-- One sticky site bar (`_site_bar.html`: avatar and brand; Research · Voyager 1 · Space Intelligence menus; Leadership; About) and one multi-column footer (`_footer.html`). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from `request.path`.
+- One sticky site bar (`_site_bar.html`: avatar and brand; Research · Voyager 1 · Near-Earth Space menus; Leadership; About) and one multi-column footer (`_footer.html`). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from `request.path`.
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
 - Consistent `<header>` → `<main>` → journey navigation → `<footer>` structure
 
@@ -408,7 +408,7 @@ The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main
 
 `/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/leadership` is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
 
-The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Space Intelligence and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; `/voyager-light-day` remains as a static explainer.
+The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Near-Earth Space and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; `/voyager-light-day` remains as a static explainer.
 
 ### 7.5 Shared Scientific Models (ADR-002)
 
@@ -459,7 +459,7 @@ The platform processes data across five analytical domains:
 | **Voyager 1 Telemetry** | Time-series instrument readings | Sparse (daily/hourly resolution from ~170 AU heliocentric) | NASA SPDF, PDS, JPL HORIZONS |
 | **3I/ATLAS Tracking** | Positional ephemerides + archival observations | Batch (periodic notebook runs) | JPL HORIZONS, MAST, MPC |
 | **Black Hole Simulation** | Physical constants + derived quantities | Static (recomputed on demand) | Planck 2018 parameters |
-| **Space Intelligence** | NEO approaches + solar activity | Streaming-like (15-min refresh) | NASA NeoWs, DONKI, NOAA SWPC |
+| **Near-Earth Space** | NEO approaches + solar activity | Streaming-like (15-min refresh) | NASA NeoWs, DONKI, NOAA SWPC |
 | **Orbital Population** | Active satellite catalog (OMM records) | Fetched on demand; cached 2 hours; not persisted | Space-Track.org, CelesTrak |
 | **Andromeda Forecasts** | Monte Carlo summary statistics and figures | Batch; immutable, versioned run summaries | `andromeda-research` (`runs/`, `scripts/`), published proper-motion measurements including Gaia DR4 |
 | **Historical Baselines** | Multi-year event distributions for percentile ranking | Bulk backfill, resumable ingest (~308k rows locally) | NOAA SWPC Kp, JPL SBDB close approaches; GOES X-ray and Space-Track decay tables defined but not yet loaded |
@@ -571,7 +571,7 @@ The `data_source` field is critical to architectural integrity: it tells the con
 
 ### 9.3 Error Handling Contract
 
-The Voyager and Space Intelligence endpoints degrade rather than fail. Their hierarchy is:
+The Voyager and Near-Earth Space endpoints degrade rather than fail. Their hierarchy is:
 
 1. **Real data** (preferred) — external API succeeded
 2. **Cached data** — external API failed, in-memory cache is fresh (< 15 min)
@@ -637,7 +637,7 @@ This will be revisited if the platform requires multi-team development or indepe
 | **NASA API timeout** | `requests.Timeout` / `astroquery` exception | Synthetic data generator | Page renders with approximated data; `data_source: synthetic` |
 | **NASA API rate limit** | HTTP 429 | 15-min in-memory cache serves stale data | Transparent — data is at most 15 min old |
 | **Space-Track login or query failure** | Rejected login / connection error | Fall back to CelesTrak; host circuit breaker for 5 min | Satellite counts may come from CelesTrak (`satellites_source`) |
-| **No satellite-catalog provider reachable** | Space-Track and CelesTrak both fail | `503` JSON; negative cache prevents hammering | `/orbital-density` and `/live-orbit` show "temporarily unavailable"; Live Orbit stays navigable |
+| **No satellite-catalog provider reachable** | Space-Track and CelesTrak both fail | `503` JSON; negative cache prevents hammering | `/near-earth/orbital-density` and `/near-earth/live-orbit` show "temporarily unavailable"; Live Orbit stays navigable |
 | **Flask worker crash** | systemd detects exit code ≠ 0 | `Restart=always`, `RestartSec=3` | < 3 seconds of unavailability |
 | **EC2 instance reboot** | systemd `WantedBy=multi-user.target` | Auto-start on boot | Minutes of unavailability |
 | **Database corruption** | `PRAGMA integrity_check` failure | `python s3_backup.py restore` | Database queries fail until restored (web app is unaffected — it doesn't read the DB) |
@@ -851,7 +851,7 @@ These are architectural invariants that hold regardless of scale:
 - [x] Voyager Story long-form narrative page (`/voyager-story`)
 - [x] Single source of truth for Voyager 1 position (ADR-002) — `voyager1_position_model.py` consumed by `/facts`, `/`, `/trajectory`, and `verify_voyager_position.py`
 - [x] Dynamic `/facts` page with calibrated linear position model and annual JPL Horizons reconciliation
-- [x] Space Intelligence (NEOs + space weather), Orbital Density, Live Orbit 3D
+- [x] Near-Earth Space (NEOs + space weather), Orbital Density, Live Orbit 3D
 - [x] 3I/ATLAS Jupyter research pipeline
 - [x] Black hole bouncing cosmology simulation
 - [x] Andromeda Deep Research page (`/andromeda`): reproduced Sawala (2025) and Wu (2026) merger forecasts from the `andromeda-research` repository
@@ -881,7 +881,7 @@ These are architectural invariants that hold regardless of scale:
 
 - [ ] Scheduled historical-baseline ingest (Kp, GOES X-ray, NEO close approach, satellite decay) per `historical-baseline-plan.md`
 - [ ] Scheduled ingestion from Flask `/api/*` endpoints into database
-- [ ] Space intelligence data persistence (NEOs, solar events)
+- [ ] Near-Earth space data persistence (NEOs, solar events)
 - [ ] Staleness detection and alerting on aged data
 - [ ] Data quality dashboards in Jupyter
 

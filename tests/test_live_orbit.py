@@ -302,7 +302,7 @@ class TestLiveOrbitApi:
         assert 'error' in resp.get_json()
 
     def test_live_orbit_page_renders(self, client):
-        resp = client.get('/live-orbit')
+        resp = client.get('/near-earth/live-orbit')
         assert resp.status_code == 200
         # Confirms the template hasn't been moved/renamed
         assert b'Loading 3D scene' in resp.data or b'live-orbit' in resp.data.lower()

@@ -5,7 +5,7 @@ app.py — Deep Space Portal
 
 Flask web application serving the Deep Space Research Platform.
 Presents Voyager 1 analysis, 3I/ATLAS research, black hole cosmology,
-and real-time space intelligence under a unified web portal.
+and live near-Earth space data under a unified web portal.
 
 Scientific analysis modules live in the sibling voyager1_project/.
 This portal handles presentation, routing, and deployment concerns.
@@ -646,7 +646,14 @@ def _redirect_view(target):
     return lambda: redirect(target, code=301)
 
 
-for _old, _new in VOYAGER_REDIRECTS.items():
+# The Near-Earth Space section (asteroids, space weather, orbits) was first published as "Space Intelligence".
+NEAR_EARTH_REDIRECTS = {
+    '/space-intelligence': '/near-earth',
+    '/orbital-density': '/near-earth/orbital-density',
+    '/live-orbit': '/near-earth/live-orbit',
+}
+
+for _old, _new in {**VOYAGER_REDIRECTS, **NEAR_EARTH_REDIRECTS}.items():
     app.add_url_rule(_old, endpoint='redirect' + _old.replace('/', '_').replace('-', '_'), view_func=_redirect_view(_new))
 
 @app.route('/atlas')
@@ -717,9 +724,9 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/voyager/magnetic-field', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/space-intelligence', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/orbital-density', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/live-orbit', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/near-earth', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/near-earth/orbital-density', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/near-earth/live-orbit', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/atlas', 'priority': '0.8', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/blackhole', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/andromeda', 'priority': '0.9', 'changefreq': 'weekly', 'lastmod': today},
@@ -1430,9 +1437,9 @@ def _build_highlights(neos, flares, kp_info, storms):
     return highlights[:3]
 
 
-@app.route('/space-intelligence')
+@app.route('/near-earth')
 def space_intelligence():
-    """Real-Time Space Intelligence page — shell loads instantly, data via API."""
+    """Near-Earth Space: asteroids and space weather — shell loads instantly, data via API."""
     return render_template('space-intelligence.html')
 
 
@@ -1797,7 +1804,7 @@ def _process_orbital_data(satellites):
     }
 
 
-@app.route('/orbital-density')
+@app.route('/near-earth/orbital-density')
 def orbital_density():
     """Orbital Density Intelligence page — shell loads instantly, data via API."""
     return render_template('orbital-density.html')
@@ -2069,14 +2076,14 @@ def _generate_scene_narrative(stats, neos, kp_info):
 
 
 def _fetch_neo_data_safe():
-    """Fetch NEO data, returning [] on any failure (used by /live-orbit)."""
+    """Fetch NEO data, returning [] on any failure (used by /near-earth/live-orbit)."""
     try:
         return _fetch_neo_data()
     except Exception:
         return []
 
 
-@app.route('/live-orbit')
+@app.route('/near-earth/live-orbit')
 def live_orbit():
     """Live Orbit 3D page — shell loads instantly, scene populated via API."""
     return render_template('live-orbit.html')

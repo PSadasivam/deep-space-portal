@@ -1,6 +1,6 @@
 # Deep Space Portal
 
-Public web portal for the Deep Space Research platform. Serves Voyager 1 analysis, 3I/ATLAS research, black hole cosmology, and real-time space intelligence at [prabhusadasivam.com](https://prabhusadasivam.com).
+Public web portal for the Deep Space Research platform. Serves Voyager 1 analysis, 3I/ATLAS research, black hole cosmology, and live near-Earth space data (asteroids, space weather, satellites) at [prabhusadasivam.com](https://prabhusadasivam.com).
 
 ## Architecture
 
