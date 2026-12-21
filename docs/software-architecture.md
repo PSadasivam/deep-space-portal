@@ -434,8 +434,9 @@ ADRs are captured inline in the ticket that introduced them rather than in a ded
 | **002** | Single source of truth for the Voyager 1 position model | Two implementations of the same constant inevitably drift. One module, one number, every page. See §7.5. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **003** | No live JPL Horizons / network calls on the request path of storytelling pages (`/`, `/facts`) | Horizons is a *validation* concern, not a serving concern. Real-time queries would couple every page render to an external service with no value to the visitor. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **004** | Server-rendered values; no client-side ticking counters | Spinning digits trivialise the achievement. A single rendered number reads as fact, not as decoration. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
+| **005** | Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200 % zoom) | Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. | [`docs/responsive-viewport-adr.md`](./responsive-viewport-adr.md) |
 
-ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5). When a future decision rises to the level of *“we will not revisit this without a written reason”*, append it to this table.
+ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by `scripts/check_viewports.py` before every UI pull request. When a future decision rises to the level of *“we will not revisit this without a written reason”*, append it to this table.
 
 ## 8. Data Architecture
 
