@@ -83,7 +83,7 @@ the site's standard split-button navigation, with Deep Research and Andromeda
 highlighted, followed by the shared Andromeda section bar (`_andromeda_nav.html`)
 used on all four Andromeda pages: Stages 1–5 plus Leadership Insights, with the
 current page marked and stages without pages shown by status rather than linked.
-The header is deliberately minimal: eyebrow, title, subtitle, date
+The header is deliberately minimal: title, subtitle, date
 and reading time, and a link back to the research. The essay's own closing note
 and the footer disclaimer carry the personal-commentary disclosure. The table of
 contents and article text remain usable without JavaScript; quote-copy

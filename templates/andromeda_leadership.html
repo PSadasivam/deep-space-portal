@@ -63,7 +63,6 @@
     }
     .header h1 { max-width: 850px; margin: 14px auto; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.25; color: #fff; background: none; -webkit-text-fill-color: currentColor; }
     .header .subtitle { opacity: 1; color: #d4dcea; line-height: 1.7; }
-    .eyebrow { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.8; }
     .byline { margin: 20px 0 12px; line-height: 1.8; color: #d4dcea; }
     a { color: #80e5dc; text-underline-offset: 0.2em; }
     a:hover { color: #ffe580; }
@@ -183,7 +182,6 @@
 {% endblock %}
 
 {% block story_heading %}
-    <p class="eyebrow">LEADERSHIP INSIGHTS &middot; DEEP SPACE LABS</p>
     <h1>Beyond Andromeda &mdash; The Courage to Reconsider</h1>
     <p class="subtitle">What studying the future of two galaxies reminded me about leading enterprise transformation.</p>
     <p class="byline"><time datetime="{{ published }}">20 December 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
