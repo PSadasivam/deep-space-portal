@@ -394,19 +394,35 @@ def test_mission_age_is_calendar_exact(today, expected):
 # Homepage near-Earth figure
 # ---------------------------------------------------------------------------
 
-def test_near_earth_summary_reports_count_and_closest(client, monkeypatch):
+def test_near_earth_summary_reports_count_and_closest(client, monkeypatch, tmp_path):
     import app as portal_app
+    monkeypatch.setattr(portal_app, '_NEO_SNAPSHOT_PATH', str(tmp_path / 'neo.json'))
     neos = [
         {'name': '(2026 XA)', 'is_hazardous': False, 'miss_lunar': '3.46'},
         {'name': '(2019 YB)', 'is_hazardous': True, 'miss_lunar': '41.20'},
     ]
     monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: neos)
     body = client.get('/api/near-earth-summary').get_json()
-    assert body == {'count': 2, 'hazardous': 1, 'closest_name': '(2026 XA)',
-                    'closest_lunar': 3.5, 'source': 'NASA NeoWs'}
+    assert (body['count'], body['hazardous'], body['closest_name'], body['closest_lunar'], body['stale']) == \
+        (2, 1, '(2026 XA)', 3.5, False)
+    assert (tmp_path / 'neo.json').exists()
 
 
-def test_near_earth_summary_unavailable_returns_503(client, monkeypatch):
+def test_near_earth_summary_falls_back_to_last_good_figure(client, monkeypatch, tmp_path):
     import app as portal_app
+    monkeypatch.setattr(portal_app, '_NEO_SNAPSHOT_PATH', str(tmp_path / 'neo.json'))
+    monkeypatch.setattr(portal_app, '_fetch_neo_data',
+                        lambda: [{'name': '(2026 XA)', 'is_hazardous': False, 'miss_lunar': '3.46'}])
+    client.get('/api/near-earth-summary')
+    monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: [])
+    body = client.get('/api/near-earth-summary').get_json()
+    assert body['count'] == 1 and body['stale'] is True
+    assert '>1</span><small>this week</small>' in client.get('/').get_data(as_text=True)
+
+
+def test_near_earth_summary_unavailable_returns_503(client, monkeypatch, tmp_path):
+    import app as portal_app
+    monkeypatch.setattr(portal_app, '_NEO_SNAPSHOT_PATH', str(tmp_path / 'missing.json'))
     monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: [])
     assert client.get('/api/near-earth-summary').status_code == 503
+    assert 'data-neo="value" hidden' in client.get('/').get_data(as_text=True)

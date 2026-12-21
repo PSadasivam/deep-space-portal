@@ -296,8 +296,8 @@
                 </a>
                 <a class="signal" href="/near-earth" id="signal-neo">
                     <span class="signal-label">Near-Earth asteroids</span>
-                    <span class="signal-value"><span data-neo="count">&mdash;</span><small>this week</small></span>
-                    <span class="signal-note" data-neo="note">Asteroids passing Earth in the next 7 days, from NASA&rsquo;s live feed.</span>
+                    <span class="signal-value" data-neo="value"{% if not neo %} hidden{% endif %}><span data-neo="count">{{ neo.count if neo }}</span><small>this week</small></span>
+                    <span class="signal-note" data-neo="note">{% if neo %}Asteroids passing Earth in the next 7 days; the closest, {{ neo.closest_name }}, at {{ neo.closest_lunar }} lunar distances. {{ neo.source }}, as of {{ neo.as_of_label }}.{% else %}Asteroids passing Earth in the next 7 days, from NASA&rsquo;s live feed.{% endif %}</span>
                 </a>
             </div>
         </div>
@@ -554,14 +554,21 @@
         })();
     </script>
     <script>
-        // Near-Earth figure loads after render so a cold NASA fetch never delays the page.
+        // Near-Earth figure refreshes after render so a cold NASA fetch never delays the page.
         (function () {
             var card = document.getElementById('signal-neo');
             if (!card || !window.fetch) return;
+            var value = card.querySelector('[data-neo="value"]');
+            var note = card.querySelector('[data-neo="note"]');
             fetch('/api/near-earth-summary').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-                if (!d) { card.querySelector('[data-neo="note"]').textContent = 'Live NASA feed unavailable right now. See today\u2019s near-Earth activity.'; return; }
+                if (!d) {
+                    // Keep a server-rendered figure if there is one; otherwise say so plainly, never a bare dash.
+                    if (value.hidden) note.textContent = 'NASA\u2019s live asteroid feed is unavailable right now. Open Near-Earth Space for this week\u2019s flybys and space weather.';
+                    return;
+                }
                 card.querySelector('[data-neo="count"]').textContent = d.count;
-                card.querySelector('[data-neo="note"]').textContent = 'Asteroids passing Earth in the next 7 days; the closest, ' + d.closest_name + ', at ' + d.closest_lunar + ' lunar distances. ' + d.source + '.';
+                value.hidden = false;
+                note.textContent = 'Asteroids passing Earth in the next 7 days; the closest, ' + d.closest_name + ', at ' + d.closest_lunar + ' lunar distances. ' + d.source + (d.stale ? ', as of ' + d.as_of_label : '') + '.';
             }).catch(function () {});
         })();
     </script>

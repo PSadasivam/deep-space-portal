@@ -479,7 +479,7 @@ def index():
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
     return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
-                           dr4=_andromeda_dr4_results())
+                           dr4=_andromeda_dr4_results(), neo=_near_earth_snapshot())
 
 @app.route('/voyager/magnetic-field')
 def voyager_magnetic_field():
@@ -1474,18 +1474,61 @@ def api_near_earth_summary():
     """Homepage figure: asteroids passing Earth in the next 7 days (NASA NeoWs, cached 15 min).
 
     Loaded by the homepage after render so a cold upstream fetch never delays the page.
+    When NASA is unreachable, the last good figure is returned with ``stale`` set.
     """
-    neos = _fetch_neo_data()
-    if not neos:
+    summary = _near_earth_summary()
+    if not summary:
         return jsonify(error='Near-Earth object feed temporarily unavailable'), 503
-    closest = neos[0]
-    return jsonify(
-        count=len(neos),
-        hazardous=sum(1 for n in neos if n.get('is_hazardous')),
-        closest_name=closest['name'],
-        closest_lunar=round(float(closest['miss_lunar']), 1),
-        source='NASA NeoWs',
-    )
+    return jsonify(summary)
+
+
+# Last good near-Earth summary, on disk so it survives restarts and is shared by all workers.
+_NEO_SNAPSHOT_PATH = os.path.join(app.instance_path, 'near_earth_summary.json')
+_NEO_SNAPSHOT_MAX_AGE = datetime.timedelta(days=2)  # older than this, "this week" would mislead
+
+
+def _near_earth_snapshot():
+    """Read the last good summary without any network call; None if missing or too old."""
+    try:
+        with open(_NEO_SNAPSHOT_PATH, encoding='utf-8') as fh:
+            snap = json.load(fh)
+        as_of = datetime.datetime.fromisoformat(snap['as_of'])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if datetime.datetime.now(datetime.timezone.utc) - as_of > _NEO_SNAPSHOT_MAX_AGE:
+        return None
+    return snap
+
+
+def _near_earth_summary():
+    """Live summary from NASA NeoWs, falling back to the last good snapshot (marked stale)."""
+    neos = _fetch_neo_data()
+    if neos:
+        now = datetime.datetime.now(datetime.timezone.utc)
+        closest = neos[0]
+        summary = {
+            'count': len(neos),
+            'hazardous': sum(1 for n in neos if n.get('is_hazardous')),
+            'closest_name': closest['name'],
+            'closest_lunar': round(float(closest['miss_lunar']), 1),
+            'source': 'NASA NeoWs',
+            'as_of': now.isoformat(),
+            'as_of_label': now.strftime('%d %b %H:%M UTC').lstrip('0'),
+            'stale': False,
+        }
+        try:
+            os.makedirs(os.path.dirname(_NEO_SNAPSHOT_PATH), exist_ok=True)
+            tmp = _NEO_SNAPSHOT_PATH + '.tmp'
+            with open(tmp, 'w', encoding='utf-8') as fh:
+                json.dump(summary, fh)
+            os.replace(tmp, _NEO_SNAPSHOT_PATH)
+        except OSError as exc:
+            print(f"[near-earth] could not save snapshot: {exc}")
+        return summary
+    snap = _near_earth_snapshot()
+    if snap:
+        snap['stale'] = True
+    return snap
 
 
 # ---------------------------------------------------------------------------
