@@ -64,3 +64,14 @@ def test_voyager_section_nav_marks_current_page(client, path):
     nav = re.search(r'<nav class="voyager-nav"[^>]*>(.*?)</nav>', html, re.S)[1]
     assert re.findall(r'href="([^"]+)"[^>]*aria-current="page"', nav) == [path]
     assert 'class="v1-subnav"' not in html
+
+
+def test_trajectory_timeline_renders_without_javascript(client):
+    """The milestone journey is server-rendered and ends at the shared model's distance today."""
+    from app import voyager1_distance_au
+    html = client.get("/voyager/trajectory").get_data(as_text=True)
+    journey = re.search(r'<section class="journey".*?</section>', html, re.S)[0]
+    for milestone in ("Launch", "Saturn and Titan", "Farthest human-made object", "Heliopause", "One light-day", "Still talking"):
+        assert f"<h3>{milestone}</h3>" in journey
+    assert f"{round(voyager1_distance_au(), 1):g} AU" in journey
+    assert 'id="timeline"' not in html

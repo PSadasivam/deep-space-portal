@@ -510,8 +510,63 @@ def voyager_magnetic_field():
 
 @app.route('/voyager/trajectory')
 def voyager_trajectory():
-    """Voyager 1 trajectory visualization page."""
-    return render_template('trajectory.html')
+    """Voyager 1 trajectory visualization page with the milestone timeline."""
+    today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    facts = _voyager1_live_stats_cached(today_key)
+    return render_template('trajectory.html', facts=facts, milestones=_voyager1_milestones(facts['distance_au']))
+
+
+def _voyager1_milestones(current_au: float) -> list[dict]:
+    """Mission milestones grouped into chapters for the /voyager/trajectory timeline.
+
+    Distances before the 2012 heliopause anchor are published mission values; later ones come
+    from the shared position model (ADR-002). signal_hours is light travel time from the Sun.
+    """
+    def model_au(y, m, d):
+        return round(voyager1_distance_au(datetime.date(y, m, d)), 1)
+
+    def item(chapter, date_iso, date_label, title, text, au=None, link=None):
+        entry = {'chapter': chapter, 'date': date_iso, 'date_label': date_label, 'title': title,
+                 'text': text, 'au': au, 'link': link}
+        if au is not None:
+            entry['signal_hours'] = au * LIGHT_SECONDS_PER_AU / 3600.0
+            entry['share'] = min(100.0, 100.0 * au / current_au)
+        return entry
+
+    tour, out, inter, next_ = ('The planetary tour', 'Heading out', 'Interstellar space', 'What comes next')
+    return [
+        item(tour, '1977-09-05', '5 Sep 1977', 'Launch',
+             'Launched 16 days after its twin on a faster path, so it reached Jupiter first: hence &ldquo;Voyager 1&rdquo;.', 1.0),
+        item(tour, '1979-03-05', '5 Mar 1979', 'Jupiter',
+             'Discovered active volcanoes on Io, the first seen beyond Earth, and a faint ring around Jupiter. The planet&rsquo;s gravity flung it on toward Saturn.', 5.2),
+        item(tour, '1980-11-12', '12 Nov 1980', 'Saturn and Titan',
+             'Mission planners chose a close pass of Titan to study its thick atmosphere. That flyby bent the path north, out of the plane of the planets, and ended Voyager 1&rsquo;s planetary tour.', 9.6),
+        item(out, '1990-02-14', '14 Feb 1990', 'The Pale Blue Dot',
+             'Weeks into the new Voyager Interstellar Mission, it photographed Earth as a single pixel from about 6 billion km. Its cameras were switched off the same day to save power.', 40.0),
+        item(out, '1998-02-17', '17 Feb 1998', 'Farthest human-made object',
+             'Overtook Pioneer 10 to become the most distant spacecraft ever, a record it has held since.', 69.4),
+        item(out, '2004-12-16', '16 Dec 2004', 'Termination shock',
+             'The solar wind around it slowed abruptly from supersonic to subsonic speed as Voyager 1 entered the heliosheath, the Sun&rsquo;s outer bubble.', 94.0),
+        item(inter, '2012-08-25', '25 Aug 2012', 'Heliopause',
+             'The first human-made object in interstellar space, confirmed by a 40-fold jump in plasma density.', 121.0,
+             ('/voyager/plasma', 'How we know')),
+        item(inter, '2023-11-14', 'Nov 2023 &ndash; 2024', 'A memory chip fails',
+             'Garbled data from a failed chip in its flight data computer. Working with a two-day round trip, engineers moved the affected code elsewhere in memory, and science data returned in 2024.',
+             model_au(2023, 11, 14)),
+        item(inter, '2025-02-25', '2025 &ndash; 2026', 'Saving power',
+             'The cosmic ray instrument was switched off in February 2025 and the low-energy particle instrument in April 2026, leaving the magnetometer and plasma wave instruments.',
+             model_au(2025, 2, 25), ('https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/', 'NASA instrument status')),
+        item(inter, '2026-11-18', '18 Nov 2026', 'One light-day',
+             'The first human-made object a full light-day from Earth.', model_au(2026, 11, 18),
+             ('/voyager-light-day', 'Read the explainer')),
+        item(inter, '', 'Today', 'Still talking',
+             'Engineering data resumed on 8 December 2026 after a three-week pause; science data is on hold while NASA checks the spacecraft&rsquo;s health.',
+             current_au, ('https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/', 'NASA update')),
+        item(next_, '', 'Coming years', 'Falling silent',
+             'Its plutonium power supply loses about 4 watts a year, so instruments are switched off one by one until the spacecraft can no longer power its radio.'),
+        item(next_, '', 'In ~40,000 years', 'A distant star',
+             'Voyager 1 will drift within about 1.7 light-years of the star Gliese 445, carrying the Golden Record with it.'),
+    ]
 
 @app.route('/api/trajectory')
 @limiter.limit('10/minute')

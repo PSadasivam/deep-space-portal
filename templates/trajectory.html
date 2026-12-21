@@ -220,49 +220,37 @@
         .info-label { font-size: 0.85em; opacity: 0.7; margin-bottom: 4px; }
         .info-value { font-size: 1.1em; font-weight: bold; color: #4ecdc4; }
 
-        /* Timeline */
-        .timeline { position: relative; padding-left: 28px; }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 10px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, #1f77b4, #ff7f0e, #2ca02c, #17becf, #e377c2, #d62728, #9467bd);
+        /* Journey timeline */
+        .journey { margin: 8px 0 40px; }
+        .journey-head h2 { color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
+        .journey-insight { max-width: 46rem; color: #c5cfdf; line-height: 1.7; margin-bottom: 28px; }
+        .journey-insight strong { color: #fff; }
+        .chapter { margin-top: 28px; color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .milestones { list-style: none; margin: 10px 0 0; padding: 0; }
+        .milestone { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 28px; padding: 0 0 26px; }
+        .milestone::before { content: ''; position: absolute; left: 157px; top: 6px; bottom: -6px; width: 2px; background: linear-gradient(180deg, rgba(78,205,196,0.55), rgba(78,205,196,0.15)); }
+        .milestones:last-child .milestone:last-child::before { display: none; }
+        .milestone::after { content: ''; position: absolute; left: 151px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #0c0c0c; border: 2px solid #4ecdc4; }
+        .milestone.is-now::after { background: #ffd700; border-color: #ffd700; box-shadow: 0 0 0 5px rgba(255,215,0,0.18); }
+        .milestone.is-future::after { border-style: dashed; border-color: #8b97ab; }
+        .milestone.is-future::before { background: none; border-left: 2px dashed rgba(139,151,171,0.35); width: 0; }
+        .ms-date { padding: 1px 24px 0 0; color: #80e5dc; font-weight: 700; font-size: 0.9rem; text-align: right; }
+        .ms-body { padding-left: 14px; }
+        .ms-body h3 { color: #fff; font-size: 1.12rem; margin-bottom: 4px; }
+        .ms-body p { max-width: 44rem; color: #b8c2d4; font-size: 0.95rem; line-height: 1.65; }
+        .ms-body a { color: #80e5dc; }
+        .ms-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 10px; color: #e8edf6; font-size: 0.85rem; }
+        .ms-metrics strong { min-width: 68px; }
+        .ms-metrics span { min-width: 118px; color: #8b97ab; }
+        .ms-bar { flex: 1 1 220px; max-width: 360px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .ms-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4ecdc4, #ffd700); }
+        @media (max-width: 640px) {
+            .milestone { grid-template-columns: minmax(0, 1fr); padding-left: 28px; }
+            .milestone::before { left: 6px; }
+            .milestone::after { left: 0; }
+            .ms-date { padding: 0; text-align: left; margin-bottom: 4px; }
+            .ms-body { padding-left: 0; }
         }
-
-        .timeline-event {
-            position: relative;
-            margin-bottom: 18px;
-            padding: 12px 16px;
-            background: rgba(255,255,255,0.06);
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .timeline-event::before {
-            content: '';
-            position: absolute;
-            left: -23px;
-            top: 16px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            border: 2px solid #fff;
-        }
-
-        .timeline-event:nth-child(1)::before { background: #1f77b4; }
-        .timeline-event:nth-child(2)::before { background: #ff7f0e; }
-        .timeline-event:nth-child(3)::before { background: #2ca02c; }
-        .timeline-event:nth-child(4)::before { background: #17becf; }
-        .timeline-event:nth-child(5)::before { background: #e377c2; }
-        .timeline-event:nth-child(6)::before { background: #d62728; }
-        .timeline-event:nth-child(7)::before { background: #9467bd; }
-
-        .event-name { font-weight: 700; font-size: 1em; margin-bottom: 3px; }
-        .event-meta { font-size: 0.85em; opacity: 0.7; }
-        .event-distance { color: #4ecdc4; font-weight: 600; }
 
         /* Loading / error */
         .loading {
@@ -334,8 +322,6 @@
             .main-plot { padding: 16px; }
 
             .timeline-event { padding: 10px 12px; }
-            .event-name { font-size: 0.95em; }
-            .event-meta { font-size: 0.8em; }
 
             .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
             .footer-links a { margin: 0; font-size: 0.9em; }
@@ -392,18 +378,44 @@
             </div>
         </div>
 
-        <div class="info-panels">
+        <div class="info-panels" style="grid-template-columns: minmax(0, 1fr);">
             <div class="panel">
                 <h2>Current Status</h2>
-                <div class="info-grid" id="status-info">
+                <div class="info-grid" id="status-info" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
                     <div class="info-item"><div class="info-label">Loading...</div><div class="info-value">—</div></div>
                 </div>
             </div>
-            <div class="panel">
-                <h2>Mission Timeline</h2>
-                <div class="timeline" id="timeline"></div>
-            </div>
         </div>
+
+        {% set saturn = milestones | selectattr('title', 'equalto', 'Saturn and Titan') | first %}
+        {% set helio = milestones | selectattr('title', 'equalto', 'Heliopause') | first %}
+        <section class="journey" aria-labelledby="journey-heading">
+            <div class="journey-head">
+                <h2 id="journey-heading">The journey, milestone by milestone</h2>
+                <p class="journey-insight">The famous planetary flybys happened close to home. When Voyager 1 left Saturn it had covered only <strong>{{ '%.0f' % saturn.share }}%</strong> of its distance from the Sun today; even the heliopause sits at <strong>{{ '%.0f' % helio.share }}%</strong>. Most of the journey, and everything we have learned about interstellar space, came during the long, quiet coast. Each milestone shows Voyager&rsquo;s distance from the Sun, how long sunlight takes to reach it, and a bar relative to today.</p>
+            </div>
+            {% for chapter in milestones | map(attribute='chapter') | unique %}
+            <h3 class="chapter">{{ chapter }}</h3>
+            <ol class="milestones">
+                {% for m in milestones if m.chapter == chapter %}
+                <li class="milestone{% if m.date_label == 'Today' %} is-now{% elif m.au is none %} is-future{% endif %}">
+                    <div class="ms-date">{% if m.date %}<time datetime="{{ m.date }}">{{ m.date_label|safe }}</time>{% else %}{{ m.date_label|safe }}{% endif %}</div>
+                    <div class="ms-body">
+                        <h3>{{ m.title }}</h3>
+                        <p>{{ m.text|safe }}{% if m.link %} <a href="{{ m.link[0] }}"{% if m.link[0].startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ m.link[1] }}</a>{% endif %}</p>
+                        {% if m.au is not none %}
+                        <div class="ms-metrics">
+                            <strong>{{ '%g' % m.au }} AU</strong>
+                            <span>{% if m.signal_hours < 1 %}{{ '%.0f' % (m.signal_hours * 60) }} light-minutes{% else %}{{ '%.1f' % m.signal_hours }} light-hours{% endif %}</span>
+                            <div class="ms-bar" role="img" aria-label="{{ '%.0f' % m.share }}% of today&rsquo;s distance"><i style="width: {{ '%.1f' % m.share }}%"></i></div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+            {% endfor %}
+        </section>
 
         <div class="journey-nav">
             <div class="journey-prev">
@@ -460,7 +472,7 @@
                     document.getElementById('status-info').innerHTML = `
                         <div class="info-item">
                             <div class="info-label">Distance from Sun</div>
-                            <div class="info-value">${data.distance_au} AU</div>
+                            <div class="info-value">{{ facts.distance_au }} AU</div>
                         </div>
                         <div class="info-item">
                             <div class="info-label">Trajectory Points</div>
@@ -484,14 +496,6 @@
                         </div>
                     `;
 
-                    // Timeline
-                    const tl = document.getElementById('timeline');
-                    tl.innerHTML = data.events.map(e => `
-                        <div class="timeline-event">
-                            <div class="event-name">${e.name}</div>
-                            <div class="event-meta">${e.date} &mdash; <span class="event-distance">${e.distance} AU from Sun</span></div>
-                        </div>
-                    `).join('');
                 })
                 .catch(err => {
                     loading.style.display = 'none';
