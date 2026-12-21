@@ -93,25 +93,8 @@
         a:hover { color: #ffe580; }
         a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
         .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-        /* Keep in-page link targets clear of the sticky site bar. */
-        [id] { scroll-margin-top: 84px; }
         .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-        /* Site bar */
-        .site-bar { position: sticky; top: 0; z-index: 100; background: rgba(6,11,24,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-        .site-bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 24px; }
-        .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.04em; font-size: 0.95rem; white-space: nowrap; }
-        .brand-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(128,229,220,0.45); box-shadow: 0 0 0 3px rgba(78,205,196,0.08); flex-shrink: 0; }
-        .brand-name span { color: var(--accent-2); font-weight: 600; }
-        .site-nav { display: flex; align-items: center; gap: 4px; list-style: none; }
-        .site-nav > li { position: relative; }
-        .site-nav a, .site-nav summary { display: block; padding: 10px 14px; color: #d4dcea; text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 8px; cursor: pointer; list-style: none; }
-        .site-nav summary::-webkit-details-marker { display: none; }
-        .site-nav summary::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); opacity: 0.7; }
-        .site-nav a:hover, .site-nav summary:hover, .site-nav details[open] > summary { color: #fff; background: rgba(255,255,255,0.06); }
-        .site-nav .menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 220px; padding: 8px; background: #0d1627; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
-        .site-nav .menu a { padding: 9px 12px; font-weight: 500; }
-        .nav-toggle { display: none; background: none; border: 1px solid var(--line); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 1.1rem; cursor: pointer; }
 
         /* Hero */
         .hero { position: relative; min-height: min(78vh, 760px); display: flex; flex-direction: column; overflow: hidden; background-color: var(--bg); }
@@ -223,12 +206,6 @@
             .leader-grid { grid-template-columns: 1fr; gap: 28px; }
             .portrait { width: 140px; height: 140px; }
         }
-        @media (max-width: 820px) {
-            .nav-toggle { display: block; }
-            .site-nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 12px 24px 20px; background: #0a1222; border-bottom: 1px solid var(--line); }
-            .site-bar.open .site-nav { display: flex; }
-            .site-nav .menu { position: static; box-shadow: none; border: 0; background: transparent; padding: 0 0 6px 12px; }
-        }
         @media (max-width: 640px) {
             .hero { min-height: auto; }
             .hero .wrap { padding-top: 48px; padding-bottom: 24px; }
@@ -240,13 +217,6 @@
             .band { padding-top: 72px; }
             .wrap { padding: 0 18px; }
         }
-        @media (max-width: 400px) {
-            /* Stack the brand name so avatar, name and menu button fit at 320px. */
-            .brand { white-space: normal; line-height: 1.15; font-size: 0.82rem; gap: 8px; }
-            .brand-name span { display: block; }
-            .brand-avatar { width: 32px; height: 32px; }
-            .site-bar .wrap { gap: 12px; }
-        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .card, .btn-primary, .link-arrow, .hero-slide, .hero-dot::before { transition: none; }
@@ -255,25 +225,7 @@
     </style>
 </head>
 <body>
-    <header class="site-bar" id="site-bar">
-        <div class="wrap">
-            <a class="brand" href="/"><img class="brand-avatar" src="/images/avatar-96.jpg" alt="" width="36" height="36"><span class="brand-name">Prabhu&rsquo;s <span>Deep Space Labs</span></span></a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">&#9776;</button>
-            <ul class="site-nav" id="site-nav">
-                <li><details><summary>Research</summary><div class="menu">
-                    <a href="/andromeda">Andromeda</a><a href="/atlas">3I/ATLAS</a><a href="/blackhole">Black Hole</a><a href="/mars">Mars (1993)</a>
-                </div></details></li>
-                <li><details><summary>Voyager 1</summary><div class="menu">
-                    <a href="/facts">Facts</a><a href="/trajectory">Trajectory</a><a href="/plasma">Plasma Waves</a><a href="/density">Density</a><a href="/dashboard">Magnetometer</a><a href="/voyager-story">The Voyager Story</a><a href="/voyager-light-day">One Light-Day</a>
-                </div></details></li>
-                <li><details><summary>Space Intelligence</summary><div class="menu">
-                    <a href="/space-intelligence">NEOs &amp; Space Weather</a><a href="/orbital-density">Orbital Density</a><a href="/live-orbit">Live Orbit 3D</a>
-                </div></details></li>
-                <li><a href="#leadership-insights">Leadership</a></li>
-                <li><a href="#pdsl">About</a></li>
-            </ul>
-        </div>
-    </header>
+    {% include '_site_bar.html' %}
 
     {# Hero gallery: our research first, alternating with credited NASA/JPL and ESA/Hubble imagery. #}
     {% set hero_slides = [
@@ -582,29 +534,10 @@
         {'url': 'https://spdf.gsfc.nasa.gov/', 'label': 'NASA SPDF Data', 'external': True}
     ] %}
     {% set data_credit = 'Data courtesy of NASA JPL &amp; SPDF' %}
-    {% set footer_layout = 'site' %}
     {% include '_footer.html' %}
 
     <script>
         (function () {
-            var bar = document.getElementById('site-bar');
-            var toggle = bar.querySelector('.nav-toggle');
-            toggle.addEventListener('click', function () {
-                var open = bar.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            });
-            var menus = bar.querySelectorAll('.site-nav details');
-            menus.forEach(function (menu) {
-                menu.addEventListener('toggle', function () {
-                    if (menu.open) menus.forEach(function (other) { if (other !== menu) other.open = false; });
-                });
-                menu.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
-                });
-            });
-            document.addEventListener('click', function (e) {
-                if (!bar.contains(e.target)) menus.forEach(function (m) { m.open = false; });
-            });
             // Links to #pdsl or #leadership open the full story.
             function openStory() {
                 if (location.hash === '#pdsl' || location.hash === '#leadership') {

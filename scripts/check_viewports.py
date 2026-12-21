@@ -52,8 +52,10 @@ PROBE = """() => {
   }
   const meta = R('.hero-meta');
   if (['.hero h1', '.hero .lede', '.hero-ctas'].some(s => hit(R(s), meta))) issues.push('hero credit overlaps hero text');
-  const nav = document.querySelector('.site-nav');
-  if (nav && getComputedStyle(nav).display !== 'none' && hit(R('.brand'), R('.site-nav'))) issues.push('brand overlaps navigation');
+  const nav = document.querySelector('#site-nav');
+  if (nav && getComputedStyle(nav).display !== 'none' && hit(R('#site-bar .sb-brand'), R('#site-nav'))) issues.push('brand overlaps navigation');
+  const bar = R('#site-bar');
+  if (bar && (bar.left > 0.5 || Math.abs(bar.width - document.documentElement.clientWidth) > 1)) issues.push('site bar is not full width');
   const an = document.querySelector('.andromeda-nav');
   if (an) {
     const c = an.querySelector('[aria-current]').getBoundingClientRect(), n = an.getBoundingClientRect();

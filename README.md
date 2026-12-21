@@ -82,8 +82,7 @@ links to the official Spring Framework and AWS AI-DLC workflow sources.
 No standalone `/leadership` collection route is introduced.
 The essay extends the Voyager long-form
 template through named blocks, preserving that page's existing content. It uses
-the site's standard split-button navigation, with Deep Research and Andromeda
-highlighted, followed by the shared Andromeda section bar (`_andromeda_nav.html`)
+the shared site bar (`_site_bar.html`), with Leadership highlighted, followed by the shared Andromeda section bar (`_andromeda_nav.html`)
 used on all four Andromeda pages: Stages 1–5 plus Leadership Insights, with the
 current page marked and stages without pages shown by status rather than linked.
 The header is deliberately minimal: title, subtitle, date
