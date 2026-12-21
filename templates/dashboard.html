@@ -390,7 +390,7 @@
         @media (max-width:768px) {
         }
         /* Magnetometer page: editorial sections */
-        .mag-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 36px; }
+        .mag-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 36px; }
         .mag-stats > div { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
         .mag-stats dt { color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; }
         .mag-stats dd { margin: 6px 0 0; color: #b8c2d4; font-size: 0.92rem; line-height: 1.6; }
@@ -405,6 +405,39 @@
         .puzzle a { color: #80e5dc; }
         @media (max-width: 960px) { .mag-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; } }
         @media (max-width: 640px) { .mag-stats, .puzzle { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+        /* Magnetic field ladder */
+        .ladder-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .ladder-filters button { padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(78,205,196,0.4); background: transparent; color: #d4dcea; font: 600 0.88rem/1.2 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+        .ladder-filters button:hover { color: #fff; background: rgba(78,205,196,0.12); }
+        .ladder-filters button[aria-pressed="true"] { color: #0c0c0c; background: #4ecdc4; border-color: #4ecdc4; }
+        .ladder-filters button:focus-visible, .ladder-row:focus-visible { outline: 3px solid #ffd700; outline-offset: 2px; }
+        .ladder-scale { display: grid; grid-template-columns: 220px minmax(0, 1fr) 150px; gap: 0 16px; margin-bottom: 6px; color: #8b97ab; font-size: 0.75rem; }
+        .ladder-scale-track { position: relative; height: 16px; }
+        .ladder-scale-track span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+        .ladder { list-style: none; margin: 0; padding: 0; }
+        .ladder-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 150px; align-items: center; gap: 0 16px; width: 100%; padding: 9px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.08); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        .ladder-row:hover .ladder-name, .ladder-row[aria-current="true"] .ladder-name { color: #fff; }
+        .ladder-name { color: #c5cfdf; font-size: 0.95rem; }
+        .ladder-track { position: relative; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); }
+        .ladder-bar { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, rgba(78,205,196,0.35), #4ecdc4); transition: width 0.5s ease; }
+        .ladder-row[aria-current="true"] .ladder-bar { background: linear-gradient(90deg, rgba(128,229,220,0.5), #80e5dc); box-shadow: 0 0 12px rgba(78,205,196,0.5); }
+        .ladder-row.is-voyager .ladder-bar { background: #ffd700; box-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        .ladder-row.is-voyager .ladder-name { color: #ffd700; font-weight: 700; }
+        .ladder-value { color: #e8edf6; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+        .ladder-row[hidden] { display: none; }
+        .ladder-callout { min-height: 3.4em; margin: 18px 0 8px; padding: 14px 18px; border-left: 3px solid #ffd700; background: rgba(255,215,0,0.06); color: #e8edf6; line-height: 1.6; }
+        .ladder-callout strong { color: #ffd700; }
+        .ladder-note { color: #8b97ab; font-size: 0.82rem; line-height: 1.6; }
+        @media (max-width: 720px) {
+            .ladder-scale { grid-template-columns: minmax(0, 1fr); }
+            .ladder-scale > span { display: none; }
+            .ladder-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+            .ladder-track { grid-column: 1 / -1; grid-row: 2; }
+        }
+        @media (prefers-reduced-motion: reduce) { .ladder-bar { transition: none; } }
+        /* Native dropdown lists follow the dark theme instead of white-on-white options. */
+        .controls select { color-scheme: dark; }
+        .controls select option { background-color: #1a1a2e; color: #e8edf6; }
     </style>
 </head>
 <body>
@@ -425,7 +458,6 @@
 
         <dl class="mag-stats" aria-label="Voyager 1 magnetometer at a glance">
             <div><dt>~0.5 nT</dt><dd>Strength of the interstellar magnetic field around Voyager 1.</dd></div>
-            <div><dt>10 million&times;</dt><dd>Weaker than a fridge magnet (about 5 millitesla).</dd></div>
             <div><dt>13 m</dt><dd>Boom that keeps the sensitive sensors away from the spacecraft&rsquo;s own magnetism.</dd></div>
             <div><dt>Still on</dt><dd>One of Voyager 1&rsquo;s last two working science instruments, with the plasma wave instrument.</dd></div>
         </dl>
@@ -464,6 +496,34 @@
                 <div class="error" id="magnetometer-error" style="display: none;"></div>
             </div>
         </div>
+
+        <section class="mag-section" aria-labelledby="ladder-heading">
+            <h2 id="ladder-heading">Putting 0.5 nanotesla in perspective</h2>
+            <p class="mag-intro">Magnetic fields span more than twenty powers of ten. The bars use a logarithmic scale, so each step to the right is ten times stronger. Choose a group, then select any row to compare it with the field around Voyager 1.</p>
+            <div class="ladder-filters" role="group" aria-label="Show fields">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="space" aria-pressed="false">Space</button>
+                <button type="button" data-filter="everyday" aria-pressed="false">Everyday</button>
+                <button type="button" data-filter="extreme" aria-pressed="false">Extreme</button>
+            </div>
+            <div class="ladder-scale" aria-hidden="true"><span></span><div class="ladder-scale-track" id="ladder-scale"></div><span></span></div>
+            <ul class="ladder" id="ladder">
+                <li><button type="button" class="ladder-row is-voyager" data-group="space" data-tesla="5e-10" data-name="Voyager 1, interstellar space" data-label="~0.5 nT"><span class="ladder-name">Voyager 1, interstellar space</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.5 nT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="5e-10" data-name="Milky Way, average" data-label="~0.5 nT"><span class="ladder-name">Milky Way, average</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.5 nT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="5e-09" data-name="Solar wind at Earth&rsquo;s orbit" data-label="~5 nT"><span class="ladder-name">Solar wind at Earth&rsquo;s orbit</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~5 nT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="everyday" data-tesla="5e-05" data-name="Earth&rsquo;s surface" data-label="25&ndash;65 &micro;T"><span class="ladder-name">Earth&rsquo;s surface</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">25&ndash;65 &micro;T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="0.0001" data-name="The Sun&rsquo;s surface, average" data-label="~0.1 mT"><span class="ladder-name">The Sun&rsquo;s surface, average</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.1 mT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="0.0004" data-name="Jupiter&rsquo;s cloud tops" data-label="~0.4 mT"><span class="ladder-name">Jupiter&rsquo;s cloud tops</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.4 mT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="everyday" data-tesla="0.005" data-name="Fridge magnet" data-label="~5 mT"><span class="ladder-name">Fridge magnet</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~5 mT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="0.3" data-name="Sunspot" data-label="~0.3 T"><span class="ladder-name">Sunspot</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.3 T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="everyday" data-tesla="3" data-name="MRI scanner" data-label="1.5&ndash;3 T"><span class="ladder-name">MRI scanner</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">1.5&ndash;3 T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="extreme" data-tesla="45" data-name="Strongest steady lab magnet" data-label="45 T"><span class="ladder-name">Strongest steady lab magnet</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">45 T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="extreme" data-tesla="1e+08" data-name="Neutron star" data-label="~10<sup>8</sup> T"><span class="ladder-name">Neutron star</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~10<sup>8</sup> T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="extreme" data-tesla="1e+11" data-name="Magnetar" data-label="up to ~10<sup>11</sup> T"><span class="ladder-name">Magnetar</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">up to ~10<sup>11</sup> T</span></button></li>
+            </ul>
+            <p class="ladder-callout" id="ladder-callout" aria-live="polite"></p>
+            <p class="ladder-note">Typical published values, rounded to an order of magnitude where they vary. The Milky Way&rsquo;s average field is a few microgauss (about 0.3&ndash;0.6 nT), comparable to what Voyager 1 measures just beyond the heliopause.</p>
+        </section>
 
         <section class="mag-section" aria-labelledby="puzzle-heading">
             <h2 id="puzzle-heading">The field-direction puzzle</h2>
@@ -515,6 +575,51 @@
             checkSystemStatus();
             loadMagnetometerData();
         });
+
+        // Magnetic field ladder: log-scale bars, group filters and a comparison callout.
+        (function () {
+            var MIN = -10.5, MAX = 11.5, VOYAGER = 5e-10;
+            var rows = Array.prototype.slice.call(document.querySelectorAll('.ladder-row'));
+            var callout = document.getElementById('ladder-callout');
+            var pct = function (t) { return (Math.log10(t) - MIN) / (MAX - MIN) * 100; };
+            var scale = document.getElementById('ladder-scale');
+            [['1 nT', 1e-9], ['1 \u00b5T', 1e-6], ['1 mT', 1e-3], ['1 T', 1], ['10\u2076 T', 1e6], ['10\u2079 T', 1e9]].forEach(function (tick) {
+                var el = document.createElement('span');
+                el.textContent = tick[0];
+                el.style.left = pct(tick[1]) + '%';
+                scale.appendChild(el);
+            });
+            function ratioText(r) {
+                if (r < 1.5) return 'about the same as';
+                var words = [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
+                if (r >= 1e15) return 'about 10<sup>' + Math.round(Math.log10(r)) + '</sup> times stronger than';
+                for (var i = 0; i < words.length; i++) {
+                    if (r >= words[i][0]) return 'about ' + Math.round(r / words[i][0]).toLocaleString('en-US') + ' ' + words[i][1] + ' times stronger than';
+                }
+                var p = Math.pow(10, Math.floor(Math.log10(r)) - 1);
+                return 'about ' + (Math.round(r / p) * p).toLocaleString('en-US') + ' times stronger than';
+            }
+            function select(row) {
+                rows.forEach(function (r) { r.setAttribute('aria-current', r === row ? 'true' : 'false'); });
+                var t = parseFloat(row.dataset.tesla);
+                callout.innerHTML = row.classList.contains('is-voyager')
+                    ? '<strong>' + row.dataset.name + ':</strong> ' + row.dataset.label + '. Select another row to compare.'
+                    : '<strong>' + row.dataset.name + ':</strong> ' + row.dataset.label + ', ' + ratioText(t / VOYAGER) + ' the field around Voyager 1.';
+            }
+            rows.forEach(function (row) {
+                row.querySelector('.ladder-bar').style.width = pct(parseFloat(row.dataset.tesla)) + '%';
+                row.addEventListener('click', function () { select(row); });
+            });
+            document.querySelectorAll('.ladder-filters button').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var f = btn.dataset.filter;
+                    document.querySelectorAll('.ladder-filters button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+                    // Voyager 1 always stays visible as the reference.
+                    rows.forEach(function (r) { r.parentElement.hidden = !(f === 'all' || r.dataset.group === f || r.classList.contains('is-voyager')); });
+                });
+            });
+            select(rows.filter(function (r) { return r.dataset.name.indexOf('Earth') === 0; })[0]);
+        })();
 
         function checkSystemStatus() {
             fetch('/api/status')

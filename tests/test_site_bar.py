@@ -75,3 +75,12 @@ def test_trajectory_timeline_renders_without_javascript(client):
         assert f"<h3>{milestone}</h3>" in journey
     assert f"{round(voyager1_distance_au(), 1):g} AU" in journey
     assert 'id="timeline"' not in html
+
+
+def test_magnetic_field_page_compares_field_strengths(client):
+    html = client.get("/voyager/magnetic-field").get_data(as_text=True)
+    ladder = re.search(r'<ul class="ladder" id="ladder">(.*?)</ul>', html, re.S)[1]
+    assert ladder.count('class="ladder-row is-voyager"') == 1
+    for name in ("Earth&rsquo;s surface", "Fridge magnet", "MRI scanner", "Magnetar"):
+        assert f'data-name="{name}"' in ladder
+    assert 'id="position-plot"' not in html and "/api/position" not in html
