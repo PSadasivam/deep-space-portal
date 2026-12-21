@@ -62,12 +62,18 @@ finite-outcome denominators, and censoring from the same committed summaries.
 commentary rather than scientific evidence. A distinct executive summary follows
 the DR4 page's reproducibility materials. The homepage's `#leadership-insights`
 section links directly to the Andromeda essay and Voyager story, following the
-About, Our Philosophy and Scientist-Leader sections, with a direct hero shortcut.
+About, Our Philosophy and Scientist-Leader sections. The hero keeps only the
+three research menus; beneath them, a short first-person reflection explains
+that leadership reflections appear where the science inspires them and links
+to the Andromeda essay.
 Our Philosophy briefly introduces disciplined analysis, lifelong curiosity and
 long-horizon thinking. The Scientist-Leader theme and its signature
 motto connect the homepage's research and personal leadership perspectives.
 These five content sections share a 1040px outer container, aligned headings and
-responsive gutters; narrative text stays left-aligned within a narrower reading
+responsive gutters. On desktop the hero uses the same column: the profile photo
+sits beside the title block, and the research menus and reflection form a second
+row starting at the section headings' left edge;
+back-to-top markers sit beside their heading text. Narrative text stays left-aligned within a narrower reading
 width, while the short Leadership Insights introduction spans its card grid.
 Philosophy remains a compact three-column band above the leadership essay
 cards, with both grids stacking on mobile.
@@ -75,17 +81,24 @@ The essay opens with the author's engineering-transformation experience and
 links to the official Spring Framework and AWS AI-DLC workflow sources.
 No standalone `/leadership` collection route is introduced.
 The essay extends the Voyager long-form
-template through named blocks, preserving that page's existing content. Native
-disclosure menus and article text remain usable without JavaScript; clipboard
+template through named blocks, preserving that page's existing content. It uses
+the site's standard split-button navigation, with Deep Research and Andromeda
+highlighted, followed by the shared Andromeda section bar (`_andromeda_nav.html`)
+used on all four Andromeda pages: Stages 1–5 plus Leadership Insights, with the
+current page marked and stages without pages shown by status rather than linked.
+The header is deliberately minimal: title, subtitle, date
+and reading time, and a link back to the research. The essay's own closing note
+and the footer disclaimer carry the personal-commentary disclosure. The table of
+contents and article text remain usable without JavaScript; quote-copy
 controls and reading progress progressively enhance the page. Clipboard failures
 offer selectable text instead of reporting success.
 The essay's outer panels share the header's width and dark surface, while the
-text retains a constrained reading width. The credited schematic stays an
-uncropped foreground image inside its own matching panel, not a background.
+text retains a constrained reading width. The credited pericentre schematic is
+not shown in the essay; it remains on `/andromeda/dr4-update` with its caveats
+and serves only as the essay's social-sharing preview image.
 
 Reading time uses only the server-rendered essay (including tables and its
-leadership flow), rounded up at 200 words/minute; navigation, sharing controls and
-the image caption are excluded. Publication/modification dates are editorial
+leadership flow), rounded up at 200 words/minute; navigation is excluded. Publication/modification dates are editorial
 values in the article template and sitemap, not the request date. Confirm these
 against the actual release date before publishing a later-reviewed batch.
 

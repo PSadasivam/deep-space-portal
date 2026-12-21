@@ -375,7 +375,7 @@ Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/ap
 
 ### 7.4 Template Architecture
 
-All 20 page templates plus 4 shared partials (`_footer.html`, `_scroll_top.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
+All 20 page templates plus 5 shared partials (`_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
 - Dark mission-control theme (`#0c0c0c → #1a1a2e → #16213e`)
 - 3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
@@ -389,7 +389,7 @@ Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS
 
 Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.
 
-The Andromeda pages follow a five-stage research roadmap rendered by `_andromeda_stages.html`:
+The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by `_andromeda_stages.html`:
 
 ```
 /andromeda                 Stage 1: reproduced published forecasts
@@ -400,7 +400,7 @@ The Andromeda pages follow a five-stage research roadmap rendered by `_andromeda
 
 `/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/leadership` is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
 
-The home page exposes every section through the hero CTA dropdowns (canonical navigation) and a direct Leadership Insights shortcut. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections share one 1040px editorial container, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; `/voyager-light-day` remains as a static explainer.
+The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Space Intelligence and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; `/voyager-light-day` remains as a static explainer.
 
 ### 7.5 Shared Scientific Models (ADR-002)
 

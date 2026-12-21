@@ -297,7 +297,10 @@ def test_home_features_leadership_insights_without_hiding_them_in_research(clien
     hero = re.search(r'<section\b[^>]*\bid="top"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
     assert "The Scientist-Leader" in hero
     assert "Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence." in hero
-    assert 'href="/#leadership-insights"' in hero
+    assert 'href="/#leadership-insights"' not in hero
+    reflection = re.search(r'<div class="hero-reflection">(.*?)</div>', hero, re.DOTALL)[1]
+    assert "Science has shaped the way I think. It continues to shape the way I lead." in reflection
+    assert 'href="/andromeda/leadership"' in reflection
     insights = re.search(r'<section\b[^>]*\bid="leadership-insights"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
     section_order = ["top", "pdsl", "philosophy", "leadership", "leadership-insights", "explore"]
     positions = [html.index(f'id="{section_id}"') for section_id in section_order]

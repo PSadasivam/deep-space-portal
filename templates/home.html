@@ -105,25 +105,26 @@
             overflow: visible;
         }
 
+        /* The hero shares the 1040px editorial column, so the photo aligns with the section headings below. */
         .hero-content {
             text-align: center;
             z-index: 10;
-            max-width: 1600px;
-            padding: 40px 20px;
+            width: 100%;
+            max-width: 1040px;
+            padding: 40px 24px;
         }
 
         .hero-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 40px;
+            justify-content: flex-start;
+            gap: 32px;
             margin-bottom: 20px;
-            padding-left: 12%;
         }
 
         .profile-photo {
-            width: 180px;
-            height: 180px;
+            width: 150px;
+            height: 150px;
             border-radius: 50%;
             object-fit: cover;
             object-position: 60% top;
@@ -144,7 +145,7 @@
         }
 
         .blog-title {
-            font-size: 4rem;
+            font-size: 3.4rem;
             font-weight: 700;
             color: white;
             margin-bottom: 20px;
@@ -153,9 +154,9 @@
         }
 
         .blog-subtitle {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: #ecf0f1;
-            margin-bottom: 40px;
+            margin-bottom: 28px;
             font-weight: 300;
             line-height: 1.2;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
@@ -163,10 +164,10 @@
 
         .cta-buttons {
             display: flex;
-            gap: 24px;
+            gap: 16px;
             justify-content: flex-start;
             flex-wrap: wrap;
-            margin-top: 50px;
+            margin-top: 36px;
             margin-bottom: 40px;
         }
 
@@ -180,8 +181,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 15px 36px;
-            min-width: 220px;
+            padding: 14px 28px;
             color: #fff;
             text-decoration: none;
             font-size: 1.15rem;
@@ -432,7 +432,8 @@
             position: relative;
         }
 
-        .section-title--linked { padding-right: 44px; }
+        /* Shrink-wrap linked headings so the back-to-top marker sits beside the heading text. */
+        .section-title--linked { display: inline-block; padding-right: 36px; }
 
         .section-title::after {
             content: '';
@@ -629,10 +630,23 @@
         .leadership-insights .project-description { color: #d4dcea; line-height: 1.8; }
         .leadership-insights .project-link { color: #80e5dc; margin-top: auto; padding: 12px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
         .leadership-insights .project-link:hover { color: #ffe580; }
-        .leadership-insights a:focus-visible, .cta-buttons > a[href="/#leadership-insights"]:focus-visible { outline: 3px solid #ffd700; outline-offset: 4px; }
+        .leadership-insights a:focus-visible, .hero-reflection a:focus-visible { outline: 3px solid #ffd700; outline-offset: 4px; }
+        /* The reflection takes the width of the button row: width 0 keeps it from widening the shrink-wrapped container. */
+        .hero-actions { width: fit-content; max-width: 100%; text-align: left; }
+        .hero-reflection { width: 0; min-width: 100%; margin-top: -12px; }
+        .hero-reflection p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.75; margin-bottom: 10px; }
+        .hero-reflection .hero-reflection-lead { color: #80e5dc; font-style: italic; font-size: 1.1rem; }
+        .hero-reflection a { color: #80e5dc; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .hero-reflection a em { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(128,229,220,0.45); text-underline-offset: 4px; }
+        .hero-reflection .link-arrow { margin-left: 6px; vertical-align: -2px; transition: transform 0.2s ease; }
+        .hero-reflection a:hover { color: #ffe580; }
+        .hero-reflection a:hover em { text-decoration-color: currentColor; }
+        .hero-reflection a:hover .link-arrow { transform: translateX(3px); }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .leadership-insights .project-card, .cta-buttons > a[href="/#leadership-insights"] { transition: none; transform: none; }
+            .leadership-insights .project-card { transition: none; transform: none; }
+            .hero-reflection .link-arrow { transition: none; }
+            .hero-reflection a:hover .link-arrow { transform: none; }
         }
 
         /* Closing Statement */
@@ -673,9 +687,9 @@
 
         /* Responsive — Tablet (iPad) */
         @media (max-width: 1024px) {
-            .hero-header { gap: 25px; padding-left: 5%; }
+            .hero-header { gap: 24px; }
             .blog-title { font-size: 2.6rem; }
-            .blog-subtitle { font-size: 2rem; }
+            .blog-subtitle { font-size: 1.8rem; }
             .profile-photo { width: 140px; height: 140px; }
         }
 
@@ -687,6 +701,8 @@
                 padding-left: 0;
             }
             .hero-text { text-align: center; }
+            .hero-actions { width: auto; text-align: center; }
+            .hero-reflection { width: auto; min-width: 0; max-width: 48rem; margin: 0 auto; }
             .blog-title {
                 font-size: 2rem;
                 letter-spacing: 1px;
@@ -774,6 +790,9 @@
                     <p class="blog-subtitle">Exploring the cosmos through real data and first principles, where physics meets technology leadership</p>
                     <p class="scientist-label">The Scientist-Leader</p>
                     <p class="scientist-motto">Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence.</p>
+                </div>
+            </div>
+            <div class="hero-actions">
                     <div class="cta-buttons">
                         <div class="cta-group" onclick="this.classList.toggle('open')">
                             <a href="/facts" class="cta-trigger cta-trigger--voyager" onclick="event.stopPropagation()">Voyager 1</a><span class="cta-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
@@ -796,17 +815,19 @@
                     </div>
                 </div>
                 <div class="cta-group" onclick="this.classList.toggle('open')">
-                    <a href="/atlas" class="cta-trigger cta-trigger--research" onclick="event.stopPropagation()">Deep Research</a><span class="cta-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
+                    <a href="/andromeda" class="cta-trigger cta-trigger--research" onclick="event.stopPropagation()">Deep Research</a><span class="cta-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
                     <div class="cta-dropdown">
+                        <a href="/andromeda">Andromeda</a>
                         <a href="/atlas">3I/ATLAS</a>
                         <a href="/blackhole">Black Hole</a>
-                        <a href="/andromeda">Andromeda</a>
                         <a href="/mars">Mars (1993)</a>
                     </div>
                 </div>
-                <a href="/#leadership-insights" class="cta-trigger">Leadership Insights</a>
                 </div>
-            </div>
+                <div class="hero-reflection">
+                    <p class="hero-reflection-lead">Science has shaped the way I think. It continues to shape the way I lead.</p>
+                    <p>As a technology leader with a scientist&rsquo;s mindset, I share my research and discoveries with the broader community. Throughout this site, I also share personal reflections on leadership where the science inspires them. One such reflection, prompted by the Andromeda research, warranted an essay of its own &mdash; <a href="/andromeda/leadership"><em>Beyond Andromeda</em><svg class="link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+                </div>
             </div>
         </div>
     </section>

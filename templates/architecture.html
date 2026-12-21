@@ -295,11 +295,11 @@
                     </div>
                 </div>
                 <div class="nav-group" onclick="this.classList.toggle('open')">
-                    <a href="/atlas" class="nav-group-label" onclick="event.stopPropagation()">Deep Research</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
+                    <a href="/andromeda" class="nav-group-label" onclick="event.stopPropagation()">Deep Research</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
                     <div class="nav-dropdown">
+                        <a href="/andromeda">Andromeda</a>
                         <a href="/atlas">3I/ATLAS</a>
                         <a href="/blackhole">Black Hole</a>
-                        <a href="/andromeda">Andromeda</a>
                         <a href="/mars">Mars (1993)</a>
                     </div>
                 </div>
@@ -667,7 +667,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p><strong>Design decision:</strong> No external cache (Redis, Memcached) is used. The in-memory approach is sufficient for single-instance deployment and eliminates an infrastructure dependency. If scaling to multiple instances, a shared cache layer would be introduced.</p>
 
         <h3>7.4 Template Architecture</h3>
-        <p>All 20 page templates plus 4 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
+        <p>All 20 page templates plus 5 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_nav.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
         <ul>
             <li>Dark mission-control theme (<code>#0c0c0c → #1a1a2e → #16213e</code>)</li>
             <li>3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)</li>
@@ -677,13 +677,13 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p>Voyager 1 analytical pages are connected through a <strong>sequential journey navigation</strong>:</p>
 <pre>Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS</pre>
         <p>Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.</p>
-        <p>The Andromeda pages follow a five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
+        <p>The Andromeda pages share a section bar (<code>_andromeda_nav.html</code>) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
 <pre>/andromeda                 Stage 1: reproduced published forecasts
   → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
   → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
   (Stage 3 stress tests underway; Stage 4 on a separate research track)</pre>
         <p><code>/andromeda/dr4-update</code> reads its numbers from a committed results snapshot (<code>Images/andromeda_dr4_results.json</code>) and offers the data and plotting code for download. <code>/andromeda/leadership</code> is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.</p>
-        <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation) and a direct Leadership Insights shortcut. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections share one 1040px editorial container, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
+        <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Space Intelligence and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
 
         <h3>7.5 Shared Scientific Models (ADR-002)</h3>
         <p>A small set of scientific constants — Voyager 1's heliopause anchor (<code>121.0 AU</code> on <code>2012-08-25</code>), post-heliopause drift rate (<code>3.6 AU/yr</code>), and J2000 pointing direction (RA <code>17.22 h</code>, Dec <code>12.08°</code>) — are exposed by a single Python module, <code>voyager1_project/voyager1_position_model.py</code>. Every consumer routes through it.</p>

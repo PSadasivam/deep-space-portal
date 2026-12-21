@@ -48,25 +48,6 @@
             position: relative; z-index: 10;
         }
 
-        .dr-subnav { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 20px 0 8px; }
-        .dr-subnav a {
-            display: inline-block; padding: 10px 22px; min-width: 140px; text-align: center;
-            color: #555; text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(240,240,240,0.9) 100%);
-            border: 1px solid rgba(0,0,0,0.12);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.12), 0 1px 0 rgba(255,255,255,0.9) inset;
-            transform: perspective(600px) rotateX(2deg); transition: all 0.25s ease;
-        }
-        .dr-subnav a:hover {
-            color: #1a1a2e; transform: perspective(600px) rotateX(0deg) translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 0 18px rgba(102,126,234,0.25), 0 1px 0 rgba(255,255,255,0.9) inset;
-            border-color: rgba(102,126,234,0.4);
-        }
-        .dr-subnav a.active {
-            color: #1a1a2e; font-weight: 700; border-color: rgba(102,126,234,0.5);
-            background: linear-gradient(180deg, rgba(102,126,234,0.12) 0%, rgba(102,126,234,0.04) 100%);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.12), 0 0 14px rgba(102,126,234,0.2), 0 1px 0 rgba(255,255,255,0.9) inset;
-        }
 
         .paper { max-width: 860px; margin: 0 auto; background: #fff; box-shadow: 0 2px 20px rgba(0,0,0,0.08); padding: 60px 64px; }
         @media (max-width: 900px) { .paper { padding: 36px 24px; } }
@@ -243,11 +224,11 @@
                     </div>
                 </div>
                 <div class="nav-group" onclick="this.classList.toggle('open')">
-                    <a href="/atlas" class="nav-group-label active" onclick="event.stopPropagation()">Deep Research</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
+                    <a href="/andromeda" class="nav-group-label active" onclick="event.stopPropagation()">Deep Research</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
                     <div class="nav-dropdown">
+                        <a href="/andromeda" class="active">Andromeda</a>
                         <a href="/atlas">3I/ATLAS</a>
                         <a href="/blackhole">Black Hole</a>
-                        <a href="/andromeda" class="active">Andromeda</a>
                         <a href="/mars">Mars (1993)</a>
                     </div>
                 </div>
@@ -255,12 +236,7 @@
         </nav>
     </div>
 
-    <div class="dr-subnav">
-        <a href="/atlas">3I/ATLAS</a>
-        <a href="/blackhole">Black Hole</a>
-        <a href="/andromeda" class="active">Andromeda</a>
-        <a href="/mars">Mars (1993)</a>
-    </div>
+    {% with andromeda_page = 'stage1' %}{% include '_andromeda_nav.html' %}{% endwith %}
 
     <article class="paper">
 
