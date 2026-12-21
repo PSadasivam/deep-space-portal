@@ -260,7 +260,7 @@ This essay draws on NASA mission material, peer-reviewed results and Carl Sagan�
 
 ### Image credits
 
-  * **Pale Blue Dot (2020 reprocessed)** — _Image credit: NASA / JPL-Caltech._ The in-text figure is cropped, with a circle added around Earth by Prabhu’s Deep Space Labs; the full frame opens on selection. Source: [JPL Photojournal PIA23645](https://photojournal.jpl.nasa.gov/catalog/PIA23645). Used in accordance with [NASA's Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA imagery is generally not subject to copyright in the United States, may be used for editorial and educational purposes with appropriate credit, and such use does not imply NASA endorsement.
+  * **Pale Blue Dot (2020 reprocessed)** — _Image credit: NASA / JPL-Caltech._ The in-text figure is cropped, with a circle added around Earth by Prabhu’s Deep Space Labs; the uncropped frame is at the source link. Source: [JPL Photojournal PIA23645](https://photojournal.jpl.nasa.gov/catalog/PIA23645). Used in accordance with [NASA's Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/): NASA imagery is generally not subject to copyright in the United States, may be used for editorial and educational purposes with appropriate credit, and such use does not imply NASA endorsement.
 
 ### A note on the leadership commentary
 

@@ -362,7 +362,7 @@
         body .article .poem + .closing-line { margin-top: 36px; text-align: left; }
         body .article p.standfirst { margin: 4px 0 8px; color: #e8edf6; font-size: 1.2rem; line-height: 1.6; }
         body .article .lesson p.insight { margin-bottom: 8px; color: #fff; font-size: 1.1em; font-style: italic; line-height: 1.5; }
-        .story-figure.story-figure--wide { float: none; position: relative; left: 50%; width: min(70rem, calc(100vw - 64px)); max-width: none; margin: 28px 0 30px; padding: 0; background: none; border: 0; border-radius: 0; transform: translateX(-50%); }
+        .story-figure.story-figure--wide { float: none; width: 100%; max-width: 100%; margin: 28px 0 30px; padding: 0; background: none; border: 0; border-radius: 0; }
         .story-figure--wide img { border-radius: 10px; }
         .story-figure--wide figcaption { max-width: 46rem; margin-top: 12px; color: #b8c2d4; font-size: 0.9rem; }
         .field-guide li { margin-bottom: 10px; }
@@ -438,17 +438,17 @@
             <h2>04. The Pale Blue Dot &mdash; looking back</h2>
             <p>In February 1990, thirteen years after launch and with its cameras about to be switched off to save power, Voyager&nbsp;1 was asked to do one more thing. At Carl Sagan&rsquo;s urging, NASA turned it around to photograph the planets, and home.</p>
             <figure class="story-figure story-figure--wide">
-                <a href="{{ url_for('serve_image', filename='PIA23645.jpg') }}"
+                <a href="{{ url_for('serve_image', filename='pale_blue_dot_story.jpg') }}"
                    class="lightbox-trigger"
-                   data-caption="The Pale Blue Dot: Earth from about 3.7 billion miles, photographed by Voyager 1 on 14 February 1990 and reprocessed by JPL in 2020. Full frame. Image credit: NASA / JPL-Caltech (PIA23645)."
-                   aria-label="View the full Pale Blue Dot image">
+                   data-caption="The Pale Blue Dot: Earth, circled, from about 3.7 billion miles. Photographed by Voyager 1 on 14 February 1990 and reprocessed by JPL in 2020. Image: NASA / JPL-Caltech (PIA23645); cropped, with the circle added by Prabhu's Deep Space Labs."
+                   aria-label="Enlarge the Pale Blue Dot image">
                     <img src="{{ url_for('serve_image', filename='pale_blue_dot_story.jpg') }}"
                          alt="The Pale Blue Dot: a single bright pixel, circled, inside a faint diagonal ray of scattered sunlight against dark blue space. Earth, photographed by Voyager 1 on 14 February 1990 from about 3.7 billion miles away."
                          width="2000" height="1000" loading="lazy" decoding="async">
                 </a>
                 <figcaption>
-                    Earth, circled, from about 3.7 billion miles: less than a pixel, caught in a ray of scattered sunlight. Photographed by Voyager&nbsp;1 on 14 February 1990 and reprocessed in 2020. Select the image to see the full frame.
-                    <span class="credit">Image: NASA / JPL-Caltech &middot; <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">PIA23645</a>. Cropped, with the circle added by Prabhu&rsquo;s Deep Space Labs.</span>
+                    Earth, circled, from about 3.7 billion miles: less than a pixel, caught in a ray of scattered sunlight.                     Photographed by Voyager&nbsp;1 on 14 February 1990 and reprocessed in 2020. Select the image to enlarge it.
+                                        <span class="credit">Image: NASA / JPL-Caltech &middot; <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">PIA23645</a> (full frame). Cropped, with the circle added by Prabhu&rsquo;s Deep Space Labs.</span>
                 </figcaption>
             </figure>
             <p>Earth came back as a fraction of a pixel. Every war, every empire, every love and every loss in human history sits inside that speck.</p>
@@ -604,7 +604,7 @@
 
                 <h3>Image credits</h3>
                 <ul>
-                    <li><strong>Pale Blue Dot (2020 reprocessed)</strong> &mdash; <em>Image credit: NASA / JPL-Caltech.</em> The in-text figure is cropped, with a circle added around Earth by Prabhu&rsquo;s Deep Space Labs; the full frame opens on selection. Source: <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">JPL Photojournal PIA23645</a>. Used in accordance with <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener noreferrer">NASA's Media Usage Guidelines</a>: NASA imagery is generally not subject to copyright in the United States, may be used for editorial and educational purposes with appropriate credit, and such use does not imply NASA endorsement.</li>
+                    <li><strong>Pale Blue Dot (2020 reprocessed)</strong> &mdash; <em>Image credit: NASA / JPL-Caltech.</em> The in-text figure is cropped, with a circle added around Earth by Prabhu&rsquo;s Deep Space Labs; the uncropped frame is at the source link. Source: <a href="https://photojournal.jpl.nasa.gov/catalog/PIA23645" target="_blank" rel="noopener noreferrer">JPL Photojournal PIA23645</a>. Used in accordance with <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener noreferrer">NASA's Media Usage Guidelines</a>: NASA imagery is generally not subject to copyright in the United States, may be used for editorial and educational purposes with appropriate credit, and such use does not imply NASA endorsement.</li>
                 </ul>
 
                 <h3>A note on the leadership commentary</h3>
