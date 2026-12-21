@@ -365,53 +365,31 @@ def create_trajectory_plot():
             ax = fig.add_subplot(111, projection='3d')
 
             # Trajectory path
+            # One accent colour: teal path and milestones, gold for today. Milestone detail lives in the page timeline.
             ax.plot(trajectory[:, 0], trajectory[:, 1], trajectory[:, 2],
-                    'w-', linewidth=2, alpha=0.8, label='Trajectory')
+                    color='#4ecdc4', linewidth=2, alpha=0.9, label='Trajectory')
 
-            # Mission event markers
-            event_colors = {
-                "Launch": ("#1f77b4", "lightsteelblue", "navy"),
-                "Jupiter Flyby": ("#ff7f0e", "moccasin", "darkorange"),
-                "Saturn Flyby": ("#2ca02c", "lightgreen", "darkgreen"),
-                "Pale Blue Dot": ("#17becf", "lightcyan", "darkcyan"),
-                "Termination Shock": ("#e377c2", "mistyrose", "mediumvioletred"),
-                "Heliopause": ("#d62728", "lightcoral", "darkred"),
-                "Current": ("#9467bd", "plum", "purple"),
-            }
+            labels = {'Pale Blue Dot': 'Pale Blue Dot, 1990', 'Termination Shock': 'Termination shock, 2004',
+                      'Heliopause': 'Heliopause, 2012', 'Saturn Flyby': 'Jupiter & Saturn, 1979-80'}
+            first_milestone = True
             for event in events:
                 time_diffs = [abs((d - event.date).total_seconds()) for d in dates]
-                closest_idx = int(np.argmin(time_diffs))
-                pos = trajectory[closest_idx]
-                c, face, edge = event_colors.get(event.name, (event.color, "white", "gray"))
-                ax.scatter(pos[0], pos[1], pos[2],
-                           c=c, marker=event.marker, s=event.size,
-                           label=event.name, edgecolors='black', linewidth=1, zorder=5)
-
-                # Annotation offset
-                dist_from_origin = np.linalg.norm(pos)
-                if dist_from_origin < 15:
-                    offset_base = 10.0
-                    if event.name == "Launch":
-                        offset = np.array([offset_base, offset_base, offset_base])
-                    elif event.name == "Jupiter Flyby":
-                        offset = np.array([offset_base, -offset_base, 0])
-                    elif event.name == "Saturn Flyby":
-                        offset = np.array([-offset_base, offset_base, 0])
-                    else:
-                        offset = np.array([offset_base, 0, offset_base])
-                else:
-                    offset = pos * 0.25
-                text_pos = pos + offset
-                ax.text(text_pos[0], text_pos[1], text_pos[2],
-                        f'{event.name}\n{event.date.strftime("%Y-%m-%d")}',
-                        fontsize=9, ha='center', va='center', color='white', weight='bold',
-                        bbox=dict(boxstyle="round,pad=0.4", facecolor=face, alpha=0.85, edgecolor=edge))
-                ax.plot([pos[0], text_pos[0]], [pos[1], text_pos[1]], [pos[2], text_pos[2]],
-                        color=edge, linewidth=1.2, alpha=0.6, linestyle='--')
+                pos = trajectory[int(np.argmin(time_diffs))]
+                if event.name == 'Current':
+                    ax.scatter(*pos, c='#ffd700', s=110, marker='o', edgecolors='#0c0c0c', linewidth=1.5,
+                               label='Today', zorder=6)
+                    ax.text(pos[0], pos[1], pos[2] - 14, f'Today, {event.date.strftime("%Y")}', fontsize=9,
+                            color='#ffd700', ha='center', va='top')
+                    continue
+                ax.scatter(*pos, c='#80e5dc', s=36, marker='o', edgecolors='#0c0c0c', linewidth=1,
+                           label='Milestones' if first_milestone else None, zorder=5)
+                first_milestone = False
+                if event.name in labels:
+                    ax.text(pos[0], pos[1], pos[2] + 9, labels[event.name], fontsize=8.5, color='#d4dcea',
+                            ha='center', va='bottom')
 
             # Sun
-            ax.scatter(0, 0, 0, c='yellow', s=200, marker='*',
-                       label='Sun', edgecolors='orange', linewidth=2, zorder=5)
+            ax.scatter(0, 0, 0, c='#ffd700', s=120, marker='*', label='Sun', zorder=5)
 
             # Sun-to-Voyager dashed line
             current_pos = trajectory[-1]
@@ -422,8 +400,7 @@ def create_trajectory_plot():
             earth_pos = fetch_current_earth_position()
             if earth_pos is not None:
                 ax.scatter(earth_pos[0], earth_pos[1], earth_pos[2],
-                           c='deepskyblue', s=80, marker='o', label='Earth',
-                           edgecolors='darkblue', linewidth=1, zorder=5)
+                           c='#80c8ff', s=30, marker='o', label='Earth', zorder=5)
 
             # Style for dark background
             fig.patch.set_facecolor('#0c0c0c')
@@ -440,9 +417,11 @@ def create_trajectory_plot():
             ax.set_xlabel('X (AU)', fontsize=11, color='white')
             ax.set_ylabel('Y (AU)', fontsize=11, color='white')
             ax.set_zlabel('Z (AU)', fontsize=11, color='white')
-            ax.set_title('Voyager 1 Complete Outbound Trajectory\n(Heliocentric Coordinates)',
-                         fontsize=14, fontweight='bold', color='white')
-            ax.grid(True, alpha=0.15, color='white')
+            ax.set_title('Voyager 1 outbound trajectory, 1977 to today (heliocentric)',
+                         fontsize=13, fontweight='semibold', color='white')
+            ax.grid(True)
+            for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+                axis._axinfo['grid'].update(color=(1, 1, 1, 0.08), linewidth=0.6)
 
             # Equal aspect ratio
             max_range = np.max(np.ptp(trajectory, axis=0))
