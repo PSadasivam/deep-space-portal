@@ -44,6 +44,51 @@
     body .journey-label { color: #80e5dc; opacity: 1; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; }
     body .journey-teaser { color: #8b97ab; opacity: 1; }
 
+    /* Shared components (ADR-006): stat strip, section with intro, three-step explainer. */
+    .v-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 36px; }
+    .v-stats > div { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .v-stats dt { color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; }
+    .v-stats dt small { color: #80e5dc; font-size: 0.9rem; font-weight: 600; }
+    .v-stats dd { margin: 6px 0 0; color: #b8c2d4; font-size: 0.92rem; line-height: 1.6; }
+    .v-stats.v-stats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .v-section { margin: 44px 0; }
+    .v-section > h2 { color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
+    .v-section > .v-intro { max-width: 46rem; color: #c5cfdf; line-height: 1.7; margin-bottom: 22px; }
+    .v-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+    .v-steps article { padding-top: 16px; border-top: 2px solid rgba(78,205,196,0.55); }
+    .v-steps span { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .v-steps h3 { margin: 6px 0 8px; color: #fff; font-size: 1.1rem; }
+    .v-steps p { color: #b8c2d4; font-size: 0.95rem; line-height: 1.65; }
+    .v-steps a { color: #80e5dc; }
+    @media (max-width: 960px) { .v-stats, .v-stats.v-stats--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; } }
+    @media (max-width: 640px) { .v-stats, .v-stats.v-stats--3, .v-steps { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
+    /* Long-form essays (One Light-Day, The Voyager Story): an article column, not a card. */
+    body .header .subtitle { max-width: 46rem; margin: 0; color: #c5cfdf; font-size: 1.1rem; font-style: normal; opacity: 1; }
+    body .header .updated { margin-top: 12px; color: #8b97ab; font-size: 0.85rem; letter-spacing: normal; opacity: 1; }
+    body .header .updated a { color: #80e5dc; }
+    body .article { max-width: none; margin: 8px 0 32px; padding: 0; background: none; border: 0; border-radius: 0; backdrop-filter: none; box-shadow: none; }
+    body .article > *, body .article > section > * { max-width: 46rem; }
+    body .article .figure, body .article figure, body .article table, body .article .scale { max-width: 52rem; }
+    body .article p, body .article li { color: #d4dcea; opacity: 1; }
+    body .article h2 { margin: 44px 0 14px; padding: 0 0 10px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    body .article h3 { color: #fff; }
+    body .article p strong, body .article li strong { color: #fff; }
+    body .article a { color: #80e5dc; border-bottom-color: rgba(128,229,220,0.4); }
+    body .article a:hover { color: #fff; }
+    body .hero-stat { margin: 0 0 28px; padding: 16px 0 0; text-align: left; background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; }
+    body .hero-stat .num { background: none; -webkit-text-fill-color: currentColor; color: #fff; }
+    body .hero-stat .lbl { color: #b8c2d4; opacity: 1; }
+    body .scale th { color: #8b97ab; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    body .finding { padding: 4px 0 4px 18px; background: none; border: 0; border-left: 2px solid rgba(78,205,196,0.55); border-radius: 0; }
+    body .lesson, body .pullquote { padding: 4px 0 4px 22px; background: none; border: 0; border-left: 3px solid #4ecdc4; border-radius: 0; box-shadow: none; }
+    body .lesson .lesson-title { color: #80e5dc; font-size: 0.78rem; letter-spacing: 0.14em; }
+    body .hero-stat .hero-line strong { background: none; -webkit-text-fill-color: currentColor; color: #fff; }
+    body .lesson-points .point-title { color: #fff; }
+    body .power-cell { background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; }
+    body .power-cell .value { color: #fff; }
+    body .pullquote .author { color: #80e5dc; }
+
     @media (max-width: 640px) {
         body .container { padding: 12px 18px; }
         body .header { padding-top: 24px; }

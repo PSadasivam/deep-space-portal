@@ -86,10 +86,17 @@ def test_magnetic_field_page_compares_field_strengths(client):
     assert 'id="position-plot"' not in html and "/api/position" not in html
 
 
-@pytest.mark.parametrize("path", ["/voyager/trajectory", "/voyager/magnetic-field", "/voyager/plasma"])
+@pytest.mark.parametrize("path", ["/voyager", "/voyager/trajectory", "/voyager/magnetic-field", "/voyager/plasma",
+                                  "/voyager-light-day", "/voyager-story"])
 def test_voyager_data_pages_follow_editorial_system(client, path):
-    """ADR-006: shared theme, section bar and provenance badge on every Voyager data page."""
+    """ADR-006: shared theme and section bar on every Voyager page; provenance badge on data pages."""
     html = client.get(path).get_data(as_text=True)
     assert "body .header h1 { margin-bottom: 10px; background: none;" in html  # _voyager_theme.html
     assert '<nav class="voyager-nav"' in html
-    assert "window.renderDataBadge" in html
+    if path.startswith("/voyager/"):
+        assert "window.renderDataBadge" in html
+
+
+def test_leadership_essay_keeps_its_own_design(client):
+    html = client.get("/andromeda/leadership").get_data(as_text=True)
+    assert "body .header h1 { margin-bottom: 10px; background: none;" not in html

@@ -36,7 +36,7 @@ def test_position_api_uses_shared_position_model(client):
 def test_hub_hero_image_is_labelled_simulated(client):
     html = client.get("/voyager").get_data(as_text=True)
     credit = html.split('class="vh-credit">', 1)[1].split("</p>", 1)[0]
-    assert "hero_voyager_plasma.jpg" in html
+    assert "hero_voyager_field.jpg" in html
     assert "Simulated" in credit and "not a NASA measurement" in credit
 
 

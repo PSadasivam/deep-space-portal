@@ -1,11 +1,11 @@
-﻿"""Render the /voyager hub hero: a simulated Voyager 1 plasma-wave spectrogram.
+"""Render the /voyager hub hero: a simulated Voyager 1 magnetometer record.
 
-A method illustration, not a NASA measurement (the page credit says so). The electron
-plasma line drifts slowly within the 2.6-3.1 kHz Voyager 1 measured beyond the heliopause,
-i.e. 0.08-0.12 electrons per cm^3 (Gurnett et al. 2013; Ocker et al. 2021), with occasional
-brighter plasma-oscillation bursts and low-frequency background, on a log-frequency axis.
+Inspired by the /voyager/magnetic-field chart: faint teal field-strength samples, a gold hourly
+average and the shaded ~0.4-0.5 nT band of the interstellar field near Voyager 1 (Burlaga et al.
+2013), without axes, fading into a dark left side for the headline. A method illustration, not a
+NASA measurement; the page credit says so.
 
-    python scripts/make_voyager_hero.py   ->  Images/hero_voyager_plasma.jpg (2400x900)
+    python scripts/make_voyager_hero.py   ->  Images/hero_voyager_field.jpg (2400x900)
 """
 from pathlib import Path
 
@@ -13,47 +13,48 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import LogNorm
+from matplotlib.colors import to_rgba
 
 ROOT = Path(__file__).resolve().parent.parent
 rng = np.random.default_rng(1977)
 
-n_t, n_f = 900, 420
-freqs = np.logspace(np.log10(150), np.log10(9000), n_f)
-t = np.linspace(0, 1, n_t)
-
-# Plasma line: smooth random walk kept inside the measured 2.6-3.1 kHz band.
-walk = np.cumsum(rng.normal(0, 1, n_t))
-walk = np.convolve(walk, np.ones(60) / 60, mode="same")
-walk = (walk - walk.min()) / (walk.max() - walk.min())
-f_pe = 2600 + 500 * walk
-
-# Brightness varies; a few plasma-oscillation bursts (shock-driven in the real record).
-brightness = 6 + 3 * np.convolve(rng.random(n_t), np.ones(40) / 40, mode="same")
-for centre in rng.choice(np.arange(80, n_t - 40), 4, replace=False):
-    brightness += 14 * np.exp(-((np.arange(n_t) - centre) / 9.0) ** 2)
-
-logf = np.log10(freqs)[None, :]
-width = 0.018  # line width in log10(Hz)
-line = brightness[:, None] * np.exp(-((logf - np.log10(f_pe)[:, None]) / width) ** 2)
-background = 0.3 * (freqs[None, :] / 300.0) ** -1.4 * rng.lognormal(0, 0.35, (n_t, n_f))
-noise = rng.lognormal(-1.6, 0.4, (n_t, n_f))
-intensity = line + background + noise
-
-# Fade the spectrogram into the dark left side, where the headline sits.
-fade = np.clip((t - 0.38) / 0.22, 0, 1) ** 1.5
-intensity = intensity * fade[:, None] + 0.05
+# Seven days of samples, as on the magnetic-field page.
+n = 24 * 7 * 90
+t = np.linspace(0, 1, n)
+slow = 0.40 + 0.08 * np.sin(2 * np.pi * 3.2 * t + 0.6) + 0.015 * np.sin(2 * np.pi * 11 * t)
+field = slow + rng.normal(0, 0.06, n)
+spikes = rng.random(n) < 0.004
+field[spikes] += rng.normal(0, 0.25, spikes.sum())
+field = np.clip(field, 0.02, None)
+hourly = np.convolve(np.pad(slow + rng.normal(0, 0.004, n), 45, mode="edge"), np.ones(90) / 90, mode="valid")[:n]
 
 W, H, DPI = 2400, 900, 200
 fig = plt.figure(figsize=(W / DPI, H / DPI), dpi=DPI)
 ax = fig.add_axes([0, 0, 1, 1])
-fig.patch.set_facecolor("#000000")
-ax.pcolormesh(t, freqs, intensity.T, shading="gouraud", cmap="magma", norm=LogNorm(vmin=0.3, vmax=22))
-ax.set_yscale("log")
-ax.set_xlim(0, 1)
-ax.set_ylim(150, 9000)
+fig.patch.set_facecolor("#05080f")
+ax.set_facecolor("#05080f")
+ax.set_xlim(-0.62, 1.0)
+ax.set_ylim(-0.05, 1.05)
 ax.axis("off")
 
-out = ROOT / "Images" / "hero_voyager_plasma.jpg"
-fig.savefig(out, dpi=DPI, facecolor="#000000", pil_kwargs={"quality": 85, "optimize": True, "progressive": True})
+# Fade everything in from the left, where the headline sits.
+fade = np.clip((t + 0.05) / 0.45, 0, 1) ** 1.6
+
+band = np.zeros((2, 400, 4))
+band[..., :3] = to_rgba("#80c8ff")[:3]
+band[..., 3] = 0.07 * np.clip((np.linspace(0, 1, 400) + 0.05) / 0.45, 0, 1) ** 1.6
+ax.imshow(band, extent=(0, 1, 0.3, 0.5), aspect="auto", interpolation="bilinear", zorder=0)
+step = 3
+for i in range(0, n - step, step * 40):
+    seg = slice(i, i + step * 40 + 1)
+    a = float(fade[i])
+    ax.vlines(t[seg][::step], slow[seg][::step], field[seg][::step], color=to_rgba("#4ecdc4", 0.22 * a), linewidth=0.6)
+for i in range(0, n - 200, 200):
+    seg = slice(i, i + 201)
+    a = float(fade[i])
+    ax.plot(t[seg], hourly[seg], color=to_rgba("#ffd700", a), linewidth=2.6, solid_capstyle="round")
+    ax.plot(t[seg], hourly[seg], color=to_rgba("#ffd700", 0.18 * a), linewidth=9, solid_capstyle="round")
+
+out = ROOT / "Images" / "hero_voyager_field.jpg"
+fig.savefig(out, dpi=DPI, facecolor=fig.get_facecolor(), pil_kwargs={"quality": 85, "optimize": True, "progressive": True})
 print(out, out.stat().st_size // 1024, "KB")

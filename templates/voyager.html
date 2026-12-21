@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://prabhusadasivam.com/voyager">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
-    <meta property="og:image" content="https://prabhusadasivam.com/images/hero_voyager_plasma.jpg">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/hero_voyager_field.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Voyager 1: Humanity's Farthest Spacecraft">
     <meta name="twitter:description" content="Where Voyager 1 is today, what it measures, and how we know it left the heliosphere.">
@@ -171,14 +171,14 @@
         }
 
         /* ===== Voyager hub ===== */
-        .vh-hero { position: relative; overflow: hidden; background: #000 url('/images/hero_voyager_plasma.jpg') right center / cover no-repeat; }
+        .vh-hero { position: relative; overflow: hidden; background: #000 url('/images/hero_voyager_field.jpg') right center / cover no-repeat; }
         .vh-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.2) 75%, rgba(0,0,0,0.05) 100%), linear-gradient(180deg, rgba(0,0,0,0) 70%, #0c0c0c 100%); }
         .vh-hero-inner { position: relative; max-width: 1120px; margin: 0 auto; padding: 72px 24px 28px; }
         .vh-eyebrow { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
         .vh-hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; color: #fff; }
         .vh-lede { max-width: 36rem; margin-top: 18px; font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.65; color: #d4dcea; }
-        .vh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; max-width: 760px; margin-top: 36px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; overflow: hidden; }
-        .vh-stats > div { padding: 16px 18px; background: rgba(6,11,24,0.82); }
+        .vh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; max-width: 760px; margin-top: 36px; }
+        .vh-stats > div { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.18); }
         .vh-stats dt { color: #a8b3c7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
         .vh-stats dd { margin-top: 6px; color: #fff; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
         .vh-stats dd small { font-size: 0.9rem; font-weight: 600; color: #80e5dc; }
@@ -209,7 +209,8 @@
         .vh-timeline a { color: #80e5dc; }
         .vh-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
         .vh-evidence article { padding: 18px 0 0; border-top: 2px solid rgba(78,205,196,0.55); }
-        .vh-evidence h3 { font-size: 1.1rem; color: #fff; margin-bottom: 8px; }
+        .vh-evidence span { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .vh-evidence h3 { font-size: 1.1rem; color: #fff; margin: 6px 0 8px; }
         .vh-evidence p { color: #c5cfdf; line-height: 1.65; font-size: 0.95rem; }
         .vh-evidence .vh-cite { margin-top: 10px; font-size: 0.8rem; color: #a8b3c7; }
         .vh-evidence .vh-cite a, .vh-evidence p a { color: #80e5dc; }
@@ -236,6 +237,7 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_voyager_theme.html' %}
     <section class="vh-hero" aria-labelledby="voyager-title">
         <div class="vh-hero-inner">
             <p class="vh-eyebrow">Mission hub &middot; launched 5 September 1977</p>
@@ -249,7 +251,7 @@
             </dl>
             <p class="vh-note">~{{ facts.distance_km_billions }} billion km; radio signals take {% if light_day.passed %}more than a full day{% else %}almost a full day{% endif %} at the speed of light. Distance and light time from a calibrated linear model, reconciled annually against NASA JPL Horizons &middot; as of {{ facts.as_of_utc }}.</p>
         </div>
-        <p class="vh-credit">Simulated Voyager 1 plasma-wave spectrogram. The glowing line is the electron plasma frequency, placed at the 2.6&ndash;3.1 kHz Voyager 1 measured beyond the heliopause; a method illustration, not a NASA measurement. Image: Prabhu&rsquo;s Deep Space Labs &middot; <a href="/voyager/plasma">how it works</a></p>
+        <p class="vh-credit">Simulated Voyager 1 magnetometer record: field strength (teal) and its hourly average (gold) inside the ~0.4&ndash;0.5 nT band of the interstellar field Voyager 1 measures. A method illustration, not a NASA measurement. Image: Prabhu&rsquo;s Deep Space Labs &middot; <a href="/voyager/magnetic-field">see the magnetometer</a></p>
     </section>
 
     <div class="container">
@@ -299,16 +301,19 @@
             <p class="vh-intro">No single instrument told the whole story. Three independent measurements, published in <em>Science</em> in 2013, together showed that Voyager 1 crossed the heliopause on 25 August 2012; the plasma density was the deciding piece.</p>
             <div class="vh-evidence">
                 <article>
+                    <span>Cosmic rays &amp; particles</span>
                     <h3>The particles changed</h3>
                     <p>Charged particles from inside the heliosphere dropped sharply, while galactic cosmic rays from the rest of the galaxy rose.</p>
                     <p class="vh-cite">Stone et al. 2013 (<a href="https://doi.org/10.1126/science.1236408" target="_blank" rel="noopener">doi</a>); Krimigis et al. 2013 (<a href="https://doi.org/10.1126/science.1235721" target="_blank" rel="noopener">doi</a>)</p>
                 </article>
                 <article>
+                    <span>Magnetometer</span>
                     <h3>The magnetic field barely turned</h3>
                     <p>Field strength rose, but its direction hardly changed. That surprise is why the crossing was debated until the plasma result arrived.</p>
                     <p class="vh-cite">Burlaga, Ness &amp; Stone 2013 (<a href="https://doi.org/10.1126/science.1235451" target="_blank" rel="noopener">doi</a>)</p>
                 </article>
                 <article>
+                    <span>Plasma waves</span>
                     <h3>The plasma got 40&times; denser</h3>
                     <p>Plasma oscillations at about 2.6 kHz in April 2013 implied about 0.08 electrons per cm&sup3;, roughly 40 times the outer heliosphere. <a href="/voyager/plasma">See how the method works</a>.</p>
                     <p class="vh-cite">Gurnett et al. 2013 (<a href="https://doi.org/10.1126/science.1241681" target="_blank" rel="noopener">doi</a>)</p>

@@ -389,22 +389,6 @@
         /* Grouped nav */
         @media (max-width:768px) {
         }
-        /* Magnetometer page: editorial sections */
-        .mag-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 36px; }
-        .mag-stats > div { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
-        .mag-stats dt { color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; }
-        .mag-stats dd { margin: 6px 0 0; color: #b8c2d4; font-size: 0.92rem; line-height: 1.6; }
-        .mag-section { margin: 44px 0; }
-        .mag-section > h2 { color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
-        .mag-section > .mag-intro { max-width: 46rem; color: #c5cfdf; line-height: 1.7; margin-bottom: 22px; }
-        .puzzle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
-        .puzzle article { padding-top: 16px; border-top: 2px solid rgba(78,205,196,0.55); }
-        .puzzle span { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-        .puzzle h3 { margin: 6px 0 8px; color: #fff; font-size: 1.1rem; }
-        .puzzle p { color: #b8c2d4; font-size: 0.95rem; line-height: 1.65; }
-        .puzzle a { color: #80e5dc; }
-        @media (max-width: 960px) { .mag-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; } }
-        @media (max-width: 640px) { .mag-stats, .puzzle { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
         /* Magnetic field ladder */
         .ladder-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .ladder-filters button { padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(78,205,196,0.4); background: transparent; color: #d4dcea; font: 600 0.88rem/1.2 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
@@ -457,7 +441,7 @@
 
         {% with voyager_page = 'magnetic' %}{% include '_voyager_nav.html' %}{% endwith %}
 
-        <dl class="mag-stats" aria-label="Voyager 1 magnetometer at a glance">
+        <dl class="v-stats v-stats--3" aria-label="Voyager 1 magnetometer at a glance">
             <div><dt>~0.5 nT</dt><dd>Strength of the interstellar magnetic field around Voyager 1.</dd></div>
             <div><dt>13 m</dt><dd>Boom that keeps the sensitive sensors away from the spacecraft&rsquo;s own magnetism.</dd></div>
             <div><dt>Still on</dt><dd>One of Voyager 1&rsquo;s last two working science instruments, with the plasma wave instrument.</dd></div>
@@ -498,9 +482,9 @@
             </div>
         </div>
 
-        <section class="mag-section" aria-labelledby="ladder-heading">
+        <section class="v-section" aria-labelledby="ladder-heading">
             <h2 id="ladder-heading">Putting 0.5 nanotesla in perspective</h2>
-            <p class="mag-intro">Magnetic fields span more than twenty powers of ten. The bars use a logarithmic scale, so each step to the right is ten times stronger. Choose a group, then select any row to compare it with the field around Voyager 1.</p>
+            <p class="v-intro">Magnetic fields span more than twenty powers of ten. The bars use a logarithmic scale, so each step to the right is ten times stronger. Choose a group, then select any row to compare it with the field around Voyager 1.</p>
             <div class="ladder-filters" role="group" aria-label="Show fields">
                 <button type="button" data-filter="all" aria-pressed="true">All</button>
                 <button type="button" data-filter="space" aria-pressed="false">Space</button>
@@ -526,10 +510,10 @@
             <p class="ladder-note">Typical published values, rounded to an order of magnitude where they vary. The Milky Way&rsquo;s average field is a few microgauss (about 0.3&ndash;0.6 nT), comparable to what Voyager 1 measures just beyond the heliopause.</p>
         </section>
 
-        <section class="mag-section" aria-labelledby="puzzle-heading">
+        <section class="v-section" aria-labelledby="puzzle-heading">
             <h2 id="puzzle-heading">The field-direction puzzle</h2>
-            <p class="mag-intro">In August 2012 the magnetometer saw something nobody expected. Here is how the puzzle unfolded, and why it took a second instrument to settle it.</p>
-            <div class="puzzle">
+            <p class="v-intro">In August 2012 the magnetometer saw something nobody expected. Here is how the puzzle unfolded, and why it took a second instrument to settle it.</p>
+            <div class="v-steps">
                 <article>
                     <span>Expected</span>
                     <h3>A swing in direction</h3>

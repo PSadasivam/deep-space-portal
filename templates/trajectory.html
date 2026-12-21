@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>Voyager 1 Trajectory Visualization</title>
+    <title>Where Is Voyager 1? Trajectory and Milestones | Prabhu&rsquo;s Deep Space Labs</title>
     <meta name="description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labelled trajectory model.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/voyager/trajectory">
@@ -350,8 +350,8 @@
     {% include '_voyager_theme.html' %}
     <div class="container">
         <div class="header">
-            <h1>Voyager 1 Trajectory Visualization</h1>
-            <p>Complete outbound journey from 1977 launch to interstellar space</p>
+            <h1>Where it is</h1>
+            <p>Voyager 1&rsquo;s outbound journey, from its 1977 launch to interstellar space</p>
             <div class="status-bar">
                 <div class="status-item" id="data-source">Source: Loading...</div>
                 <div class="status-item" id="update-time">Last refreshed: Loading...</div>
@@ -359,6 +359,13 @@
         </div>
 
         {% with voyager_page = 'trajectory' %}{% include '_voyager_nav.html' %}{% endwith %}
+
+        <dl class="v-stats" aria-label="Voyager 1 position at a glance">
+            <div><dt>{{ facts.distance_au }} <small>AU</small></dt><dd>From the Sun today, about {{ facts.distance_km_billions }} billion km.</dd></div>
+            <div><dt>{{ facts.light_time_one_way_hours }} <small>hours</small></dt><dd>For a radio signal to cross from Earth, one way.</dd></div>
+            <div><dt>17 <small>km/s</small></dt><dd>Outbound speed, about 3.6 AU every year.</dd></div>
+            <div><dt>{{ '%.1f' % ((facts.distance_au - 121.0) / 3.6) }} <small>years</small></dt><dd>In interstellar space, since the 25 August 2012 heliopause crossing.</dd></div>
+        </dl>
 
         <div class="perspective">
             <h2>My Perspective</h2>
@@ -371,22 +378,16 @@
         </div>
 
         <div class="main-plot">
+            <h2 style="color:#fff; font-size:1.35rem; margin-bottom:16px;">The path in three dimensions</h2>
             <div class="loading" id="plot-loading">Calculating trajectory from 1977 to present...</div>
             <div id="trajectory-plot"></div>
             <div class="error" id="plot-error"></div>
+            <div class="info-grid" id="status-info" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 16px;"></div>
             <div class="chart-annotation">
                 <strong>What to look for:</strong> The gravity assists at Jupiter (1979) and Saturn (1980) are where Voyager's story pivots. Each flyby bent the trajectory and accelerated the spacecraft by tens of thousands of miles per hour. Without those two slingshots, Voyager would still be inside the solar system today. After Saturn, the path curves upward out of the ecliptic plane and straightens into interstellar space — a one-way road with no more planetary encounters, ever.
             </div>
         </div>
 
-        <div class="info-panels" style="grid-template-columns: minmax(0, 1fr);">
-            <div class="panel">
-                <h2>Current Status</h2>
-                <div class="info-grid" id="status-info" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
-                    <div class="info-item"><div class="info-label">Loading...</div><div class="info-value">—</div></div>
-                </div>
-            </div>
-        </div>
 
         {% set saturn = milestones | selectattr('title', 'equalto', 'Saturn and Titan') | first %}
         {% set helio = milestones | selectattr('title', 'equalto', 'Heliopause') | first %}
@@ -472,18 +473,6 @@
                     // Info grid
                     document.getElementById('status-info').innerHTML = `
                         <div class="info-item">
-                            <div class="info-label">Distance from Sun</div>
-                            <div class="info-value">{{ facts.distance_au }} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Trajectory Points</div>
-                            <div class="info-value">${data.trajectory_points.toLocaleString()}</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Years in Interstellar Space</div>
-                            <div class="info-value">${data.years_since_heliopause}</div>
-                        </div>
-                        <div class="info-item">
                             <div class="info-label">Galactic Longitude</div>
                             <div class="info-value">${data.galactic.longitude}&deg;</div>
                         </div>
@@ -492,7 +481,7 @@
                             <div class="info-value">${data.galactic.latitude}&deg;</div>
                         </div>
                         <div class="info-item">
-                            <div class="info-label">Timestamp</div>
+                            <div class="info-label">Computed</div>
                             <div class="info-value" style="font-size:0.9em">${data.timestamp}</div>
                         </div>
                     `;

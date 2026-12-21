@@ -3,7 +3,8 @@
 **Status:** Accepted · 21 December 2026
 **Owner:** Prabhu Sadasivam
 **Applies to:** every page that presents research, data or essays. First adopted on the Voyager 1 hub
-(`/voyager`) and its data pages (`/voyager/trajectory`, `/voyager/magnetic-field`, `/voyager/plasma`).
+(`/voyager`), its data pages (`/voyager/trajectory`, `/voyager/magnetic-field`, `/voyager/plasma`) and essays
+(`/voyager-light-day`, `/voyager-story`).
 **Builds on:** ADR-005 (viewport matrix), which still applies to every change.
 
 ## Context
@@ -83,8 +84,9 @@ quantity, and must keep a colour bar.
 
 | Piece | Responsibility |
 |---|---|
-| `templates/_voyager_theme.html` | Theme for pages built on the legacy dashboard templates. Included after the page's stylesheet; selectors are prefixed with `body` so they override page and responsive rules of the same class |
-| `templates/voyager.html` | Reference implementation of the hub: hero, stat rows, evidence, cards, essays |
+| `templates/_voyager_theme.html` | Theme and shared components for all Voyager pages: header, perspective, panels, chart notes, stat strip (`.v-stats`), section with intro (`.v-section`), three-step explainer (`.v-steps`) and long-form essay rules. Included after the page's stylesheet; selectors are prefixed with `body` so they override page and responsive rules of the same class. `andromeda_leadership.html` opts out through an empty `voyager_theme` block |
+| `templates/dashboard.html` | Reference implementation of a data page (`/voyager/magnetic-field`): header, section bar, stat strip, perspective, chart, comparison ladder, three-step explainer, journey links |
+| `templates/voyager.html` | Hub: hero (simulated magnetometer record from `scripts/make_voyager_hero.py`), stat rows, evidence, cards, essays |
 | `templates/_voyager_nav.html` | Section bar with chevrons and essay divider |
 | `templates/_data_badge.html` | Provenance badge rendered from `data_kind` |
 | `app.py` (`create_*_plot`) | Chart styling per section 4 |
@@ -111,10 +113,11 @@ Before merging a UI change to a research page:
 - Meaning is carried by colour, so readers learn that amber means "simulated" and gold means "today".
 - Legacy styles remain in older templates and are overridden by `_voyager_theme.html`; they should be
   removed as each page is next rebuilt.
-- **Adoption roadmap:** the Voyager essays (`/voyager-story`, `/voyager-light-day`), Space Intelligence,
-  3I/ATLAS, Black Hole and Mars pages move to this system as they are next revised.
+- **Adoption roadmap:** Space Intelligence, 3I/ATLAS, Black Hole and Mars pages move to this system as they
+  are next revised.
 
 ## Baseline
 
-On adoption: `/voyager`, `/voyager/trajectory`, `/voyager/magnetic-field` and `/voyager/plasma` follow
-this system; 164 tests pass and all four pages pass the ADR-005 viewport matrix with 0 issues.
+On adoption: all six Voyager pages (`/voyager`, `/voyager/trajectory`, `/voyager/magnetic-field`,
+`/voyager/plasma`, `/voyager-light-day`, `/voyager-story`) follow this system and pass the ADR-005 viewport
+matrix with 0 issues.
