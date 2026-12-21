@@ -316,7 +316,8 @@
         <div class="author-block">
             <strong>Prabhu Sadasivam</strong><br>
             ORCID: <a href="https://orcid.org/0009-0008-0069-693X" target="_blank">0009-0008-0069-693X</a><br>
-            Classification: Public
+            Classification: Public<br>
+            Last updated: December 20, 2026
         </div>
 
         <!-- Table of Contents -->
@@ -371,14 +372,14 @@
 
         <!-- 2. Platform Overview -->
         <h2 id="overview">2. Platform Overview</h2>
-        <p>The Deep Space Research Platform comprises five interconnected projects published under a single domain:</p>
+        <p>The Deep Space Research Platform comprises six interconnected projects published under a single domain:</p>
 
 <pre>┌──────────────────────────────────────────────────────────────────────────┐
 │                     prabhusadasivam.com                                  │
 │                                                                          │
 │  ┌──────────────────────────────────────────────────────────────────┐   │
 │  │                  Deep Space Portal                                │   │
-│  │   Flask web app · 15 HTML templates · 9 API endpoints            │   │
+│  │   Flask web app · 20 page templates · 9 API endpoints            │   │
 │  │   Nginx reverse proxy · Gunicorn WSGI · AWS deployment           │   │
 │  └─────────┬────────────────────┬───────────────────────┬───────────┘   │
 │            │                    │                       │               │
@@ -404,8 +405,8 @@
             <tr><td><strong>Voyager 1 Analysis</strong></td><td><a href="https://github.com/PSadasivam/voyager1-analysis" target="_blank">PSadasivam/voyager1-analysis</a></td><td>Scientific analysis modules: trajectory, plasma waves, electron density, magnetometer — pure computation, no web dependencies</td></tr>
             <tr><td><strong>3I/ATLAS Research</strong></td><td><a href="https://github.com/PSadasivam/3I-ATLAS-research" target="_blank">PSadasivam/3I-ATLAS-research</a></td><td>Jupyter pipeline for interstellar comet C/2025 N1 (ATLAS): ephemerides, MAST archive queries, orbital elements</td></tr>
             <tr><td><strong>Black Hole Simulation</strong></td><td><a href="https://github.com/PSadasivam/universe-inside-blackhole" target="_blank">PSadasivam/universe-inside-blackhole</a></td><td>Bouncing cosmology: Schwarzschild radius of total universe mass using Planck 2018 parameters</td></tr>
-            <tr><td><strong>Andromeda Research</strong></td><td><a href="https://github.com/PSadasivam/andromeda-research" target="_blank">PSadasivam/andromeda-research</a> (GPL-3.0)</td><td>Monte Carlo Milky Way&ndash;Andromeda merger forecasts: vectorized port of the Sawala et al. (2025) model, parity-tested against upstream; feeds <code>/andromeda</code> with precomputed figures</td></tr>
-            <tr><td><strong>Unified Analytics DB</strong></td><td><a href="https://github.com/PSadasivam/deep-space-db" target="_blank">PSadasivam/deep-space-db</a></td><td>SQLite database consolidating all research data with S3 backup and audit logging</td></tr>
+            <tr><td><strong>Andromeda Research</strong></td><td><a href="https://github.com/PSadasivam/andromeda-research" target="_blank">PSadasivam/andromeda-research</a> (GPL-3.0)</td><td>Monte Carlo Milky Way&ndash;Andromeda merger forecasts: vectorized port of the Sawala et al. (2025) model, parity-tested against upstream; preregistered Stage 3 robustness screening and the frozen-model Gaia DR4 M31-only update. Feeds <code>/andromeda</code>, <code>/andromeda/forecast</code>, and <code>/andromeda/dr4-update</code> with precomputed figures and versioned run summaries</td></tr>
+            <tr><td><strong>Unified Analytics DB</strong></td><td><a href="https://github.com/PSadasivam/deep-space-db" target="_blank">PSadasivam/deep-space-db</a></td><td>SQLite database consolidating research data and a historical baseline corpus (Kp index, NEO close approaches) with S3 backup and audit logging</td></tr>
         </table>
 
         <!-- 3. System Context -->
@@ -438,8 +439,10 @@
             <tr><td>NOAA SWPC</td><td>REST JSON</td><td>None</td><td>Timeout</td><td>15-min stale cache</td></tr>
             <tr><td>MAST (STScI)</td><td><code>astroquery</code> (HTTP)</td><td>None</td><td>Timeout</td><td>Cached CSVs</td></tr>
             <tr><td>MPC</td><td>Static files</td><td>None</td><td>N/A</td><td>Local JSON/obs files</td></tr>
+            <tr><td>Space-Track.org</td><td>REST JSON (session login)</td><td>Account (<code>SPACETRACK_USER</code> / <code>SPACETRACK_PASS</code>)</td><td>Login rejected / host unreachable</td><td>2-hour catalog cache; fall back to CelesTrak</td></tr>
+            <tr><td>CelesTrak</td><td>REST JSON (GP API)</td><td>None</td><td>403 throttling; cloud-IP blocking</td><td>Short negative cache, host circuit breaker, explicit 503 JSON</td></tr>
         </table>
-        <p><strong>Key design decision:</strong> Every external dependency has an explicit fallback path. The platform never returns an error page due to upstream API failure.</p>
+        <p><strong>Key design decision:</strong> Every external dependency has an explicit fallback path. HTML pages never fail because of an upstream outage. The two satellite-catalog APIs have no synthetic substitute; when neither Space-Track nor CelesTrak is reachable they return a 503 JSON response, which <code>/orbital-density</code> and <code>/live-orbit</code> render as a &ldquo;temporarily unavailable&rdquo; state.</p>
 
         <h3>3.2 Downstream Consumers</h3>
         <table>
@@ -458,7 +461,7 @@
             <tr><th>#</th><th>Principle</th><th>Rationale</th><th>Application</th></tr>
             <tr><td>1</td><td><strong>Graceful degradation over hard failure</strong></td><td>NASA APIs are unreliable; pages must always render</td><td>Synthetic fallback generators for every data source</td></tr>
             <tr><td>2</td><td><strong>Server-side rendering over client-side frameworks</strong></td><td>Eliminates JavaScript build toolchain, reduces attack surface, ensures SEO</td><td>Flask + Jinja2 templates with base64-embedded plots</td></tr>
-            <tr><td>3</td><td><strong>Zero third-party runtime dependencies where possible</strong></td><td>Minimizes supply chain risk and dependency management</td><td><code>deep_space_db</code> uses Python stdlib only; web app pins exact versions</td></tr>
+            <tr><td>3</td><td><strong>Zero third-party runtime dependencies where possible</strong></td><td>Minimizes supply chain risk and dependency management</td><td><code>deep_space_db</code> uses Python stdlib only; client-side libraries are pinned to exact CDN versions. Portal Python dependencies are not yet pinned (tracked as WA-7)</td></tr>
             <tr><td>4</td><td><strong>Additive extension, not modification</strong></td><td>New research projects should not require changes to existing code</td><td>New tables, new ingestion functions, new Flask routes — each additive</td></tr>
             <tr><td>5</td><td><strong>Data provenance on every record</strong></td><td>Research integrity requires knowing where data came from</td><td><code>source</code> column on every row; <code>ingestion_log</code> table</td></tr>
             <tr><td>6</td><td><strong>Cost proportional to value</strong></td><td>Research infrastructure should not cost more than the research itself</td><td>SQLite (free), single EC2 (~$15/mo), S3 (&lt; $0.01/mo)</td></tr>
@@ -482,7 +485,9 @@
             <tr><td>Database</td><td>SQLite 3 (WAL)</td><td>Bundled with Python</td></tr>
             <tr><td>Backup storage</td><td>AWS S3</td><td>Versioned, private</td></tr>
             <tr><td>Process management</td><td>systemd</td><td><code>Restart=always</code></td></tr>
-            <tr><td>Scientific computing</td><td>NumPy, SciPy, Matplotlib, Astropy, Astroquery</td><td>Pinned in requirements.txt</td></tr>
+            <tr><td>Scientific computing</td><td>NumPy, SciPy, Matplotlib, Astropy, Astroquery, pandas, cdflib</td><td>Listed in <code>requirements.txt</code> (unpinned; WA-7)</td></tr>
+            <tr><td>Client-side visualization</td><td>Chart.js (<code>/orbital-density</code>), Three.js (<code>/live-orbit</code>), KaTeX (<code>/blackhole</code>)</td><td>4.4.7, 0.160.0, 0.16.11 (pinned CDN versions)</td></tr>
+            <tr><td>Operator cloud access</td><td>AWS IAM Identity Center (SSO)</td><td>Short-lived sessions; no long-lived root keys</td></tr>
         </table>
 
         <h3>5.2 Key Technology Decisions</h3>
@@ -527,7 +532,7 @@
                     │  ┌─────────┴──────────┐  │
                     │  │  Flask Application │  │
                     │  │  (deep_space_portal)│  │
-                    │  │  16 page routes    │  │
+                    │  │  20 page routes    │  │
                     │  │  9 API endpoints   │  │
                     │  │  4 utility routes  │  │
                     │  └────────────────────┘  │
@@ -642,22 +647,26 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p>This approach guarantees:</p>
         <ul>
             <li><strong>Identical rendering</strong> across all browsers and devices</li>
-            <li><strong>No client-side JavaScript libraries</strong> for charting</li>
+            <li><strong>No client-side JavaScript libraries</strong> for scientific plots</li>
             <li><strong>SEO-friendly</strong> — content is in the initial HTML response</li>
             <li><strong>Cacheable</strong> — API responses can be cached at any layer</li>
         </ul>
+        <p>Two interactive pages are deliberate exceptions. <code>/orbital-density</code> fetches <code>/api/orbital-density</code> and draws with Chart.js; <code>/live-orbit</code> fetches <code>/api/live-orbit-data</code> and renders a Three.js scene. The page shell loads immediately and the data arrives asynchronously.</p>
 
         <h3>7.3 Caching Architecture</h3>
         <table>
             <tr><th>Layer</th><th>Strategy</th><th>TTL</th><th>Scope</th></tr>
             <tr><td>Space Intelligence APIs</td><td>In-memory Python dict</td><td>15 minutes</td><td>Per-worker process</td></tr>
+            <tr><td>Space-Track satellite catalog</td><td>In-memory session + catalog cache</td><td>2 hours (under the 300/hr quota)</td><td>Per-worker process</td></tr>
+            <tr><td>Failed upstream responses</td><td>Negative cache / host circuit breaker</td><td>5 minutes</td><td>Per-worker process</td></tr>
+            <tr><td>Voyager 1 live statistics</td><td>Date-keyed <code>lru_cache</code></td><td>1 day</td><td>Per-worker process</td></tr>
             <tr><td>Stale cache fallback</td><td>Return last successful response on API failure</td><td>Until next success</td><td>Per-worker process</td></tr>
             <tr><td>Browser</td><td>Standard HTTP caching headers via Nginx</td><td>Nginx defaults</td><td>Per-client</td></tr>
         </table>
         <p><strong>Design decision:</strong> No external cache (Redis, Memcached) is used. The in-memory approach is sufficient for single-instance deployment and eliminates an infrastructure dependency. If scaling to multiple instances, a shared cache layer would be introduced.</p>
 
         <h3>7.4 Template Architecture</h3>
-        <p>All 15 page templates plus 2 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>) share:</p>
+        <p>All 20 page templates plus 4 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
         <ul>
             <li>Dark mission-control theme (<code>#0c0c0c → #1a1a2e → #16213e</code>)</li>
             <li>3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)</li>
@@ -666,7 +675,11 @@ proxy_pass http://127.0.0.1:8000;</pre>
         </ul>
         <p>Voyager 1 analytical pages are connected through a <strong>sequential journey navigation</strong>:</p>
 <pre>Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS</pre>
-        <p>Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data. The home page exposes every section via the hero CTA dropdowns (canonical navigation) and a curated "Where To Go Next" prose pointer rather than a sitemap-style card grid.</p>
+        <p>Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.</p>
+        <p>The Andromeda pages follow a five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
+<pre>/andromeda → /andromeda/forecast (Stage 2, tag pre-dr4-forecast-v1) → /andromeda/dr4-update (frozen-model DR4 M31-only update)</pre>
+        <p><code>/andromeda/dr4-update</code> reads its numbers from a committed results snapshot (<code>Images/andromeda_dr4_results.json</code>) and offers the data and plotting code for download. <code>/andromeda/leadership</code> is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.</p>
+        <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation) and a direct Leadership Insights shortcut. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections share one 1040px editorial container, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
 
         <h3>7.5 Shared Scientific Models (ADR-002)</h3>
         <p>A small set of scientific constants — Voyager 1's heliopause anchor (<code>121.0 AU</code> on <code>2012-08-25</code>), post-heliopause drift rate (<code>3.6 AU/yr</code>), and J2000 pointing direction (RA <code>17.22 h</code>, Dec <code>12.08°</code>) — are exposed by a single Python module, <code>voyager1_project/voyager1_position_model.py</code>. Every consumer routes through it.</p>
@@ -681,8 +694,8 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p><strong>Validation cadence.</strong></p>
         <table>
             <tr><th>Layer</th><th>Cadence</th><th>Mechanism</th></tr>
-            <tr><td>Bound check</td><td>Every CI run</td><td><code>tests/test_facts.py</code> asserts <code>150 ≤ AU ≤ 250</code> for any date 2025–2035</td></tr>
-            <tr><td>End-point agreement</td><td>Every CI run</td><td><code>tests/test_outbound_trajectory_position.py</code> asserts the synthetic-trajectory endpoint equals <code>voyager1_distance_au()</code> exactly when the step grid lands on <code>end_date</code>, and within rounding otherwise</td></tr>
+            <tr><td>Bound check</td><td>Every pre-deploy test run</td><td><code>tests/test_facts.py</code> asserts <code>150 ≤ AU ≤ 250</code> for any date 2025–2035</td></tr>
+            <tr><td>End-point agreement</td><td>Every pre-deploy test run</td><td><code>voyager1_project/tests/test_outbound_trajectory_position.py</code> asserts the synthetic-trajectory endpoint equals <code>voyager1_distance_au()</code> exactly when the step grid lands on <code>end_date</code>, and within rounding otherwise</td></tr>
             <tr><td>Annual reconciliation</td><td>Once per year (next: May 2027)</td><td><code>verify_voyager_position.py</code> against JPL Horizons; re-anchor if &#124;Δ&#124; &gt; 1.0 AU</td></tr>
             <tr><td>Public-facing transparency</td><td>Always</td><td><code>/facts</code> page footer discloses the model and reconciliation schedule</td></tr>
         </table>
@@ -708,6 +721,9 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><strong>3I/ATLAS Tracking</strong></td><td>Positional ephemerides + archival observations</td><td>Batch (periodic notebook runs)</td><td>JPL HORIZONS, MAST, MPC</td></tr>
             <tr><td><strong>Black Hole Simulation</strong></td><td>Physical constants + derived quantities</td><td>Static (recomputed on demand)</td><td>Planck 2018 parameters</td></tr>
             <tr><td><strong>Space Intelligence</strong></td><td>NEO approaches + solar activity</td><td>Streaming-like (15-min refresh)</td><td>NASA NeoWs, DONKI, NOAA SWPC</td></tr>
+            <tr><td><strong>Orbital Population</strong></td><td>Active satellite catalog (OMM records)</td><td>Fetched on demand; cached 2 hours; not persisted</td><td>Space-Track.org, CelesTrak</td></tr>
+            <tr><td><strong>Andromeda Forecasts</strong></td><td>Monte Carlo summary statistics and figures</td><td>Batch; immutable, versioned run summaries</td><td><code>andromeda-research</code> (<code>runs/</code>, <code>scripts/</code>), published proper-motion measurements including Gaia DR4</td></tr>
+            <tr><td><strong>Historical Baselines</strong></td><td>Multi-year event distributions for percentile ranking</td><td>Bulk backfill, resumable ingest (~308k rows locally)</td><td>NOAA SWPC Kp, JPL SBDB close approaches; GOES X-ray and Space-Track decay tables defined but not yet loaded</td></tr>
             <tr><td><strong>Research Insights</strong></td><td>Cross-project findings and hypotheses</td><td>Append-only (human-authored)</td><td>Manual entry</td></tr>
         </table>
 
@@ -730,6 +746,15 @@ proxy_pass http://127.0.0.1:8000;</pre>
 │  └────────────────────┘        │ solar              │            │
 │                                └────────────────────┘            │
 │                                                                   │
+│  HISTORICAL BASELINE (5 tables)                                  │
+│  ┌────────────────────┐                                          │
+│  │ kp_index           │  ← ~276k rows (NOAA SWPC, 1932→)         │
+│  │ neo_close_approach │  ← ~32k rows (JPL SBDB)                  │
+│  │ goes_xray          │  ← defined, not yet loaded               │
+│  │ satellite_decay    │  ← defined, not yet loaded               │
+│  │ ingest_state       │  ← resumable ingest watermarks           │
+│  └────────────────────┘                                          │
+│                                                                   │
 │  METADATA (3 tables)                                             │
 │  ┌────────────────────┐                                          │
 │  │ research_insights  │  ← cross-project analytical findings     │
@@ -737,6 +762,8 @@ proxy_pass http://127.0.0.1:8000;</pre>
 │  │ s3_backup_log      │  ← every backup audited                  │
 │  └────────────────────┘                                          │
 └──────────────────────────────────────────────────────────────────┘</pre>
+
+        <p>The baseline tables are read only through <code>deep_space_db/baseline_queries.py</code> (<code>percentile(event_type, metric, value)</code>), the single query API reserved for the planned Signal vs Noise Engine. The corpus currently lives on the operator workstation; the database is not deployed to EC2, and the web app does not read it.</p>
 
         <h3>8.3 Schema Design Invariants</h3>
         <table>
@@ -766,27 +793,30 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
         <h3>9.1 API Inventory</h3>
         <table>
             <tr><th>Endpoint</th><th>Method</th><th>Parameters</th><th>Response Shape</th></tr>
-            <tr><td><code>/api/trajectory</code></td><td>GET</td><td>—</td><td><code>{ plot, events[], galactic_coords, data_source }</code></td></tr>
-            <tr><td><code>/api/position</code></td><td>GET</td><td>—</td><td><code>{ plot, distance_au, coordinates, data_source }</code></td></tr>
-            <tr><td><code>/api/magnetometer</code></td><td>GET</td><td><code>?days=</code></td><td><code>{ plot, statistics{}, data_source }</code></td></tr>
-            <tr><td><code>/api/plasma</code></td><td>GET</td><td><code>?hours=&amp;freq_min=&amp;freq_max=</code></td><td><code>{ spectrogram, spectrum, time_series, statistics }</code></td></tr>
-            <tr><td><code>/api/density</code></td><td>GET</td><td><code>?hours=</code></td><td><code>{ process_plot, nasa_plot, statistics }</code></td></tr>
-            <tr><td><code>/api/space-intelligence</code></td><td>GET</td><td>—</td><td><code>{ neos[], flares[], cmes[], storms[], kp_index, forecast[], highlights[] }</code></td></tr>
-            <tr><td><code>/api/status</code></td><td>GET</td><td>—</td><td><code>{ status, cdflib, data_sources{} }</code></td></tr>
+            <tr><td><code>/api/trajectory</code></td><td>GET</td><td>—</td><td><code>{ plot, data_source, distance_au, trajectory_points, years_since_heliopause, galactic, events[], timestamp }</code></td></tr>
+            <tr><td><code>/api/position</code></td><td>GET</td><td>—</td><td><code>{ plot, distance, position{x,y,z}, galactic, timestamp }</code></td></tr>
+            <tr><td><code>/api/magnetometer</code></td><td>GET</td><td><code>?days=</code> (1–30)</td><td><code>{ plot, data_source, data_points, time_range, statistics{} }</code></td></tr>
+            <tr><td><code>/api/plasma</code></td><td>GET</td><td><code>?hours=&amp;freq_min=&amp;freq_max=</code></td><td><code>{ spectrogram_plot, spectrum_plot, timeseries_plot, statistics{}, time_range, … }</code></td></tr>
+            <tr><td><code>/api/density</code></td><td>GET</td><td><code>?hours=</code></td><td><code>{ process_plot, nasa_plot, statistics{}, reference{}, time_range, … }</code></td></tr>
+            <tr><td><code>/api/space-intelligence</code></td><td>GET</td><td>—</td><td><code>{ neos[], flares[], cmes[], storms[], kp_info, kp_forecast, highlights[], refreshed }</code></td></tr>
+            <tr><td><code>/api/orbital-density</code></td><td>GET</td><td>—</td><td><code>{ total_active, orbit_distribution{}, top_operators[], altitude_histogram{}, starlink{}, refreshed, kp_info? }</code></td></tr>
+            <tr><td><code>/api/live-orbit-data</code></td><td>GET</td><td>—</td><td><code>{ positions[], neos[], narrative, stats{}, refreshed, earth_radius_km, data_status{} }</code></td></tr>
+            <tr><td><code>/api/status</code></td><td>GET</td><td>—</td><td><code>{ status, timestamp, cdflib_available, data_sources[] }</code></td></tr>
         </table>
+        <p>Every <code>/api/*</code> endpoint is rate-limited to 10 requests per minute per client. Limits use in-memory storage, so each Gunicorn worker enforces its own bucket.</p>
 
         <h3>9.2 Response Contract</h3>
-        <p>All plot-bearing endpoints follow a consistent contract:</p>
+        <p>Plot-bearing endpoints follow this contract:</p>
 <pre>{
   "plot": "data:image/png;base64,...",     // Always present
   "data_source": "jpl_horizons|synthetic", // Always present — transparency
   "statistics": { ... },                    // Domain-specific metrics
   "events": [ ... ]                         // Optional: notable data points
 }</pre>
-        <p>The <code>data_source</code> field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the <strong>provenance principle</strong> from the database layer to the API layer.</p>
+        <p>The <code>data_source</code> field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the <strong>provenance principle</strong> from the database layer to the API layer. <code>/api/trajectory</code> and <code>/api/magnetometer</code> expose it today. <code>/api/position</code>, <code>/api/plasma</code>, and <code>/api/density</code> do not yet expose the field. <code>/api/live-orbit-data</code> reports provenance through <code>data_status.satellites_source</code> (<code>spacetrack</code> or <code>celestrak</code>).</p>
 
         <h3>9.3 Error Handling Contract</h3>
-        <p>API endpoints never return HTTP 5xx. The degradation hierarchy is:</p>
+        <p>The Voyager and Space Intelligence endpoints degrade rather than fail. Their hierarchy is:</p>
         <ol>
             <li><strong>Real data</strong> (preferred) — external API succeeded</li>
             <li><strong>Cached data</strong> — external API failed, in-memory cache is fresh (&lt; 15 min)</li>
@@ -794,6 +824,7 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
             <li><strong>Synthetic data</strong> — no cache available; generate mathematically plausible data</li>
             <li><strong>Empty response with explanation</strong> — only if generation itself fails (extremely rare)</li>
         </ol>
+        <p>Exceptions: <code>/api/orbital-density</code> and <code>/api/live-orbit-data</code> return <code>503</code> with an explanatory JSON body when no satellite-catalog provider is reachable, and <code>/api/orbital-density</code> returns <code>500</code> on a processing failure. Plot-generation failures elsewhere return HTTP 200 with an <code>{ "error": … }</code> body; generic error text is tracked as WA-5.</p>
 
         <!-- 10. Integration -->
         <h2 id="integration">10. Cross-Project Integration Strategy</h2>
@@ -819,8 +850,8 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
             <tr><th>Mechanism</th><th>Pattern</th><th>Example</th></tr>
             <tr><td><strong>File-system sharing</strong></td><td>Sibling directories</td><td><code>init_db.py</code> reads <code>../3I-Atlas-Research/ephemerides.csv</code></td></tr>
             <tr><td><strong>Python path import</strong></td><td>Portal adds <code>../voyager1_project</code> to <code>sys.path</code></td><td><code>from voyager1_magneticfield_nTS_analysis import fetch_ephemeris</code></td></tr>
-            <tr><td><strong>Presentation integration</strong></td><td>Portal Flask renders templates for all projects</td><td><code>/atlas</code>, <code>/blackhole</code>, <code>/andromeda</code>, <code>/mars</code> pages in portal app</td></tr>
-            <tr><td><strong>Precomputed artifacts</strong></td><td>Research repo writes figures into the portal&rsquo;s <code>Images/</code>; no simulation code runs in the web app</td><td><code>andromeda-research/scripts/plot_tracks.py</code> &rarr; <code>Images/andromeda_futures.png</code></td></tr>
+            <tr><td><strong>Presentation integration</strong></td><td>Portal Flask renders templates for all projects</td><td><code>/atlas</code>, <code>/blackhole</code>, <code>/andromeda/*</code>, <code>/mars</code> pages in portal app</td></tr>
+            <tr><td><strong>Precomputed artifacts</strong></td><td>Research repo writes figures and result snapshots into the portal&rsquo;s <code>Images/</code>; no simulation code runs in the web app</td><td><code>andromeda-research/scripts/plot_tracks.py</code> &rarr; <code>Images/andromeda_futures.png</code>; <code>scripts/plot_dr4_update.py</code> &rarr; <code>Images/andromeda_dr4_*.png</code> plus <code>andromeda_dr4_results.json</code> (rendered by <code>/andromeda/dr4-update</code>)</td></tr>
             <tr><td><strong>Analytical integration</strong></td><td><code>research_insights</code> table links findings across domains</td><td>"Voyager 1 measures the interstellar medium that 3I/ATLAS traveled through"</td></tr>
         </table>
 
@@ -843,6 +874,8 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
             <tr><th>Failure</th><th>Detection</th><th>Recovery</th><th>User Impact</th></tr>
             <tr><td><strong>NASA API timeout</strong></td><td><code>requests.Timeout</code> / <code>astroquery</code> exception</td><td>Synthetic data generator</td><td>Page renders with approximated data; <code>data_source: synthetic</code></td></tr>
             <tr><td><strong>NASA API rate limit</strong></td><td>HTTP 429</td><td>15-min in-memory cache serves stale data</td><td>Transparent — data is at most 15 min old</td></tr>
+            <tr><td><strong>Space-Track login or query failure</strong></td><td>Rejected login / connection error</td><td>Fall back to CelesTrak; host circuit breaker for 5 min</td><td>Satellite counts may come from CelesTrak (<code>satellites_source</code>)</td></tr>
+            <tr><td><strong>No satellite-catalog provider reachable</strong></td><td>Space-Track and CelesTrak both fail</td><td><code>503</code> JSON; negative cache prevents hammering</td><td><code>/orbital-density</code> and <code>/live-orbit</code> show &ldquo;temporarily unavailable&rdquo;; Live Orbit stays navigable</td></tr>
             <tr><td><strong>Flask worker crash</strong></td><td>systemd detects exit code ≠ 0</td><td><code>Restart=always</code>, <code>RestartSec=3</code></td><td>&lt; 3 seconds of unavailability</td></tr>
             <tr><td><strong>EC2 instance reboot</strong></td><td>systemd <code>WantedBy=multi-user.target</code></td><td>Auto-start on boot</td><td>Minutes of unavailability</td></tr>
             <tr><td><strong>Database corruption</strong></td><td><code>PRAGMA integrity_check</code> failure</td><td><code>python s3_backup.py restore</code></td><td>Database queries fail until restored (web app is unaffected)</td></tr>
@@ -876,7 +909,7 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
 Layer 2: TLS
 ├── Let's Encrypt certificate (auto-renewal)
 ├── HTTP → HTTPS redirect (Nginx)
-└── HSTS implied by redirect
+└── HSTS header not yet configured (WA-3, open)
 
 Layer 3: Nginx
 ├── X-Frame-Options: DENY
@@ -888,12 +921,14 @@ Layer 3: Nginx
 Layer 4: Application
 ├── Flask debug mode off by default (env-var gated)
 ├── SECRET_KEY via environment variable (secure random fallback)
-├── flask-limiter: 10 req/min on all /api/* endpoints
+├── flask-limiter: 10 req/min per client on all /api/* endpoints
+├── ProxyFix (x_for=1, x_proto=1): limits key on the visitor IP behind Nginx
 ├── Path traversal blocked: rejects '..' in image filenames
-├── SRI integrity hashes on all CDN resources (KaTeX)
+├── SRI integrity hashes on KaTeX and Chart.js; Three.js pinned via importmap (accepted exception WLO-2)
 ├── No user input to SQL queries (read-only web interface)
 ├── Parameterized SQL in all ingestion scripts
-└── NASA API key via environment variable
+├── NASA API key via environment variable
+└── Space-Track credentials via systemd drop-in environment (root-readable)
 
 Layer 5: Data
 ├── SQLite WAL mode (crash consistency)
@@ -905,15 +940,16 @@ Layer 6: Cloud
 ├── S3 bucket: all public access blocked
 ├── S3 versioning: protects against deletion
 ├── S3 SSE-S3: encryption at rest
-├── IAM: scoped credentials recommended
+├── IAM Identity Center (SSO) for operator access; no long-lived root keys
 └── AWS CLI: HTTPS enforced for all S3 operations</pre>
 
         <h3>12.2 Secrets Inventory</h3>
         <table>
             <tr><th>Secret</th><th>Location</th><th>In Source Control?</th></tr>
-            <tr><td>AWS Access Key / Secret Key</td><td><code>~/.aws/credentials</code></td><td>No</td></tr>
+            <tr><td>AWS operator credentials</td><td>IAM Identity Center short-lived SSO session (<code>~/.aws/sso/cache</code>)</td><td>No</td></tr>
             <tr><td>Flask SECRET_KEY</td><td>Environment variable on EC2</td><td>No</td></tr>
             <tr><td>NASA API Key</td><td><code>NASA_API_KEY</code> env var</td><td>No</td></tr>
+            <tr><td>Space-Track account</td><td><code>SPACETRACK_USER</code> / <code>SPACETRACK_PASS</code> in <code>deep_space_portal.service.d/override.conf</code> (EC2)</td><td>No</td></tr>
             <tr><td>SSH private key</td><td><code>~/voyager1-deploy.pem</code> (local)</td><td>No</td></tr>
             <tr><td>S3 bucket name</td><td><code>S3_BACKUP_BUCKET</code> env var</td><td>No</td></tr>
         </table>
@@ -929,8 +965,8 @@ Layer 6: Cloud
         <table>
             <tr><th>Dimension</th><th>Current</th><th>Comfortable Ceiling</th></tr>
             <tr><td>Concurrent users</td><td>~5–10 (2 Gunicorn workers)</td><td>~50 with 4 workers</td></tr>
-            <tr><td>Database rows</td><td>86</td><td>10 million+ (SQLite with indexes)</td></tr>
-            <tr><td>Database size</td><td>116 KB</td><td>1 GB+</td></tr>
+            <tr><td>Database rows</td><td>~308,000 (mostly the historical baseline corpus)</td><td>10 million+ (SQLite with indexes)</td></tr>
+            <tr><td>Database size</td><td>~47 MB</td><td>1 GB+</td></tr>
             <tr><td>S3 backup cost</td><td>&lt; $0.01/mo</td><td>&lt; $1/mo at 10 GB</td></tr>
             <tr><td>Page load time</td><td>2–5 sec (API-dependent)</td><td>Cacheable to &lt; 1 sec</td></tr>
         </table>
@@ -962,10 +998,11 @@ Layer 6: Cloud
         <h3>14.1 Deployment Model</h3>
         <table>
             <tr><th>Aspect</th><th>Current State</th><th>Target State</th></tr>
-            <tr><td>Deployment method</td><td><code>git pull</code> + <code>systemctl restart</code> via SSH</td><td>GitHub Actions → EC2 deploy</td></tr>
-            <tr><td>Rollback</td><td><code>git revert</code> + <code>systemctl restart</code></td><td>Automated rollback on health check failure</td></tr>
-            <tr><td>Health check</td><td>Manual <code>curl</code> / browser</td><td><code>/api/status</code> endpoint (exists); automated monitoring pending</td></tr>
-            <tr><td>Log access</td><td><code>journalctl -u voyager1</code> on EC2</td><td>CloudWatch Logs agent</td></tr>
+            <tr><td>Deployment method</td><td>Reviewed PR merged to <code>main</code>; on EC2, <code>git merge --ff-only</code> of the merge commit + <code>systemctl restart deep_space_portal</code> via SSH</td><td>GitHub Actions → EC2 deploy</td></tr>
+            <tr><td>Rollback</td><td><code>git revert</code> + <code>systemctl restart deep_space_portal</code></td><td>Automated rollback on health check failure</td></tr>
+            <tr><td>Health check</td><td>Loopback <code>curl</code> + public HTTPS route checks after each deploy</td><td><code>/api/status</code> endpoint (exists); automated monitoring pending</td></tr>
+            <tr><td>Log access</td><td><code>journalctl -u deep_space_portal</code> on EC2</td><td>CloudWatch Logs agent</td></tr>
+            <tr><td>OS patching</td><td>Manual Amazon Linux release upgrade (latest: 2023.12.20261102)</td><td>Recurring patch cadence</td></tr>
             <tr><td>Uptime monitoring</td><td>Manual</td><td>External ping service (UptimeRobot / AWS Route 53 health check)</td></tr>
         </table>
 
@@ -1011,10 +1048,18 @@ Layer 6: Cloud
             <tr><td>No CI/CD pipeline</td><td>Medium</td><td>Medium</td><td>Manual deploys remain error-prone</td></tr>
             <tr><td>No uptime monitoring</td><td>Medium</td><td>Low</td><td>Outages detected by manual observation</td></tr>
             <tr><td>No centralized logging</td><td>Low</td><td>Medium</td><td>Debugging requires SSH to EC2</td></tr>
-            <tr><td>Root AWS credentials in use</td><td><strong>High</strong></td><td>Low</td><td>Over-privileged access; security risk</td></tr>
+            <tr><td>No HSTS / Content-Security-Policy headers (WA-3)</td><td>Medium</td><td>Low</td><td>Downgrade and script-injection defenses rely on redirect and SRI only</td></tr>
+            <tr><td>Unpinned Python dependencies (WA-7)</td><td>Low</td><td>Low</td><td>Non-reproducible builds; unreviewed upgrades on reinstall</td></tr>
+            <tr><td>No recurring OS patch cadence</td><td>Medium</td><td>Low</td><td>Host drifts behind security advisories between manual upgrades</td></tr>
             <tr><td>No database encryption at rest</td><td>Low</td><td>Low</td><td>Acceptable — no PII or classified data</td></tr>
         </table>
-        <p><strong>Resolved (recently):</strong> A 94-test pytest regression suite (<code>deep_space_portal/tests/</code>) now covers route smoke tests, voice/structure integrity for the home page, the Voyager 1 position model bound check, endpoint agreement between the synthetic trajectory and the shared position helper, and the Andromeda page. Run on every commit before deploy.</p>
+        <p><strong>Resolved (recently):</strong></p>
+        <ul>
+            <li>Root AWS access keys were replaced by IAM Identity Center (SSO).</li>
+            <li>The rate limiter now keys on the visitor IP behind Nginx (WA-2).</li>
+            <li>The production OS was upgraded to the latest Amazon Linux release (WA-1).</li>
+            <li>The portal pytest suite now has 157 tests across five files. It covers route smoke tests; home-page voice, structure, and section order; the Voyager 1 position bound check; the Andromeda forecast, DR4 results, and leadership essay; Live Orbit; per-client rate limiting; and the one-light-day explainer. It runs before every deploy, and the trajectory end-point agreement test runs in <code>voyager1_project</code>.</li>
+        </ul>
 
         <h3>15.3 Constraints</h3>
         <table>
@@ -1031,7 +1076,7 @@ Layer 6: Cloud
 
         <h3>Phase 1 — Foundation (Complete)</h3>
         <ul class="checklist">
-            <li>Flask web application — 16 page routes, 9 API endpoints, 4 utility routes</li>
+            <li>Flask web application — 20 page routes, 9 API endpoints, 4 utility routes</li>
             <li>Real-time NASA/JPL data integration with synthetic fallback on every external source</li>
             <li>Voyager 1 analytical suite: facts, trajectory, plasma waves, electron density, magnetometer</li>
             <li>Voyager Story long-form narrative page (<code>/voyager-story</code>)</li>
@@ -1041,9 +1086,13 @@ Layer 6: Cloud
             <li>3I/ATLAS Jupyter research pipeline</li>
             <li>Black hole bouncing cosmology simulation</li>
             <li>Andromeda Deep Research page (<code>/andromeda</code>): reproduced Sawala (2025) and Wu (2026) merger forecasts from the <code>andromeda-research</code> repository</li>
+            <li>Andromeda Stage 2 pre-DR4 forecast (<code>/andromeda/forecast</code>, tag <code>pre-dr4-forecast-v1</code>) and Stage 3 robustness screening</li>
+            <li>Frozen-model Gaia DR4 M31-only update (<code>/andromeda/dr4-update</code>) with downloadable results and plotting code for independent verification</li>
+            <li>Leadership Insights: <em>Beyond Andromeda</em> essay (<code>/andromeda/leadership</code>) and The Scientist-Leader homepage</li>
+            <li>One light-day explainer (<code>/voyager-light-day</code>); countdown banner retired after the milestone</li>
             <li>Mars 1993 mission page; AI-index structured knowledge page; this Architecture page</li>
-            <li>94-test pytest regression suite (routes, voice, position model, end-point agreement, Andromeda page)</li>
-            <li>Unified SQLite analytics database (15 tables)</li>
+            <li>157-test pytest regression suite (routes, home page, position model, Andromeda pages, Live Orbit, rate limiting)</li>
+            <li>Unified SQLite analytics database (20 tables, including the historical baseline corpus)</li>
             <li>S3 backup with versioning and audit logging</li>
             <li>EC2 deployment with Nginx, Gunicorn, HTTPS, systemd</li>
             <li>Security threat model and architecture documentation</li>
@@ -1054,12 +1103,16 @@ Layer 6: Cloud
             <li class="pending">Automated backup schedule (cron/Task Scheduler)</li>
             <li class="pending">CI/CD pipeline (GitHub Actions → EC2)</li>
             <li class="pending">Uptime monitoring (Route 53 health check or UptimeRobot)</li>
-            <li class="pending">Replace root AWS credentials with scoped IAM user</li>
+            <li>Replace root AWS credentials with IAM Identity Center (SSO)</li>
+            <li class="pending">HSTS, then Content-Security-Policy in report-only mode (WA-3)</li>
+            <li class="pending">Pin portal Python dependencies and enable Dependabot (WA-7)</li>
+            <li class="pending">Recurring OS patch cadence</li>
             <li class="pending">Quarterly drift-telemetry job: append (date, horizons_au, model_au, Δ) to a CSV (currently manual; see §7.5)</li>
         </ul>
 
         <h3>Phase 3 — Data Pipeline Automation</h3>
         <ul class="checklist">
+            <li class="pending">Scheduled historical-baseline ingest (Kp, GOES X-ray, NEO close approach, satellite decay)</li>
             <li class="pending">Scheduled ingestion from Flask <code>/api/*</code> endpoints into database</li>
             <li class="pending">Space intelligence data persistence (NEOs, solar events)</li>
             <li class="pending">Staleness detection and alerting on aged data</li>
@@ -1090,8 +1143,8 @@ Layer 6: Cloud
             <tr><th>Repository</th><th>URL</th><th>Branch</th></tr>
             <tr><td>Deep Space Portal</td><td><a href="https://github.com/PSadasivam/deep-space-portal" target="_blank">github.com/PSadasivam/deep-space-portal</a></td><td><code>main</code></td></tr>
             <tr><td>Voyager 1 Analysis</td><td><a href="https://github.com/PSadasivam/voyager1-analysis" target="_blank">github.com/PSadasivam/voyager1-analysis</a></td><td><code>main</code></td></tr>
-            <tr><td>3I/ATLAS Research</td><td><a href="https://github.com/PSadasivam/3I-ATLAS-research" target="_blank">github.com/PSadasivam/3I-ATLAS-research</a></td><td><code>main</code></td></tr>
-            <tr><td>Black Hole Simulation</td><td><a href="https://github.com/PSadasivam/universe-inside-blackhole" target="_blank">github.com/PSadasivam/universe-inside-blackhole</a></td><td><code>main</code></td></tr>
+            <tr><td>3I/ATLAS Research</td><td><a href="https://github.com/PSadasivam/3I-ATLAS-research" target="_blank">github.com/PSadasivam/3I-ATLAS-research</a></td><td><code>master</code></td></tr>
+            <tr><td>Black Hole Simulation</td><td><a href="https://github.com/PSadasivam/universe-inside-blackhole" target="_blank">github.com/PSadasivam/universe-inside-blackhole</a></td><td><code>master</code></td></tr>
             <tr><td>Andromeda Research</td><td><a href="https://github.com/PSadasivam/andromeda-research" target="_blank">github.com/PSadasivam/andromeda-research</a></td><td><code>main</code></td></tr>
             <tr><td>Unified Analytics DB</td><td><a href="https://github.com/PSadasivam/deep-space-db" target="_blank">github.com/PSadasivam/deep-space-db</a></td><td><code>main</code></td></tr>
         </table>
@@ -1107,13 +1160,16 @@ Layer 6: Cloud
             <tr><td>NOAA SWPC</td><td><code>services.swpc.noaa.gov/products/</code></td><td>Kp index, forecast</td><td>None</td></tr>
             <tr><td>MAST (STScI)</td><td><code>astroquery.mast.Observations</code></td><td>HST/JWST archive metadata</td><td>None</td></tr>
             <tr><td>MPC</td><td>Local <code>3I_mpc_orb.json</code></td><td>Orbital elements</td><td>N/A</td></tr>
+            <tr><td>Space-Track.org</td><td><code>www.space-track.org/basicspacedata/query/...</code></td><td>Active satellite catalog (OMM)</td><td>Account</td></tr>
+            <tr><td>CelesTrak</td><td><code>celestrak.org/NORAD/elements/gp.php</code></td><td>Active satellite catalog fallback (GP)</td><td>None</td></tr>
         </table>
 
         <h3>C. Key Configuration Files</h3>
         <table>
             <tr><th>File</th><th>Location</th><th>Purpose</th></tr>
             <tr><td><code>deep_space_portal.nginx.conf</code></td><td>deep_space_portal/</td><td>Nginx reverse proxy + security headers</td></tr>
-            <tr><td><code>voyager1.service</code></td><td>/etc/systemd/system/ (EC2)</td><td>systemd service definition</td></tr>
+            <tr><td><code>deep_space_portal.service</code></td><td>/etc/systemd/system/ (EC2)</td><td>systemd service definition (Gunicorn, 2 workers, <code>127.0.0.1:8000</code>)</td></tr>
+            <tr><td><code>deep_space_portal.service.d/override.conf</code></td><td>/etc/systemd/system/ (EC2)</td><td>Space-Track credentials as environment variables (root-readable)</td></tr>
             <tr><td><code>requirements.txt</code></td><td>deep_space_portal/</td><td>Web + science dependencies</td></tr>
             <tr><td><code>requirements.txt</code></td><td>voyager1_project/</td><td>Science-only dependencies</td></tr>
             <tr><td><code>schema.sql</code></td><td>deep_space_db/</td><td>Database DDL</td></tr>
@@ -1124,6 +1180,7 @@ Layer 6: Cloud
         <table>
             <tr><th>Document</th><th>Location</th><th>Scope</th></tr>
             <tr><td>Database Architecture</td><td><a href="https://github.com/PSadasivam/deep-space-db/blob/main/docs/database-architecture.md" target="_blank">deep_space_db/docs/database-architecture.md</a></td><td>Schema design, ingestion, queries, scalability</td></tr>
+            <tr><td>Historical Baseline Plan</td><td><a href="https://github.com/PSadasivam/deep-space-db/blob/main/docs/historical-baseline-plan.md" target="_blank">deep_space_db/docs/historical-baseline-plan.md</a></td><td>Baseline corpus schema, ingest jobs, percentile API</td></tr>
             <tr><td>Security Threat Model</td><td><a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/security-threat-model.md" target="_blank">deep_space_portal/docs/security-threat-model.md</a></td><td>STRIDE analysis, controls, incident response</td></tr>
             <tr><td>AWS Deployment Guide</td><td><a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/aws-deployment.md" target="_blank">deep_space_portal/docs/aws-deployment.md</a></td><td>EC2 setup, Nginx, Certbot, systemd</td></tr>
             <tr><td>Getting Started</td><td><a href="https://github.com/PSadasivam/voyager1-analysis/blob/main/docs/getting-started.md" target="_blank">voyager1_project/docs/getting-started.md</a></td><td>Local development setup</td></tr>
