@@ -491,7 +491,8 @@ def voyager_trajectory():
     """Voyager 1 trajectory visualization page with the milestone timeline."""
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
     facts = _voyager1_live_stats_cached(today_key)
-    return render_template('trajectory.html', facts=facts, milestones=_voyager1_milestones(facts['distance_au']))
+    return render_template('trajectory.html', facts=facts,
+                           milestones=list(reversed(_voyager1_milestones(facts['distance_au']))))
 
 
 def _voyager1_milestones(current_au: float) -> list[dict]:

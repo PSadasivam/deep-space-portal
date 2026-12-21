@@ -243,7 +243,13 @@
         .ms-metrics strong { min-width: 68px; }
         .ms-metrics span { min-width: 118px; color: #8b97ab; }
         .ms-bar { flex: 1 1 220px; max-width: 360px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-        .ms-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4ecdc4, #ffd700); }
+        .ms-bar i { display: block; height: 100%; border-radius: inherit; background: #4ecdc4; }
+        .milestone.is-now .ms-bar i { background: #ffd700; box-shadow: 0 0 8px rgba(255,215,0,0.5); }
+        .journey-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: -12px 0 8px; color: #8b97ab; font-size: 0.85rem; }
+        .journey-legend span { display: inline-flex; align-items: center; gap: 8px; }
+        .journey-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #4ecdc4; }
+        .journey-legend i.now { background: #ffd700; border-color: #ffd700; }
+        .journey-legend i.future { border: 2px dashed #8b97ab; }
         @media (max-width: 640px) {
             .milestone { grid-template-columns: minmax(0, 1fr); padding-left: 28px; }
             .milestone::before { left: 6px; }
@@ -394,7 +400,8 @@
         <section class="journey" aria-labelledby="journey-heading">
             <div class="journey-head">
                 <h2 id="journey-heading">The journey, milestone by milestone</h2>
-                <p class="journey-insight">The famous planetary flybys happened close to home. When Voyager 1 left Saturn it had covered only <strong>{{ '%.0f' % saturn.share }}%</strong> of its distance from the Sun today; even the heliopause sits at <strong>{{ '%.0f' % helio.share }}%</strong>. Most of the journey, and everything we have learned about interstellar space, came during the long, quiet coast. Each milestone shows Voyager&rsquo;s distance from the Sun, how long sunlight takes to reach it, and a bar relative to today.</p>
+                <p class="journey-insight">The famous planetary flybys happened close to home. When Voyager 1 left Saturn it had covered only <strong>{{ '%.0f' % saturn.share }}%</strong> of its distance from the Sun today; even the heliopause sits at <strong>{{ '%.0f' % helio.share }}%</strong>. Most of the journey, and everything we have learned about interstellar space, came during the long, quiet coast. Newest first: each milestone shows Voyager&rsquo;s distance from the Sun, how long sunlight takes to reach it, and a bar relative to today.</p>
+                <p class="journey-legend" aria-label="Legend"><span><i aria-hidden="true"></i>Milestone</span><span><i class="now" aria-hidden="true"></i>Today, the reference point</span><span><i class="future" aria-hidden="true"></i>Expected</span></p>
             </div>
             {% for chapter in milestones | map(attribute='chapter') | unique %}
             <h3 class="chapter">{{ chapter }}</h3>
