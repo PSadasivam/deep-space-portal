@@ -8,7 +8,9 @@ Covers:
 See docs/facts-dynamic-ticket.md for the validation-cadence rationale.
 """
 import datetime
+import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -180,11 +182,11 @@ def test_home_no_inline_voyager_constants(client):
 
 
 def test_home_voyager_story_card_dynamic_age(client):
-    """Voyager Story card must reflect dynamic mission age, not '49-year'."""
+    """The homepage signals strip must show the dynamic mission age, not a hard-coded '49'."""
     today = datetime.datetime.now(datetime.timezone.utc).date()
     expected_years = _voyager1_live_stats(today)['mission_age_years']
     resp = client.get('/')
-    assert f'{expected_years}-year journey'.encode() in resp.data
+    assert f'{expected_years}<small>years</small>'.encode() in resp.data
 
 
 # ---------------------------------------------------------------------------
@@ -226,11 +228,13 @@ def test_home_leadership_section_is_tightened(client):
         assert phrase not in body, f'Old diluted phrasing returned to home leadership section: {phrase!r}'
 
 
+def _home_full_story(html):
+    return re.search(r'<details\b[^>]*\bid="pdsl"[^>]*>(.*?)</details>', html, re.DOTALL)[1]
+
+
 def test_home_leadership_connects_agentic_engineering_to_first_principles(client):
-    html = client.get('/').get_data(as_text=True)
-    section = re.search(r'<section\b[^>]*\bid="leadership"[^>]*>(.*?)</section>', html, re.DOTALL)
-    assert section is not None
-    leadership = section.group(1)
+    story = _home_full_story(client.get('/').get_data(as_text=True))
+    leadership = story[story.index('id="leadership"'):]
     for phrase in (
         "Agentic ideation and engineering",
         "Spec-driven development",
@@ -264,22 +268,17 @@ def test_home_card_sections_removed(client):
         assert phrase not in body, f'Card section heading returned to home: {phrase!r}'
 
 
-def test_home_where_to_next_block_present(client):
-    """The replacement narrative pointer block must be live with curated entry points."""
+def test_home_research_grid_links_every_programme(client):
+    """The research grid replaces the Where-to-Next block as the curated entry point."""
     html = client.get('/').get_data(as_text=True)
-    section = re.search(r'<section\b[^>]*\bid="explore"[^>]*>(.*?)</section>', html, re.DOTALL)
-    assert section is not None
-    body = section.group(1).encode()
-    assert b'Where To Go Next' in body
-    for path in (b'/voyager-story', b'/andromeda', b'/space-intelligence', b'/atlas', b'/blackhole'):
-        assert path in body, f'Curated entry point missing from Where-to-Next block: {path!r}'
+    research = re.search(r'<section\b[^>]*\bid="research"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    for path in ('/andromeda', '/facts', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
+        assert f'href="{path}"' in research, f'Research entry point missing: {path}'
+    assert 'Hypothesis' in research
 
 
 def test_home_research_narrative_spans_projects(client):
-    html = client.get('/').get_data(as_text=True)
-    section = re.search(r'<section\b[^>]*\bid="pdsl"[^>]*>(.*?)</section>', html, re.DOTALL)
-    assert section is not None
-    narrative = section.group(1)
+    narrative = _home_full_story(client.get('/').get_data(as_text=True))
     for path in ("/atlas", "/space-intelligence", "/andromeda", "/blackhole"):
         assert f'href="{path}"' in narrative
     for phrase in (
@@ -292,28 +291,45 @@ def test_home_research_narrative_spans_projects(client):
         assert phrase in narrative
 
 
-def test_home_features_leadership_insights_without_hiding_them_in_research(client):
+def test_home_leads_with_research_then_scientist_leader(client):
     html = client.get('/').get_data(as_text=True)
     hero = re.search(r'<section\b[^>]*\bid="top"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    assert "The Scientist-Leader" in hero
-    assert "Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence." in hero
-    assert 'href="/#leadership-insights"' not in hero
-    reflection = re.search(r'<div class="hero-reflection">(.*?)</div>', hero, re.DOTALL)[1]
-    assert "Science has shaped the way I think. It continues to shape the way I lead." in reflection
-    assert 'href="/andromeda/leadership"' in reflection
-    insights = re.search(r'<section\b[^>]*\bid="leadership-insights"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    section_order = ["top", "pdsl", "philosophy", "leadership", "leadership-insights", "explore"]
-    positions = [html.index(f'id="{section_id}"') for section_id in section_order]
+    assert '<h1' in hero and 'href="#research"' in hero and 'href="/andromeda/dr4-update"' in hero
+    assert 'profile' not in hero and 'cta-group' not in hero
+    order = ['id="top"', 'id="research"', 'id="scientist-leader"', 'id="leadership-insights"']
+    positions = [html.index(marker) for marker in order]
     assert positions == sorted(positions)
-    philosophy = re.search(r'<section\b[^>]*\bid="philosophy"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    leader = re.search(r'<section\b[^>]*\bid="scientist-leader"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    assert "Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence." in leader
+    assert "Science has shaped the way I think. It continues to shape the way I lead." in leader
+    assert 'href="/andromeda/leadership"' in leader
     for principle in ("Disciplined analysis", "Lifelong curiosity", "Long-horizon thinking"):
-        assert principle in philosophy
+        assert principle in leader
+    insights = re.search(r'<section\b[^>]*\bid="leadership-insights"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
     for route in ("/andromeda/leadership", "/voyager-story"):
         assert f'href="{route}"' in insights
         assert client.get(route).status_code == 200
     assert "not scientific conclusions" in insights
     assert "Second Team Test" in insights
     assert 'href="/leadership"' not in html
+
+
+def test_home_hero_gallery_credits_every_image(client):
+    html = client.get('/').get_data(as_text=True)
+    hero = re.search(r'<section\b[^>]*\bid="top"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
+    slides = re.findall(r'data-bg="/images/([^"]+)"', hero)
+    assert slides[0] == 'hero_andromeda_tracks.jpg'
+    credits = re.findall(r'<p class="hero-credit"[^>]*>(.*?)</p>', hero, re.DOTALL)
+    dots = re.findall(r'class="hero-dot"', hero)
+    assert len(slides) == len(credits) == len(dots) >= 5
+    images = Path(__file__).resolve().parents[1] / 'Images'
+    for name in slides:
+        assert (images / name).is_file(), name
+    assert 'NASA, ESA, B. Williams (University of Washington)' in hero
+    assert 'href="https://creativecommons.org/licenses/by/4.0/"' in hero
+    assert hero.count('NASA/JPL-Caltech') >= 3
+    rows = json.loads((images / 'andromeda_dr4_results.json').read_text(encoding='utf-8'))['rows']
+    assert f"{rows[0]['merged']:,} &rarr; {rows[1]['merged']:,}" in html
 
 
 # ---------------------------------------------------------------------------

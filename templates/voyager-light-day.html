@@ -98,7 +98,7 @@
         .article a:hover { color: #ffd700; }
 
         .hero-stat { text-align: center; margin: 0 0 30px; padding: 32px 20px; background: radial-gradient(ellipse at center, rgba(78,205,196,0.12) 0%, transparent 70%); border-radius: 18px; border: 1px solid rgba(78,205,196,0.2); }
-        .hero-stat .num { font-size: 2.4em; font-weight: 800; background: linear-gradient(45deg, #4ecdc4, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-variant-numeric: tabular-nums; }
+        .hero-stat .num { font-size: clamp(1.5em, 8vw, 2.4em); font-weight: 800; background: linear-gradient(45deg, #4ecdc4, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
         .hero-stat .lbl { font-size: 1.05em; opacity: 0.85; margin-top: 6px; }
 
         .scale { width: 100%; border-collapse: collapse; margin: 10px 0 22px; font-size: 0.98em; }
@@ -106,6 +106,7 @@
         .scale th { color: #4ecdc4; font-weight: 600; }
         .scale td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
         .scale tr.v1 td { color: #ffd700; font-weight: 700; }
+        @media (max-width: 400px) { .scale { font-size: 0.86em; } .scale th, .scale td { padding: 8px 6px; } .scale td.num { white-space: normal; } }
 
         .finding { margin: 18px 0; padding: 18px 22px; border-radius: 10px; background: rgba(255,255,255,0.05); border-left: 4px solid #ffd700; }
         .finding h3 { margin: 0 0 8px; }

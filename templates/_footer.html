@@ -16,6 +16,8 @@
                        "Position from a calibrated linear model; reconciled
                        annually against NASA JPL Horizons."
     disclaimer         Override for the small disclaimer line.
+    footer_layout      'site' renders the modern column footer used with the new
+                       site bar; omit for the legacy centred footer.
 
   Universal navigation links never change. Page-specific data-source links
   and credits go in `data_links` / `data_credit`.
@@ -23,6 +25,69 @@
 {% set _footer_class = footer_class|default('footer') %}
 {% set _wrap = wrap_container if wrap_container is defined else true %}
 {% set _disclaimer = disclaimer|default('Independent research by Prabhu Sadasivam. Not affiliated with or endorsed by NASA. All data used under public domain.') %}
+{% if footer_layout == 'site' %}
+{# Modern column footer used with the new site bar (homepage now; other pages as they adopt the site bar). #}
+<style>
+    .sf { background: #050913; border-top: 1px solid rgba(255,255,255,0.10); color: #a8b3c7; font-size: 0.92rem; }
+    .sf-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 24px 28px; }
+    .sf-top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+    .sf-brand { display: flex; flex-direction: column; gap: 12px; max-width: 34ch; }
+    .sf-name { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+    .sf-name img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(128,229,220,0.45); }
+    .sf-name em { color: #80e5dc; font-weight: 600; font-style: normal; }
+    .sf-brand p { line-height: 1.7; }
+    .sf-col h2 { color: #e8edf6; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+    .sf-col ul { list-style: none; display: grid; gap: 4px; }
+    .sf a { color: #c5cfdf; text-decoration: none; }
+    .sf-col a { display: inline-block; padding: 4px 0; }
+    .sf a:hover { color: #ffe580; }
+    .sf a:focus-visible { outline: 3px solid #ffd700; outline-offset: 3px; }
+    .sf-note { margin-bottom: 28px; font-style: italic; }
+    .sf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem; line-height: 1.6; }
+    .sf-bottom p:last-child { color: #7f8aa0; max-width: 62ch; }
+    @media (max-width: 900px) { .sf-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sf-brand { grid-column: 1 / -1; max-width: none; } }
+    @media (max-width: 560px) { .sf-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } .sf-wrap { padding: 44px 18px 96px; } .sf-bottom { flex-direction: column; } }
+</style>
+<footer class="sf">
+    <div class="sf-wrap">
+        {% if footer_note %}<p class="sf-note">{{ footer_note|safe }}</p>{% endif %}
+        <div class="sf-top">
+            <div class="sf-brand">
+                <a class="sf-name" href="/"><img src="/images/avatar-96.jpg" alt="" width="32" height="32"><span>Prabhu&rsquo;s <em>Deep Space Labs</em></span></a>
+                <p>Independent research on our cosmic neighbourhood &mdash; real data, reproducible simulations and openly stated uncertainty.</p>
+            </div>
+            <nav class="sf-col" aria-label="Connect">
+                <h2>Connect</h2>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/prabhusadasivam/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://councils.forbes.com/profile/Prabhu-Sadasivam-Vice-President-Technology-LexisNexis-Risk-Solutions/efcbadf9-2afc-4f56-a110-c9846de3be19" target="_blank" rel="noopener">Forbes Council</a></li>
+                    <li><a href="https://www.viovoc.com/" target="_blank" rel="noopener" title="Co-Founder &amp; Board Member, VIOVOC">VIOVOC&reg;</a></li>
+                    <li><a href="https://github.com/PSadasivam" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://orcid.org/0009-0008-0069-693X" target="_blank" rel="noopener">ORCID</a></li>
+                </ul>
+            </nav>
+            <nav class="sf-col" aria-label="Data sources">
+                <h2>Data sources</h2>
+                <ul>
+                    {% for link in data_links or [] %}<li><a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a></li>{% endfor %}
+                </ul>
+            </nav>
+            <nav class="sf-col" aria-label="Platform">
+                <h2>Platform</h2>
+                <ul>
+                    <li><a href="/architecture">Platform Architecture</a></li>
+                    <li><a href="/api/status">API Status</a></li>
+                    <li><a href="/ai-index">AI Index</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="sf-bottom">
+            <p>&copy; {{ current_year }} Prabhu Sadasivam &middot; Prabhu&rsquo;s Deep Space Labs{% if data_credit %} &middot; {{ data_credit|safe }}{% endif %}</p>
+            <p>{{ _disclaimer|safe }}</p>
+        </div>
+    </div>
+</footer>
+{% else %}
 <style>
     /* Shared footer secondary row. Self-contained so the partial works on every page. */
     .footer-links-secondary { margin-top: 6px; margin-bottom: 16px; opacity: 0.75; }
@@ -51,3 +116,4 @@
         <p style="font-size: 0.7em; opacity: 0.55; margin-top: 8px;">{{ _disclaimer|safe }}</p>
     {% if _wrap %}</div>{% endif %}
 </footer>
+{% endif %}

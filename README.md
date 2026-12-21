@@ -129,9 +129,22 @@ Validate with:
 .\.venv\Scripts\python.exe -m pytest tests\test_andromeda.py tests\test_facts.py tests\test_voyager_light_day.py -q
 ```
 
-Also check both pages at desktop, tablet and mobile widths, direct section links,
-keyboard navigation, copy success/fallback, no-JavaScript reading, reduced motion,
-and zoom. No separate frontend build or lint command is configured.
+Also check direct section links, keyboard navigation, copy success/fallback,
+no-JavaScript reading and reduced motion. No separate frontend build or lint
+command is configured.
+
+### Viewport conformance (ADR-005)
+
+Every UI change must pass the viewport matrix in
+[docs/responsive-viewport-adr.md](docs/responsive-viewport-adr.md): phones from
+320 px, foldables (open and closed), phone landscape, tablets in both
+orientations, short laptops, large and ultrawide monitors, and 200 % zoom.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe scripts\check_viewports.py
+```
 
 ## Related Repositories
 

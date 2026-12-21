@@ -207,6 +207,12 @@
         }
         pre code { background: none; padding: 0; color: inherit; }
         td code { overflow-wrap: anywhere; }
+        @media (max-width: 700px) {
+            /* Wide reference tables scroll inside their own box instead of widening the page. */
+            table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            pre { max-width: 100%; }
+            p code, li code { overflow-wrap: anywhere; }
+        }
 
         /* Lists */
         ul, ol { padding-left: 24px; margin-bottom: 14px; }
@@ -712,8 +718,9 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><strong>002</strong></td><td>Single source of truth for the Voyager 1 position model</td><td>Two implementations of the same constant inevitably drift. One module, one number, every page. See §7.5.</td></tr>
             <tr><td><strong>003</strong></td><td>No live JPL Horizons / network calls on the request path of storytelling pages (<code>/</code>, <code>/facts</code>)</td><td>Horizons is a <em>validation</em> concern, not a serving concern. Real-time queries would couple every page render to an external service with no value to the visitor.</td></tr>
             <tr><td><strong>004</strong></td><td>Server-rendered values; no client-side ticking counters</td><td>Spinning digits trivialise the achievement. A single rendered number reads as fact, not as decoration.</td></tr>
+            <tr><td><strong>005</strong></td><td>Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200&nbsp;% zoom)</td><td>Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/responsive-viewport-adr.md" target="_blank" rel="noopener">docs/responsive-viewport-adr.md</a>.</td></tr>
         </table>
-        <p>ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5). When a future decision rises to the level of <em>“we will not revisit this without a written reason”</em>, append it to this table.</p>
+        <p>ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by <code>scripts/check_viewports.py</code> before every UI pull request. When a future decision rises to the level of <em>“we will not revisit this without a written reason”</em>, append it to this table.</p>
 
         <!-- 8. Data Architecture -->
         <h2 id="data">8. Data Architecture</h2>
