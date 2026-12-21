@@ -14,7 +14,8 @@
 
     body .perspective { margin: 28px 0 36px; padding: 2px 0 2px 24px; background: none; border: 0; border-left: 3px solid #4ecdc4; border-radius: 0; box-shadow: none; }
     body .perspective h2, body .perspective h3 { margin-bottom: 10px; color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-    body .perspective p { max-width: 52rem; color: #d4dcea; font-size: 1.02rem; opacity: 1; }
+    body .perspective p { max-width: 52rem; margin-bottom: 12px; color: #d4dcea; font-size: 1.02rem; line-height: 1.85; opacity: 1; }
+    body .perspective p:last-child { margin-bottom: 0; }
 
     body .panel, body .plot-section, body .main-plot { margin-bottom: 36px; padding: 24px 0 0; background: none; border: 0; border-top: 1px solid rgba(255,255,255,0.12); border-radius: 0; backdrop-filter: none; box-shadow: none; text-align: left; }
     body .panel h2, body .plot-section h2 { margin-bottom: 16px; color: #fff; font-size: 1.35rem; }
@@ -47,7 +48,8 @@
     body .journey-label { color: #80e5dc; opacity: 1; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; }
     body .journey-teaser { color: #8b97ab; opacity: 1; }
 
-    /* Shared components (ADR-006): stat strip, section with intro, three-step explainer. */
+    /* Shared components (ADR-006): divider, stat strip, section with intro, three-step explainer. */
+    .v-divider { height: 0; margin: 0 0 8px; border: 0; border-top: 1px solid rgba(255,255,255,0.12); }
     .v-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 36px; }
     .v-stats > div { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
     .v-stats dt { color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; }
