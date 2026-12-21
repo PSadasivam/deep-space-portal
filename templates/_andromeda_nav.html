@@ -14,7 +14,11 @@
     ('stage5', 5, 'DR4 update', '/andromeda/dr4-update', 'open', ''),
 ] %}
 <style>
-    .andromeda-nav { position: relative; max-width: 1120px; margin: 20px auto 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: thin; }
+    .andromeda-nav { --fade-l: 0px; --fade-r: 0px; position: relative; max-width: 1120px; margin: 20px auto 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); }
+    /* Scroll affordance comes from the edge fades, so the native scrollbar is hidden. */
+    .andromeda-nav::-webkit-scrollbar { display: none; }
+    .andromeda-nav.fade-left { --fade-l: 40px; }
+    .andromeda-nav.fade-right { --fade-r: 40px; }
     .andromeda-nav-inner { display: flex; align-items: center; gap: 4px; width: max-content; margin: 0 auto; padding: 6px; background: #152238; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
     .andromeda-nav ol { display: flex; gap: 4px; list-style: none; margin: 0 !important; padding: 0 !important; }
     .andromeda-nav li { margin: 0 !important; }
@@ -25,7 +29,8 @@
     .an-step.done .an-num { background: rgba(128,229,220,0.15); border-color: #80e5dc; color: #80e5dc; }
     .an-check { color: #80e5dc; font-size: 0.8rem; }
     .an-step.pending { color: #8b97ab; cursor: default; }
-    .an-status { font-weight: 400; font-style: italic; font-size: 0.8rem; }
+    .an-text { display: inline-flex; flex-direction: column; line-height: 1.15; }
+    .an-status { font-weight: 400; font-style: italic; font-size: 0.72rem; }
     .an-step[aria-current="page"] { color: #ffd700; border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.1); }
     .an-step[aria-current="page"] .an-num { color: #ffd700; border-color: #ffd700; background: rgba(255,215,0,0.12); }
     .an-divider { width: 1px; align-self: stretch; margin: 6px 4px; background: rgba(255,255,255,0.18); }
@@ -43,7 +48,7 @@
                 </a>
                 {% else %}
                 <span class="an-step pending">
-                    <span class="an-num" aria-hidden="true">{{ number }}</span><span class="an-sr">Stage {{ number }}: </span>{{ label }} <span class="an-status">&middot; {{ status }}</span>
+                    <span class="an-num" aria-hidden="true">{{ number }}</span><span class="an-sr">Stage {{ number }}: </span><span class="an-text">{{ label }}<span class="an-status"><span class="an-sr">, </span>{{ status }}</span></span>
                 </span>
                 {% endif %}
             </li>
@@ -53,3 +58,25 @@
         <a class="an-step an-insights" href="/andromeda/leadership"{% if andromeda_page == 'leadership' %} aria-current="page"{% endif %}>Leadership Insights</a>
     </div>
 </nav>
+<script>
+    (function () {
+        var nav = document.currentScript.previousElementSibling;
+        function update() {
+            var max = nav.scrollWidth - nav.clientWidth;
+            nav.classList.toggle('fade-left', nav.scrollLeft > 2);
+            nav.classList.toggle('fade-right', nav.scrollLeft < max - 2);
+        }
+        var current = nav.querySelector('[aria-current="page"]');
+        function centreCurrent() {
+            if (!current || nav.scrollWidth <= nav.clientWidth) return;
+            var c = current.getBoundingClientRect(), n = nav.getBoundingClientRect();
+            nav.scrollLeft += (c.left + c.width / 2) - (n.left + n.width / 2);
+            update();
+        }
+        centreCurrent();
+        window.addEventListener('load', centreCurrent);
+        nav.addEventListener('scroll', update, {passive: true});
+        window.addEventListener('resize', update);
+        update();
+    })();
+</script>
