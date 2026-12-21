@@ -622,7 +622,8 @@ def voyager():
 @app.route('/voyager-story')
 def voyager_story():
     """The Voyager Story — narrative, leadership reflections, and credits."""
-    return render_template('voyager-story.html')
+    today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    return render_template('voyager-story.html', facts=_voyager1_live_stats_cached(today_key))
 
 @app.route('/voyager/plasma')
 def voyager_plasma():
