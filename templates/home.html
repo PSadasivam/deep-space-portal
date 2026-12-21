@@ -630,14 +630,22 @@
         .leadership-insights .project-link { color: #80e5dc; margin-top: auto; padding: 12px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
         .leadership-insights .project-link:hover { color: #ffe580; }
         .leadership-insights a:focus-visible, .hero-reflection a:focus-visible { outline: 3px solid #ffd700; outline-offset: 4px; }
-        .hero-reflection { max-width: 48rem; margin-top: -12px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
+        /* The reflection takes the width of the button row: width 0 keeps it from widening the shrink-wrapped container. */
+        .hero-actions { width: fit-content; max-width: 100%; }
+        .hero-reflection { width: 0; min-width: 100%; margin-top: -12px; }
         .hero-reflection p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.75; margin-bottom: 10px; }
-        .hero-reflection .hero-reflection-lead { color: #eef2f8; font-style: italic; font-size: 1.1rem; }
-        .hero-reflection a { color: #80e5dc; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+        .hero-reflection .hero-reflection-lead { color: #80e5dc; font-style: italic; font-size: 1.1rem; }
+        .hero-reflection a { color: #80e5dc; font-weight: 600; text-decoration: none; white-space: nowrap; }
+        .hero-reflection a em { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(128,229,220,0.45); text-underline-offset: 4px; }
+        .hero-reflection .link-arrow { margin-left: 6px; vertical-align: -2px; transition: transform 0.2s ease; }
         .hero-reflection a:hover { color: #ffe580; }
+        .hero-reflection a:hover em { text-decoration-color: currentColor; }
+        .hero-reflection a:hover .link-arrow { transform: translateX(3px); }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .leadership-insights .project-card { transition: none; transform: none; }
+            .hero-reflection .link-arrow { transition: none; }
+            .hero-reflection a:hover .link-arrow { transform: none; }
         }
 
         /* Closing Statement */
@@ -692,7 +700,8 @@
                 padding-left: 0;
             }
             .hero-text { text-align: center; }
-            .hero-reflection { margin: 0 auto; }
+            .hero-actions { width: auto; }
+            .hero-reflection { width: auto; min-width: 0; max-width: 48rem; margin: 0 auto; }
             .blog-title {
                 font-size: 2rem;
                 letter-spacing: 1px;
@@ -780,6 +789,7 @@
                     <p class="blog-subtitle">Exploring the cosmos through real data and first principles, where physics meets technology leadership</p>
                     <p class="scientist-label">The Scientist-Leader</p>
                     <p class="scientist-motto">Think like a scientist. Build like an engineer. Lead with conviction. Evolve with evidence.</p>
+                    <div class="hero-actions">
                     <div class="cta-buttons">
                         <div class="cta-group" onclick="this.classList.toggle('open')">
                             <a href="/facts" class="cta-trigger cta-trigger--voyager" onclick="event.stopPropagation()">Voyager 1</a><span class="cta-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
@@ -813,7 +823,8 @@
                 </div>
                 <div class="hero-reflection">
                     <p class="hero-reflection-lead">Science has shaped the way I think. It continues to shape the way I lead.</p>
-                    <p>As a technology leader with a scientist&rsquo;s mindset, I share my research and discoveries with the broader community. Throughout this site, I also share personal reflections on leadership where the science inspires them. One such reflection, prompted by the Andromeda research, warranted an essay of its own &mdash; <a href="/andromeda/leadership"><em>Beyond Andromeda</em> &rarr;</a></p>
+                    <p>As a technology leader with a scientist&rsquo;s mindset, I share my research and discoveries with the broader community. Throughout this site, I also share personal reflections on leadership where the science inspires them. One such reflection, prompted by the Andromeda research, warranted an essay of its own &mdash; <a href="/andromeda/leadership"><em>Beyond Andromeda</em><svg class="link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+                </div>
                 </div>
             </div>
             </div>
