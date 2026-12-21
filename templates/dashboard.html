@@ -95,7 +95,7 @@
 
         .dashboard {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 30px;
             margin-bottom: 30px;
         }
@@ -389,6 +389,22 @@
         /* Grouped nav */
         @media (max-width:768px) {
         }
+        /* Magnetometer page: editorial sections */
+        .mag-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 36px; }
+        .mag-stats > div { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .mag-stats dt { color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; }
+        .mag-stats dd { margin: 6px 0 0; color: #b8c2d4; font-size: 0.92rem; line-height: 1.6; }
+        .mag-section { margin: 44px 0; }
+        .mag-section > h2 { color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
+        .mag-section > .mag-intro { max-width: 46rem; color: #c5cfdf; line-height: 1.7; margin-bottom: 22px; }
+        .puzzle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+        .puzzle article { padding-top: 16px; border-top: 2px solid rgba(78,205,196,0.55); }
+        .puzzle span { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .puzzle h3 { margin: 6px 0 8px; color: #fff; font-size: 1.1rem; }
+        .puzzle p { color: #b8c2d4; font-size: 0.95rem; line-height: 1.65; }
+        .puzzle a { color: #80e5dc; }
+        @media (max-width: 960px) { .mag-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; } }
+        @media (max-width: 640px) { .mag-stats, .puzzle { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
     </style>
 </head>
 <body>
@@ -407,32 +423,24 @@
 
         {% with voyager_page = 'magnetic' %}{% include '_voyager_nav.html' %}{% endwith %}
 
+        <dl class="mag-stats" aria-label="Voyager 1 magnetometer at a glance">
+            <div><dt>~0.5 nT</dt><dd>Strength of the interstellar magnetic field around Voyager 1.</dd></div>
+            <div><dt>10 million&times;</dt><dd>Weaker than a fridge magnet (about 5 millitesla).</dd></div>
+            <div><dt>13 m</dt><dd>Boom that keeps the sensitive sensors away from the spacecraft&rsquo;s own magnetism.</dd></div>
+            <div><dt>Still on</dt><dd>One of Voyager 1&rsquo;s last two working science instruments, with the plasma wave instrument.</dd></div>
+        </dl>
+
         <div class="perspective">
             <h2>My Perspective</h2>
             <p>
-                The magnetometer is Voyager's compass, and at the heliopause it delivered a surprise. When Voyager 1 crossed in August 2012, the field grew stronger, but its <em>direction</em> barely changed (Burlaga, Ness &amp; Stone 2013). Many had expected a clear swing from the Sun's spiral field to the galaxy's, so the crossing was debated until the plasma wave instrument measured a 40-fold jump in density (Gurnett et al. 2013). The leading explanation today is that the interstellar field drapes around the heliosphere, so just outside the boundary it still runs nearly parallel to the Sun's field. Surprises like this are how the boundary of our solar system was mapped.
+                The magnetometer is Voyager's compass, and at the heliopause it delivered one of the mission's great surprises. What I find most instructive is what the scientists did next: the data did not match expectations, so they waited for a second, independent measurement before calling the crossing. That is disciplined analysis at its best.
             </p>
             <p>
-                What I find remarkable is the scale of what we're measuring. The interstellar magnetic field around Voyager is roughly 0.4–0.5 nanotesla. A refrigerator magnet is about 5 millitesla — that's ten million times stronger. Voyager is detecting a whisper of magnetism from across the galaxy, using an instrument built nearly five decades ago. Every data point on the chart below is a small miracle of engineering sensitivity.
-            </p>
-            <p>
-                This is the final chapter of the Voyager instrument story: trajectory tells you where, plasma waves tell you what it sounds like, density tells you what it's made of, and the magnetometer tells you which way the cosmic wind blows. Together, they paint a complete portrait of what it means to leave the solar system.
+                The scale is remarkable too. The interstellar field around Voyager is roughly 0.4&ndash;0.5 nanotesla; a refrigerator magnet is about 5 millitesla, ten million times stronger. Voyager detects that whisper of magnetism with an instrument built nearly five decades ago.
             </p>
         </div>
 
         <div class="dashboard">
-            <!-- Position Panel -->
-            <div class="panel">
-                <h2>Current Position</h2>
-                <div class="loading" id="position-loading">Loading position data...</div>
-                <div class="plot-container" id="position-plot"></div>
-                <div class="chart-annotation">
-                    <strong>Reading the 3D plot:</strong> This shows Voyager's current position in three-dimensional space relative to the Sun. The spacecraft is heading "up and out" — north of the ecliptic plane and away from the solar system. At more than 170 AU, Voyager is farther from the Sun than any human-made object, and the gap grows by about 3.6 AU every year.
-                </div>
-                <div class="info-grid" id="position-info"></div>
-                <div class="error" id="position-error" style="display: none;"></div>
-            </div>
-
             <!-- Magnetometer Panel -->
             <div class="panel magnetometer-panel">
                 <h2>Magnetometer Data</h2>
@@ -457,32 +465,27 @@
             </div>
         </div>
 
-        <div class="mission-info">
-            <h2 style="color: #ffd700; margin-bottom: 15px;">Mission Overview</h2>
-            <p style="margin-bottom: 15px;">
-                Voyager 1, launched on September 5, 1977, is currently humanity's most distant artificial object, 
-                traveling through interstellar space more than 170 AU from the Sun. This page shows its position from
-                the site's calibrated model and magnetometer charts labelled as measured or simulated.
-            </p>
-            <div class="mission-stats">
-                <div class="info-item">
-                    <div class="info-label">Launch Date</div>
-                    <div class="info-value">September 5, 1977</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Current Environment</div>
-                    <div class="info-value">Interstellar Medium</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Data Sources</div>
-                    <div class="info-value">NASA JPL HORIZONS & SPDF</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Mission Status</div>
-                    <div class="info-value">Active & Transmitting</div>
-                </div>
+        <section class="mag-section" aria-labelledby="puzzle-heading">
+            <h2 id="puzzle-heading">The field-direction puzzle</h2>
+            <p class="mag-intro">In August 2012 the magnetometer saw something nobody expected. Here is how the puzzle unfolded, and why it took a second instrument to settle it.</p>
+            <div class="puzzle">
+                <article>
+                    <span>Expected</span>
+                    <h3>A swing in direction</h3>
+                    <p>Inside the heliosphere the Sun&rsquo;s field winds into a spiral. Crossing into interstellar space, scientists expected the field to swing toward the galaxy&rsquo;s own direction.</p>
+                </article>
+                <article>
+                    <span>Observed</span>
+                    <h3>Stronger, but barely turned</h3>
+                    <p>At the crossing the field grew stronger, but its direction hardly changed (Burlaga, Ness &amp; Stone 2013). On its own, that looked like Voyager might still be inside the Sun&rsquo;s bubble.</p>
+                </article>
+                <article>
+                    <span>Resolved</span>
+                    <h3>A second instrument decides</h3>
+                    <p>The plasma wave instrument measured a 40-fold jump in density (Gurnett et al. 2013), confirming the crossing. The leading explanation is that the interstellar field drapes around the heliosphere. <a href="/voyager/plasma">See the plasma measurement</a></p>
+                </article>
             </div>
-        </div>
+        </section>
 
         <div class="journey-nav">
             <div class="journey-prev">
@@ -506,20 +509,11 @@
     </div>
 
     <script>
-        // Global variables
-        let autoRefreshInterval;
         
         // Initialize dashboard
         document.addEventListener('DOMContentLoaded', function() {
             checkSystemStatus();
-            loadPositionData();
             loadMagnetometerData();
-            
-            // Set up auto-refresh every 5 minutes
-            autoRefreshInterval = setInterval(function() {
-                loadPositionData();
-                // Don't auto-refresh magnetometer data as it's more expensive
-            }, 5 * 60 * 1000);
         });
 
         function checkSystemStatus() {
@@ -540,72 +534,6 @@
             const now = new Date();
             document.getElementById('update-time').textContent = 
                 `Last refreshed: ${now.toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'})} ${now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'})}`;
-        }
-
-        function loadPositionData() {
-            const loading = document.getElementById('position-loading');
-            const plot = document.getElementById('position-plot');
-            const info = document.getElementById('position-info');
-            const error = document.getElementById('position-error');
-
-            loading.style.display = 'block';
-            error.style.display = 'none';
-
-            fetch('/api/position')
-                .then(response => response.json())
-                .then(data => {
-                    loading.style.display = 'none';
-                    
-                    if (data.error) {
-                        error.textContent = data.error;
-                        error.style.display = 'block';
-                        return;
-                    }
-
-                    // Display plot
-                    plot.innerHTML = `<img src="data:image/png;base64,${data.plot}" alt="Voyager 1 Position Plot">`;
-
-                    // Display info
-                    info.innerHTML = `
-                        <div class="info-item">
-                            <div class="info-label">Position source</div>
-                            <div class="info-value">${data.data_source}</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Distance from Sun</div>
-                            <div class="info-value">${data.distance} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Position X</div>
-                            <div class="info-value">${data.position.x} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Position Y</div>
-                            <div class="info-value">${data.position.y} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Position Z</div>
-                            <div class="info-value">${data.position.z} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Galactic Longitude</div>
-                            <div class="info-value">${data.galactic.longitude}</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Galactic Latitude</div>
-                            <div class="info-value">${data.galactic.latitude}</div>
-                        </div>
-                    `;
-                    
-                    updateTimestamp();
-                })
-                .catch(error => {
-                    loading.style.display = 'none';
-                    document.getElementById('position-error').textContent = 
-                        'Failed to load position data: ' + error.message;
-                    document.getElementById('position-error').style.display = 'block';
-                    console.error('Position data error:', error);
-                });
         }
 
         function loadMagnetometerData() {
@@ -676,24 +604,6 @@
             loadMagnetometerData();
         }
 
-        // Auto-refresh position data every 5 minutes
-        function startAutoRefresh() {
-            if (autoRefreshInterval) {
-                clearInterval(autoRefreshInterval);
-            }
-            autoRefreshInterval = setInterval(loadPositionData, 5 * 60 * 1000);
-        }
-
-        // Handle page visibility changes to pause/resume auto-refresh
-        document.addEventListener('visibilitychange', function() {
-            if (document.hidden) {
-                if (autoRefreshInterval) {
-                    clearInterval(autoRefreshInterval);
-                }
-            } else {
-                startAutoRefresh();
-            }
-        });
     </script>
     {% include '_scroll_top.html' %}
 </body>

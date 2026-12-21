@@ -290,37 +290,36 @@ def create_magnetometer_plot(days_back=7):
             df = pd.read_csv(data_path, parse_dates=['time'])
         
         with _MPL_LOCK:
-            # Create the plot
+            # Dark chart, matching the site and the plasma charts.
             fig, ax = plt.subplots(figsize=(12, 6))
-        
-            # Plot magnetic field data
-            ax.plot(df['time'], df.iloc[:, 1], 'b-', linewidth=1, alpha=0.8)
-        
-            ax.set_xlabel('Time (UTC)', fontsize=12)
-            ax.set_ylabel('Magnetic Field Strength (nT)', fontsize=12)
-            ax.set_title(f'Voyager 1 Magnetometer Data\nSource: {prov["data_source"]}', 
-                        fontsize=14, fontweight='bold')
-            ax.grid(True, alpha=0.3)
-        
-            # Format x-axis
-            ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d\n%H:%M'))
-            ax.xaxis.set_major_locator(mdates.HourLocator(interval=6))
-            plt.xticks(rotation=0)
-        
-            # Add statistics
+            fig.patch.set_facecolor('#0c0c0c')
+            ax.set_facecolor('#0c0c0c')
+            ax.axhspan(0.3, 0.5, alpha=0.12, color='#80c8ff', label='Interstellar field near Voyager 1 (~0.4-0.5 nT)')
+            ax.plot(df['time'], df.iloc[:, 1], color='#4ecdc4', linewidth=0.5, alpha=0.35, label='Field strength')
+            hourly = df.set_index('time').iloc[:, 0].resample('1h').mean()
+            ax.plot(hourly.index, hourly.values, color='#ffd700', linewidth=2, label='Hourly average')
+
+            ax.set_xlabel('Time (UTC)', fontsize=12, color='white')
+            ax.set_ylabel('Magnetic field strength (nT)', fontsize=12, color='white')
+            ax.set_title(f'Voyager 1 Magnetometer\nSource: {prov["data_source"]}',
+                         fontsize=14, fontweight='bold', color='white')
+            ax.grid(True, alpha=0.15, color='white')
+            ax.tick_params(colors='white')
+            for spine in ax.spines.values():
+                spine.set_color('#444')
+
+            locator = mdates.AutoDateLocator(maxticks=8)
+            ax.xaxis.set_major_locator(locator)
+            ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
+
             field_data = df.iloc[:, 1].dropna()
-            stats_text = f'Mean: {field_data.mean():.3f} nT\n'
-            stats_text += f'Std: {field_data.std():.3f} nT\n'
-            stats_text += f'Range: {field_data.min():.3f} - {field_data.max():.3f} nT'
-        
-            ax.text(0.02, 0.98, stats_text, transform=ax.transAxes, 
-                   fontsize=10, verticalalignment='top',
-                   bbox=dict(boxstyle="round,pad=0.3", facecolor='lightgreen', alpha=0.8))
-        
-            # Add reference lines for typical ISM values
-            ax.axhspan(0.3, 0.5, alpha=0.1, color='orange', label='Typical ISM Range')
-            ax.legend()
-        
+            stats_text = (f'Mean: {field_data.mean():.3f} nT\n'
+                          f'Std: {field_data.std():.3f} nT\n'
+                          f'Range: {field_data.min():.3f} - {field_data.max():.3f} nT')
+            ax.text(0.01, 0.97, stats_text, transform=ax.transAxes, fontsize=10, va='top', color='white',
+                    bbox=dict(boxstyle='round,pad=0.4', facecolor='#1a1a2e', edgecolor='#444', alpha=0.9))
+            ax.legend(loc='upper right', facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
+
             plt.tight_layout()
             plot_url = plot_to_base64(fig)
         

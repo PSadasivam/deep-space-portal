@@ -566,7 +566,7 @@ Plot-bearing endpoints follow this contract:
 }
 ```
 
-The `data_source` field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the **provenance principle** from the database layer to the API layer. `/api/trajectory` and `/api/magnetometer` expose it today. `/api/position`, `/api/plasma`, and `/api/density` do not yet expose the field. `/api/live-orbit-data` reports provenance through `data_status.satellites_source` (`spacetrack` or `celestrak`).
+The `data_source` field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the **provenance principle** from the database layer to the API layer. Every Voyager data API (`/api/position`, `/api/trajectory`, `/api/magnetometer`, `/api/plasma`, `/api/density`) exposes it, together with `data_kind` (`measured`, `model` or `simulated`), from one `PROVENANCE` table in `app.py`. `/api/live-orbit-data` reports provenance through `data_status.satellites_source` (`spacetrack` or `celestrak`).
 
 ### 9.3 Error Handling Contract
 
