@@ -460,14 +460,19 @@ def create_trajectory_plot():
 
 @app.route('/')
 def index():
-    """Beautiful landing page inspired by Prabhu's blog design.
+    """Homepage.
 
-    Voyager 1 distance / mission-age are computed at request time from the
-    shared synthetic position model (see voyager1_position_model.py).
-    See docs/home-dynamic-voyager-ticket.md.
+    Voyager 1 distance / light-time are computed at request time from the
+    shared synthetic position model (see voyager1_position_model.py); the
+    Andromeda figures come from the committed DR4 snapshot. No network calls.
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
-    return render_template('home.html', facts=_voyager1_live_stats_cached(today_key))
+    # Review-only switch between the two candidate hero images.
+    hero = request.args.get('hero', 'hubble')
+    if hero not in ('hubble', 'tracks'):
+        hero = 'hubble'
+    return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
+                           dr4=_andromeda_dr4_results(), hero=hero)
 
 @app.route('/dashboard')
 def dashboard():
@@ -588,9 +593,13 @@ def andromeda_forecast():
 @app.route('/andromeda/dr4-update')
 def andromeda_dr4_update():
     """Completed frozen-model experiments, published for independent verification."""
+    return render_template('andromeda_dr4_update.html', results=_andromeda_dr4_results())
+
+
+def _andromeda_dr4_results() -> dict:
+    """Committed DR4 result snapshot shared by the DR4 page and the homepage."""
     snapshot = Path(__file__).resolve().parent / 'Images' / 'andromeda_dr4_results.json'
-    results = json.loads(snapshot.read_text(encoding='utf-8'))
-    return render_template('andromeda_dr4_update.html', results=results)
+    return json.loads(snapshot.read_text(encoding='utf-8'))
 
 @app.route('/andromeda/leadership')
 def andromeda_leadership():
