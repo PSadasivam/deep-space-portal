@@ -78,8 +78,10 @@ The essay opens with the author's engineering-transformation experience and
 links to the official Spring Framework and AWS AI-DLC workflow sources.
 No standalone `/leadership` collection route is introduced.
 The essay extends the Voyager long-form
-template through named blocks, preserving that page's existing content. Native
-disclosure menus and article text remain usable without JavaScript; clipboard
+template through named blocks, preserving that page's existing content. It uses
+the site's standard split-button navigation and Deep Research page buttons, with
+Andromeda highlighted. The table of contents and article text remain usable
+without JavaScript; clipboard
 controls and reading progress progressively enhance the page. Clipboard failures
 offer selectable text instead of reporting success.
 The essay's outer panels share the header's width and dark surface, while the
