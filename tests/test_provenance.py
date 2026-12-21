@@ -33,6 +33,13 @@ def test_position_api_uses_shared_position_model(client):
     assert float(data["distance"]) == pytest.approx(portal_app.voyager1_distance_au(), abs=0.1)
 
 
+def test_hub_hero_image_is_labelled_simulated(client):
+    html = client.get("/voyager").get_data(as_text=True)
+    credit = html.split('class="vh-credit">', 1)[1].split("</p>", 1)[0]
+    assert "hero_voyager_plasma.jpg" in html
+    assert "Simulated" in credit and "not a NASA measurement" in credit
+
+
 def test_concurrent_chart_rendering_does_not_fail():
     """/voyager/plasma requests two charts at once; matplotlib must not be raced."""
     import threading
