@@ -4,15 +4,15 @@
     {% with voyager_page = 'plasma' %}{% include '_voyager_nav.html' %}{% endwith %}
   Values: 'overview', 'trajectory', 'plasma', 'magnetic', 'story', 'light-day'.
 #}
-{% set _sections = [
-    ('overview', 'Overview', '/voyager'),
-    ('trajectory', 'Where it is', '/voyager/trajectory'),
-    ('plasma', 'Interstellar plasma', '/voyager/plasma'),
-    ('magnetic', 'Magnetic field', '/voyager/magnetic-field'),
-] %}
-{% set _essays = [
-    ('story', 'The Voyager Story', '/voyager-story'),
-    ('light-day', 'One Light-Day', '/voyager-light-day'),
+{# Story order: where it is, the magnetic-field puzzle at the heliopause, the plasma density that settled it,
+   then the milestone and the reflection. Essays are italic; chevrons show the reading path. #}
+{% set _steps = [
+    ('overview', 'Overview', '/voyager', False),
+    ('trajectory', 'Where it is', '/voyager/trajectory', False),
+    ('magnetic', 'Magnetic field', '/voyager/magnetic-field', False),
+    ('plasma', 'Interstellar plasma', '/voyager/plasma', False),
+    ('light-day', 'One Light-Day', '/voyager-light-day', True),
+    ('story', 'The Voyager Story', '/voyager-story', True),
 ] %}
 <style>
     .voyager-nav { --fade-l: 0px; --fade-r: 0px; position: relative; max-width: 1120px; margin: 20px auto 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%); }
@@ -20,28 +20,23 @@
     .voyager-nav.fade-left { --fade-l: 40px; }
     .voyager-nav.fade-right { --fade-r: 40px; }
     .voyager-nav-inner { display: flex; align-items: center; gap: 4px; width: max-content; margin: 0 auto; padding: 6px; background: #152238; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-    .voyager-nav ul { display: flex; gap: 4px; list-style: none; margin: 0 !important; padding: 0 !important; }
+    .voyager-nav ol { display: flex; gap: 4px; list-style: none; margin: 0 !important; padding: 0 !important; }
     .voyager-nav li { margin: 0 !important; }
     .vn-link { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid transparent; border-radius: 10px; color: #d4dcea; font: 600 0.88rem/1.2 'Segoe UI', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background 0.2s, border-color 0.2s, color 0.2s; }
     .vn-link:hover { color: #fff; background: rgba(78,205,196,0.12); border-color: rgba(78,205,196,0.4); }
     .vn-link:focus-visible { outline: 3px solid #ffd700; outline-offset: 2px; }
     .vn-link[aria-current="page"] { color: #ffd700; border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.1); }
     .vn-essay { font-style: italic; }
-    .vn-divider { width: 1px; align-self: stretch; margin: 6px 4px; background: rgba(255,255,255,0.18); }
+    .voyager-nav li { display: flex; align-items: center; }
+    .vn-arrow { flex-shrink: 0; width: 16px; height: 16px; margin: 0 2px; color: #4ecdc4; opacity: 0.55; }
 </style>
 <nav class="voyager-nav" aria-label="Voyager 1">
     <div class="voyager-nav-inner">
-        <ul>
-            {% for key, label, url in _sections %}
-            <li><a class="vn-link" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        <ol>
+            {% for key, label, url, essay in _steps %}
+            <li>{% if not loop.first %}<svg class="vn-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}<a class="vn-link{% if essay %} vn-essay{% endif %}" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
             {% endfor %}
-        </ul>
-        <span class="vn-divider" aria-hidden="true"></span>
-        <ul aria-label="Essays">
-            {% for key, label, url in _essays %}
-            <li><a class="vn-link vn-essay" href="{{ url }}"{% if key == voyager_page %} aria-current="page"{% endif %}>{{ label }}</a></li>
-            {% endfor %}
-        </ul>
+        </ol>
     </div>
 </nav>
 <script>
