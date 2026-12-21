@@ -9,7 +9,7 @@ import pytest
 import app as portal_app
 from app import app
 
-MILESTONE_PAGES = ["/", "/facts", "/voyager-story", "/voyager-light-day"]
+MILESTONE_PAGES = ["/", "/voyager", "/voyager-story", "/voyager-light-day"]
 
 
 @pytest.fixture
@@ -37,7 +37,7 @@ def test_retired_banner_absent_but_explainer_link_preserved(client, path):
 ])
 def test_light_time_wording_preserved(client, monkeypatch, days, one_way, round_trip):
     monkeypatch.setattr(portal_app, "ONE_LIGHT_DAY_UTC", dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=days))
-    facts = client.get("/facts").get_data(as_text=True)
+    facts = client.get("/voyager").get_data(as_text=True)
     story = client.get("/voyager-story").get_data(as_text=True)
     assert one_way in facts
     assert round_trip in facts
@@ -73,10 +73,12 @@ def test_light_day_page_in_sitemap(client):
 
 def test_story_revision_four_and_history(client):
     html = client.get("/voyager-story").get_data(as_text=True)
-    for expected in ('id="revisions"', "Revision 4 &mdash; 20 December 2026",
+    for expected in ('id="revisions"', "Revision 6 &mdash; 21 December 2026",
+                     "Revision 5 &mdash; 21 December 2026", "1/30,000",
+                     "Revision 4 &mdash; 20 December 2026",
                      "Revision 3 &mdash; 1 November 2026", "Revision 2 &mdash; 11 May 2026",
                      "Revision 1 &mdash; 11 May 2026", "Big Bang", "October 18 and 19", "1.7 light-years",
-                     "A faint ring system", 'href="/voyager-light-day"'):
+                     "faint ring system", 'href="/voyager-light-day"'):
         assert expected in html
     assert "Four faint rings" not in html
     assert "a 48-year mission" not in html

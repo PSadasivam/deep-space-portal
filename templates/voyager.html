@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Voyager 1: Humanity&rsquo;s Farthest Spacecraft | Prabhu&rsquo;s Deep Space Labs</title>
+    <meta name="description" content="Voyager 1 mission hub: where humanity's farthest spacecraft is today, what its instruments measure, how we know it left the heliosphere, and the facts and essays behind a 49-year journey.">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="https://prabhusadasivam.com/voyager">
+    <meta property="og:title" content="Voyager 1: Humanity's Farthest Spacecraft | Prabhu's Deep Space Labs">
+    <meta property="og:description" content="Where Voyager 1 is today, what it measures, and how we know it left the heliosphere.">
+    <meta property="og:url" content="https://prabhusadasivam.com/voyager">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/hero_voyager_field.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Voyager 1: Humanity's Farthest Spacecraft">
+    <meta name="twitter:description" content="Where Voyager 1 is today, what it measures, and how we know it left the heliosphere.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Voyager 1: Humanity's Farthest Spacecraft",
+        "description": "Voyager 1 mission hub: position, instruments, the heliopause evidence, facts and essays.",
+        "url": "https://prabhusadasivam.com/voyager",
+        "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
+        "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
+    }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Same 1120px content column as the hero and the site bar. */
+        .container { max-width: 1168px; margin: 0 auto; padding: 20px 24px; }
+
+        /* Header */
+        .header {
+            text-align: center; margin-bottom: 40px; padding: 24px;
+            background: rgba(255,255,255,0.08); border-radius: 15px; backdrop-filter: blur(10px); overflow: visible;
+            position: relative; z-index: 10;
+        }
+        .header h1 {
+            font-size: 2.6em; margin-bottom: 8px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header p { font-size: 1.15em; opacity: 0.85; }
+
+        .nav-bar { display: flex; justify-content: center; gap: 15px; margin-bottom: 12px; }
+        .nav-bar a {
+            color: #aaa; text-decoration: none; padding: 6px 18px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.15); font-size: 0.95em; transition: all 0.25s;
+        }
+        .nav-bar a:hover { color: #fff; border-color: #4ecdc4; }
+        .nav-bar a.active { color: #ffd700; border-color: #ffd700; background: rgba(255,215,0,0.1); }
+
+        .status-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            font-style: italic;
+            color: #888;
+        }
+        .header .hero-calibration {
+            text-align: right;
+            font-size: 0.85em;
+            font-style: italic;
+            color: #888;
+            opacity: 1;
+            margin: 6px 0 0;
+        }
+        @media (max-width: 640px) {
+            .header .hero-calibration { text-align: center; }
+        }
+
+        /* Hero stat */
+        .hero-stat {
+            text-align: center; margin-bottom: 40px; padding: 40px 20px;
+            background: radial-gradient(ellipse at center, rgba(78,205,196,0.12) 0%, transparent 70%);
+            border-radius: 20px; border: 1px solid rgba(78,205,196,0.2);
+        }
+        .hero-number {
+            font-size: 5em; font-weight: 800; letter-spacing: -2px;
+            background: linear-gradient(45deg, #4ecdc4, #ffd700);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1.1;
+        }
+        .hero-label { font-size: 1.4em; opacity: 0.8; margin-top: 6px; }
+        .hero-sub { font-size: 1em; opacity: 0.55; margin-top: 8px; }
+
+        /* Voyager 1 in numbers: editorial stat rows, one accent colour, no boxes. */
+        .category { margin: 0 0 44px; }
+        .category-title { margin-bottom: 4px; color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .facts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+        .fact-card { padding: 18px 0 4px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .fact-highlight { margin-bottom: 8px; color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+        .fact-text { color: #b8c2d4; font-size: 0.95rem; line-height: 1.65; }
+        .fact-text strong { color: #e8edf6; font-weight: 600; }
+
+        /* Quote */
+        .quote-block { max-width: 46rem; margin: 8px 0 52px; padding: 4px 0 4px 24px; border-left: 3px solid #4ecdc4; color: #e8edf6; font-style: italic; font-size: 1.2rem; line-height: 1.65; }
+        .quote-block .author { display: block; margin-top: 10px; color: #80e5dc; font-style: normal; font-weight: 600; font-size: 0.9rem; }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin: 0 20px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+        }
+
+
+        @media (max-width: 768px) {
+            .hero-number { font-size: 3.5em; }
+            .header h1 { font-size: 1.8em; }
+            .header p { font-size: 1em; }
+
+            .nav-bar { flex-wrap: wrap; gap: 8px; }
+            .nav-bar a { padding: 5px 12px; font-size: 0.85em; }
+            .status-bar { flex-wrap: wrap; gap: 8px; }
+
+
+            .container { padding: 12px; }
+            .hero-stat { padding: 28px 16px; }
+            .hero-label { font-size: 1.1em; }
+            .hero-sub { font-size: 0.9em; }
+
+
+
+            .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .footer-links a { margin: 0; font-size: 0.9em; }
+            .footer { padding: 25px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.4em; }
+            .hero-number { font-size: 2.8em; }
+            .hero-label { font-size: 1em; }
+            .hero-sub { font-size: 0.8em; }
+            .container { padding: 8px; }
+            .hero-stat { padding: 20px 12px; }
+            .footer-links a { font-size: 0.85em; }
+        }
+
+        /* Grouped nav */
+        @media (max-width:768px) {
+        }
+
+        /* ===== Voyager hub ===== */
+        .vh-hero { position: relative; overflow: hidden; background: #000 url('/images/hero_voyager_field.jpg') right center / cover no-repeat; }
+        .vh-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.85) 40%, rgba(0,0,0,0.2) 75%, rgba(0,0,0,0.05) 100%), linear-gradient(180deg, rgba(0,0,0,0) 70%, #0c0c0c 100%); }
+        .vh-hero-inner { position: relative; max-width: 1120px; margin: 0 auto; padding: 72px 24px 28px; }
+        .vh-eyebrow { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
+        .vh-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.1; color: #fff; }
+        .vh-lede { max-width: 36rem; margin-top: 18px; font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.65; color: #d4dcea; }
+        .vh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; max-width: 760px; margin-top: 36px; }
+        .vh-stats > div { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.18); }
+        .vh-stats dt { color: #a8b3c7; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+        .vh-stats dd { margin-top: 6px; color: #fff; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+        .vh-stats dd small { font-size: 0.9rem; font-weight: 600; color: #80e5dc; }
+        .vh-note { margin-top: 14px; color: #a8b3c7; font-size: 0.82rem; font-style: italic; }
+        .vh-credit { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 24px 18px; text-align: right; color: #8b97ab; font-size: 0.75rem; }
+        .vh-credit a { color: inherit; }
+        .vh-section { margin: 56px 0; }
+        .vh-section > h2 { font-size: 1.6rem; margin-bottom: 8px; }
+        .vh-section > .vh-intro { max-width: 46rem; color: #c5cfdf; line-height: 1.7; margin-bottom: 22px; }
+        .vh-status { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; padding: 16px 20px; margin: 8px 0 0; border: 1px solid rgba(255,197,110,0.35); border-left: 4px solid #ffc56e; border-radius: 10px; background: rgba(255,197,110,0.06); color: #e8edf6; line-height: 1.6; }
+        .vh-status strong { color: #ffc56e; }
+        .vh-status a { color: #80e5dc; }
+        .vh-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .vh-card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); color: inherit; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+        .vh-card:hover { border-color: rgba(78,205,196,0.5); transform: translateY(-3px); }
+        .vh-card:focus-visible { outline: 3px solid #ffd700; outline-offset: 3px; }
+        .vh-card h3 { font-size: 1.2rem; color: #fff; }
+        .vh-card p { color: #c5cfdf; line-height: 1.6; font-size: 0.95rem; }
+        .vh-card .vh-instrument { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .vh-card .vh-more { margin-top: auto; color: #80e5dc; font-weight: 600; }
+        .vh-timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; position: relative; }
+        .vh-timeline::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: linear-gradient(90deg, #4ecdc4, #ffd700); opacity: 0.6; }
+        .vh-timeline li { position: relative; padding: 28px 12px 0 0; }
+        .vh-timeline li::before { content: ''; position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: #0c0c0c; border: 3px solid #4ecdc4; }
+        .vh-timeline time { display: block; color: #80e5dc; font-weight: 700; font-size: 0.85rem; }
+        .vh-timeline strong { display: block; margin: 4px 0; color: #fff; }
+        .vh-timeline span { color: #a8b3c7; font-size: 0.88rem; line-height: 1.5; }
+        .vh-timeline a { color: #80e5dc; }
+        .vh-evidence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .vh-evidence article { padding: 18px 0 0; border-top: 2px solid rgba(78,205,196,0.55); }
+        .vh-evidence span { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+        .vh-evidence h3 { font-size: 1.1rem; color: #fff; margin: 6px 0 8px; }
+        .vh-evidence p { color: #c5cfdf; line-height: 1.65; font-size: 0.95rem; }
+        .vh-evidence .vh-cite { margin-top: 10px; font-size: 0.8rem; color: #a8b3c7; }
+        .vh-evidence .vh-cite a, .vh-evidence p a { color: #80e5dc; }
+        .vh-essays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+        @media (max-width: 960px) {
+            .facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .vh-cards, .vh-evidence { grid-template-columns: 1fr 1fr; }
+            .vh-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
+            .vh-timeline::before { display: none; }
+        }
+        @media (max-width: 720px) {
+            .vh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .vh-hero::before { background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.9) 60%, #0c0c0c 100%); }
+        }
+        @media (max-width: 640px) {
+            .facts-grid, .vh-cards, .vh-evidence, .vh-essays { grid-template-columns: 1fr; }
+            .vh-timeline { grid-template-columns: 1fr 1fr; }
+            .vh-hero-inner { padding: 48px 18px 24px; }
+            .vh-credit { padding: 0 18px 16px; text-align: left; }
+            .vh-stats dd { font-size: 1.35rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .vh-card { transition: none; } .vh-card:hover { transform: none; } }
+    </style>
+</head>
+<body>
+    {% include '_site_bar.html' %}
+    {% include '_editorial_theme.html' %}
+    <section class="vh-hero" aria-labelledby="voyager-title">
+        <div class="vh-hero-inner">
+            <p class="vh-eyebrow">Mission hub &middot; launched 5 September 1977</p>
+            <h1 id="voyager-title">Voyager 1</h1>
+            <p class="vh-lede">Humanity&rsquo;s farthest spacecraft, now in interstellar space. Where it is today, what its instruments measure, and how we know it left the Sun&rsquo;s bubble.</p>
+            <dl class="vh-stats">
+                <div><dt>From the Sun</dt><dd>{{ facts.distance_au }} <small>AU</small></dd></div>
+                <div><dt>Signal travel time</dt><dd>{{ facts.light_time_one_way_hours }} <small>hours</small></dd></div>
+                <div><dt>Speed</dt><dd>17 <small>km/s</small></dd></div>
+                <div><dt>Mission age</dt><dd>{{ facts.mission_age_years }}<small>y</small> {{ facts.mission_age_months }}<small>m</small> {{ facts.mission_age_days }}<small>d</small></dd></div>
+            </dl>
+            <p class="vh-note">~{{ facts.distance_km_billions }} billion km; radio signals take {% if light_day.passed %}more than a full day{% else %}almost a full day{% endif %} at the speed of light. Distance and light time from a calibrated linear model, reconciled annually against NASA JPL Horizons &middot; as of {{ facts.as_of_utc }}.</p>
+        </div>
+        <p class="vh-credit">Simulated Voyager 1 magnetometer record: field strength (teal) and its hourly average (gold) inside the ~0.4&ndash;0.5 nT band of the interstellar field Voyager 1 measures. A method illustration, not a NASA measurement. Image: Prabhu&rsquo;s Deep Space Labs &middot; <a href="/voyager/magnetic-field">see the magnetometer</a></p>
+    </section>
+
+    <div class="container">
+        {% with voyager_page = 'overview' %}{% include '_voyager_nav.html' %}{% endwith %}
+
+        <hr class="v-divider">
+
+        <div class="perspective">
+            <h2>My Perspective</h2>
+            <p>Voyager 1 was the first story I set out to tell on this site, and it is still the one I return to most. A 722-kilogram spacecraft, built with 1970s technology, is still sending us measurements from a place no instrument has ever been. What keeps me coming back is not the distance; it is the discipline behind it. Every claim about where Voyager is, and what it found, rests on a measurement someone had to earn and verify.</p>
+            <p>These pages follow that discipline: where it is, the puzzle its magnetometer posed at the edge of the Sun&rsquo;s bubble, and the plasma measurement that settled it. Each chart says whether it shows measured data, a model, or a simulation.</p>
+        </div>
+
+        <p class="vh-status" role="note"><strong>Mission status</strong> <span>On 8 December 2026 Voyager 1 resumed sending engineering data after a pause that began on 14 November; science data is on hold while NASA checks the spacecraft&rsquo;s health. Its magnetometer and plasma wave instruments remain on; the cosmic ray and low-energy particle instruments were switched off in 2025 and 2026 to save power. <a href="https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/" target="_blank" rel="noopener">NASA, 10 Dec 2026</a> &middot; <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" target="_blank" rel="noopener">instrument status</a></span></p>
+
+        <section class="vh-section" aria-labelledby="explore-heading">
+            <h2 id="explore-heading">Explore the data</h2>
+            <p class="vh-intro">Each page explains one measurement and labels every chart as <strong>measured</strong>, <strong>model</strong> or <strong>simulated</strong>, so you always know what you are looking at.</p>
+            <div class="vh-cards">
+                <a class="vh-card" href="/voyager/trajectory">
+                    <span class="vh-instrument">Position &middot; trajectory</span>
+                    <h3>Where it is</h3>
+                    <p>The {{ facts.mission_age_years }}-year path from Earth past Jupiter and Saturn to interstellar space, in three dimensions.</p>
+                    <span class="vh-more">Explore the trajectory &rarr;</span>
+                </a>
+                <a class="vh-card" href="/voyager/magnetic-field">
+                    <span class="vh-instrument">Magnetometer</span>
+                    <h3>Magnetic field</h3>
+                    <p>The field Voyager 1 measures beyond the heliopause, and why its unchanged direction surprised scientists.</p>
+                    <span class="vh-more">See the magnetic field &rarr;</span>
+                </a>
+                <a class="vh-card" href="/voyager/plasma">
+                    <span class="vh-instrument">Plasma Wave Subsystem</span>
+                    <h3>Interstellar plasma</h3>
+                    <p>How a radio &ldquo;tone&rdquo; becomes a density measurement: from spectrogram, to plasma frequency, to electrons per cubic centimetre.</p>
+                    <span class="vh-more">Follow the method &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="vh-section" aria-labelledby="journey-heading">
+            <h2 id="journey-heading">The journey</h2>
+            <ol class="vh-timeline">
+                <li><time datetime="1977-09-05">5 Sep 1977</time><strong>Launch</strong><span>From Cape Canaveral, two weeks after Voyager 2.</span></li>
+                <li><time datetime="1979-03-05">5 Mar 1979</time><strong>Jupiter</strong><span>Discovers active volcanoes on Io.</span></li>
+                <li><time datetime="1980-11-12">12 Nov 1980</time><strong>Saturn</strong><span>Rings and Titan; then out of the planetary plane.</span></li>
+                <li><time datetime="1990-02-14">14 Feb 1990</time><strong>Pale Blue Dot</strong><span>Earth from about 6 billion km.</span></li>
+                <li><time datetime="2012-08-25">25 Aug 2012</time><strong>Heliopause</strong><span>First human-made object in interstellar space.</span></li>
+                <li><time datetime="2026-11-18">18 Nov 2026</time><strong>One light-day</strong><span><a href="/voyager-light-day">A full day from Earth at light speed</a>.</span></li>
+            </ol>
+        </section>
+
+        <section class="vh-section" id="heliopause" aria-labelledby="heliopause-heading">
+            <h2 id="heliopause-heading">How we know it left the heliosphere</h2>
+            <p class="vh-intro">No single instrument told the whole story. Three independent measurements, published in <em>Science</em> in 2013, together showed that Voyager 1 crossed the heliopause on 25 August 2012; the plasma density was the deciding piece.</p>
+            <div class="vh-evidence">
+                <article>
+                    <span>Cosmic rays &amp; particles</span>
+                    <h3>The particles changed</h3>
+                    <p>Charged particles from inside the heliosphere dropped sharply, while galactic cosmic rays from the rest of the galaxy rose.</p>
+                    <p class="vh-cite">Stone et al. 2013 (<a href="https://doi.org/10.1126/science.1236408" target="_blank" rel="noopener">doi</a>); Krimigis et al. 2013 (<a href="https://doi.org/10.1126/science.1235721" target="_blank" rel="noopener">doi</a>)</p>
+                </article>
+                <article>
+                    <span>Magnetometer</span>
+                    <h3>The magnetic field barely turned</h3>
+                    <p>Field strength rose, but its direction hardly changed. That surprise is why the crossing was debated until the plasma result arrived.</p>
+                    <p class="vh-cite">Burlaga, Ness &amp; Stone 2013 (<a href="https://doi.org/10.1126/science.1235451" target="_blank" rel="noopener">doi</a>)</p>
+                </article>
+                <article>
+                    <span>Plasma waves</span>
+                    <h3>The plasma got 40&times; denser</h3>
+                    <p>Plasma oscillations at about 2.6 kHz in April 2013 implied about 0.08 electrons per cm&sup3;, roughly 40 times the outer heliosphere. <a href="/voyager/plasma">See how the method works</a>.</p>
+                    <p class="vh-cite">Gurnett et al. 2013 (<a href="https://doi.org/10.1126/science.1241681" target="_blank" rel="noopener">doi</a>)</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="vh-section" aria-labelledby="facts-heading" style="margin-bottom: 20px;">
+            <h2 id="facts-heading">Voyager 1 in numbers</h2>
+        </section>
+
+        <!-- Distance & Speed -->
+        <div class="category">
+            <h3 class="category-title">Distance &amp; Speed</h3>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-highlight">17 km/s</div>
+                    <div class="fact-text">That's <strong>38,000 mph</strong> — fast enough to cross the entire United States coast-to-coast in about <strong>4 minutes</strong>.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">~{{ facts.light_time_round_trip_hours }} hours</div>
+                    <div class="fact-text">The time it takes a radio signal, traveling at the speed of light, to travel from <strong>Earth to Voyager 1</strong> and back: {% if light_day.passed %}more than 2 full days{% else %}nearly 2 full days{% endif %}.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">73,000 years</div>
+                    <div class="fact-text">At its current speed, it would take this long to reach the <strong>nearest star</strong> (Proxima Centauri) — if it were heading that way.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">{{ facts.distance_au }} AU</div>
+                    <div class="fact-text">If the Sun were a basketball, Voyager 1 would be <strong>~2.5 miles away</strong>. The nearest star? About <strong>4,300 miles</strong>.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Engineering -->
+        <div class="category">
+            <h3 class="category-title">Engineering Marvels</h3>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-highlight">{{ '{:,}'.format(facts.mission_days) }} days</div>
+                    <div class="fact-text">Launched <strong>September 5, 1977</strong> — still transmitting data. Most software gets deprecated in 5 years; Voyager keeps going.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">23 watts</div>
+                    <div class="fact-text">Voyager's radio transmitter is about the power of a <strong>refrigerator light bulb</strong> — yet NASA can still hear it from 25 billion km away.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">~70 KB memory</div>
+                    <div class="fact-text">The onboard computer has less memory than a <strong>single low-resolution JPEG image</strong>. Your phone has roughly 2 million times more.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">160 bits/sec</div>
+                    <div class="fact-text">Current data rate from Voyager 1. A typical 3 MB smartphone photo would take about <strong>42 hours</strong> to download at this speed.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scientific Firsts -->
+        <div class="category">
+            <h3 class="category-title">Scientific Firsts</h3>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-highlight">Interstellar Space</div>
+                    <div class="fact-text"><strong>First human-made object</strong> to leave the heliosphere and enter the space between stars, on <strong>August 25, 2012</strong>.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">Volcanoes on Io</div>
+                    <div class="fact-text">Voyager 1 discovered <strong>active volcanoes on Jupiter's moon Io</strong> — the first extraterrestrial volcanic activity ever observed.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">Saturn's Rings</div>
+                    <div class="fact-text">Revealed incredible detail in <strong>Saturn's ring structure</strong>, discovering intricate patterns, gaps, and previously unknown moons.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">~0.1 cm⁻³</div>
+                    <div class="fact-text">The electron density Voyager 1 has inferred in <strong>interstellar space</strong>: about 0.08&ndash;0.12 cm⁻³, roughly 40 times denser than the outer heliosphere (Gurnett et al. 2013; Ocker et al. 2021).</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Golden Record -->
+        <div class="category">
+            <h3 class="category-title">The Golden Record</h3>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-highlight">55 Languages</div>
+                    <div class="fact-text">Carries a <strong>gold-plated copper phonograph record</strong> with greetings in 55 human languages, from Akkadian to Wu Chinese.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">90 min of Music</div>
+                    <div class="fact-text">From <strong>Bach to Chuck Berry</strong>, Beethoven to Blind Willie Johnson — a playlist chosen to represent all of humanity's music.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">115 Images</div>
+                    <div class="fact-text">Encoded analog images of <strong>humans, DNA, our solar system, mathematical definitions</strong>, and scenes of life on Earth.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">1 Billion Years</div>
+                    <div class="fact-text">The estimated <strong>lifespan of the Golden Record</strong> in the vacuum of space — long after Earth's continents have rearranged.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-block">
+            "The spacecraft will be encountered and the record played only if there are advanced space-faring civilizations in interstellar space, 
+            but the launching of this bottle into the cosmic ocean says something very hopeful about life on this planet."
+            <span class="author">— Carl Sagan</span>
+        </div>
+
+        <!-- Fun Comparisons -->
+        <div class="category">
+            <h3 class="category-title">Fun Comparisons</h3>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-highlight">Older than most colleagues</div>
+                    <div class="fact-text">Voyager 1 has been traveling <strong>longer than most people in the room have been alive</strong>. It launched the year Star Wars first hit theaters.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">Pale Blue Dot</div>
+                    <div class="fact-text">In 1990, Voyager 1 turned its camera back toward Earth from 6 billion km away and took the famous <strong>"Pale Blue Dot"</strong> photo — Earth as a tiny speck in a sunbeam.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">Your phone vs. Voyager</div>
+                    <div class="fact-text">A modern smartphone has <strong>millions of times</strong> the computing power of Voyager's onboard computers, yet Voyager is exploring interstellar space.</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-highlight">Still phoning home</div>
+                    <div class="fact-text">Voyager 1's RTG power source loses ~4 watts per year. NASA expects to keep <strong>at least one instrument running until ~2030</strong>.</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="vh-section" aria-labelledby="essays-heading">
+            <h2 id="essays-heading">Essays</h2>
+            <div class="vh-essays">
+                <a class="vh-card" href="/voyager-light-day">
+                    <span class="vh-instrument">Milestone &middot; 18 November 2026</span>
+                    <h3>One Light-Day</h3>
+                    <p>The first human-made object a full light-day from Earth: what that distance means, checked against NASA.</p>
+                    <span class="vh-more">Read the explainer &rarr;</span>
+                </a>
+                <a class="vh-card" href="/voyager-story">
+                    <span class="vh-instrument">Leadership insights</span>
+                    <h3>The Voyager Story: A Whisper From the Edge</h3>
+                    <p>What humanity&rsquo;s farthest machine teaches us about ambition, resilience, graceful decline, and building work that outlives us.</p>
+                    <span class="vh-more">Read the story &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="journey-nav">
+            <div class="journey-prev"></div>
+            <div class="journey-next">
+                <div class="journey-label">Continue the Journey →</div>
+                <a href="/voyager/trajectory">Where it is</a>
+                <div class="journey-teaser">How far we've thrown a bottle into the ocean</div>
+            </div>
+        </div>
+
+        {% set data_links = [
+            {'url': 'https://voyager.jpl.nasa.gov/', 'label': 'NASA Voyager Mission', 'external': True},
+            {'url': 'https://spdf.gsfc.nasa.gov/', 'label': 'NASA SPDF Data', 'external': True}
+        ] %}
+        {% set data_credit = 'Data courtesy of NASA JPL &amp; SPDF.' %}
+        {% include '_footer.html' %}
+    </div>
+    {% include '_scroll_top.html' %}
+</body>
+</html>

@@ -8,8 +8,8 @@ from app import app
 
 SECTIONS = {
     "/": None,
-    "/facts": "Voyager 1", "/trajectory": "Voyager 1", "/plasma": "Voyager 1", "/density": "Voyager 1",
-    "/dashboard": "Voyager 1", "/voyager-story": "Voyager 1", "/voyager-light-day": "Voyager 1",
+    "/voyager": "Voyager 1", "/voyager/trajectory": "Voyager 1", "/voyager/plasma": "Voyager 1",
+    "/voyager/magnetic-field": "Voyager 1", "/voyager-story": "Voyager 1", "/voyager-light-day": "Voyager 1",
     "/space-intelligence": "Space Intelligence", "/orbital-density": "Space Intelligence",
     "/live-orbit": "Space Intelligence",
     "/andromeda": "Research", "/andromeda/forecast": "Research", "/andromeda/dr4-update": "Research",
@@ -44,3 +44,59 @@ def test_every_page_uses_shared_site_bar_and_footer(client, path, section):
     assert re.findall(r'href="([^"]+)"', research)[0] == "/andromeda"
     voyager = re.search(r'<summary>Voyager 1</summary>(.*?)</div>', bar, re.S)[1]
     assert 'href="/voyager-light-day"' in voyager
+
+
+@pytest.mark.parametrize("old, new", [
+    ("/facts", "/voyager"), ("/trajectory", "/voyager/trajectory"), ("/plasma", "/voyager/plasma"),
+    ("/plasma-waves", "/voyager/plasma"), ("/density", "/voyager/plasma#density"),
+    ("/dashboard", "/voyager/magnetic-field"),
+])
+def test_pre_hub_voyager_addresses_redirect_permanently(client, old, new):
+    resp = client.get(old)
+    assert resp.status_code == 301
+    assert resp.headers["Location"] == new
+
+
+@pytest.mark.parametrize("path", ["/voyager", "/voyager/trajectory", "/voyager/plasma",
+                                  "/voyager/magnetic-field", "/voyager-story", "/voyager-light-day"])
+def test_voyager_section_nav_marks_current_page(client, path):
+    html = client.get(path).get_data(as_text=True)
+    nav = re.search(r'<nav class="voyager-nav"[^>]*>(.*?)</nav>', html, re.S)[1]
+    assert re.findall(r'href="([^"]+)"[^>]*aria-current="page"', nav) == [path]
+    assert 'class="v1-subnav"' not in html
+
+
+def test_trajectory_timeline_renders_without_javascript(client):
+    """The milestone journey is server-rendered and ends at the shared model's distance today."""
+    from app import voyager1_distance_au
+    html = client.get("/voyager/trajectory").get_data(as_text=True)
+    journey = re.search(r'<section class="journey".*?</section>', html, re.S)[0]
+    for milestone in ("Launch", "Saturn and Titan", "Farthest human-made object", "Heliopause", "One light-day", "Still talking"):
+        assert f"<h3>{milestone}</h3>" in journey
+    assert f"{round(voyager1_distance_au(), 1):g} AU" in journey
+    assert 'id="timeline"' not in html
+
+
+def test_magnetic_field_page_compares_field_strengths(client):
+    html = client.get("/voyager/magnetic-field").get_data(as_text=True)
+    ladder = re.search(r'<ul class="ladder" id="ladder">(.*?)</ul>', html, re.S)[1]
+    assert ladder.count('class="ladder-row is-voyager"') == 1
+    for name in ("Earth&rsquo;s surface", "Fridge magnet", "MRI scanner", "Magnetar"):
+        assert f'data-name="{name}"' in ladder
+    assert 'id="position-plot"' not in html and "/api/position" not in html
+
+
+@pytest.mark.parametrize("path", ["/voyager", "/voyager/trajectory", "/voyager/magnetic-field", "/voyager/plasma",
+                                  "/voyager-light-day", "/voyager-story"])
+def test_voyager_data_pages_follow_editorial_system(client, path):
+    """ADR-006: shared theme and section bar on every Voyager page; provenance badge on data pages."""
+    html = client.get(path).get_data(as_text=True)
+    assert "body .header h1 { margin-bottom: 10px; background: none;" in html  # _editorial_theme.html
+    assert '<nav class="voyager-nav"' in html
+    if path.startswith("/voyager/"):
+        assert "window.renderDataBadge" in html
+
+
+def test_leadership_essay_keeps_its_own_design(client):
+    html = client.get("/andromeda/leadership").get_data(as_text=True)
+    assert "body .header h1 { margin-bottom: 10px; background: none;" not in html

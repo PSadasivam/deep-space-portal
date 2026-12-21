@@ -377,6 +377,7 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_editorial_theme.html' %}
     <div class="container">
         <!-- ===== HEADER ===== -->
         <div class="header">
@@ -445,9 +446,9 @@
                     <h2>Space Weather Monitor</h2>
                     <div id="kpGauge"></div>
                     <div id="kpForecast"></div>
-                    <h3 style="color:#ffd700; font-size:1em; margin:30px 0 10px;">Recent Solar Flares</h3>
+                    <h3 style="color:#fff; font-size:1em; margin:30px 0 10px;">Recent Solar Flares</h3>
                     <div id="flaresContent"></div>
-                    <h3 style="color:#ffd700; font-size:1em; margin:20px 0 10px;">Recent Coronal Mass Ejections</h3>
+                    <h3 style="color:#fff; font-size:1em; margin:20px 0 10px;">Recent Coronal Mass Ejections</h3>
                     <div id="cmesContent"></div>
                     <div id="stormsContent"></div>
                 </div>
@@ -481,7 +482,7 @@
         <div class="journey-nav">
             <div class="journey-prev">
                 <div class="journey-label">← Previous</div>
-                <a href="/dashboard">Magnetometer</a>
+                <a href="/voyager/magnetic-field">Voyager 1 magnetic field</a>
                 <div class="journey-teaser">Voyager 1 magnetic field data from interstellar space</div>
             </div>
             <div class="journey-next">
@@ -574,7 +575,7 @@
                 var hEl = document.getElementById('highlightsSection');
                 var hpEl = document.getElementById('highlightsPerspective');
                 if (d.highlights && d.highlights.length) {
-                    var hh = '<h2 style="color:#ffd700;margin-bottom:16px;font-size:1.3em;">What to Watch Right Now</h2><div class="highlights">';
+                    var hh = '<h2 style="color:#fff;margin-bottom:16px;font-size:1.3em;">What to Watch Right Now</h2><div class="highlights">';
                     d.highlights.forEach(function(h) {
                         hh += '<div class="highlight-card"><span class="badge badge-' + esc(h.severity) + '">' + esc(h.severity) + '</span><h3>' + esc(h.title) + '</h3><div class="detail">' + esc(h.detail) + '</div></div>';
                     });
@@ -679,7 +680,7 @@
                 // Geomagnetic Storms
                 var sEl = document.getElementById('stormsContent');
                 if (d.storms && d.storms.length) {
-                    var st = '<h3 style="color:#ffd700;font-size:1em;margin:20px 0 10px;">Recent Geomagnetic Storms</h3>';
+                    var st = '<h3 style="color:#fff;font-size:1em;margin:20px 0 10px;">Recent Geomagnetic Storms</h3>';
                     st += '<table class="data-table"><thead><tr><th>Start</th><th>Peak Kp</th><th>Scale</th></tr></thead><tbody>';
                     d.storms.slice(0, 5).forEach(function(s) {
                         st += '<tr><td>' + esc(s.startTime) + '</td><td><span class="severity-dot dot-' + sevColor(s.kpMax) + '"></span>' + esc(s.kpMax) + '</td><td>' + esc(s.gScale) + '</td></tr>';

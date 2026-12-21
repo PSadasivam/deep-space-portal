@@ -35,7 +35,7 @@ VIEWPORTS = [
     ("200% zoom", 720, 450),
 ]
 
-PAGES = ["/", "/facts", "/trajectory", "/plasma", "/density", "/dashboard", "/voyager-story",
+PAGES = ["/", "/voyager", "/voyager/trajectory", "/voyager/plasma", "/voyager/magnetic-field", "/voyager-story",
          "/voyager-light-day", "/space-intelligence", "/orbital-density", "/live-orbit",
          "/andromeda", "/andromeda/forecast", "/andromeda/dr4-update", "/andromeda/leadership",
          "/atlas", "/blackhole", "/mars", "/ai-index", "/architecture"]
@@ -56,10 +56,11 @@ PROBE = """() => {
   if (nav && getComputedStyle(nav).display !== 'none' && hit(R('#site-bar .sb-brand'), R('#site-nav'))) issues.push('brand overlaps navigation');
   const bar = R('#site-bar');
   if (bar && (bar.left > 0.5 || Math.abs(bar.width - document.documentElement.clientWidth) > 1)) issues.push('site bar is not full width');
-  const an = document.querySelector('.andromeda-nav');
-  if (an) {
+  for (const sel of ['.andromeda-nav', '.voyager-nav']) {
+    const an = document.querySelector(sel);
+    if (!an) continue;
     const c = an.querySelector('[aria-current]').getBoundingClientRect(), n = an.getBoundingClientRect();
-    if (c.left < n.left - 1 || c.right > n.right + 1) issues.push('Andromeda bar hides current page');
+    if (c.left < n.left - 1 || c.right > n.right + 1) issues.push(`${sel} hides current page`);
   }
   return issues;
 }"""

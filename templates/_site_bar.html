@@ -6,12 +6,12 @@
 {% set _p = request.path %}
 {% if _p == '/andromeda/leadership' %}{% set _section = 'leadership' %}
 {% elif _p.startswith('/andromeda') or _p in ['/atlas', '/blackhole', '/mars'] %}{% set _section = 'research' %}
-{% elif _p in ['/facts', '/trajectory', '/plasma', '/density', '/dashboard', '/voyager-story', '/voyager-light-day'] %}{% set _section = 'voyager' %}
+{% elif _p.startswith('/voyager') %}{% set _section = 'voyager' %}
 {% elif _p in ['/space-intelligence', '/orbital-density', '/live-orbit'] %}{% set _section = 'intel' %}
 {% else %}{% set _section = '' %}{% endif %}
 {% set _menus = [
     ('research', 'Research', [('/andromeda', 'Andromeda'), ('/atlas', '3I/ATLAS'), ('/blackhole', 'Black Hole'), ('/mars', 'Mars (1993)')]),
-    ('voyager', 'Voyager 1', [('/facts', 'Facts'), ('/trajectory', 'Trajectory'), ('/plasma', 'Plasma Waves'), ('/density', 'Density'), ('/dashboard', 'Magnetometer'), ('/voyager-story', 'The Voyager Story'), ('/voyager-light-day', 'One Light-Day')]),
+    ('voyager', 'Voyager 1', [('/voyager', 'Overview'), ('/voyager/trajectory', 'Where it is'), ('/voyager/magnetic-field', 'Magnetic field'), ('/voyager/plasma', 'Interstellar plasma'), ('/voyager-light-day', 'One Light-Day'), ('/voyager-story', 'The Voyager Story')]),
     ('intel', 'Space Intelligence', [('/space-intelligence', 'NEOs &amp; Space Weather'), ('/orbital-density', 'Orbital Density'), ('/live-orbit', 'Live Orbit 3D')])
 ] %}
 <style>

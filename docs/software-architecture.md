@@ -375,19 +375,27 @@ Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/ap
 
 ### 7.4 Template Architecture
 
-All 20 page templates plus 6 shared partials (`_site_bar.html`, `_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
-- Dark mission-control theme (`#0c0c0c → #1a1a2e → #16213e`)
+All 19 page templates plus 9 shared partials (`_site_bar.html`, `_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`, `_voyager_nav.html`, `_editorial_theme.html`, `_data_badge.html`) share:
+- A dark background (`#0c0c0c → #1a1a2e → #16213e`). Research pages follow the editorial visual system of ADR-006: one teal accent, white type, thin rules instead of boxes, gold for reference points (today, the Sun, the current page) and amber for simulated data. The Voyager data pages apply it through `_editorial_theme.html`; `voyager.html` is the reference implementation.
 - One sticky site bar (`_site_bar.html`: avatar and brand; Research · Voyager 1 · Space Intelligence menus; Leadership; About) and one multi-column footer (`_footer.html`). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from `request.path`.
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
 - Consistent `<header>` → `<main>` → journey navigation → `<footer>` structure
 
-Voyager 1 analytical pages are connected through a **sequential journey navigation**:
+Voyager 1 is organised as a hub with a shared section bar (`_voyager_nav.html`), matching the Andromeda pattern:
 
 ```
-Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS
+/voyager                    Overview: live figures, mission status, timeline, heliopause evidence, facts
+  → /voyager/trajectory     Where it is
+  → /voyager/plasma         Interstellar plasma: Step 1 spectrogram, Step 2 density (#density)
+  → /voyager/magnetic-field Magnetic field and position
+  Essays: /voyager-story, /voyager-light-day
 ```
 
-Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.
+The pre-hub addresses (`/facts`, `/trajectory`, `/plasma`, `/plasma-waves`, `/density`, `/dashboard`) answer with 301 redirects (`VOYAGER_REDIRECTS` in `app.py`) so shared links and search rankings carry over.
+
+**Data provenance.** Every Voyager data API returns `data_kind` (`measured`, `model` or `simulated`) and a `data_source` label from one `PROVENANCE` table in `app.py`; pages render them with `_data_badge.html`. The plasma and density charts use simulated Plasma Wave Subsystem spectra whose plasma line sits at Voyager 1's published interstellar values (2.6–3.1 kHz, 0.08–0.12 cm⁻³; Gurnett et al. 2013, Ocker et al. 2021). `tests/test_provenance.py` keeps the labels and values honest.
+
+Each Voyager data page also keeps "Previous" / "Next" links, creating a guided research narrative through the data.
 
 The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by `_andromeda_stages.html`:
 
@@ -408,9 +416,10 @@ A small set of scientific constants — Voyager 1's heliopause anchor (`121.0 AU
 
 | Consumer | Use |
 |----------|-----|
-| `app.py:_voyager1_live_stats()` | Distance, light-time, mission-age on `/facts` and `/` (date-keyed `lru_cache`) |
+| `app.py:_voyager1_live_stats()` | Distance, light-time, mission-age on `/voyager` and `/` (date-keyed `lru_cache`) |
+| `app.py:_voyager1_position_xyz()` | Voyager 1 and Earth positions for the `/voyager/magnetic-field` position chart |
 | `templates/home.html` (server-rendered) | Hero distance and "X-year journey" line |
-| `voyager1_outbound_trajectory.fetch_trajectory_synthetic()` | Synthetic trajectory points and direction vector for `/trajectory` |
+| `voyager1_outbound_trajectory.fetch_trajectory_synthetic()` | Synthetic trajectory points and direction vector for `/voyager/trajectory` |
 | `verify_voyager_position.py` | Annual reconciliation against JPL Horizons |
 
 **Why it matters.** *Consistency of message* is a product principle and an architectural one. Two implementations of the same constant inevitably drift; a visitor who notices the inconsistency loses trust in every number on the site. The single-module approach makes drift impossible — a re-anchor against JPL Horizons updates every public surface in one commit. The pattern (constants in one pure-arithmetic module; all consumers import) generalises to any future scientific model the platform exposes.
@@ -422,7 +431,7 @@ A small set of scientific constants — Voyager 1's heliopause anchor (`121.0 AU
 | Bound check | Every pre-deploy test run | `tests/test_facts.py` asserts `150 ≤ AU ≤ 250` for any date 2025–2035 |
 | End-point agreement | Every pre-deploy test run | `voyager1_project/tests/test_outbound_trajectory_position.py` asserts the synthetic-trajectory endpoint equals `voyager1_distance_au()` exactly when the step grid lands on `end_date`, and within rounding otherwise |
 | Annual reconciliation | Once per year (next: May 2027) | `verify_voyager_position.py` against JPL Horizons; re-anchor if &#124;Δ&#124; > 1.0 AU |
-| Public-facing transparency | Always | `/facts` page footer discloses the model and reconciliation schedule |
+| Public-facing transparency | Always | `/voyager` hero discloses the model and reconciliation schedule |
 
 ### 7.6 Architectural Decision Records
 
@@ -435,6 +444,7 @@ ADRs are captured inline in the ticket that introduced them rather than in a ded
 | **003** | No live JPL Horizons / network calls on the request path of storytelling pages (`/`, `/facts`) | Horizons is a *validation* concern, not a serving concern. Real-time queries would couple every page render to an external service with no value to the visitor. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **004** | Server-rendered values; no client-side ticking counters | Spinning digits trivialise the achievement. A single rendered number reads as fact, not as decoration. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **005** | Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200 % zoom) | Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. | [`docs/responsive-viewport-adr.md`](./responsive-viewport-adr.md) |
+| **006** | Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data | Pages are read by scientists and executives; dashboard-style colour competed with the data and obscured provenance. | [`docs/editorial-ui-adr.md`](./editorial-ui-adr.md) |
 
 ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by `scripts/check_viewports.py` before every UI pull request. When a future decision rises to the level of *“we will not revisit this without a written reason”*, append it to this table.
 
@@ -557,7 +567,7 @@ Plot-bearing endpoints follow this contract:
 }
 ```
 
-The `data_source` field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the **provenance principle** from the database layer to the API layer. `/api/trajectory` and `/api/magnetometer` expose it today. `/api/position`, `/api/plasma`, and `/api/density` do not yet expose the field. `/api/live-orbit-data` reports provenance through `data_status.satellites_source` (`spacetrack` or `celestrak`).
+The `data_source` field is critical to architectural integrity: it tells the consumer whether they are viewing real NASA data or a synthetic approximation. This transparency extends the **provenance principle** from the database layer to the API layer. Every Voyager data API (`/api/position`, `/api/trajectory`, `/api/magnetometer`, `/api/plasma`, `/api/density`) exposes it, together with `data_kind` (`measured`, `model` or `simulated`), from one `PROVENANCE` table in `app.py`. `/api/live-orbit-data` reports provenance through `data_status.satellites_source` (`spacetrack` or `celestrak`).
 
 ### 9.3 Error Handling Contract
 

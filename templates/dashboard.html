@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>Voyager 1 Deep Space Analysis Dashboard</title>
-    <meta name="description" content="Real-time Voyager 1 magnetometer dashboard analyzing magnetic field strength in nanotesla (nT) as the spacecraft traverses interstellar space.">
+    <title>Voyager 1 Magnetic Field | Prabhu&rsquo;s Deep Space Labs</title>
+    <meta name="description" content="Voyager 1 magnetic field: what the magnetometer measures beyond the heliopause, with every chart labelled as measured, model or simulated.">
     <meta name="author" content="Prabhu Sadasivam">
-    <link rel="canonical" href="https://prabhusadasivam.com/dashboard">
-    <meta property="og:title" content="Voyager 1 Magnetometer Dashboard | Prabhu's Deep Space Labs">
+    <link rel="canonical" href="https://prabhusadasivam.com/voyager/magnetic-field">
+    <meta property="og:title" content="Voyager 1 Magnetic Field | Prabhu's Deep Space Labs">
     <meta property="og:description" content="Real-time Voyager 1 magnetometer dashboard analyzing magnetic field strength in nanotesla in interstellar space.">
-    <meta property="og:url" content="https://prabhusadasivam.com/dashboard">
+    <meta property="og:url" content="https://prabhusadasivam.com/voyager/magnetic-field">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Voyager 1 Magnetometer Dashboard | Prabhu's Deep Space Labs">
+    <meta name="twitter:title" content="Voyager 1 Magnetic Field | Prabhu's Deep Space Labs">
     <meta name="twitter:description" content="Real-time magnetic field analysis from Voyager 1's magnetometer in interstellar space.">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Voyager 1 Deep Space Analysis Dashboard",
+        "headline": "Voyager 1 Magnetic Field",
         "description": "Real-time Voyager 1 magnetometer dashboard analyzing magnetic field strength in nanotesla as the spacecraft traverses interstellar space.",
-        "url": "https://prabhusadasivam.com/dashboard",
+        "url": "https://prabhusadasivam.com/voyager/magnetic-field",
         "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
     }
@@ -95,7 +95,7 @@
 
         .dashboard {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 30px;
             margin-bottom: 30px;
         }
@@ -328,41 +328,6 @@
             margin-top: 15px;
         }
 
-        .v1-subnav {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin: 24px 0 18px;
-        }
-        .v1-subnav a {
-            display: inline-block;
-            padding: 10px 22px;
-            min-width: 140px;
-            text-align: center;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-            border: 1px solid rgba(255,255,255,0.12);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.08) inset;
-            transform: perspective(600px) rotateX(2deg);
-            transition: all 0.25s ease;
-        }
-        .v1-subnav a:hover {
-            color: #fff;
-            transform: perspective(600px) rotateX(0deg) translateY(-3px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(78,205,196,0.35), 0 1px 0 rgba(255,255,255,0.10) inset;
-            border-color: rgba(78,205,196,0.4);
-        }
-        .v1-subnav a.active {
-            color: #ffd700;
-            border-color: rgba(255,215,0,0.4);
-            background: linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%);
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4), 0 0 14px rgba(255,215,0,0.25), 0 1px 0 rgba(255,255,255,0.08) inset;
-        }
 
         @media (max-width: 768px) {
             .dashboard {
@@ -391,8 +356,6 @@
                 gap: 8px;
             }
 
-            .v1-subnav { gap: 10px; }
-            .v1-subnav a { min-width: 120px; padding: 8px 16px; font-size: 0.85rem; }
 
             .header p { font-size: 1em; }
             .panel { padding: 18px; }
@@ -426,57 +389,75 @@
         /* Grouped nav */
         @media (max-width:768px) {
         }
+        /* Magnetic field ladder */
+        .ladder-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .ladder-filters button { padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(78,205,196,0.4); background: transparent; color: #d4dcea; font: 600 0.88rem/1.2 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+        .ladder-filters button:hover { color: #fff; background: rgba(78,205,196,0.12); }
+        .ladder-filters button[aria-pressed="true"] { color: #0c0c0c; background: #4ecdc4; border-color: #4ecdc4; }
+        .ladder-filters button:focus-visible, .ladder-row:focus-visible { outline: 3px solid #ffd700; outline-offset: 2px; }
+        .ladder-scale { display: grid; grid-template-columns: 220px minmax(0, 1fr) 150px; gap: 0 16px; margin-bottom: 6px; color: #8b97ab; font-size: 0.75rem; }
+        .ladder-scale-track { position: relative; height: 16px; }
+        .ladder-scale-track span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+        .ladder { list-style: none; margin: 0; padding: 0; }
+        .ladder-row { display: grid; grid-template-columns: 220px minmax(0, 1fr) 150px; align-items: center; gap: 0 16px; width: 100%; padding: 9px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.08); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        .ladder-row:hover .ladder-name, .ladder-row[aria-current="true"] .ladder-name { color: #fff; }
+        .ladder-name { color: #c5cfdf; font-size: 0.95rem; }
+        .ladder-track { position: relative; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.06); }
+        .ladder-bar { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, rgba(78,205,196,0.35), #4ecdc4); transition: width 0.5s ease; }
+        .ladder-row[aria-current="true"] .ladder-bar { background: linear-gradient(90deg, rgba(128,229,220,0.5), #80e5dc); box-shadow: 0 0 12px rgba(78,205,196,0.5); }
+        .ladder-row.is-voyager .ladder-bar { background: #ffd700; box-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        .ladder-row.is-voyager .ladder-name { color: #ffd700; font-weight: 700; }
+        .ladder-value { color: #e8edf6; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+        .ladder-row[hidden] { display: none; }
+        .ladder-callout { min-height: 3.4em; margin: 18px 0 8px; padding: 14px 18px; border-left: 3px solid #ffd700; background: rgba(255,215,0,0.06); color: #e8edf6; line-height: 1.6; }
+        .ladder-callout strong { color: #ffd700; }
+        .ladder-note { color: #8b97ab; font-size: 0.82rem; line-height: 1.6; }
+        @media (max-width: 720px) {
+            .ladder-scale { grid-template-columns: minmax(0, 1fr); }
+            .ladder-scale > span { display: none; }
+            .ladder-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+            .ladder-track { grid-column: 1 / -1; grid-row: 2; }
+        }
+        @media (prefers-reduced-motion: reduce) { .ladder-bar { transition: none; } }
+        /* Native dropdown lists follow the dark theme instead of white-on-white options. */
+        .controls select { color-scheme: dark; }
+        .controls select option { background-color: #1a1a2e; color: #e8edf6; }
     </style>
 </head>
 <body>
     {% include '_site_bar.html' %}
+    {% include '_data_badge.html' %}
+    {% include '_editorial_theme.html' %}
     <div class="container">
         <div class="header">
-            <h1>Voyager 1 Deep Space Analysis Dashboard</h1>
-            <p>Real-time analysis of humanity's most distant spacecraft</p>
+            <h1>Magnetic Field</h1>
+            <p>What Voyager 1&rsquo;s magnetometer measures beyond the heliopause</p>
             <div class="status-bar">
                 <div class="status-item" id="system-status">System: Loading...</div>
-                <div class="status-item" id="data-status">Source: NASA JPL & SPDF</div>
+                <div class="status-item" id="data-status">Source: Loading...</div>
                 <div class="status-item" id="update-time">Last refreshed: Loading...</div>
             </div>
         </div>
 
-        <div class="v1-subnav">
-            <a href="/facts">Facts</a>
-            <a href="/trajectory">Trajectory</a>
-            <a href="/plasma">Plasma Waves</a>
-            <a href="/density">Density</a>
-            <a href="/dashboard" class="active">Magnetometer</a>
-            <a href="/voyager-story">The Voyager Story</a>
-            <a href="/voyager-light-day">One Light-Day</a>
-        </div>
+        {% with voyager_page = 'magnetic' %}{% include '_voyager_nav.html' %}{% endwith %}
+
+        <dl class="v-stats v-stats--3" aria-label="Voyager 1 magnetometer at a glance">
+            <div><dt>~0.5 nT</dt><dd>Strength of the interstellar magnetic field around Voyager 1.</dd></div>
+            <div><dt>13 m</dt><dd>Boom that keeps the sensitive sensors away from the spacecraft&rsquo;s own magnetism.</dd></div>
+            <div><dt>Still on</dt><dd>One of Voyager 1&rsquo;s last two working science instruments, with the plasma wave instrument.</dd></div>
+        </dl>
 
         <div class="perspective">
             <h2>My Perspective</h2>
             <p>
-                The magnetometer is Voyager's compass — and it's the instrument that closed the case. When Voyager crossed into interstellar space, the plasma wave instrument heard the change and the density measurements confirmed it. But it was the magnetometer that mapped the <em>direction</em> of the magnetic field and proved that Voyager was embedded in a fundamentally different magnetic environment: no longer the Sun's field, dragged outward by the solar wind, but the galactic magnetic field of the Milky Way itself.
+                The magnetometer is Voyager's compass, and at the heliopause it delivered one of the mission's great surprises. What I find most instructive is what the scientists did next: the data did not match expectations, so they waited for a second, independent measurement before calling the crossing. That is disciplined analysis at its best.
             </p>
             <p>
-                What I find remarkable is the scale of what we're measuring. The interstellar magnetic field around Voyager is roughly 0.4–0.5 nanotesla. A refrigerator magnet is about 5 millitesla — that's ten million times stronger. Voyager is detecting a whisper of magnetism from across the galaxy, using an instrument built nearly five decades ago. Every data point on the chart below is a small miracle of engineering sensitivity.
-            </p>
-            <p>
-                This is the final chapter of the Voyager instrument story: trajectory tells you where, plasma waves tell you what it sounds like, density tells you what it's made of, and the magnetometer tells you which way the cosmic wind blows. Together, they paint a complete portrait of what it means to leave the solar system.
+                The scale is remarkable too. The interstellar field around Voyager is roughly 0.4&ndash;0.5 nanotesla; a refrigerator magnet is about 5 millitesla, ten million times stronger. Voyager detects that whisper of magnetism with an instrument built nearly five decades ago.
             </p>
         </div>
 
         <div class="dashboard">
-            <!-- Position Panel -->
-            <div class="panel">
-                <h2>Current Position</h2>
-                <div class="loading" id="position-loading">Loading position data...</div>
-                <div class="plot-container" id="position-plot"></div>
-                <div class="chart-annotation">
-                    <strong>Reading the 3D plot:</strong> This shows Voyager's current position in three-dimensional space relative to the Sun. The spacecraft is heading "up and out" — north of the ecliptic plane and away from the solar system. At 160+ AU, Voyager is farther from the Sun than any human-made object, and the gap grows by about 3.6 AU every year.
-                </div>
-                <div class="info-grid" id="position-info"></div>
-                <div class="error" id="position-error" style="display: none;"></div>
-            </div>
-
             <!-- Magnetometer Panel -->
             <div class="panel magnetometer-panel">
                 <h2>Magnetometer Data</h2>
@@ -501,43 +482,66 @@
             </div>
         </div>
 
-        <div class="mission-info">
-            <h2 style="color: #ffd700; margin-bottom: 15px;">Mission Overview</h2>
-            <p style="margin-bottom: 15px;">
-                Voyager 1, launched on September 5, 1977, is currently humanity's most distant artificial object, 
-                traveling through interstellar space at over 160 AU from the Sun. This dashboard provides 
-                real-time analysis of its position and magnetic field measurements from NASA's archives.
-            </p>
-            <div class="mission-stats">
-                <div class="info-item">
-                    <div class="info-label">Launch Date</div>
-                    <div class="info-value">September 5, 1977</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Current Environment</div>
-                    <div class="info-value">Interstellar Medium</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Data Sources</div>
-                    <div class="info-value">NASA JPL HORIZONS & SPDF</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Mission Status</div>
-                    <div class="info-value">Active & Transmitting</div>
-                </div>
+        <section class="v-section" aria-labelledby="ladder-heading">
+            <h2 id="ladder-heading">Putting 0.5 nanotesla in perspective</h2>
+            <p class="v-intro">Magnetic fields span more than twenty powers of ten. The bars use a logarithmic scale, so each step to the right is ten times stronger. Choose a group, then select any row to compare it with the field around Voyager 1.</p>
+            <div class="ladder-filters" role="group" aria-label="Show fields">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-filter="space" aria-pressed="false">Space</button>
+                <button type="button" data-filter="everyday" aria-pressed="false">Everyday</button>
+                <button type="button" data-filter="extreme" aria-pressed="false">Extreme</button>
             </div>
-        </div>
+            <div class="ladder-scale" aria-hidden="true"><span></span><div class="ladder-scale-track" id="ladder-scale"></div><span></span></div>
+            <ul class="ladder" id="ladder">
+                <li><button type="button" class="ladder-row is-voyager" data-group="space" data-tesla="5e-10" data-name="Voyager 1, interstellar space" data-label="~0.5 nT"><span class="ladder-name">Voyager 1, interstellar space</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.5 nT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="5e-10" data-name="Milky Way, average" data-label="~0.5 nT"><span class="ladder-name">Milky Way, average</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.5 nT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="5e-09" data-name="Solar wind at Earth&rsquo;s orbit" data-label="~5 nT"><span class="ladder-name">Solar wind at Earth&rsquo;s orbit</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~5 nT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="everyday" data-tesla="5e-05" data-name="Earth&rsquo;s surface" data-label="25&ndash;65 &micro;T"><span class="ladder-name">Earth&rsquo;s surface</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">25&ndash;65 &micro;T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="0.0001" data-name="The Sun&rsquo;s surface, average" data-label="~0.1 mT"><span class="ladder-name">The Sun&rsquo;s surface, average</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.1 mT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="0.0004" data-name="Jupiter&rsquo;s cloud tops" data-label="~0.4 mT"><span class="ladder-name">Jupiter&rsquo;s cloud tops</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.4 mT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="everyday" data-tesla="0.005" data-name="Fridge magnet" data-label="~5 mT"><span class="ladder-name">Fridge magnet</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~5 mT</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="space" data-tesla="0.3" data-name="Sunspot" data-label="~0.3 T"><span class="ladder-name">Sunspot</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~0.3 T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="everyday" data-tesla="3" data-name="MRI scanner" data-label="1.5&ndash;3 T"><span class="ladder-name">MRI scanner</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">1.5&ndash;3 T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="extreme" data-tesla="45" data-name="Strongest steady lab magnet" data-label="45 T"><span class="ladder-name">Strongest steady lab magnet</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">45 T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="extreme" data-tesla="1e+08" data-name="Neutron star" data-label="~10<sup>8</sup> T"><span class="ladder-name">Neutron star</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">~10<sup>8</sup> T</span></button></li>
+                <li><button type="button" class="ladder-row" data-group="extreme" data-tesla="1e+11" data-name="Magnetar" data-label="up to ~10<sup>11</sup> T"><span class="ladder-name">Magnetar</span><span class="ladder-track" aria-hidden="true"><span class="ladder-bar"></span></span><span class="ladder-value">up to ~10<sup>11</sup> T</span></button></li>
+            </ul>
+            <p class="ladder-callout" id="ladder-callout" aria-live="polite"></p>
+            <p class="ladder-note">Typical published values, rounded to an order of magnitude where they vary. The Milky Way&rsquo;s average field is a few microgauss (about 0.3&ndash;0.6 nT), comparable to what Voyager 1 measures just beyond the heliopause.</p>
+        </section>
+
+        <section class="v-section" aria-labelledby="puzzle-heading">
+            <h2 id="puzzle-heading">The field-direction puzzle</h2>
+            <p class="v-intro">In August 2012 the magnetometer saw something nobody expected. Here is how the puzzle unfolded, and why it took a second instrument to settle it.</p>
+            <div class="v-steps">
+                <article>
+                    <span>Expected</span>
+                    <h3>A swing in direction</h3>
+                    <p>Inside the heliosphere the Sun&rsquo;s field winds into a spiral. Crossing into interstellar space, scientists expected the field to swing toward the galaxy&rsquo;s own direction.</p>
+                </article>
+                <article>
+                    <span>Observed</span>
+                    <h3>Stronger, but barely turned</h3>
+                    <p>At the crossing the field grew stronger, but its direction hardly changed (Burlaga, Ness &amp; Stone 2013). On its own, that looked like Voyager might still be inside the Sun&rsquo;s bubble.</p>
+                </article>
+                <article>
+                    <span>Resolved</span>
+                    <h3>A second instrument decides</h3>
+                    <p>The plasma wave instrument measured a 40-fold jump in density (Gurnett et al. 2013), confirming the crossing. The leading explanation is that the interstellar field drapes around the heliosphere. <a href="/voyager/plasma">See the plasma measurement</a></p>
+                </article>
+            </div>
+        </section>
 
         <div class="journey-nav">
             <div class="journey-prev">
                 <div class="journey-label">← Previous</div>
-                <a href="/density">Electron Density</a>
-                <div class="journey-teaser">What the interstellar medium is made of</div>
+                <a href="/voyager/trajectory">Where it is</a>
+                <div class="journey-teaser">How far we've thrown a bottle into the ocean</div>
             </div>
             <div class="journey-next">
                 <div class="journey-label">Continue the Journey →</div>
-                <a href="/voyager-story">The Voyager Story</a>
-                <div class="journey-teaser">A whisper from the edge — the human story behind the data</div>
+                <a href="/voyager/plasma">Interstellar plasma</a>
+                <div class="journey-teaser">The measurement that settled it</div>
             </div>
         </div>
 
@@ -550,21 +554,57 @@
     </div>
 
     <script>
-        // Global variables
-        let autoRefreshInterval;
         
         // Initialize dashboard
         document.addEventListener('DOMContentLoaded', function() {
             checkSystemStatus();
-            loadPositionData();
             loadMagnetometerData();
-            
-            // Set up auto-refresh every 5 minutes
-            autoRefreshInterval = setInterval(function() {
-                loadPositionData();
-                // Don't auto-refresh magnetometer data as it's more expensive
-            }, 5 * 60 * 1000);
         });
+
+        // Magnetic field ladder: log-scale bars, group filters and a comparison callout.
+        (function () {
+            var MIN = -10.5, MAX = 11.5, VOYAGER = 5e-10;
+            var rows = Array.prototype.slice.call(document.querySelectorAll('.ladder-row'));
+            var callout = document.getElementById('ladder-callout');
+            var pct = function (t) { return (Math.log10(t) - MIN) / (MAX - MIN) * 100; };
+            var scale = document.getElementById('ladder-scale');
+            [['1 nT', 1e-9], ['1 \u00b5T', 1e-6], ['1 mT', 1e-3], ['1 T', 1], ['10\u2076 T', 1e6], ['10\u2079 T', 1e9]].forEach(function (tick) {
+                var el = document.createElement('span');
+                el.textContent = tick[0];
+                el.style.left = pct(tick[1]) + '%';
+                scale.appendChild(el);
+            });
+            function ratioText(r) {
+                if (r < 1.5) return 'about the same as';
+                var words = [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']];
+                if (r >= 1e15) return 'about 10<sup>' + Math.round(Math.log10(r)) + '</sup> times stronger than';
+                for (var i = 0; i < words.length; i++) {
+                    if (r >= words[i][0]) return 'about ' + Math.round(r / words[i][0]).toLocaleString('en-US') + ' ' + words[i][1] + ' times stronger than';
+                }
+                var p = Math.pow(10, Math.floor(Math.log10(r)) - 1);
+                return 'about ' + (Math.round(r / p) * p).toLocaleString('en-US') + ' times stronger than';
+            }
+            function select(row) {
+                rows.forEach(function (r) { r.setAttribute('aria-current', r === row ? 'true' : 'false'); });
+                var t = parseFloat(row.dataset.tesla);
+                callout.innerHTML = row.classList.contains('is-voyager')
+                    ? '<strong>' + row.dataset.name + ':</strong> ' + row.dataset.label + '. Select another row to compare.'
+                    : '<strong>' + row.dataset.name + ':</strong> ' + row.dataset.label + ', ' + ratioText(t / VOYAGER) + ' the field around Voyager 1.';
+            }
+            rows.forEach(function (row) {
+                row.querySelector('.ladder-bar').style.width = pct(parseFloat(row.dataset.tesla)) + '%';
+                row.addEventListener('click', function () { select(row); });
+            });
+            document.querySelectorAll('.ladder-filters button').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var f = btn.dataset.filter;
+                    document.querySelectorAll('.ladder-filters button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+                    // Voyager 1 always stays visible as the reference.
+                    rows.forEach(function (r) { r.parentElement.hidden = !(f === 'all' || r.dataset.group === f || r.classList.contains('is-voyager')); });
+                });
+            });
+            select(rows.filter(function (r) { return r.dataset.name.indexOf('Earth') === 0; })[0]);
+        })();
 
         function checkSystemStatus() {
             fetch('/api/status')
@@ -572,8 +612,6 @@
                 .then(data => {
                     document.getElementById('system-status').textContent = 
                         `System: ${data.status.toUpperCase()}`;
-                    document.getElementById('data-status').textContent = 
-                        `Source: NASA JPL & SPDF`;
                     updateTimestamp();
                 })
                 .catch(error => {
@@ -586,68 +624,6 @@
             const now = new Date();
             document.getElementById('update-time').textContent = 
                 `Last refreshed: ${now.toLocaleDateString('en-US', {month:'long',day:'numeric',year:'numeric'})} ${now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'})}`;
-        }
-
-        function loadPositionData() {
-            const loading = document.getElementById('position-loading');
-            const plot = document.getElementById('position-plot');
-            const info = document.getElementById('position-info');
-            const error = document.getElementById('position-error');
-
-            loading.style.display = 'block';
-            error.style.display = 'none';
-
-            fetch('/api/position')
-                .then(response => response.json())
-                .then(data => {
-                    loading.style.display = 'none';
-                    
-                    if (data.error) {
-                        error.textContent = data.error;
-                        error.style.display = 'block';
-                        return;
-                    }
-
-                    // Display plot
-                    plot.innerHTML = `<img src="data:image/png;base64,${data.plot}" alt="Voyager 1 Position Plot">`;
-
-                    // Display info
-                    info.innerHTML = `
-                        <div class="info-item">
-                            <div class="info-label">Distance from Sun</div>
-                            <div class="info-value">${data.distance} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Position X</div>
-                            <div class="info-value">${data.position.x} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Position Y</div>
-                            <div class="info-value">${data.position.y} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Position Z</div>
-                            <div class="info-value">${data.position.z} AU</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Galactic Longitude</div>
-                            <div class="info-value">${data.galactic.longitude}</div>
-                        </div>
-                        <div class="info-item">
-                            <div class="info-label">Galactic Latitude</div>
-                            <div class="info-value">${data.galactic.latitude}</div>
-                        </div>
-                    `;
-                    
-                    updateTimestamp();
-                })
-                .catch(error => {
-                    loading.style.display = 'none';
-                    document.getElementById('position-error').textContent = 
-                        'Failed to load position data: ' + error.message;
-                    document.getElementById('position-error').style.display = 'block';
-                    console.error('Position data error:', error);
-                });
         }
 
         function loadMagnetometerData() {
@@ -673,6 +649,7 @@
 
                     // Display plot
                     plot.innerHTML = `<img src="data:image/png;base64,${data.plot}" alt="Voyager 1 Magnetometer Plot">`;
+                    renderDataBadge(document.getElementById('data-status'), data);
 
                     // Display info
                     info.innerHTML = `
@@ -717,24 +694,6 @@
             loadMagnetometerData();
         }
 
-        // Auto-refresh position data every 5 minutes
-        function startAutoRefresh() {
-            if (autoRefreshInterval) {
-                clearInterval(autoRefreshInterval);
-            }
-            autoRefreshInterval = setInterval(loadPositionData, 5 * 60 * 1000);
-        }
-
-        // Handle page visibility changes to pause/resume auto-refresh
-        document.addEventListener('visibilitychange', function() {
-            if (document.hidden) {
-                if (autoRefreshInterval) {
-                    clearInterval(autoRefreshInterval);
-                }
-            } else {
-                startAutoRefresh();
-            }
-        });
     </script>
     {% include '_scroll_top.html' %}
 </body>

@@ -71,7 +71,7 @@ def test_live_stats_shape_and_types():
     expected_keys = {
         'distance_au', 'distance_km_billions', 'distance_miles_billions',
         'light_time_one_way_hours', 'light_time_round_trip_hours',
-        'mission_age_years', 'as_of_utc',
+        'mission_age_years', 'mission_age_months', 'mission_age_days', 'mission_days', 'as_of_utc',
     }
     assert set(stats.keys()) == expected_keys
     assert isinstance(stats['distance_au'], float)
@@ -132,14 +132,14 @@ def client():
 
 
 def test_facts_route_returns_200(client):
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     assert resp.status_code == 200
     assert b'Voyager 1' in resp.data
 
 
 def test_facts_route_renders_dynamic_distance(client):
     """Page body must contain the computed AU value, not a hard-coded one."""
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     today = datetime.datetime.now(datetime.timezone.utc).date()
     expected_au = round(voyager1_distance_au(today), 1)
     assert f'{expected_au} AU'.encode() in resp.data
@@ -147,14 +147,14 @@ def test_facts_route_renders_dynamic_distance(client):
 
 def test_facts_route_has_no_stale_refresh_string(client):
     """The hard-coded 'April 2026' staleness must be gone."""
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     assert b'April 2026' not in resp.data
     assert b'Last refreshed' not in resp.data  # replaced with "As of"
 
 
 def test_facts_route_carries_honesty_footer(client):
     """Per acceptance criteria: footer must disclose the synthetic model."""
-    resp = client.get('/facts')
+    resp = client.get('/voyager')
     assert b'calibrated linear model' in resp.data
     assert b'JPL Horizons' in resp.data
 
@@ -272,7 +272,7 @@ def test_home_research_grid_links_every_programme(client):
     """The research grid replaces the Where-to-Next block as the curated entry point."""
     html = client.get('/').get_data(as_text=True)
     research = re.search(r'<section\b[^>]*\bid="research"[^>]*>(.*?)</section>', html, re.DOTALL)[1]
-    for path in ('/andromeda', '/facts', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
+    for path in ('/andromeda', '/voyager', '/atlas', '/space-intelligence', '/blackhole', '/mars'):
         assert f'href="{path}"' in research, f'Research entry point missing: {path}'
     assert 'Hypothesis' in research
 
@@ -378,3 +378,13 @@ def test_atlas_preserves_leadership_insight_phrase(client):
     )
 
 
+
+
+@pytest.mark.parametrize("today, expected", [
+    (datetime.date(2026, 12, 21), (49, 3, 16)),
+    (datetime.date(2026, 12, 4), (49, 2, 29)),
+    (datetime.date(2027, 9, 5), (50, 0, 0)),
+])
+def test_mission_age_is_calendar_exact(today, expected):
+    stats = _voyager1_live_stats(today)
+    assert (stats['mission_age_years'], stats['mission_age_months'], stats['mission_age_days']) == expected

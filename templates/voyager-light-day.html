@@ -55,15 +55,6 @@
         @media (max-width:768px) {
         }
 
-        .v1-subnav { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 24px 0 8px; }
-        .v1-subnav a {
-            display: inline-block; padding: 10px 22px; min-width: 140px; text-align: center;
-            color: #ccc; text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 10px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
-            border: 1px solid rgba(255,255,255,0.12);
-        }
-        .v1-subnav a:hover { color: #fff; border-color: rgba(78,205,196,0.4); }
-        .v1-subnav a.active { color: #ffd700; border-color: rgba(255,215,0,0.4); background: linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%); }
 
         .article { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 40px 48px; }
         @media (max-width: 720px) { .article { padding: 26px 20px; } .header h1 { font-size: 2em; } }
@@ -112,93 +103,117 @@
 </head>
 <body>
     {% include '_site_bar.html' %}
-    <div class="container">
+    {% include '_editorial_theme.html' %}
+    <div class="container v-essay">
         <div class="header">
             <h1>One Light-Day</h1>
             <p class="subtitle">On 18 November 2026, Voyager 1 became the first human-made object one light-day from Earth. What that means, checked against NASA&rsquo;s own ephemeris, and three things the date alone doesn&rsquo;t tell you.</p>
             <div class="updated">Published 1 November 2026</div>
         </div>
 
-        <div class="v1-subnav">
-            <a href="/facts">Facts</a>
-            <a href="/trajectory">Trajectory</a>
-            <a href="/plasma">Plasma Waves</a>
-            <a href="/density">Density</a>
-            <a href="/dashboard">Magnetometer</a>
-            <a href="/voyager-story">The Voyager Story</a>
-            <a href="/voyager-light-day" class="active">One Light-Day</a>
+        {% with voyager_page = 'light-day' %}{% include '_voyager_nav.html' %}{% endwith %}
+
+        <div class="essay-layout">
+            <article class="article">
+
+                <div class="hero-stat">
+                    <div class="num">25,902,068,356 km</div>
+                    <div class="lbl">how far light travels in 24 hours: one light-day (16,094,799,096 miles)</div>
+                </div>
+
+                <h2 id="what">What a light-day is</h2>
+                <p>A light-day is a distance, not a time: how far light, or a radio signal, gets in one day. Measured that way, the rest of the solar system is close.</p>
+                <table class="scale">
+                    <thead><tr><th>From Earth to&hellip;</th><th>Light takes</th></tr></thead>
+                    <tbody>
+                        <tr><td>The Moon</td><td class="num">1.3 seconds</td></tr>
+                        <tr><td>The Sun</td><td class="num">8 minutes 20 seconds</td></tr>
+                        <tr><td>Mars</td><td class="num">3 to 22 minutes</td></tr>
+                        <tr><td>Neptune, the farthest planet</td><td class="num">about 4 hours 10 minutes</td></tr>
+                        <tr class="v1"><td>Voyager 1, on 18 November 2026</td><td class="num">24 hours</td></tr>
+                        <tr><td>Proxima Centauri, the nearest star</td><td class="num">4.24 years</td></tr>
+                    </tbody>
+                </table>
+                <p>It took Voyager 1 <strong>49 years, 2 months and 11 days</strong> to get one light-day from home. At its current pace of about 3.56 astronomical units a year, the next light-day will take roughly another 49 years, long after its radio has gone quiet. Proxima Centauri is more than 1,500 light-days away.</p>
+                <p>After the milestone, a command sent from Earth takes a full day to arrive, and the reply another day to come back. As NASA&rsquo;s project manager Suzanne Dodd put it: send your message, go home, and wait two days.</p>
+
+                <h2 id="three-things">Three things the date doesn&rsquo;t tell you</h2>
+                <p>NASA gives the moment as <strong>18 November 2026, 10:16:07 UTC</strong>. To see the milestone in context, I pulled a daily position for Voyager 1 from JPL Horizons, NASA&rsquo;s own ephemeris service, for 2026 and 2027.</p>
+
+                <figure class="figure">
+                    <a href="/images/voyager1_light_day_large.png" aria-label="Open a larger version of the light-time chart">
+                        <img src="/images/voyager1_light_day.png" alt="Chart of Voyager 1's one-way signal time from Earth, 2026 to 2027. The blue line rises through 24 hours in mid-November 2026, dips back toward 24 hours in April 2027 without crossing it, then climbs. A dashed grey line for distance from the Sun crosses 24 light-hours in early February 2027." loading="lazy">
+                    </a>
+                    <figcaption>Blue: how long a radio signal takes between Voyager 1 and Earth. Grey: Voyager&rsquo;s distance from the Sun, in the same units. The wobble in the blue line is Earth&rsquo;s own orbit.</figcaption>
+                </figure>
+
+                <div class="finding">
+                    <h3>1. Measured from the Sun, the milestone comes later</h3>
+                    <p>The milestone is measured from Earth. At the November crossing, Earth was on the far side of the Sun from Voyager 1, adding about three-quarters of an astronomical unit to the gap. Measured from the Sun, Voyager 1 does not reach one light-day until about <strong>4 February 2027</strong>.</p>
+                </div>
+                <div class="finding">
+                    <h3>2. Once crossed, never crossed back, by 1.4 minutes</h3>
+                    <p>Earth circles the Sun faster than Voyager is leaving, so for a few months each year the distance actually shrinks; NASA notes its own distance counters sometimes run backwards. After November, Earth swings back toward Voyager&rsquo;s side, and on <strong>24 April 2027</strong> the signal time bottoms out at 1,441.4 minutes, just <strong>1.4 minutes</strong> more than a full day. Then it climbs for good. The line is crossed once, with almost nothing to spare.</p>
+                </div>
+                <div class="finding">
+                    <h3>3. Earth hears it the next day</h3>
+                    <p>NASA&rsquo;s moment was the instant the distance between Earth and Voyager equaled one light-day. A radio signal, though, spends a day in flight while Earth keeps moving. The first signals that took a full 24 hours to arrive reached Earth around <strong>02:18 UTC on 19 November</strong>. The milestone happened on the 18th. We heard about it on the 19th, from where Voyager <em>was</em>.</p>
+                </div>
+
+                <p>The line marks no physical boundary for the spacecraft. NASA expected Voyager 1 to detect nothing as it passed the line. The significance is ours: a measure of how far a machine built in the 1970s has carried us, and how patient you have to be to talk to it.</p>
+
+                <div class="lesson">
+                    <div class="lesson-title">Leadership Insight</div>
+                    <p>The same milestone is 18 November, 19 November or 4 February, depending on whether you measure the gap, the signal, or the distance from the Sun. None of those dates is wrong. They answer different questions.</p>
+                    <p><strong>When you announce a milestone, say what it is measured against.</strong> A number without its frame of reference invites three people to report three different dates and all be right.</p>
+                </div>
+
+                <h2 id="method">How this was checked</h2>
+                <ul>
+                    <li><strong>Data.</strong> JPL Horizons ephemeris for Voyager 1 (target &minus;31), seen from Earth&rsquo;s centre, one point per day from January 2026 to January 2028: distance from the Sun, distance from Earth, and one-way light-time. The data and script are in the <a href="https://github.com/PSadasivam/voyager1-analysis" target="_blank" rel="noopener">voyager1-analysis repository</a> (<code>voyager1_light_day.py</code>), so anyone can re-run it.</li>
+                    <li><strong>NASA&rsquo;s date.</strong> 18 November 2026, 10:16:07 UTC (5:16:07 a.m. EST), from NASA&rsquo;s light-day page.</li>
+                    <li><strong>This site&rsquo;s own numbers.</strong> The distance and light-time on the <a href="/voyager">Voyager 1 hub</a> come from a simple linear model, now corrected for Earth&rsquo;s position. It agrees with Horizons to within about 0.15 astronomical units, a little over a minute of light-time.</li>
+                </ul>
+
+                <h2 id="sources">Sources</h2>
+                <ol class="sources">
+                    <li>NASA. <em>What Is a Light-Day?</em> <a href="https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                    <li>NASA (29 Oct 2026). <em>NASA&rsquo;s Voyager 1 Conserves Power, Resolves Brief Communications Pause.</em> <a href="https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                    <li>NASA. <em>Voyager Frequently Asked Questions</em> (distance counters running backwards). <a href="https://science.nasa.gov/mission/voyager/frequently-asked-questions/" target="_blank" rel="noopener">science.nasa.gov</a></li>
+                    <li>NASA/JPL Solar System Dynamics. <em>Horizons System.</em> <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">ssd.jpl.nasa.gov/horizons</a></li>
+                </ol>
+                <p class="note">Read the full mission narrative in <a href="/voyager-story">The Voyager Story</a>.</p>
+            </article>
+            <aside class="essay-rail" aria-label="Key dates and contents">
+                <p class="rail-label">Key dates</p>
+                <dl class="rail-dates">
+                    <dt>18 Nov 2026, 10:16 UTC</dt><dd>Earth&ndash;Voyager distance reaches one light-day</dd>
+                    <dt>19 Nov 2026, 02:18 UTC</dt><dd>First signals a full day in flight reach Earth</dd>
+                    <dt>4 Feb 2027</dt><dd>One light-day from the Sun</dd>
+                    <dt>24 Apr 2027</dt><dd>Closest return: 1.4 minutes above a light-day</dd>
+                </dl>
+                <p class="rail-label">On this page</p>
+                <ol>
+                    <li><a href="#what">What a light-day is</a></li>
+                    <li><a href="#three-things">Three things the date doesn&rsquo;t tell you</a></li>
+                    <li><a href="#method">How this was checked</a></li>
+                    <li><a href="#sources">Sources</a></li>
+                </ol>
+            </aside>
         </div>
 
-        <article class="article">
-
-            <div class="hero-stat">
-                <div class="num">25,902,068,356 km</div>
-                <div class="lbl">how far light travels in 24 hours: one light-day (16,094,799,096 miles)</div>
+        <div class="journey-nav">
+            <div class="journey-prev">
+                <div class="journey-label">← Previous</div>
+                <a href="/voyager/plasma">Interstellar plasma</a>
+                <div class="journey-teaser">The measurement that settled it</div>
             </div>
-
-            <h2>What a light-day is</h2>
-            <p>A light-day is a distance, not a time: how far light, or a radio signal, gets in one day. Measured that way, the rest of the solar system is close.</p>
-            <table class="scale">
-                <thead><tr><th>From Earth to&hellip;</th><th>Light takes</th></tr></thead>
-                <tbody>
-                    <tr><td>The Moon</td><td class="num">1.3 seconds</td></tr>
-                    <tr><td>The Sun</td><td class="num">8 minutes 20 seconds</td></tr>
-                    <tr><td>Mars</td><td class="num">3 to 22 minutes</td></tr>
-                    <tr><td>Neptune, the farthest planet</td><td class="num">about 4 hours 10 minutes</td></tr>
-                    <tr class="v1"><td>Voyager 1, on 18 November 2026</td><td class="num">24 hours</td></tr>
-                    <tr><td>Proxima Centauri, the nearest star</td><td class="num">4.24 years</td></tr>
-                </tbody>
-            </table>
-            <p>It took Voyager 1 <strong>49 years, 2 months and 11 days</strong> to get one light-day from home. At its current pace of about 3.56 astronomical units a year, the next light-day will take roughly another 49 years, long after its radio has gone quiet. Proxima Centauri is more than 1,500 light-days away.</p>
-            <p>After the milestone, a command sent from Earth takes a full day to arrive, and the reply another day to come back. As NASA&rsquo;s project manager Suzanne Dodd put it: send your message, go home, and wait two days.</p>
-
-            <h2>Three things the date doesn&rsquo;t tell you</h2>
-            <p>NASA gives the moment as <strong>18 November 2026, 10:16:07 UTC</strong>. To see the milestone in context, I pulled a daily position for Voyager 1 from JPL Horizons, NASA&rsquo;s own ephemeris service, for 2026 and 2027.</p>
-
-            <figure class="figure">
-                <a href="/images/voyager1_light_day_large.png" aria-label="Open a larger version of the light-time chart">
-                    <img src="/images/voyager1_light_day.png" alt="Chart of Voyager 1's one-way signal time from Earth, 2026 to 2027. The blue line rises through 24 hours in mid-November 2026, dips back toward 24 hours in April 2027 without crossing it, then climbs. A dashed grey line for distance from the Sun crosses 24 light-hours in early February 2027." loading="lazy">
-                </a>
-                <figcaption>Blue: how long a radio signal takes between Voyager 1 and Earth. Grey: Voyager&rsquo;s distance from the Sun, in the same units. The wobble in the blue line is Earth&rsquo;s own orbit.</figcaption>
-            </figure>
-
-            <div class="finding">
-                <h3>1. Measured from the Sun, the milestone comes later</h3>
-                <p>The milestone is measured from Earth. At the November crossing, Earth was on the far side of the Sun from Voyager 1, adding about three-quarters of an astronomical unit to the gap. Measured from the Sun, Voyager 1 does not reach one light-day until about <strong>4 February 2027</strong>.</p>
+            <div class="journey-next">
+                <div class="journey-label">Continue the Journey →</div>
+                <a href="/voyager-story">The Voyager Story</a>
+                <div class="journey-teaser">A whisper from the edge &mdash; the human story behind the data</div>
             </div>
-            <div class="finding">
-                <h3>2. Once crossed, never crossed back, by 1.4 minutes</h3>
-                <p>Earth circles the Sun faster than Voyager is leaving, so for a few months each year the distance actually shrinks; NASA notes its own distance counters sometimes run backwards. After November, Earth swings back toward Voyager&rsquo;s side, and on <strong>24 April 2027</strong> the signal time bottoms out at 1,441.4 minutes, just <strong>1.4 minutes</strong> more than a full day. Then it climbs for good. The line is crossed once, with almost nothing to spare.</p>
-            </div>
-            <div class="finding">
-                <h3>3. Earth hears it the next day</h3>
-                <p>NASA&rsquo;s moment was the instant the distance between Earth and Voyager equaled one light-day. A radio signal, though, spends a day in flight while Earth keeps moving. The first signals that took a full 24 hours to arrive reached Earth around <strong>02:18 UTC on 19 November</strong>. The milestone happened on the 18th. We heard about it on the 19th, from where Voyager <em>was</em>.</p>
-            </div>
-
-            <p>The line marks no physical boundary for the spacecraft. NASA expected Voyager 1 to detect nothing as it passed the line. The significance is ours: a measure of how far a machine built in the 1970s has carried us, and how patient you have to be to talk to it.</p>
-
-            <div class="lesson">
-                <div class="lesson-title">Leadership Insight</div>
-                <p>The same milestone is 18 November, 19 November or 4 February, depending on whether you measure the gap, the signal, or the distance from the Sun. None of those dates is wrong. They answer different questions.</p>
-                <p><strong>When you announce a milestone, say what it is measured against.</strong> A number without its frame of reference invites three people to report three different dates and all be right.</p>
-            </div>
-
-            <h2>How this was checked</h2>
-            <ul>
-                <li><strong>Data.</strong> JPL Horizons ephemeris for Voyager 1 (target &minus;31), seen from Earth&rsquo;s centre, one point per day from January 2026 to January 2028: distance from the Sun, distance from Earth, and one-way light-time. The data and script are in the <a href="https://github.com/PSadasivam/voyager1-analysis" target="_blank" rel="noopener">voyager1-analysis repository</a> (<code>voyager1_light_day.py</code>), so anyone can re-run it.</li>
-                <li><strong>NASA&rsquo;s date.</strong> 18 November 2026, 10:16:07 UTC (5:16:07 a.m. EST), from NASA&rsquo;s light-day page.</li>
-                <li><strong>This site&rsquo;s own numbers.</strong> The distance and light-time on <a href="/facts">/facts</a> come from a simple linear model, now corrected for Earth&rsquo;s position. It agrees with Horizons to within about 0.15 astronomical units, a little over a minute of light-time.</li>
-            </ul>
-
-            <h2>Sources</h2>
-            <ol class="sources">
-                <li>NASA. <em>What Is a Light-Day?</em> <a href="https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                <li>NASA (29 Oct 2026). <em>NASA&rsquo;s Voyager 1 Conserves Power, Resolves Brief Communications Pause.</em> <a href="https://science.nasa.gov/blogs/voyager/2026/10/29/nasas-voyager-1-conserves-power-resolves-brief-communications-pause/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                <li>NASA. <em>Voyager Frequently Asked Questions</em> (distance counters running backwards). <a href="https://science.nasa.gov/mission/voyager/frequently-asked-questions/" target="_blank" rel="noopener">science.nasa.gov</a></li>
-                <li>NASA/JPL Solar System Dynamics. <em>Horizons System.</em> <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">ssd.jpl.nasa.gov/horizons</a></li>
-            </ol>
-            <p class="note">Read the full mission narrative in <a href="/voyager-story">The Voyager Story</a>.</p>
-        </article>
+        </div>
 
         {% set data_links = [
             {'url': 'https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/', 'label': 'NASA: What Is a Light-Day?', 'external': True},

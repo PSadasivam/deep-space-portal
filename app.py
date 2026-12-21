@@ -24,6 +24,8 @@ import os
 import sys
 import tempfile
 import time
+import threading
+import functools
 from pathlib import Path
 
 # Add sibling voyager1 science project to import path.
@@ -43,7 +45,7 @@ import numpy as np
 import pandas as pd
 import requests as http_requests
 
-from flask import Flask, render_template, jsonify, request, Response
+from flask import Flask, render_template, jsonify, request, Response, redirect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -51,7 +53,6 @@ import matplotlib.dates as mdates
 
 # Import science modules from voyager1_project
 from voyager1_magneticfield_nTS_analysis import (
-    fetch_ephemeris, 
     fetch_real_voyager_data, 
     fetch_real_voyager_data_alternative,
     plot_csv as original_plot_csv,
@@ -68,10 +69,13 @@ from voyager1_density_extraction import PlasmaFrequencyTracker
 from voyager1_plasma_wave_analysis import VoyagerPWSData
 from voyager1_position_model import (
     AU_KM,
+    DIRECTION_DEC_DEGREES,
+    DIRECTION_RA_HOURS,
     KM_MILES,
     LIGHT_SECONDS_PER_AU,
     ONE_LIGHT_DAY_UTC,
     VOYAGER1_LAUNCH,
+    _earth_heliocentric_equatorial_au,
     voyager1_distance_au,
     voyager1_earth_distance_au,
 )
@@ -123,6 +127,19 @@ def favicon():
     return send_from_directory(Path(__file__).resolve().parent / 'Images', 'favicon.ico',
                                mimetype='image/x-icon', max_age=86400)
 
+# Matplotlib (including its mathtext tick-label parser) is not thread-safe. Pages such as
+# /voyager/plasma request two charts at once, so rendering is serialised; data fetching is not.
+_MPL_LOCK = threading.Lock()
+
+
+def _matplotlib_serialized(fn):
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with _MPL_LOCK:
+            return fn(*args, **kwargs)
+    return wrapper
+
+
 def plot_to_base64(fig):
     """Convert matplotlib figure to base64 string for web display."""
     img = io.BytesIO()
@@ -132,11 +149,38 @@ def plot_to_base64(fig):
     plt.close(fig)
     return plot_url
 
+# Every Voyager data API states what its numbers are, so pages never present a
+# model or simulation as a spacecraft measurement.
+PROVENANCE = {
+    'horizons': ('measured', 'NASA JPL Horizons ephemeris'),
+    'position_model': ('model', 'PDSL Voyager 1 Position Model · calibrated, reconciled annually with JPL Horizons'),
+    'trajectory_model': ('model', 'PDSL Voyager 1 Trajectory Model · anchored to the PDSL position model, not JPL Horizons'),
+    'spdf_mag': ('measured', 'NASA SPDF · Voyager 1 magnetometer (MAG)'),
+    'simulated_mag': ('simulated', 'PDSL Magnetometer Simulator · set to the ~0.4–0.5 nT field near Voyager 1, not a NASA measurement'),
+    'simulated_pws': ('simulated', 'PDSL Plasma-Wave Simulator · tuned to published Voyager 1 values, not a NASA measurement'),
+}
+
+
+def provenance(key):
+    """Return the data_kind / data_source fields for an API response."""
+    kind, label = PROVENANCE[key]
+    return {'data_kind': kind, 'data_source': label}
+
+def _voyager1_position_xyz(now):
+    """Voyager 1 and Earth heliocentric J2000 equatorial positions (AU) from the shared position model (ADR-002)."""
+    r = voyager1_distance_au(now.date())
+    ra = np.radians(DIRECTION_RA_HOURS * 15.0)
+    dec = np.radians(DIRECTION_DEC_DEGREES)
+    v_pos = r * np.array([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)])
+    return v_pos, np.array(_earth_heliocentric_equatorial_au(now))
+
+
+@_matplotlib_serialized
 def create_position_plot():
     """Create 3D position plot and return as base64 string."""
     try:
         now = datetime.datetime.now(datetime.timezone.utc)
-        v_pos, e_pos = fetch_ephemeris(now)
+        v_pos, e_pos = _voyager1_position_xyz(now)
         
         fig = plt.figure(figsize=(10, 8))
         ax = fig.add_subplot(111, projection='3d')
@@ -191,7 +235,8 @@ def create_position_plot():
                 'z': f"{v_pos[2]:.2f}"
             },
             'galactic': galactic_info,
-            'timestamp': now.strftime("%Y-%m-%d %H:%M:%S UTC")
+            'timestamp': now.strftime("%Y-%m-%d %H:%M:%S UTC"),
+            **provenance('position_model'),
         }
         
     except Exception as e:
@@ -205,7 +250,7 @@ def create_magnetometer_plot(days_back=7):
         # Try to fetch real data first
         try:
             data_path = fetch_real_voyager_data(days_back)
-            data_source = "NASA SPDF Archives"
+            prov = provenance('spdf_mag')
             
             if str(data_path).endswith('.cdf') and _CDFLIB_AVAILABLE:
                 # Process CDF file
@@ -241,46 +286,46 @@ def create_magnetometer_plot(days_back=7):
             print(f"Real data fetch failed: {e}")
             print("Using realistic synthetic data...")
             data_path = fetch_real_voyager_data_alternative()
-            data_source = "Realistic Synthetic Data"
+            prov = provenance('simulated_mag')
             df = pd.read_csv(data_path, parse_dates=['time'])
         
-        # Create the plot
-        fig, ax = plt.subplots(figsize=(12, 6))
-        
-        # Plot magnetic field data
-        ax.plot(df['time'], df.iloc[:, 1], 'b-', linewidth=1, alpha=0.8)
-        
-        ax.set_xlabel('Time (UTC)', fontsize=12)
-        ax.set_ylabel('Magnetic Field Strength (nT)', fontsize=12)
-        ax.set_title(f'Voyager 1 Magnetometer Data\nSource: {data_source}', 
-                    fontsize=14, fontweight='bold')
-        ax.grid(True, alpha=0.3)
-        
-        # Format x-axis
-        ax.xaxis.set_major_formatter(mdates.DateFormatter('%m-%d\n%H:%M'))
-        ax.xaxis.set_major_locator(mdates.HourLocator(interval=6))
-        plt.xticks(rotation=0)
-        
-        # Add statistics
-        field_data = df.iloc[:, 1].dropna()
-        stats_text = f'Mean: {field_data.mean():.3f} nT\n'
-        stats_text += f'Std: {field_data.std():.3f} nT\n'
-        stats_text += f'Range: {field_data.min():.3f} - {field_data.max():.3f} nT'
-        
-        ax.text(0.02, 0.98, stats_text, transform=ax.transAxes, 
-               fontsize=10, verticalalignment='top',
-               bbox=dict(boxstyle="round,pad=0.3", facecolor='lightgreen', alpha=0.8))
-        
-        # Add reference lines for typical ISM values
-        ax.axhspan(0.3, 0.5, alpha=0.1, color='orange', label='Typical ISM Range')
-        ax.legend()
-        
-        plt.tight_layout()
-        plot_url = plot_to_base64(fig)
+        with _MPL_LOCK:
+            # Dark chart, matching the site and the plasma charts.
+            fig, ax = plt.subplots(figsize=(12, 6))
+            fig.patch.set_facecolor('#0c0c0c')
+            ax.set_facecolor('#0c0c0c')
+            ax.axhspan(0.3, 0.5, alpha=0.12, color='#80c8ff', label='Interstellar field near Voyager 1 (~0.4-0.5 nT)')
+            ax.plot(df['time'], df.iloc[:, 1], color='#4ecdc4', linewidth=0.5, alpha=0.35, label='Field strength')
+            hourly = df.set_index('time').iloc[:, 0].resample('1h').mean()
+            ax.plot(hourly.index, hourly.values, color='#ffd700', linewidth=2, label='Hourly average')
+
+            ax.set_xlabel('Time (UTC)', fontsize=12, color='white')
+            ax.set_ylabel('Magnetic field strength (nT)', fontsize=12, color='white')
+            ax.set_title(f'Voyager 1 Magnetometer\nSource: {prov["data_source"]}',
+                         fontsize=14, fontweight='bold', color='white')
+            ax.grid(True, alpha=0.15, color='white')
+            ax.tick_params(colors='white')
+            for spine in ax.spines.values():
+                spine.set_color('#444')
+
+            locator = mdates.AutoDateLocator(maxticks=8)
+            ax.xaxis.set_major_locator(locator)
+            ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(locator))
+
+            field_data = df.iloc[:, 1].dropna()
+            stats_text = (f'Mean: {field_data.mean():.3f} nT\n'
+                          f'Std: {field_data.std():.3f} nT\n'
+                          f'Range: {field_data.min():.3f} - {field_data.max():.3f} nT')
+            ax.text(0.01, 0.97, stats_text, transform=ax.transAxes, fontsize=10, va='top', color='white',
+                    bbox=dict(boxstyle='round,pad=0.4', facecolor='#1a1a2e', edgecolor='#444', alpha=0.9))
+            ax.legend(loc='upper right', facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
+
+            plt.tight_layout()
+            plot_url = plot_to_base64(fig)
         
         return {
             'plot': plot_url,
-            'data_source': data_source,
+            **prov,
             'data_points': len(df),
             'time_range': f"{df['time'].min().strftime('%Y-%m-%d %H:%M')} to {df['time'].max().strftime('%Y-%m-%d %H:%M')}",
             'statistics': {
@@ -309,107 +354,87 @@ def create_trajectory_plot():
         # Try real data first, fall back to synthetic
         try:
             trajectory, dates = fetch_trajectory_real(start_date, end_date, 30)
-            data_source = "NASA JPL HORIZONS"
+            prov = provenance('horizons')
         except Exception:
             trajectory, dates = fetch_trajectory_synthetic(start_date, end_date, 30)
-            data_source = "Synthetic Model"
+            prov = provenance('trajectory_model')
 
-        # --- Build figure ---
-        fig = plt.figure(figsize=(12, 9))
-        ax = fig.add_subplot(111, projection='3d')
+        with _MPL_LOCK:
+            # --- Build figure ---
+            fig = plt.figure(figsize=(12, 9))
+            ax = fig.add_subplot(111, projection='3d')
 
-        # Trajectory path
-        ax.plot(trajectory[:, 0], trajectory[:, 1], trajectory[:, 2],
-                'w-', linewidth=2, alpha=0.8, label='Trajectory')
+            # Trajectory path
+            # One accent colour: teal path and milestones, gold for today. Milestone detail lives in the page timeline.
+            ax.plot(trajectory[:, 0], trajectory[:, 1], trajectory[:, 2],
+                    color='#4ecdc4', linewidth=2, alpha=0.9, label='Trajectory')
 
-        # Mission event markers
-        event_colors = {
-            "Launch": ("#1f77b4", "lightsteelblue", "navy"),
-            "Jupiter Flyby": ("#ff7f0e", "moccasin", "darkorange"),
-            "Saturn Flyby": ("#2ca02c", "lightgreen", "darkgreen"),
-            "Pale Blue Dot": ("#17becf", "lightcyan", "darkcyan"),
-            "Termination Shock": ("#e377c2", "mistyrose", "mediumvioletred"),
-            "Heliopause": ("#d62728", "lightcoral", "darkred"),
-            "Current": ("#9467bd", "plum", "purple"),
-        }
-        for event in events:
-            time_diffs = [abs((d - event.date).total_seconds()) for d in dates]
-            closest_idx = int(np.argmin(time_diffs))
-            pos = trajectory[closest_idx]
-            c, face, edge = event_colors.get(event.name, (event.color, "white", "gray"))
-            ax.scatter(pos[0], pos[1], pos[2],
-                       c=c, marker=event.marker, s=event.size,
-                       label=event.name, edgecolors='black', linewidth=1, zorder=5)
+            labels = {'Pale Blue Dot': 'Pale Blue Dot, 1990', 'Termination Shock': 'Termination shock, 2004',
+                      'Heliopause': 'Heliopause, 2012', 'Saturn Flyby': 'Jupiter & Saturn, 1979-80'}
+            first_milestone = True
+            for event in events:
+                time_diffs = [abs((d - event.date).total_seconds()) for d in dates]
+                pos = trajectory[int(np.argmin(time_diffs))]
+                if event.name == 'Current':
+                    ax.scatter(*pos, c='#ffd700', s=110, marker='o', edgecolors='#0c0c0c', linewidth=1.5,
+                               label='Today', zorder=6)
+                    ax.text(pos[0], pos[1], pos[2] - 14, f'Today, {event.date.strftime("%Y")}', fontsize=9,
+                            color='#ffd700', ha='center', va='top')
+                    continue
+                ax.scatter(*pos, c='#80e5dc', s=36, marker='o', edgecolors='#0c0c0c', linewidth=1,
+                           label='Milestones' if first_milestone else None, zorder=5)
+                first_milestone = False
+                if event.name in labels:
+                    ax.text(pos[0], pos[1], pos[2] + 9, labels[event.name], fontsize=8.5, color='#d4dcea',
+                            ha='center', va='bottom')
 
-            # Annotation offset
-            dist_from_origin = np.linalg.norm(pos)
-            if dist_from_origin < 15:
-                offset_base = 10.0
-                if event.name == "Launch":
-                    offset = np.array([offset_base, offset_base, offset_base])
-                elif event.name == "Jupiter Flyby":
-                    offset = np.array([offset_base, -offset_base, 0])
-                elif event.name == "Saturn Flyby":
-                    offset = np.array([-offset_base, offset_base, 0])
-                else:
-                    offset = np.array([offset_base, 0, offset_base])
-            else:
-                offset = pos * 0.25
-            text_pos = pos + offset
-            ax.text(text_pos[0], text_pos[1], text_pos[2],
-                    f'{event.name}\n{event.date.strftime("%Y-%m-%d")}',
-                    fontsize=9, ha='center', va='center', color='white', weight='bold',
-                    bbox=dict(boxstyle="round,pad=0.4", facecolor=face, alpha=0.85, edgecolor=edge))
-            ax.plot([pos[0], text_pos[0]], [pos[1], text_pos[1]], [pos[2], text_pos[2]],
-                    color=edge, linewidth=1.2, alpha=0.6, linestyle='--')
+            # Sun
+            ax.scatter(0, 0, 0, c='#ffd700', s=120, marker='*', label='Sun', zorder=5)
 
-        # Sun
-        ax.scatter(0, 0, 0, c='yellow', s=200, marker='*',
-                   label='Sun', edgecolors='orange', linewidth=2, zorder=5)
+            # Sun-to-Voyager dashed line
+            current_pos = trajectory[-1]
+            ax.plot([0, current_pos[0]], [0, current_pos[1]], [0, current_pos[2]],
+                    linestyle='--', color='gray', alpha=0.4, linewidth=1.5)
 
-        # Sun-to-Voyager dashed line
-        current_pos = trajectory[-1]
-        ax.plot([0, current_pos[0]], [0, current_pos[1]], [0, current_pos[2]],
-                linestyle='--', color='gray', alpha=0.4, linewidth=1.5)
+            # Earth
+            earth_pos = fetch_current_earth_position()
+            if earth_pos is not None:
+                ax.scatter(earth_pos[0], earth_pos[1], earth_pos[2],
+                           c='#80c8ff', s=30, marker='o', label='Earth', zorder=5)
 
-        # Earth
-        earth_pos = fetch_current_earth_position()
-        if earth_pos is not None:
-            ax.scatter(earth_pos[0], earth_pos[1], earth_pos[2],
-                       c='deepskyblue', s=80, marker='o', label='Earth',
-                       edgecolors='darkblue', linewidth=1, zorder=5)
+            # Style for dark background
+            fig.patch.set_facecolor('#0c0c0c')
+            ax.set_facecolor('#0c0c0c')
+            ax.xaxis.pane.fill = False
+            ax.yaxis.pane.fill = False
+            ax.zaxis.pane.fill = False
+            ax.xaxis.pane.set_edgecolor('#333')
+            ax.yaxis.pane.set_edgecolor('#333')
+            ax.zaxis.pane.set_edgecolor('#333')
+            for axis in [ax.xaxis, ax.yaxis, ax.zaxis]:
+                axis.label.set_color('white')
+                axis.set_tick_params(colors='white')
+            ax.set_xlabel('X (AU)', fontsize=11, color='white')
+            ax.set_ylabel('Y (AU)', fontsize=11, color='white')
+            ax.set_zlabel('Z (AU)', fontsize=11, color='white')
+            ax.set_title('Voyager 1 outbound trajectory, 1977 to today (heliocentric)',
+                         fontsize=13, fontweight='semibold', color='white')
+            ax.grid(True)
+            for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+                axis._axinfo['grid'].update(color=(1, 1, 1, 0.08), linewidth=0.6)
 
-        # Style for dark background
-        fig.patch.set_facecolor('#0c0c0c')
-        ax.set_facecolor('#0c0c0c')
-        ax.xaxis.pane.fill = False
-        ax.yaxis.pane.fill = False
-        ax.zaxis.pane.fill = False
-        ax.xaxis.pane.set_edgecolor('#333')
-        ax.yaxis.pane.set_edgecolor('#333')
-        ax.zaxis.pane.set_edgecolor('#333')
-        for axis in [ax.xaxis, ax.yaxis, ax.zaxis]:
-            axis.label.set_color('white')
-            axis.set_tick_params(colors='white')
-        ax.set_xlabel('X (AU)', fontsize=11, color='white')
-        ax.set_ylabel('Y (AU)', fontsize=11, color='white')
-        ax.set_zlabel('Z (AU)', fontsize=11, color='white')
-        ax.set_title('Voyager 1 Complete Outbound Trajectory\n(Heliocentric Coordinates)',
-                     fontsize=14, fontweight='bold', color='white')
-        ax.grid(True, alpha=0.15, color='white')
+            # Equal aspect ratio
+            max_range = np.max(np.ptp(trajectory, axis=0))
+            mid_point = np.mean(trajectory, axis=0)
+            ax.set_xlim(mid_point[0] - max_range / 2, mid_point[0] + max_range / 2)
+            ax.set_ylim(mid_point[1] - max_range / 2, mid_point[1] + max_range / 2)
+            ax.set_zlim(mid_point[2] - max_range / 2, mid_point[2] + max_range / 2)
 
-        # Equal aspect ratio
-        max_range = np.max(np.ptp(trajectory, axis=0))
-        mid_point = np.mean(trajectory, axis=0)
-        ax.set_xlim(mid_point[0] - max_range / 2, mid_point[0] + max_range / 2)
-        ax.set_ylim(mid_point[1] - max_range / 2, mid_point[1] + max_range / 2)
-        ax.set_zlim(mid_point[2] - max_range / 2, mid_point[2] + max_range / 2)
+            leg = ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left',
+                            facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
+            plt.tight_layout()
 
-        leg = ax.legend(bbox_to_anchor=(1.05, 1), loc='upper left',
-                        facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
-        plt.tight_layout()
-
-        plot_url = plot_to_base64(fig)
+            plot_url = plot_to_base64(fig)
 
         total_distance = float(np.linalg.norm(current_pos))
         heliopause_date = datetime.datetime(2012, 8, 25, tzinfo=datetime.timezone.utc)
@@ -428,7 +453,7 @@ def create_trajectory_plot():
 
         return {
             'plot': plot_url,
-            'data_source': data_source,
+            **prov,
             'distance_au': f"{total_distance:.1f}",
             'trajectory_points': len(trajectory),
             'years_since_heliopause': f"{years_since_hp:.1f}",
@@ -456,15 +481,71 @@ def index():
     return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
                            dr4=_andromeda_dr4_results())
 
-@app.route('/dashboard')
-def dashboard():
-    """Main analysis dashboard with Voyager 1 data visualization."""
+@app.route('/voyager/magnetic-field')
+def voyager_magnetic_field():
+    """Voyager 1 magnetic field and position dashboard."""
     return render_template('dashboard.html')
 
-@app.route('/trajectory')
-def trajectory():
-    """Trajectory visualization page."""
-    return render_template('trajectory.html')
+@app.route('/voyager/trajectory')
+def voyager_trajectory():
+    """Voyager 1 trajectory visualization page with the milestone timeline."""
+    today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    facts = _voyager1_live_stats_cached(today_key)
+    return render_template('trajectory.html', facts=facts,
+                           milestones=list(reversed(_voyager1_milestones(facts['distance_au']))))
+
+
+def _voyager1_milestones(current_au: float) -> list[dict]:
+    """Mission milestones grouped into chapters for the /voyager/trajectory timeline.
+
+    Distances before the 2012 heliopause anchor are published mission values; later ones come
+    from the shared position model (ADR-002). signal_hours is light travel time from the Sun.
+    """
+    def model_au(y, m, d):
+        return round(voyager1_distance_au(datetime.date(y, m, d)), 1)
+
+    def item(chapter, date_iso, date_label, title, text, au=None, link=None):
+        entry = {'chapter': chapter, 'date': date_iso, 'date_label': date_label, 'title': title,
+                 'text': text, 'au': au, 'link': link}
+        if au is not None:
+            entry['signal_hours'] = au * LIGHT_SECONDS_PER_AU / 3600.0
+            entry['share'] = min(100.0, 100.0 * au / current_au)
+        return entry
+
+    tour, out, inter, next_ = ('The planetary tour', 'Heading out', 'Interstellar space', 'What comes next')
+    return [
+        item(tour, '1977-09-05', '5 Sep 1977', 'Launch',
+             'Launched 16 days after its twin on a faster path, so it reached Jupiter first: hence &ldquo;Voyager 1&rdquo;.', 1.0),
+        item(tour, '1979-03-05', '5 Mar 1979', 'Jupiter',
+             'Discovered active volcanoes on Io, the first seen beyond Earth, and a faint ring around Jupiter. The planet&rsquo;s gravity flung it on toward Saturn.', 5.2),
+        item(tour, '1980-11-12', '12 Nov 1980', 'Saturn and Titan',
+             'Mission planners chose a close pass of Titan to study its thick atmosphere. That flyby bent the path north, out of the plane of the planets, and ended Voyager 1&rsquo;s planetary tour.', 9.6),
+        item(out, '1990-02-14', '14 Feb 1990', 'The Pale Blue Dot',
+             'Weeks into the new Voyager Interstellar Mission, it photographed Earth as a single pixel from about 6 billion km. Its cameras were switched off the same day to save power.', 40.0),
+        item(out, '1998-02-17', '17 Feb 1998', 'Farthest human-made object',
+             'Overtook Pioneer 10 to become the most distant spacecraft ever, a record it has held since.', 69.4),
+        item(out, '2004-12-16', '16 Dec 2004', 'Termination shock',
+             'The solar wind around it slowed abruptly from supersonic to subsonic speed as Voyager 1 entered the heliosheath, the Sun&rsquo;s outer bubble.', 94.0),
+        item(inter, '2012-08-25', '25 Aug 2012', 'Heliopause',
+             'The first human-made object in interstellar space, confirmed by a 40-fold jump in plasma density.', 121.0,
+             ('/voyager/plasma', 'How we know')),
+        item(inter, '2023-11-14', 'Nov 2023 &ndash; 2024', 'A memory chip fails',
+             'Garbled data from a failed chip in its flight data computer. Working with a two-day round trip, engineers moved the affected code elsewhere in memory, and science data returned in 2024.',
+             model_au(2023, 11, 14)),
+        item(inter, '2025-02-25', '2025 &ndash; 2026', 'Saving power',
+             'The cosmic ray instrument was switched off in February 2025 and the low-energy particle instrument in April 2026, leaving the magnetometer and plasma wave instruments.',
+             model_au(2025, 2, 25), ('https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/', 'NASA instrument status')),
+        item(inter, '2026-11-18', '18 Nov 2026', 'One light-day',
+             'The first human-made object a full light-day from Earth.', model_au(2026, 11, 18),
+             ('/voyager-light-day', 'Read the explainer')),
+        item(inter, '', 'Today', 'Still talking',
+             'Engineering data resumed on 8 December 2026 after a three-week pause; science data is on hold while NASA checks the spacecraft&rsquo;s health.',
+             current_au, ('https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/', 'NASA update')),
+        item(next_, '', 'Coming years', 'Falling silent',
+             'Its plutonium power supply loses about 4 watts a year, so instruments are switched off one by one until the spacecraft can no longer power its radio.'),
+        item(next_, '', 'In ~40,000 years', 'A distant star',
+             'Voyager 1 will drift within about 1.7 light-years of the star Gliese 445, carrying the Golden Record with it.'),
+    ]
 
 @app.route('/api/trajectory')
 @limiter.limit('10/minute')
@@ -472,11 +553,6 @@ def api_trajectory():
     """API endpoint for trajectory data."""
     return jsonify(create_trajectory_plot())
 
-@app.route('/plasma-waves')
-def plasma_waves():
-    """Plasma wave analysis page (placeholder for now)."""
-    return jsonify({'message': 'Plasma wave analysis coming soon!', 
-                   'redirect': '/dashboard'})
 
 
 def _voyager1_live_stats(today: datetime.date | None = None) -> dict:
@@ -496,6 +572,14 @@ def _voyager1_live_stats(today: datetime.date | None = None) -> dict:
     mission_age_years = today.year - VOYAGER1_LAUNCH.year - (
         1 if (today.month, today.day) < (VOYAGER1_LAUNCH.month, VOYAGER1_LAUNCH.day) else 0
     )
+    # Calendar-exact remainder: whole months after the last anniversary, then days.
+    months = (today.year - VOYAGER1_LAUNCH.year) * 12 + today.month - VOYAGER1_LAUNCH.month
+    if today.day < VOYAGER1_LAUNCH.day:
+        months -= 1
+    month_start_y, month_start_m = divmod(VOYAGER1_LAUNCH.month - 1 + months, 12)
+    month_start = datetime.date(VOYAGER1_LAUNCH.year + month_start_y, month_start_m + 1, VOYAGER1_LAUNCH.day)
+    mission_age_months = months % 12
+    mission_age_days = (today - month_start).days
     return {
         'distance_au': round(distance_au, 1),
         'distance_km_billions': round(distance_km / 1e9, 1),
@@ -503,6 +587,9 @@ def _voyager1_live_stats(today: datetime.date | None = None) -> dict:
         'light_time_one_way_hours': round(light_one_way_s / 3600.0, 1),
         'light_time_round_trip_hours': round(2 * light_one_way_s / 3600.0, 1),
         'mission_age_years': mission_age_years,
+        'mission_age_months': mission_age_months,
+        'mission_age_days': mission_age_days,
+        'mission_days': (today - VOYAGER1_LAUNCH).days,
         'as_of_utc': today.strftime('%B %Y'),
     }
 
@@ -520,9 +607,9 @@ def _voyager1_live_stats_cached(date_key: str) -> dict:
     return _voyager1_live_stats()
 
 
-@app.route('/facts')
-def facts():
-    """Voyager 1 amazing facts page for presentations.
+@app.route('/voyager')
+def voyager():
+    """Voyager 1 mission hub: live figures, data pages, heliopause evidence and facts.
 
     Distance/light-time/age values are computed at request time from the
     shared synthetic position model (see voyager1_position_model.py).
@@ -530,22 +617,37 @@ def facts():
     object without recomputing. See docs/facts-dynamic-ticket.md.
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
-    return render_template('facts.html', facts=_voyager1_live_stats_cached(today_key))
+    return render_template('voyager.html', facts=_voyager1_live_stats_cached(today_key))
 
 @app.route('/voyager-story')
 def voyager_story():
     """The Voyager Story — narrative, leadership reflections, and credits."""
-    return render_template('voyager-story.html')
+    today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    return render_template('voyager-story.html', facts=_voyager1_live_stats_cached(today_key))
 
-@app.route('/density')
-def density():
-    """Density extraction page."""
-    return render_template('density.html')
+@app.route('/voyager/plasma')
+def voyager_plasma():
+    """Interstellar plasma: PWS spectrogram (step 1) and density extraction (step 2)."""
+    return render_template('voyager_plasma.html')
 
-@app.route('/plasma')
-def plasma():
-    """Plasma wave analysis page."""
-    return render_template('plasma.html')
+
+# Pre-hub Voyager addresses, kept alive with permanent redirects so shared links and search rankings carry over.
+VOYAGER_REDIRECTS = {
+    '/facts': '/voyager',
+    '/trajectory': '/voyager/trajectory',
+    '/plasma': '/voyager/plasma',
+    '/plasma-waves': '/voyager/plasma',
+    '/density': '/voyager/plasma#density',
+    '/dashboard': '/voyager/magnetic-field',
+}
+
+
+def _redirect_view(target):
+    return lambda: redirect(target, code=301)
+
+
+for _old, _new in VOYAGER_REDIRECTS.items():
+    app.add_url_rule(_old, endpoint='redirect' + _old.replace('/', '_').replace('-', '_'), view_func=_redirect_view(_new))
 
 @app.route('/atlas')
 def atlas():
@@ -609,11 +711,10 @@ def sitemap():
     today = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
     pages = [
         {'loc': 'https://prabhusadasivam.com/', 'priority': '1.0', 'changefreq': 'weekly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/facts', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/trajectory', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/plasma', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/density', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
-        {'loc': 'https://prabhusadasivam.com/dashboard', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager/trajectory', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager/plasma', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/voyager/magnetic-field', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/space-intelligence', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
@@ -662,6 +763,7 @@ def api_plasma():
     freq_max = request.args.get('freq_max', default=10000, type=int)
     return jsonify(create_plasma_plots(duration, (freq_min, freq_max)))
 
+@_matplotlib_serialized
 def create_plasma_plots(duration_hours=24, freq_range=(10, 10000)):
     """Generate plasma wave analysis plots and return as base64 with metadata."""
     try:
@@ -785,6 +887,7 @@ def create_plasma_plots(duration_hours=24, freq_range=(10, 10000)):
             'freq_range': list(freq_range),
             'data_points': len(pws_data.time),
             'freq_channels': len(pws_data.frequencies),
+            **provenance('simulated_pws'),
             'statistics': {
                 'mean_intensity': f"{mean_intensity:.3f}",
                 'max_intensity': f"{max_intensity:.3f}",
@@ -808,12 +911,13 @@ def api_density():
     duration = max(6, min(duration, 72))
     return jsonify(create_density_plots(duration))
 
+@_matplotlib_serialized
 def create_density_plots(duration_hours=48):
     """Run density extraction and return process + NASA-style plots with metadata."""
     try:
-        # Load synthetic PWS data
+        # Simulated PWS spectra; the grid must reach above the ~3 kHz plasma line.
         pws_data = VoyagerPWSData()
-        pws_data.load_synthetic_data(duration_hours)
+        pws_data.load_synthetic_data(duration_hours, (10, 10000))
 
         # Extract plasma frequency ridge
         tracker = PlasmaFrequencyTracker()
@@ -851,7 +955,7 @@ def create_density_plots(duration_hours=48):
         # Panel 2 – plasma frequency
         ax2 = fig1.add_subplot(3, 1, 2)
         ax2.plot(pws_data.time, plasma_frequencies, '#4ecdc4', linewidth=1.5)
-        ax2.axhspan(1000, 3000, alpha=0.15, color='orange', label='Typical ISM range')
+        ax2.axhspan(2540, 3110, alpha=0.15, color='orange', label='Voyager 1 interstellar, measured')
         ax2.set_ylabel('Plasma Frequency (Hz)', color='white')
         ax2.set_title('Extracted Plasma Frequency', color='white', fontsize=13, fontweight='bold')
         ax2.legend(facecolor='#1a1a2e', edgecolor='#444', labelcolor='white')
@@ -864,8 +968,8 @@ def create_density_plots(duration_hours=48):
         # Panel 3 – electron density
         ax3 = fig1.add_subplot(3, 1, 3)
         ax3.semilogy(pws_data.time, densities, '#ffd700', linewidth=1.5)
-        ax3.axhspan(0.01, 0.1, alpha=0.12, color='red', label='Heliosheath')
-        ax3.axhspan(0.1, 1.0, alpha=0.12, color='deepskyblue', label='Local ISM')
+        ax3.axhspan(0.001, 0.005, alpha=0.12, color='red', label='Outer heliosheath (~0.002)')
+        ax3.axhspan(0.08, 0.12, alpha=0.12, color='deepskyblue', label='Voyager 1 interstellar, measured')
         ax3.set_ylabel('Electron Density (cm⁻³)', color='white')
         ax3.set_xlabel('Time (UTC)', color='white')
         ax3.set_title('Derived Electron Density', color='white', fontsize=13, fontweight='bold')
@@ -885,7 +989,7 @@ def create_density_plots(duration_hours=48):
         ax.set_facecolor('#0c0c0c')
 
         ax.semilogy(pws_data.time, densities, '#4ecdc4', linewidth=1.2, alpha=0.8,
-                    label='Raw measurements')
+                    label='Derived from simulated spectra')
 
         # Running average
         window = min(len(densities) // 10, 20)
@@ -894,13 +998,13 @@ def create_density_plots(duration_hours=48):
             ax.semilogy(pws_data.time, running_avg, '#ff6b6b', linewidth=2.5,
                         label=f'{window}-pt running average')
 
-        ax.axhspan(0.005, 0.05, alpha=0.12, color='orange', label='Heliosheath')
-        ax.axhspan(0.05, 0.5, alpha=0.12, color='deepskyblue', label='Local ISM')
-        ax.axhspan(0.5, 2.0, alpha=0.12, color='lightgreen', label='Dense ISM')
+        # Reference bands from published Voyager 1 PWS results (Gurnett et al. 2013; Ocker et al. 2021).
+        ax.axhspan(0.001, 0.005, alpha=0.12, color='orange', label='Outer heliosheath (~0.002)')
+        ax.axhspan(0.08, 0.12, alpha=0.12, color='deepskyblue', label='Voyager 1 interstellar, measured')
 
         ax.set_ylabel('Electron Density (cm⁻³)', fontsize=12, color='white')
         ax.set_xlabel('Time (UTC)', fontsize=12, color='white')
-        ax.set_title('Voyager 1 Electron Density — Plasma Wave Analysis\n'
+        ax.set_title('Voyager 1 Electron Density Method — Simulated Spectra\n'
                      f'Mean: {stats["mean_density"]:.4f} ± {stats["std_density"]:.4f} cm⁻³',
                      fontsize=14, fontweight='bold', color='white')
         ax.grid(True, alpha=0.2, color='white')
@@ -920,6 +1024,7 @@ def create_density_plots(duration_hours=48):
         return {
             'process_plot': process_plot,
             'nasa_plot': nasa_plot,
+            **provenance('simulated_pws'),
             'duration_hours': duration_hours,
             'data_points': int(stats['n_points']),
             'statistics': {
@@ -931,8 +1036,8 @@ def create_density_plots(duration_hours=48):
             },
             'time_range': f"{pws_data.time[0].strftime('%Y-%m-%d %H:%M')} to {pws_data.time[-1].strftime('%Y-%m-%d %H:%M')}",
             'reference': {
-                'heliosheath': '0.01 – 0.1 cm⁻³',
-                'local_ism': '0.1 – 1 cm⁻³',
+                'outer_heliosheath': '~0.002 cm⁻³ (Gurnett et al. 2013)',
+                'voyager1_interstellar': '0.08 – 0.12 cm⁻³ (Gurnett et al. 2013; Ocker et al. 2021)',
                 'solar_wind_1au': '5 – 10 cm⁻³',
             },
             'timestamp': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC'),
