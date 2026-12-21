@@ -184,7 +184,7 @@
         .full-story > summary::before { content: '+'; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; color: var(--accent-2); }
         .full-story[open] > summary::before { content: '\2212'; }
         .story { max-width: var(--measure); margin-top: 26px; color: #d4dcea; line-height: 1.85; }
-        .story h3 { margin: 34px 0 16px; color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 400; line-height: 1.3; max-width: 30ch; }
+        .story h3 { margin: 34px 0 16px; color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 400; line-height: 1.3; text-wrap: balance; }
         .story h3:first-child { margin-top: 0; }
         .story p { margin-bottom: 18px; }
         .story .pdsl-thesis, .story .leadership-emphasis { border-left: 2px solid var(--accent); padding-left: 18px; font-style: italic; color: #eef2f8; }
