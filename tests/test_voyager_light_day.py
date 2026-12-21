@@ -88,12 +88,3 @@ def test_light_time_uses_earth_distance_on_milestone_day():
 
 
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates"
-
-
-@pytest.mark.parametrize("template", sorted(p.name for p in TEMPLATES.glob("*.html")
-                                            if '>The Voyager Story</a>' in p.read_text(encoding="utf-8")))
-def test_every_voyager_menu_lists_light_day(template):
-    text = (TEMPLATES / template).read_text(encoding="utf-8")
-    menus = len(re.findall(r'<a href="/voyager-story"(?: class="active")?>The Voyager Story</a>\s*\n\s*<a href="/voyager-light-day"', text))
-    story_links = len(re.findall(r'\n\s*<a href="/voyager-story"(?: class="active")?>The Voyager Story</a>\s*\n\s*(?:<a|</div>)', text))
-    assert menus == story_links

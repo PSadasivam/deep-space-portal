@@ -52,31 +52,8 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
         .site-header p { color: rgba(255,255,255,0.7); font-size: 1rem; }
-        .main-nav { display:flex; justify-content:center; align-items:center; margin-bottom:24px; position:relative; flex-wrap:wrap; }
-        .nav-toggle { display:none; background:none; border:1px solid rgba(255,255,255,0.3); color:#fff; font-size:1.6rem; padding:6px 14px; border-radius:8px; cursor:pointer; }
-        .nav-links { display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; }
-        .nav-links > a { display:inline-flex; align-items:center; justify-content:center; padding:15px 36px; color:#fff; text-decoration:none; font-size:1.15rem; font-weight:600; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%); box-shadow:0 6px 20px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.10) inset; transform:perspective(600px) rotateX(2deg); transition:all 0.25s ease; }
-        .nav-links > a:hover { transform:perspective(600px) rotateX(0deg) translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(78,205,196,0.35), 0 1px 0 rgba(255,255,255,0.12) inset; border-color:rgba(78,205,196,0.45); }
-        .nav-links > a.active { color:#ffd700; border-color:rgba(255,215,0,0.5); background:linear-gradient(180deg, rgba(255,215,0,0.15) 0%, rgba(255,215,0,0.04) 100%); box-shadow:0 6px 20px rgba(0,0,0,0.45), 0 0 14px rgba(255,215,0,0.25), 0 1px 0 rgba(255,255,255,0.10) inset; }
-        .nav-group { position:relative; display:inline-flex; align-items:stretch; }
-        .nav-group-label { display:inline-flex; align-items:center; justify-content:center; padding:15px 36px; color:#fff; font-family:inherit; font-size:1.15rem; font-weight:600; border-radius:12px 0 0 12px; border:1px solid rgba(255,255,255,0.15); border-right:none; background:linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%); box-shadow:0 6px 20px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.10) inset; transform:perspective(600px) rotateX(2deg); transition:all 0.25s ease; cursor:pointer; text-decoration:none; }
-        .nav-caret { display:inline-flex; align-items:center; justify-content:center; padding:15px 16px; color:#fff; font-size:0.7rem; border-radius:0 12px 12px 0; border:1px solid rgba(255,255,255,0.15); border-left:1px solid rgba(255,255,255,0.08); background:linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%); box-shadow:0 6px 20px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.10) inset; transform:perspective(600px) rotateX(2deg); transition:all 0.25s ease; cursor:pointer; }
-        .nav-dropdown { display:none; position:absolute; top:100%; left:0; min-width:200px; background:rgba(20,20,50,0.97); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:8px 0; margin-top:6px; box-shadow:0 12px 36px rgba(0,0,0,0.6); z-index:100; }
-        .nav-dropdown a { display:block; padding:10px 24px; color:#ccc; text-decoration:none; font-size:0.95rem; transition:all 0.2s; }
-        .nav-dropdown a:hover { background:rgba(78,205,196,0.15); color:#fff; }
-        .nav-dropdown a.active { color:#ffd700; background:rgba(255,215,0,0.08); }
-        .nav-group:hover .nav-dropdown { display:block; }
-        .nav-group:hover .nav-group-label, .nav-group:hover .nav-caret { transform:perspective(600px) rotateX(0deg) translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(78,205,196,0.35), 0 1px 0 rgba(255,255,255,0.12) inset; border-color:rgba(78,205,196,0.45); }
 
         @media (max-width: 768px) {
-            .nav-toggle { display:block; margin:0 auto 16px; }
-            .nav-links { display:none; flex-direction:column; width:100%; gap:8px; align-items:center; }
-            .main-nav.open .nav-links { display:flex; }
-            .nav-links > a { text-align:center; }
-            .nav-group { width:auto; }
-            .nav-group-label { justify-content:center; }
-            .nav-group:hover .nav-dropdown { display:none; }
-            .nav-group.open .nav-dropdown { display:block; }
         }
 
         /* Paper container */
@@ -273,44 +250,10 @@
     </style>
 </head>
 <body>
+    {% include '_site_bar.html' %}
 
     <!-- Nav header -->
     <div class="site-header">
-        <nav class="main-nav" id="mainNav">
-            <button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <div class="nav-group" onclick="this.classList.toggle('open')">
-                    <a href="/facts" class="nav-group-label" onclick="event.stopPropagation()">Voyager 1</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
-                    <div class="nav-dropdown">
-                        <a href="/facts">Facts</a>
-                        <a href="/trajectory">Trajectory</a>
-                        <a href="/plasma">Plasma Waves</a>
-                        <a href="/density">Density</a>
-                        <a href="/dashboard">Magnetometer</a>
-                        <a href="/voyager-story">The Voyager Story</a>
-                        <a href="/voyager-light-day">One Light-Day</a>
-                    </div>
-                </div>
-                <div class="nav-group" onclick="this.classList.toggle('open')">
-                    <a href="/space-intelligence" class="nav-group-label" onclick="event.stopPropagation()">Space Intelligence</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
-                    <div class="nav-dropdown">
-                        <a href="/space-intelligence">NEOs & Space Weather</a>
-                        <a href="/orbital-density">Orbital Density</a>
-                        <a href="/live-orbit">Live Orbit 3D</a>
-                    </div>
-                </div>
-                <div class="nav-group" onclick="this.classList.toggle('open')">
-                    <a href="/andromeda" class="nav-group-label" onclick="event.stopPropagation()">Deep Research</a><span class="nav-caret" onclick="event.stopPropagation(); this.parentElement.classList.toggle('open')">&#9660;</span>
-                    <div class="nav-dropdown">
-                        <a href="/andromeda">Andromeda</a>
-                        <a href="/atlas">3I/ATLAS</a>
-                        <a href="/blackhole">Black Hole</a>
-                        <a href="/mars">Mars (1993)</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
         <h1>Solution Architecture</h1>
     </div>
 
@@ -673,10 +616,10 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p><strong>Design decision:</strong> No external cache (Redis, Memcached) is used. The in-memory approach is sufficient for single-instance deployment and eliminates an infrastructure dependency. If scaling to multiple instances, a shared cache layer would be introduced.</p>
 
         <h3>7.4 Template Architecture</h3>
-        <p>All 20 page templates plus 5 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_nav.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
+        <p>All 20 page templates plus 6 shared partials (<code>_site_bar.html</code>, <code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_nav.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
         <ul>
             <li>Dark mission-control theme (<code>#0c0c0c → #1a1a2e → #16213e</code>)</li>
-            <li>3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)</li>
+            <li>One sticky site bar (<code>_site_bar.html</code>: avatar and brand; Research · Voyager 1 · Space Intelligence menus; Leadership; About) and one multi-column footer (<code>_footer.html</code>). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from <code>request.path</code>.</li>
             <li>SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)</li>
             <li>Consistent <code>&lt;header&gt;</code> → <code>&lt;main&gt;</code> → journey navigation → <code>&lt;footer&gt;</code> structure</li>
         </ul>
@@ -1203,8 +1146,6 @@ Layer 6: Cloud
     <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
     <!-- Footer -->
-    {% set footer_class = 'site-footer' %}
-    {% set wrap_container = false %}
     {% set data_credit = 'Platform engineering &amp; architecture' %}
     {% include '_footer.html' %}
 

@@ -249,12 +249,3 @@ def test_andromeda_section_nav_marks_current_page(client, route, current):
     for pending in ("Stress-test", "Consequences"):
         item = re.search(r'<li>((?:(?!</li>).)*' + pending + r'.*?)</li>', nav, re.S)[1]
         assert "href=" not in item
-
-
-@pytest.mark.parametrize("template", sorted(p.name for p in TEMPLATES.glob("*.html")
-                                            if 'href="/mars">Mars (1993)' in p.read_text(encoding="utf-8")
-                                            or 'href="/mars" class="active">Mars (1993)' in p.read_text(encoding="utf-8")))
-def test_every_deep_research_menu_lists_andromeda(template):
-    text = (TEMPLATES / template).read_text(encoding="utf-8")
-    mars_links = len(re.findall(r'href="/mars"[^>]*>Mars \(1993\)', text))
-    assert len(re.findall(r'href="/andromeda"', text)) >= mars_links

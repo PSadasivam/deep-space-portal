@@ -1,54 +1,49 @@
 {#
-  Shared site footer.
+  Shared site footer (modern column layout), used on every page.
+  Styles are scoped under #site-footer so page-level CSS cannot leak in, and the
+  dark band bleeds to the viewport edges even when included inside a page container.
 
   Optional variables (set before {% include '_footer.html' %}):
-    footer_class       CSS class on the <footer> element. Default: 'footer'.
-                       Use 'site-footer' for pages styled with that class.
-    wrap_container     Wrap inner content in <div class="container">. Default: true.
-                       Set false for pages that do not define '.container'.
-    data_links         List of {url, label, external} dicts rendered as the
-                       page-specific "data sources" row.
+    data_links         List of {url, label, external} dicts rendered in the
+                       "Data sources" column.
     data_credit        Short trailing string appended to the copyright line
                        (e.g. "Data courtesy of NASA JPL & SPDF").
-    footer_note        Optional small italic line rendered at the TOP of the
-                       footer (inside the dark band). Use for page-specific
-                       honesty / calibration disclosures, e.g. on /facts:
+    footer_note        Optional italic line at the top of the footer for
+                       page-specific disclosures, e.g. on /facts:
                        "Position from a calibrated linear model; reconciled
                        annually against NASA JPL Horizons."
     disclaimer         Override for the small disclaimer line.
-    footer_layout      'site' renders the modern column footer used with the new
-                       site bar; omit for the legacy centred footer.
 
   Universal navigation links never change. Page-specific data-source links
   and credits go in `data_links` / `data_credit`.
 #}
-{% set _footer_class = footer_class|default('footer') %}
-{% set _wrap = wrap_container if wrap_container is defined else true %}
 {% set _disclaimer = disclaimer|default('Independent research by Prabhu Sadasivam. Not affiliated with or endorsed by NASA. All data used under public domain.') %}
-{% if footer_layout == 'site' %}
-{# Modern column footer used with the new site bar (homepage now; other pages as they adopt the site bar). #}
 <style>
-    .sf { background: #050913; border-top: 1px solid rgba(255,255,255,0.10); color: #a8b3c7; font-size: 0.92rem; }
-    .sf-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 24px 28px; }
-    .sf-top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
-    .sf-brand { display: flex; flex-direction: column; gap: 12px; max-width: 34ch; }
-    .sf-name { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
-    .sf-name img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(128,229,220,0.45); }
-    .sf-name em { color: #80e5dc; font-weight: 600; font-style: normal; }
-    .sf-brand p { line-height: 1.7; }
-    .sf-col h2 { color: #e8edf6; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
-    .sf-col ul { list-style: none; display: grid; gap: 4px; }
-    .sf a { color: #c5cfdf; text-decoration: none; }
-    .sf-col a { display: inline-block; padding: 4px 0; }
-    .sf a:hover { color: #ffe580; }
-    .sf a:focus-visible { outline: 3px solid #ffd700; outline-offset: 3px; }
-    .sf-note { margin-bottom: 28px; font-style: italic; }
-    .sf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem; line-height: 1.6; }
-    .sf-bottom p:last-child { color: #7f8aa0; max-width: 62ch; }
-    @media (max-width: 900px) { .sf-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sf-brand { grid-column: 1 / -1; max-width: none; } }
-    @media (max-width: 560px) { .sf-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } .sf-wrap { padding: 44px 18px 96px; } .sf-bottom { flex-direction: column; } }
+    #site-footer, #site-footer * { box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; text-shadow: none; transform: none; -webkit-text-fill-color: currentColor; letter-spacing: normal; text-transform: none; opacity: 1; float: none; }
+    /* Full-bleed band and top rule via box-shadows, which never add scrollable overflow; clip-path keeps the top edge crisp and lets the band cover any container padding below. */
+    #site-footer { position: relative; display: block; width: auto; margin-top: 48px; background: #050913; box-shadow: 0 0 0 100vmax #050913, 0 -1px 0 100vmax rgba(255,255,255,0.10); clip-path: inset(-1px -100vmax -100vmax); color: #a8b3c7; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 0.92rem; line-height: 1.6; text-align: left; border-radius: 0; }
+    #site-footer .sf-wrap { max-width: 1120px; margin: 0 auto; padding: 56px 24px 28px; }
+    #site-footer .sf-top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+    #site-footer .sf-brand { display: flex; flex-direction: column; gap: 12px; max-width: 34ch; }
+    #site-footer .sf-name { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+    #site-footer .sf-name img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(128,229,220,0.45); }
+    #site-footer .sf-name em { color: #80e5dc; font-weight: 600; font-style: normal; letter-spacing: 0.02em; }
+    #site-footer .sf-brand p { line-height: 1.7; }
+    #site-footer .sf-col h2 { color: #e8edf6; font-size: 0.74rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+    #site-footer .sf-col ul { list-style: none; display: grid; gap: 4px; }
+    #site-footer .sf-col li { list-style: none; }
+    #site-footer a { color: #c5cfdf; text-decoration: none; font-size: inherit; font-weight: inherit; }
+    #site-footer .sf-col a { display: inline-block; padding: 4px 0; }
+    #site-footer a:hover { color: #ffe580; }
+    #site-footer a:focus-visible { outline: 3px solid #ffd700; outline-offset: 3px; }
+    #site-footer .sf-note { margin-bottom: 28px; font-style: italic; }
+    #site-footer .sf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem; line-height: 1.6; }
+    #site-footer .sf-bottom p { font-size: inherit; color: #a8b3c7; }
+    #site-footer .sf-bottom p:last-child { color: #7f8aa0; max-width: 62ch; }
+    @media (max-width: 900px) { #site-footer .sf-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } #site-footer .sf-brand { grid-column: 1 / -1; max-width: none; } }
+    @media (max-width: 560px) { #site-footer .sf-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } #site-footer .sf-wrap { padding: 44px 18px 96px; } #site-footer .sf-bottom { flex-direction: column; } }
 </style>
-<footer class="sf">
+<footer id="site-footer">
     <div class="sf-wrap">
         {% if footer_note %}<p class="sf-note">{{ footer_note|safe }}</p>{% endif %}
         <div class="sf-top">
@@ -87,33 +82,3 @@
         </div>
     </div>
 </footer>
-{% else %}
-<style>
-    /* Shared footer secondary row. Self-contained so the partial works on every page. */
-    .footer-links-secondary { margin-top: 6px; margin-bottom: 16px; opacity: 0.75; }
-    .footer-links-secondary a { font-size: 0.88em; }
-</style>
-<footer class="{{ _footer_class }}">
-    {% if _wrap %}<div class="container">{% endif %}
-        {% if footer_note %}
-        <p style="text-align:center; font-style:italic; font-size:0.85em; opacity:0.7; margin:0 0 18px;">
-            {{ footer_note|safe }}
-        </p>
-        {% endif %}
-        <div class="footer-links">
-            <a href="https://www.linkedin.com/in/prabhusadasivam/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://councils.forbes.com/profile/Prabhu-Sadasivam-Vice-President-Technology-LexisNexis-Risk-Solutions/efcbadf9-2afc-4f56-a110-c9846de3be19" target="_blank" rel="noopener">Forbes Council</a>
-            <a href="https://www.viovoc.com/" target="_blank" rel="noopener" title="Co-Founder &amp; Board Member, VIOVOC">VIOVOC&reg;</a>
-            <a href="https://github.com/PSadasivam" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://orcid.org/0009-0008-0069-693X" target="_blank" rel="noopener">ORCID</a>
-        </div>
-        <div class="footer-links footer-links-secondary">
-            {% if data_links %}{% for link in data_links %}<a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a>{% endfor %}{% endif %}
-            <a href="/api/status">API Status</a>
-            <a href="/architecture">Platform Architecture</a>
-        </div>
-        <p>&copy; {{ current_year }} Prabhu Sadasivam | Prabhu&rsquo;s Deep Space Labs{% if data_credit %} &middot; {{ data_credit|safe }}{% endif %}</p>
-        <p style="font-size: 0.7em; opacity: 0.55; margin-top: 8px;">{{ _disclaimer|safe }}</p>
-    {% if _wrap %}</div>{% endif %}
-</footer>
-{% endif %}

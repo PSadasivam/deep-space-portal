@@ -375,9 +375,9 @@ Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/ap
 
 ### 7.4 Template Architecture
 
-All 20 page templates plus 5 shared partials (`_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
+All 20 page templates plus 6 shared partials (`_site_bar.html`, `_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
 - Dark mission-control theme (`#0c0c0c → #1a1a2e → #16213e`)
-- 3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)
+- One sticky site bar (`_site_bar.html`: avatar and brand; Research · Voyager 1 · Space Intelligence menus; Leadership; About) and one multi-column footer (`_footer.html`). Both scope their CSS under an element ID so page styles cannot leak in, and the bar highlights the current section from `request.path`.
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
 - Consistent `<header>` → `<main>` → journey navigation → `<footer>` structure
 
