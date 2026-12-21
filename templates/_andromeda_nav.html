@@ -76,7 +76,16 @@
         centreCurrent();
         window.addEventListener('load', centreCurrent);
         nav.addEventListener('scroll', update, {passive: true});
-        window.addEventListener('resize', update);
+        // Re-centre only when the width changes (rotation, window resize); mobile browsers also
+        // fire height-only resizes while scrolling, which must not undo a reader's own swipe.
+        var lastWidth = window.innerWidth;
+        window.addEventListener('resize', function () {
+            if (window.innerWidth !== lastWidth) {
+                lastWidth = window.innerWidth;
+                centreCurrent();
+            }
+            update();
+        });
         update();
     })();
 </script>
