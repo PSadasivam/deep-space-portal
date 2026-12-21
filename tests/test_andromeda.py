@@ -235,6 +235,22 @@ def test_leadership_discoverability_and_related_reading(client):
     assert client.get("/leadership").status_code == 404
 
 
+@pytest.mark.parametrize("route, current", [
+    ("/andromeda", "/andromeda"),
+    ("/andromeda/forecast", "/andromeda/forecast"),
+    ("/andromeda/dr4-update", "/andromeda/dr4-update"),
+    ("/andromeda/leadership", "/andromeda/leadership"),
+])
+def test_andromeda_section_nav_marks_current_page(client, route, current):
+    html = client.get(route).get_data(as_text=True)
+    nav = re.search(r'<nav class="andromeda-nav"[^>]*>(.*?)</nav>', html, re.S)[1]
+    assert re.findall(r'href="([^"]+)"[^>]*aria-current="page"', nav) == [current]
+    assert 'class="dr-subnav"' not in html and 'class="breadcrumb"' not in html
+    for pending in ("Stress-test", "Consequences"):
+        item = re.search(r'<li>((?:(?!</li>).)*' + pending + r'.*?)</li>', nav, re.S)[1]
+        assert "href=" not in item
+
+
 @pytest.mark.parametrize("template", sorted(p.name for p in TEMPLATES.glob("*.html")
                                             if 'href="/mars">Mars (1993)' in p.read_text(encoding="utf-8")
                                             or 'href="/mars" class="active">Mars (1993)' in p.read_text(encoding="utf-8")))

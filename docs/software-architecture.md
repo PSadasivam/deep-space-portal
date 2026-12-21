@@ -375,7 +375,7 @@ Two interactive pages are deliberate exceptions. `/orbital-density` fetches `/ap
 
 ### 7.4 Template Architecture
 
-All 20 page templates plus 4 shared partials (`_footer.html`, `_scroll_top.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
+All 20 page templates plus 5 shared partials (`_footer.html`, `_scroll_top.html`, `_andromeda_nav.html`, `_andromeda_stages.html`, `_andromeda_leadership_essay.html`) share:
 - Dark mission-control theme (`#0c0c0c → #1a1a2e → #16213e`)
 - 3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
@@ -389,7 +389,7 @@ Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS
 
 Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.
 
-The Andromeda pages follow a five-stage research roadmap rendered by `_andromeda_stages.html`:
+The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by `_andromeda_stages.html`:
 
 ```
 /andromeda                 Stage 1: reproduced published forecasts

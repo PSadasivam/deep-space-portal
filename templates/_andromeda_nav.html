@@ -1,0 +1,55 @@
+{#
+  Andromeda section navigation: research stages 1-5 and Leadership Insights.
+  Include with the current page set, e.g.
+    {% with andromeda_page = 'stage2' %}{% include '_andromeda_nav.html' %}{% endwith %}
+  Values: 'stage1', 'stage2', 'stage5', 'leadership'.
+  Stages 3 and 4 have no pages yet, so they show their status instead of a link;
+  keep these statuses in step with _andromeda_stages.html.
+#}
+{% set _steps = [
+    ('stage1', 1, 'Reproduce', '/andromeda', 'done', ''),
+    ('stage2', 2, 'Forecast', '/andromeda/forecast', 'done', ''),
+    ('stage3', 3, 'Stress-test', None, 'pending', 'underway'),
+    ('stage4', 4, 'Consequences', None, 'pending', 'separate track'),
+    ('stage5', 5, 'DR4 update', '/andromeda/dr4-update', 'open', ''),
+] %}
+<style>
+    .andromeda-nav { position: relative; max-width: 1120px; margin: 20px auto 8px; padding: 0 16px; overflow-x: auto; scrollbar-width: thin; }
+    .andromeda-nav-inner { display: flex; align-items: center; gap: 4px; width: max-content; margin: 0 auto; padding: 6px; background: #152238; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+    .andromeda-nav ol { display: flex; gap: 4px; list-style: none; margin: 0 !important; padding: 0 !important; }
+    .andromeda-nav li { margin: 0 !important; }
+    .an-step { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid transparent; border-radius: 10px; color: #d4dcea; font: 600 0.88rem/1.2 'Segoe UI', system-ui, sans-serif; text-decoration: none; white-space: nowrap; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+    a.an-step:hover { color: #fff; background: rgba(78,205,196,0.12); border-color: rgba(78,205,196,0.4); }
+    a.an-step:focus-visible { outline: 3px solid #ffd700; outline-offset: 2px; }
+    .an-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; font-size: 0.75rem; }
+    .an-step.done .an-num { background: rgba(128,229,220,0.15); border-color: #80e5dc; color: #80e5dc; }
+    .an-check { color: #80e5dc; font-size: 0.8rem; }
+    .an-step.pending { color: #8b97ab; cursor: default; }
+    .an-status { font-weight: 400; font-style: italic; font-size: 0.8rem; }
+    .an-step[aria-current="page"] { color: #ffd700; border-color: rgba(255,215,0,0.5); background: rgba(255,215,0,0.1); }
+    .an-step[aria-current="page"] .an-num { color: #ffd700; border-color: #ffd700; background: rgba(255,215,0,0.12); }
+    .an-divider { width: 1px; align-self: stretch; margin: 6px 4px; background: rgba(255,255,255,0.18); }
+    .an-insights { font-style: italic; }
+    .an-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<nav class="andromeda-nav" aria-label="Andromeda research">
+    <div class="andromeda-nav-inner">
+        <ol>
+            {% for key, number, label, url, state, status in _steps %}
+            <li>
+                {% if url %}
+                <a class="an-step {{ state }}" href="{{ url }}"{% if key == andromeda_page %} aria-current="page"{% endif %}>
+                    <span class="an-num" aria-hidden="true">{{ number }}</span><span class="an-sr">Stage {{ number }}: </span>{{ label }}{% if state == 'done' %}<span class="an-check" aria-hidden="true">&#10003;</span><span class="an-sr"> (complete)</span>{% endif %}
+                </a>
+                {% else %}
+                <span class="an-step pending">
+                    <span class="an-num" aria-hidden="true">{{ number }}</span><span class="an-sr">Stage {{ number }}: </span>{{ label }} <span class="an-status">&middot; {{ status }}</span>
+                </span>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+        <span class="an-divider" aria-hidden="true"></span>
+        <a class="an-step an-insights" href="/andromeda/leadership"{% if andromeda_page == 'leadership' %} aria-current="page"{% endif %}>Leadership Insights</a>
+    </div>
+</nav>

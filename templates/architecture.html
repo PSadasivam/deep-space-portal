@@ -667,7 +667,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p><strong>Design decision:</strong> No external cache (Redis, Memcached) is used. The in-memory approach is sufficient for single-instance deployment and eliminates an infrastructure dependency. If scaling to multiple instances, a shared cache layer would be introduced.</p>
 
         <h3>7.4 Template Architecture</h3>
-        <p>All 20 page templates plus 4 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
+        <p>All 20 page templates plus 5 shared partials (<code>_footer.html</code>, <code>_scroll_top.html</code>, <code>_andromeda_nav.html</code>, <code>_andromeda_stages.html</code>, <code>_andromeda_leadership_essay.html</code>) share:</p>
         <ul>
             <li>Dark mission-control theme (<code>#0c0c0c → #1a1a2e → #16213e</code>)</li>
             <li>3D glassmorphic navigation bar with split-button dropdowns (Voyager 1 · Space Intelligence · Deep Research)</li>
@@ -677,7 +677,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p>Voyager 1 analytical pages are connected through a <strong>sequential journey navigation</strong>:</p>
 <pre>Facts → Trajectory → Plasma Waves → Density → Magnetometer → 3I/ATLAS</pre>
         <p>Each analytical page includes "Previous" / "Next" links, creating a guided research narrative through the data.</p>
-        <p>The Andromeda pages follow a five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
+        <p>The Andromeda pages share a section bar (<code>_andromeda_nav.html</code>) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
 <pre>/andromeda                 Stage 1: reproduced published forecasts
   → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
   → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
