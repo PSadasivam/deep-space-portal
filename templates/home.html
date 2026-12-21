@@ -128,15 +128,16 @@
         .hero-pause.is-paused .i-play { display: inline; }
         .hero-pause.is-paused .i-pause { display: none; }
 
-        /* Signals */
-        .signals { position: relative; margin-top: -48px; z-index: 2; }
-        .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-        .signal { background: var(--panel); padding: 22px 22px 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; transition: background 0.2s; }
-        a.signal:hover { background: var(--panel-2); color: inherit; }
-        .signal-label { color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-        .signal-value { font-family: var(--mono); font-size: clamp(1.5rem, 2.4vw, 1.95rem); font-weight: 600; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
-        .signal-value small { font-size: 0.55em; color: var(--accent-2); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
-        .signal-note { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+        /* Signals: ADR-006 stat row (white figure, grey unit and note, thin top rule, no panel) */
+        .signals { position: relative; padding-top: 40px; }
+        .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+        .signal { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color 0.2s; }
+        a.signal:hover, a.signal:focus-visible { border-top-color: var(--accent-2); color: inherit; }
+        a.signal:hover .signal-label, a.signal:focus-visible .signal-label { color: var(--accent-2); }
+        .signal-label { color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+        .signal-value { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 700; color: #fff; letter-spacing: -0.01em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+        .signal-value small { margin-left: 6px; color: var(--muted); font-size: 0.5em; font-weight: 500; letter-spacing: 0; }
+        .signal-note { color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
 
         /* Bands */
         .band { padding: 96px 0 24px; }
@@ -281,22 +282,22 @@
                 <a class="signal" href="/voyager">
                     <span class="signal-label">Voyager 1 today</span>
                     <span class="signal-value">{{ facts.distance_km_billions }}<small>billion km</small></span>
-                    <span class="signal-note">{{ facts.distance_au }} AU &middot; calibrated model, reconciled annually with JPL Horizons</span>
-                </a>
-                <a class="signal" href="/voyager-light-day">
-                    <span class="signal-label">Signal travel time</span>
-                    <span class="signal-value">{{ facts.light_time_one_way_hours }}<small>hours</small></span>
-                    <span class="signal-note">One-way radio light time between Earth and Voyager&nbsp;1</span>
+                    <span class="signal-note">{{ facts.light_time_one_way_hours }} light-hours from Earth &middot; transmitting for {{ facts.mission_age_years }} years. Calibrated model, reconciled annually with JPL Horizons.</span>
                 </a>
                 <a class="signal" href="/andromeda/dr4-update">
                     <span class="signal-label">Andromeda after Gaia DR4</span>
-                    <span class="signal-value">{{ '{:,}'.format(reference.merged) }} &rarr; {{ '{:,}'.format(primary.merged) }}</span>
-                    <span class="signal-note">Simulated mergers per {{ '{:,}'.format(primary.n) }} within {{ '%.1f'|format(dr4.horizon_gyr) }} Gyr, frozen model &middot; verification invited</span>
+                    <span class="signal-value">{{ reference.percent|round|int }}% &rarr; {{ primary.percent|round|int }}%</span>
+                    <span class="signal-note">Share of {{ '{:,}'.format(primary.n) }} simulated futures that merge within {{ '%.1f'|format(dr4.horizon_gyr) }} billion years, before and after Gaia DR4. Frozen model; verification invited.</span>
                 </a>
-                <a class="signal" href="/voyager-story">
-                    <span class="signal-label">Still transmitting</span>
-                    <span class="signal-value">{{ facts.mission_age_years }}<small>years</small></span>
-                    <span class="signal-note">Since Voyager&nbsp;1&rsquo;s launch on 5&nbsp;September 1977</span>
+                <a class="signal" href="/atlas">
+                    <span class="signal-label">3I/ATLAS</span>
+                    <span class="signal-value">6.14<small>eccentricity</small></span>
+                    <span class="signal-note">The most hyperbolic orbit yet seen: a visitor from another star, passing through once. &lsquo;Oumuamua was 1.20; Borisov 3.36.</span>
+                </a>
+                <a class="signal" href="/space-intelligence" id="signal-neo">
+                    <span class="signal-label">Near-Earth asteroids</span>
+                    <span class="signal-value"><span data-neo="count">&mdash;</span><small>this week</small></span>
+                    <span class="signal-note" data-neo="note">Asteroids passing Earth in the next 7 days, from NASA&rsquo;s live feed.</span>
                 </a>
             </div>
         </div>
@@ -550,6 +551,18 @@
             }
             window.addEventListener('hashchange', openStory);
             openStory();
+        })();
+    </script>
+    <script>
+        // Near-Earth figure loads after render so a cold NASA fetch never delays the page.
+        (function () {
+            var card = document.getElementById('signal-neo');
+            if (!card || !window.fetch) return;
+            fetch('/api/near-earth-summary').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+                if (!d) { card.querySelector('[data-neo="note"]').textContent = 'Live NASA feed unavailable right now. See today\u2019s near-Earth activity.'; return; }
+                card.querySelector('[data-neo="count"]').textContent = d.count;
+                card.querySelector('[data-neo="note"]').textContent = 'Asteroids passing Earth in the next 7 days; the closest, ' + d.closest_name + ', at ' + d.closest_lunar + ' lunar distances. ' + d.source + '.';
+            }).catch(function () {});
         })();
     </script>
     {% include '_scroll_top.html' %}

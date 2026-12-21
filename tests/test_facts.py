@@ -186,7 +186,7 @@ def test_home_voyager_story_card_dynamic_age(client):
     today = datetime.datetime.now(datetime.timezone.utc).date()
     expected_years = _voyager1_live_stats(today)['mission_age_years']
     resp = client.get('/')
-    assert f'{expected_years}<small>years</small>'.encode() in resp.data
+    assert f'transmitting for {expected_years} years'.encode() in resp.data
 
 
 # ---------------------------------------------------------------------------
@@ -329,7 +329,7 @@ def test_home_hero_gallery_credits_every_image(client):
     assert 'href="https://creativecommons.org/licenses/by/4.0/"' in hero
     assert hero.count('NASA/JPL-Caltech') >= 3
     rows = json.loads((images / 'andromeda_dr4_results.json').read_text(encoding='utf-8'))['rows']
-    assert f"{rows[0]['merged']:,} &rarr; {rows[1]['merged']:,}" in html
+    assert f"{round(rows[0]['percent'])}% &rarr; {round(rows[1]['percent'])}%" in html
 
 
 # ---------------------------------------------------------------------------
@@ -388,3 +388,25 @@ def test_atlas_preserves_leadership_insight_phrase(client):
 def test_mission_age_is_calendar_exact(today, expected):
     stats = _voyager1_live_stats(today)
     assert (stats['mission_age_years'], stats['mission_age_months'], stats['mission_age_days']) == expected
+
+
+# ---------------------------------------------------------------------------
+# Homepage near-Earth figure
+# ---------------------------------------------------------------------------
+
+def test_near_earth_summary_reports_count_and_closest(client, monkeypatch):
+    import app as portal_app
+    neos = [
+        {'name': '(2026 XA)', 'is_hazardous': False, 'miss_lunar': '3.46'},
+        {'name': '(2019 YB)', 'is_hazardous': True, 'miss_lunar': '41.20'},
+    ]
+    monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: neos)
+    body = client.get('/api/near-earth-summary').get_json()
+    assert body == {'count': 2, 'hazardous': 1, 'closest_name': '(2026 XA)',
+                    'closest_lunar': 3.5, 'source': 'NASA NeoWs'}
+
+
+def test_near_earth_summary_unavailable_returns_503(client, monkeypatch):
+    import app as portal_app
+    monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: [])
+    assert client.get('/api/near-earth-summary').status_code == 503

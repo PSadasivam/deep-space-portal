@@ -1461,6 +1461,26 @@ def api_space_intelligence():
     )
 
 
+@app.route('/api/near-earth-summary')
+@limiter.limit('30/minute')
+def api_near_earth_summary():
+    """Homepage figure: asteroids passing Earth in the next 7 days (NASA NeoWs, cached 15 min).
+
+    Loaded by the homepage after render so a cold upstream fetch never delays the page.
+    """
+    neos = _fetch_neo_data()
+    if not neos:
+        return jsonify(error='Near-Earth object feed temporarily unavailable'), 503
+    closest = neos[0]
+    return jsonify(
+        count=len(neos),
+        hazardous=sum(1 for n in neos if n.get('is_hazardous')),
+        closest_name=closest['name'],
+        closest_lunar=round(float(closest['miss_lunar']), 1),
+        source='NASA NeoWs',
+    )
+
+
 # ---------------------------------------------------------------------------
 # Orbital Density Intelligence: CelesTrak data helpers
 # ---------------------------------------------------------------------------
