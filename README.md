@@ -62,7 +62,10 @@ finite-outcome denominators, and censoring from the same committed summaries.
 commentary rather than scientific evidence. A distinct executive summary follows
 the DR4 page's reproducibility materials. The homepage's `#leadership-insights`
 section links directly to the Andromeda essay and Voyager story, following the
-About, Our Philosophy and Scientist-Leader sections, with a direct hero shortcut.
+About, Our Philosophy and Scientist-Leader sections. The hero keeps only the
+three research menus; beneath them, a short first-person reflection explains
+that leadership reflections appear where the science inspires them and links
+to the Andromeda essay.
 Our Philosophy briefly introduces disciplined analysis, lifelong curiosity and
 long-horizon thinking. The Scientist-Leader theme and its signature
 motto connect the homepage's research and personal leadership perspectives.

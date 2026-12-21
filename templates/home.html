@@ -629,10 +629,15 @@
         .leadership-insights .project-description { color: #d4dcea; line-height: 1.8; }
         .leadership-insights .project-link { color: #80e5dc; margin-top: auto; padding: 12px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
         .leadership-insights .project-link:hover { color: #ffe580; }
-        .leadership-insights a:focus-visible, .cta-buttons > a[href="/#leadership-insights"]:focus-visible { outline: 3px solid #ffd700; outline-offset: 4px; }
+        .leadership-insights a:focus-visible, .hero-reflection a:focus-visible { outline: 3px solid #ffd700; outline-offset: 4px; }
+        .hero-reflection { max-width: 48rem; margin-top: -12px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
+        .hero-reflection p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.75; margin-bottom: 10px; }
+        .hero-reflection .hero-reflection-lead { color: #eef2f8; font-style: italic; font-size: 1.1rem; }
+        .hero-reflection a { color: #80e5dc; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+        .hero-reflection a:hover { color: #ffe580; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .leadership-insights .project-card, .cta-buttons > a[href="/#leadership-insights"] { transition: none; transform: none; }
+            .leadership-insights .project-card { transition: none; transform: none; }
         }
 
         /* Closing Statement */
@@ -687,6 +692,7 @@
                 padding-left: 0;
             }
             .hero-text { text-align: center; }
+            .hero-reflection { margin: 0 auto; }
             .blog-title {
                 font-size: 2rem;
                 letter-spacing: 1px;
@@ -804,7 +810,10 @@
                         <a href="/mars">Mars (1993)</a>
                     </div>
                 </div>
-                <a href="/#leadership-insights" class="cta-trigger">Leadership Insights</a>
+                </div>
+                <div class="hero-reflection">
+                    <p class="hero-reflection-lead">Science has shaped the way I think. It continues to shape the way I lead.</p>
+                    <p>As a technology leader with a scientist&rsquo;s mindset, I share my research and discoveries with the broader community. Throughout this site, I also share personal reflections on leadership where the science inspires them. One such reflection, prompted by the Andromeda research, warranted an essay of its own &mdash; <a href="/andromeda/leadership"><em>Beyond Andromeda</em> &rarr;</a></p>
                 </div>
             </div>
             </div>
