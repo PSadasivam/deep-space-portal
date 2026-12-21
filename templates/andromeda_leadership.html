@@ -61,7 +61,7 @@
         width: 100%; max-width: none; margin: 0 0 32px;
         background: #152238; border: 0; border-radius: 15px;
     }
-    .header h1 { max-width: 850px; margin: 18px auto; font-size: clamp(2rem, 5vw, 3.3rem); color: #fff; background: none; -webkit-text-fill-color: currentColor; }
+    .header h1 { max-width: 850px; margin: 14px auto; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.25; color: #fff; background: none; -webkit-text-fill-color: currentColor; }
     .header .subtitle { opacity: 1; color: #d4dcea; line-height: 1.7; }
     .eyebrow { color: #80e5dc; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.8; }
     .byline { margin: 20px 0 12px; line-height: 1.8; color: #d4dcea; }
@@ -72,10 +72,6 @@
     .skip-link:focus { top: 8px; }
     /* Shared site navigation: keep nav text colours from the base template, not the essay's link colours. */
     .nav-links > a:hover, .nav-group-label:not(.active):hover { color: #fff; }
-    .dr-subnav { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 4px 0 8px; }
-    .dr-subnav a { display: inline-block; padding: 10px 22px; min-width: 140px; text-align: center; color: #555; text-decoration: none; font-size: 0.92rem; font-weight: 600; border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(240,240,240,0.9) 100%); border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 4px 14px rgba(0,0,0,0.12), 0 1px 0 rgba(255,255,255,0.9) inset; transform: perspective(600px) rotateX(2deg); transition: all 0.25s ease; }
-    .dr-subnav a:hover { color: #1a1a2e; transform: perspective(600px) rotateX(0deg) translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 0 18px rgba(102,126,234,0.25), 0 1px 0 rgba(255,255,255,0.9) inset; border-color: rgba(102,126,234,0.4); }
-    .dr-subnav a.active { color: #1a1a2e; font-weight: 700; border-color: rgba(102,126,234,0.5); background: linear-gradient(180deg, #e6eafb 0%, #f4f6fd 100%); box-shadow: 0 4px 14px rgba(0,0,0,0.12), 0 0 14px rgba(102,126,234,0.2), 0 1px 0 rgba(255,255,255,0.9) inset; }
     .reading-progress { position: fixed; top: 0; left: 0; z-index: 50; width: 100%; height: 4px; border: 0; appearance: none; background: #152238; color: #80e5dc; }
     .reading-progress::-webkit-progress-bar { background: #152238; }
     .reading-progress::-webkit-progress-value { background: #80e5dc; }
@@ -95,7 +91,6 @@
     .reflection p { font-size: 1.15rem; font-weight: 600; }
     .reflection footer { margin: 12px 0; color: #d4dcea; font-size: 0.9rem; }
     .article .editorial-disclosure { padding-top: 22px; margin-top: 26px; color: #d4dcea; font-size: 0.95rem; }
-    .header .editorial-disclosure { color: #d4dcea; font-size: 0.9rem; line-height: 1.7; }
     .article .paired-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 24px 0; font-size: 0.95rem; }
     .paired-table caption { text-align: left; color: #d4dcea; padding-bottom: 12px; line-height: 1.6; }
     .paired-table th, .paired-table td { text-align: left; vertical-align: top; padding: 14px 12px; border: 1px solid #62718b; line-height: 1.65; overflow-wrap: anywhere; }
@@ -117,14 +112,14 @@
     .essay-visual > a, .essay-visual figcaption { display: block; max-width: 700px; margin-left: auto; margin-right: auto; }
     .essay-visual img { width: 100%; height: auto; display: block; border-radius: 10px; }
     .essay-visual figcaption { color: #d4dcea; font-size: 0.85rem; line-height: 1.7; margin-top: 12px; }
-    .share-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: 22px 0; }
-    .share-tools a, .copy-button { font: 600 0.9rem/1.5 'Segoe UI', sans-serif; padding: 10px 14px; min-height: 44px; border: 1px solid #80e5dc; border-radius: 6px; background: #152238; color: #80e5dc; cursor: pointer; text-decoration: none; }
+    .copy-button { font: 600 0.9rem/1.5 'Segoe UI', sans-serif; padding: 10px 14px; min-height: 44px; border: 1px solid #80e5dc; border-radius: 6px; background: #152238; color: #80e5dc; cursor: pointer; text-decoration: none; }
     .copy-button:hover { background: #263b57; }
     .article .copy-button { font-size: 0.85rem; }
     .article .linked-heading { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 8px; align-items: start; }
     .article .section-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 44px; border: 0; text-decoration: none; }
     .section-link svg { width: 20px; height: 20px; }
-    .copy-status { min-height: 1.6em; text-align: center; color: #d4dcea; }
+    /* Announced to screen readers; sighted users see the copy button's own confirmation. */
+    .copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .copy-fallback { margin-top: 16px; padding: 16px; border: 1px solid #ffd700; border-radius: 8px; }
     .copy-fallback label { display: block; margin-bottom: 8px; color: #fff; }
     .copy-fallback textarea { width: 100%; padding: 12px; min-height: 140px; font: inherit; color: #fff; background: #101c2f; border: 1px solid #62718b; }
@@ -188,27 +183,14 @@
             </div>
         </div>
     </nav>
-    <div class="dr-subnav">
-        <a href="/andromeda" class="active">Andromeda</a>
-        <a href="/atlas">3I/ATLAS</a>
-        <a href="/blackhole">Black Hole</a>
-        <a href="/mars">Mars (1993)</a>
-    </div>
 {% endblock %}
 
 {% block story_heading %}
     <p class="eyebrow">LEADERSHIP INSIGHTS &middot; DEEP SPACE LABS</p>
     <h1>Beyond Andromeda &mdash; The Courage to Reconsider</h1>
     <p class="subtitle">What studying the future of two galaxies taught me about leading enterprise transformation.</p>
-    <p class="byline">By <a href="/#pdsl" rel="author">Prabhu Sadasivam</a><br>
-        <time datetime="{{ published }}">20 December 2026</time> &middot; {{ (word_count + 199) // 200 }} min read
-    </p>
-    <p class="editorial-disclosure">Personal leadership reflections &mdash; not scientific conclusions.</p>
+    <p class="byline"><time datetime="{{ published }}">20 December 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
     <p class="byline"><a href="/andromeda/dr4-update">&larr; Explore the Andromeda research</a></p>
-    <div class="share-tools">
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical|urlencode }}" target="_blank" rel="noopener">Share on LinkedIn</a>
-        <button type="button" class="copy-button" id="copy-article" hidden>Copy article link</button>
-    </div>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
 {% endblock %}
 
@@ -268,6 +250,9 @@
                 try {
                     await navigator.clipboard.writeText(text);
                     status.textContent = 'Copied to clipboard.';
+                    const label = trigger.textContent;
+                    trigger.textContent = 'Copied \u2713';
+                    setTimeout(() => { trigger.textContent = label; }, 2000);
                     return;
                 } catch (error) {
                     console.warn('Clipboard write failed; offering selectable text.', error);
@@ -280,9 +265,6 @@
             field.focus();
             field.select();
         }
-        const copyArticle = document.getElementById('copy-article');
-        copyArticle.hidden = false;
-        copyArticle.addEventListener('click', () => copy(canonical, copyArticle));
         document.getElementById('close-copy-fallback').addEventListener('click', () => {
             fallback.hidden = true;
             if (copyTrigger) copyTrigger.focus();

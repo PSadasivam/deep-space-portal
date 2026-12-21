@@ -203,7 +203,6 @@ def test_leadership_metadata_and_reading_time_use_only_rendered_essay(client):
     assert f'<link rel="canonical" href="{canonical}">' in html
     assert f'datetime="{metadata["datePublished"]}"' in html
     assert metadata["image"]["creditText"] == "Prabhu's Deep Space Labs"
-    assert "linkedin.com/sharing/share-offsite/?url=https%3A" in html
 
 
 def test_research_context_and_editorial_summary_preserve_evidence_order(client):

@@ -79,9 +79,11 @@ links to the official Spring Framework and AWS AI-DLC workflow sources.
 No standalone `/leadership` collection route is introduced.
 The essay extends the Voyager long-form
 template through named blocks, preserving that page's existing content. It uses
-the site's standard split-button navigation and Deep Research page buttons, with
-Andromeda highlighted. The table of contents and article text remain usable
-without JavaScript; clipboard
+the site's standard split-button navigation, with Deep Research and Andromeda
+highlighted. The header is deliberately minimal: eyebrow, title, subtitle, date
+and reading time, and a link back to the research. The essay's own closing note
+and the footer disclaimer carry the personal-commentary disclosure. The table of
+contents and article text remain usable without JavaScript; quote-copy
 controls and reading progress progressively enhance the page. Clipboard failures
 offer selectable text instead of reporting success.
 The essay's outer panels share the header's width and dark surface, while the
@@ -89,8 +91,8 @@ text retains a constrained reading width. The credited schematic stays an
 uncropped foreground image inside its own matching panel, not a background.
 
 Reading time uses only the server-rendered essay (including tables and its
-leadership flow), rounded up at 200 words/minute; navigation, sharing controls and
-the image caption are excluded. Publication/modification dates are editorial
+leadership flow), rounded up at 200 words/minute; navigation and the image
+caption are excluded. Publication/modification dates are editorial
 values in the article template and sitemap, not the request date. Confirm these
 against the actual release date before publishing a later-reviewed batch.
 
