@@ -153,11 +153,11 @@ def plot_to_base64(fig):
 # model or simulation as a spacecraft measurement.
 PROVENANCE = {
     'horizons': ('measured', 'NASA JPL Horizons ephemeris'),
-    'position_model': ('model', 'Calibrated position model · reconciled annually with JPL Horizons'),
-    'trajectory_model': ('model', 'Approximate trajectory model (not JPL Horizons)'),
+    'position_model': ('model', 'PDSL Voyager 1 Position Model · calibrated, reconciled annually with JPL Horizons'),
+    'trajectory_model': ('model', 'PDSL Voyager 1 Trajectory Model · anchored to the PDSL position model, not JPL Horizons'),
     'spdf_mag': ('measured', 'NASA SPDF · Voyager 1 magnetometer (MAG)'),
-    'simulated_mag': ('simulated', 'Simulated magnetometer data · illustrative model, not a NASA measurement'),
-    'simulated_pws': ('simulated', 'Simulated plasma-wave spectra · illustrative model, not a NASA measurement'),
+    'simulated_mag': ('simulated', 'PDSL Magnetometer Simulator · set to the ~0.4–0.5 nT field near Voyager 1, not a NASA measurement'),
+    'simulated_pws': ('simulated', 'PDSL Plasma-Wave Simulator · tuned to published Voyager 1 values, not a NASA measurement'),
 }
 
 
