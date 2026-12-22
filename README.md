@@ -156,6 +156,17 @@ whether it shows measured, model or simulated data. The Voyager 1 hub
 pages apply it through `templates/_editorial_theme.html`. Review UI changes
 against the checklist in the ADR as well as the ADR-005 viewport matrix.
 
+### US English (ADR-007)
+
+All written content (pages, metadata, docs, comments, commit messages and research write-ups) is in US
+English, with month-first dates in prose (*December 22, 2026*) and ISO 8601 in data and APIs. See
+[docs/us-english-adr.md](docs/us-english-adr.md) for the rules and exceptions (quotations, proper
+names, existing identifiers). Check before opening a PR:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\check_us_english.py
+```
+
 ## Related Repositories
 
 | Repository | Purpose |
