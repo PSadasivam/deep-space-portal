@@ -9,6 +9,7 @@ See docs/facts-dynamic-ticket.md for the validation-cadence rationale.
 """
 import datetime
 import json
+import os
 import re
 from pathlib import Path
 
@@ -456,3 +457,50 @@ def test_status_reports_baseline_freshness(client, monkeypatch, tmp_path):
     body = client.get('/api/status').get_json()
     assert body['baselines'] == {'available': False, 'reason': 'database not found'}
     assert body['baselines_ok'] is False
+
+
+# ---------------------------------------------------------------------------
+# Historical context from the baselines (stage 2 of PSadasivam/deep-space-db#4)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def baselines_db(tmp_path, monkeypatch):
+    import sqlite3
+    import app as portal_app
+    if not os.path.exists(os.path.join(portal_app.DEEP_SPACE_DB_DIR, 'baseline_queries.py')):
+        pytest.skip('deep_space_db checkout not available next to the portal')
+    db = tmp_path / 'baselines.db'
+    with sqlite3.connect(db) as conn:
+        conn.execute('CREATE TABLE baseline_kp_index (timestamp_utc TEXT, kp_value REAL)')
+        conn.executemany('INSERT INTO baseline_kp_index VALUES (?, ?)',
+                         [(f'19{32 + i}-01-01T00:00:00Z', float(i)) for i in range(10)])  # Kp 0..9, from 1932
+        conn.execute('CREATE TABLE baseline_neo_close_approach (cd_utc TEXT, miss_distance_au REAL)')
+        conn.executemany('INSERT INTO baseline_neo_close_approach VALUES (?, ?)',
+                         [('1900-01-04T00:00:00Z', 0.04), ('1950-01-01T00:00:00Z', 0.03),
+                          ('2000-01-01T00:00:00Z', 0.02), ('2020-01-01T00:00:00Z', 0.01),
+                          ('2099-01-01T00:00:00Z', 0.001)])  # the last one is a prediction
+    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(db))
+    return portal_app
+
+
+def test_kp_context_says_how_often_this_level_was_reached(baselines_db):
+    ctx = baselines_db._kp_context(7.0)
+    assert ctx['text'] == 'Kp 7 or higher in 30% of the 10 three-hour readings since 1932.'
+    assert baselines_db._kp_context(4.33)['text'].startswith('Kp 4.33 or higher in 50%')
+    # A quiet reading is described by how often it was this calm, not "or higher in 90%".
+    assert baselines_db._kp_context(1.0)['text'] == 'Kp 1 or lower in 20% of the 10 three-hour readings since 1932.'
+
+
+def test_neo_context_ranks_passes_within_range_and_says_when_outside(baselines_db):
+    inside = baselines_db._neo_context(0.015)
+    assert inside['text'] == 'closer than 75% of the 4 approaches within 0.05 AU since 1900'
+    outside = baselines_db._neo_context(0.057)
+    assert outside == {'within_range': False, 'approaches': 4, 'since': '1900',
+                       'text': 'outside the 0.05 AU close-approach range'}
+
+
+def test_context_is_omitted_without_the_archive(client, monkeypatch, tmp_path):
+    import app as portal_app
+    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(tmp_path / 'missing.db'))
+    assert portal_app._kp_context(5.0) is None and portal_app._neo_context(0.01) is None
+    assert not (tmp_path / 'missing.db').exists()  # never creates an empty database

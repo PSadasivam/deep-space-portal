@@ -1463,6 +1463,7 @@ def api_space_intelligence():
         cmes=[{'startTime': c.get('startTime', ''), 'speed': c.get('cmeAnalyses', [{}])[0].get('speed') if c.get('cmeAnalyses') else c.get('speed'), 'halfAngle': c.get('cmeAnalyses', [{}])[0].get('halfAngle') if c.get('cmeAnalyses') else c.get('halfAngle')} for c in (cmes or [])],
         storms=[{'startTime': s.get('startTime', ''), 'kpMax': s.get('allKpIndex', [{}])[-1].get('kpIndex') if s.get('allKpIndex') else s.get('kpMax', ''), 'gScale': _kp_to_g(s.get('allKpIndex', [{}])[-1].get('kpIndex', 0) if s.get('allKpIndex') else s.get('kpMax', 0))} for s in (storms or [])],
         kp_info=kp_info,
+        kp_context=_kp_context(kp_info['kp']) if kp_info and kp_info.get('timestamp') else None,
         kp_forecast=kp_forecast,
         highlights=highlights,
         refreshed=refreshed,
@@ -1507,12 +1508,20 @@ def _near_earth_summary():
     if neos:
         now = datetime.datetime.now(datetime.timezone.utc)
         closest = neos[0]
+        closest_au = float(closest.get('miss_au_raw') or closest.get('miss_au') or 0) or None
+        context = _neo_context(closest_au)
+        lunar = round(float(closest['miss_lunar']), 1)
+        note = (f"Asteroids passing Earth in the next 7 days; the closest, {closest['name']}, "
+                f"at {lunar} lunar distances" + (f", {context['text']}" if context else '') + '.')
         summary = {
             'count': len(neos),
             'hazardous': sum(1 for n in neos if n.get('is_hazardous')),
             'closest_name': closest['name'],
-            'closest_lunar': round(float(closest['miss_lunar']), 1),
-            'source': 'NASA NeoWs',
+            'closest_lunar': lunar,
+            'closest_au': closest_au,
+            'context': context,
+            'note': note,
+            'source': 'NASA NeoWs and JPL' if context else 'NASA NeoWs',
             'as_of': now.isoformat(),
             'as_of_label': f"{now:%b} {now.day}, {now:%H:%M} UTC",
             'stale': False,
@@ -2218,9 +2227,102 @@ def api_status():
 
 
 # Historical baselines (deep_space_db): a sibling checkout on the server and in local development.
-DEEP_SPACE_DB_PATH = os.environ.get('DEEP_SPACE_DB_PATH') or os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'deep_space_db', 'deep_space_research.db')
+DEEP_SPACE_DB_DIR = os.environ.get('DEEP_SPACE_DB_DIR') or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'deep_space_db')
+DEEP_SPACE_DB_PATH = os.environ.get('DEEP_SPACE_DB_PATH') or os.path.join(DEEP_SPACE_DB_DIR, 'deep_space_research.db')
 _BASELINE_STALE_AFTER = datetime.timedelta(days=2)
+_baseline_module = None
+
+
+def _baseline_queries():
+    """deep_space_db's baseline_queries module: the single implementation of historical rankings."""
+    global _baseline_module
+    if _baseline_module is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'dsdb_baseline_queries', os.path.join(DEEP_SPACE_DB_DIR, 'baseline_queries.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _baseline_module = module
+    return _baseline_module
+
+
+def _share_label(pct):
+    """Readable share: '41%', '0.8%', 'less than 0.1%', 'more than 99.9%'."""
+    if pct <= 0:
+        return '0%'
+    if pct >= 100:
+        return '100%'
+    if pct < 0.1:
+        return 'less than 0.1%'
+    if pct > 99.9:
+        return 'more than 99.9%'
+    if pct < 1 or pct > 99:
+        return f'{pct:.1f}%'
+    return f'{pct:.0f}%'
+
+
+def _kp_context(kp):
+    """How often Kp has been at this level or higher since 1932; None if the archive is unavailable."""
+    if kp is None or not os.path.exists(DEEP_SPACE_DB_PATH):
+        return None
+    try:
+        bq = _baseline_queries()
+        corpus = bq.corpus_summary('kp', 'kp_value', db_path=DEEP_SPACE_DB_PATH)
+        if not corpus['count']:
+            return None
+        share = 100.0 - bq.percentile('kp', 'kp_value', float(kp), db_path=DEEP_SPACE_DB_PATH)
+        # Readings at or below this level: everything below the next third.
+        at_or_below = bq.percentile('kp', 'kp_value', float(kp) + 1 / 3, db_path=DEEP_SPACE_DB_PATH)
+    except Exception as exc:  # the live page must never fail because of the archive
+        print(f'[baselines] Kp context unavailable: {exc}')
+        return None
+    label = f'{float(kp):.2f}'.rstrip('0').rstrip('.')
+    since = corpus['first_utc'][:4]
+    n = corpus['count']
+
+    def how_often(pct):  # rare levels read better as a count: "in 31 of the 277,517 readings"
+        return f'{round(n * pct / 100):,} of the {n:,}' if 0 < pct < 0.1 else f'{_share_label(pct)} of the {n:,}'
+
+    # Say what is unusual: an elevated reading by how often it was reached, a quiet one by how often it was this calm.
+    text = (f'Kp {label} or higher in {how_often(share)} three-hour readings since {since}.' if share <= 50
+            else f'Kp {label} or lower in {how_often(at_or_below)} three-hour readings since {since}.')
+    return {
+        'kp': float(kp), 'share_at_or_above': round(share, 2), 'share_at_or_below': round(at_or_below, 2),
+        'readings': n, 'since': since, 'text': text,
+    }
+
+
+_CLOSE_APPROACH_AU = 0.05  # JPL's close-approach archive covers passes within 0.05 AU
+
+
+def _neo_context(miss_au):
+    """How this week's closest pass compares with recorded close approaches since 1900."""
+    if miss_au is None or not os.path.exists(DEEP_SPACE_DB_PATH):
+        return None
+    try:
+        bq = _baseline_queries()
+        corpus = bq.corpus_summary('neo', 'miss_distance_au', db_path=DEEP_SPACE_DB_PATH)
+        if not corpus['count']:
+            return None
+        if miss_au > _CLOSE_APPROACH_AU:
+            return {'within_range': False, 'approaches': corpus['count'], 'since': corpus['first_utc'][:4],
+                    'text': 'outside the 0.05 AU close-approach range'}
+        farther = bq.percentile('neo', 'miss_distance_au', float(miss_au), db_path=DEEP_SPACE_DB_PATH)
+    except Exception as exc:
+        print(f'[baselines] close-approach context unavailable: {exc}')
+        return None
+    since = corpus['first_utc'][:4]
+    n = corpus['count']
+    closer = round(n * (100.0 - farther) / 100)  # recorded approaches at least as close
+    if farther > 99.9:
+        rank = f'closer than all {n:,}' if closer == 0 else f'closer than all but {closer:,} of the {n:,}'
+    else:
+        rank = f'closer than {_share_label(farther)} of the {n:,}'
+    return {
+        'within_range': True, 'closer_than': round(farther, 2), 'approaches': n, 'since': since,
+        'text': f'{rank} approaches within 0.05 AU since {since}',
+    }
 
 
 def _baseline_freshness():

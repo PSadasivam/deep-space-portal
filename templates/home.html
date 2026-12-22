@@ -298,7 +298,7 @@
                 <a class="signal" href="/near-earth" id="signal-neo">
                     <span class="signal-label">Near-Earth asteroids</span>
                     <span class="signal-value" data-neo="value"{% if not neo %} hidden{% endif %}><span data-neo="count">{{ neo.count if neo }}</span><small>this week</small></span>
-                    <span class="signal-note" data-neo="note">{% if neo %}Asteroids passing Earth in the next 7 days; the closest, {{ neo.closest_name }}, at {{ neo.closest_lunar }} lunar distances. {{ neo.source }}, as of {{ neo.as_of_label }}.{% else %}Asteroids passing Earth in the next 7 days, from NASA&rsquo;s live feed.{% endif %}</span>
+                    <span class="signal-note" data-neo="note">{% if neo %}{{ neo.note or ('Asteroids passing Earth in the next 7 days; the closest, ' ~ neo.closest_name ~ ', at ' ~ neo.closest_lunar ~ ' lunar distances.') }} {{ neo.source }}, as of {{ neo.as_of_label }}.{% else %}Asteroids passing Earth in the next 7 days, from NASA&rsquo;s live feed.{% endif %}</span>
                 </a>
             </div>
         </div>
@@ -569,7 +569,7 @@
                 }
                 card.querySelector('[data-neo="count"]').textContent = d.count;
                 value.hidden = false;
-                note.textContent = 'Asteroids passing Earth in the next 7 days; the closest, ' + d.closest_name + ', at ' + d.closest_lunar + ' lunar distances. ' + d.source + (d.stale ? ', as of ' + d.as_of_label : '') + '.';
+                note.textContent = (d.note || ('Asteroids passing Earth in the next 7 days; the closest, ' + d.closest_name + ', at ' + d.closest_lunar + ' lunar distances.')) + ' ' + d.source + (d.stale ? ', as of ' + d.as_of_label : '') + '.';
             }).catch(function () {});
         })();
     </script>
