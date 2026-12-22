@@ -4,21 +4,30 @@ Usage:
     python scripts/check_us_english.py [paths...]     # default: templates, docs, README.md, app.py, scripts, tests
 
 Exits 1 when it finds anything, listing file:line, the word found and the US form.
-Exceptions (see docs/us-english-adr.md): quotations, proper names and cited titles.
-Add the marker ``us-english: ignore`` to a line to accept it deliberately, or add a
-proper name to ALLOWED_PHRASES below.
+Exceptions (see docs/us-english-adr.md): quotations, proper names, cited titles, identifiers and
+dated research records. Python files are checked in comments, docstrings and strings only.
+Add the marker ``us-english: ignore`` to a line to accept it deliberately, add a proper name to
+ALLOWED_PHRASES, or exempt a record in EXEMPT_PATHS.
 """
+import io
+import json
 import re
 import sys
+import tokenize
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PATHS = ['templates', 'docs', 'README.md', 'app.py', 'scripts', 'tests']
-EXTENSIONS = {'.html', '.md', '.py', '.js', '.txt'}
 IGNORE_MARKER = 'us-english: ignore'
-# The ADR and this script list UK forms on purpose.
-EXEMPT_FILES = {Path(__file__).resolve(), (ROOT / 'docs' / 'us-english-adr.md').resolve(),
-                (ROOT / 'tests' / 'test_us_english.py').resolve()}
+
+# --- Per-repository settings (each repository keeps its own copy of this script) ---
+DEFAULT_PATHS = ['templates', 'docs', 'README.md', 'app.py', 'scripts', 'tests']
+# Files and folders that list UK forms on purpose, or are dated research records (ADR-007, section 5).
+EXEMPT_PATHS = ['scripts/check_us_english.py', 'docs/us-english-adr.md', 'tests/test_us_english.py']
+# ---
+
+EXTENSIONS = {'.html', '.md', '.py', '.js', '.txt', '.ipynb'}
+SKIP_DIRS = {'.git', '.venv', 'venv', 'node_modules', '__pycache__', '.pytest_cache', '.ipynb_checkpoints'}
+EXEMPT_FILES = {(ROOT / p).resolve() for p in EXEMPT_PATHS}
 
 # Proper names and cited titles that keep their own spelling.
 ALLOWED_PHRASES = [
@@ -130,22 +139,59 @@ def scan_text(text):
             yield lineno, word, us
 
 
+_PROSE_TOKENS = {tokenize.COMMENT, tokenize.STRING} | (
+    {tokenize.FSTRING_MIDDLE} if hasattr(tokenize, 'FSTRING_MIDDLE') else set())
+
+
+def scan_python(text):
+    """Like scan_text, but only comments, docstrings and string literals: identifiers are left alone."""
+    lines = text.splitlines()
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, SyntaxError):
+        yield from scan_text(text)
+        return
+    for tok in tokens:
+        if tok.type not in _PROSE_TOKENS:
+            continue
+        for offset, word, us in scan_text(tok.string):
+            lineno = tok.start[0] + offset - 1
+            if IGNORE_MARKER not in lines[lineno - 1]:
+                yield lineno, word, us
+
+
+def scan_notebook(text):
+    """Check notebook cell sources (code as Python, markdown as prose); saved outputs are records."""
+    for i, cell in enumerate(json.loads(text).get('cells', []), 1):
+        source = ''.join(cell.get('source', []))
+        scan = scan_python if cell.get('cell_type') == 'code' else scan_text
+        for lineno, word, us in scan(source):
+            yield f'cell {i} line {lineno}', word, us
+
+
+def is_exempt(path):
+    path = path.resolve()
+    return any(path == e or e in path.parents for e in EXEMPT_FILES)
+
+
 def iter_files(paths):
     for p in paths:
         path = (ROOT / p) if not Path(p).is_absolute() else Path(p)
         if path.is_file():
             yield path
         elif path.is_dir():
-            yield from (f for f in sorted(path.rglob('*')) if f.suffix in EXTENSIONS and f.is_file())
+            yield from (f for f in sorted(path.rglob('*'))
+                        if f.suffix in EXTENSIONS and f.is_file() and not SKIP_DIRS & set(f.relative_to(path).parts))
 
 
 def main(argv):
     issues = 0
     for f in iter_files(argv or DEFAULT_PATHS):
-        if f.resolve() in EXEMPT_FILES:
+        if is_exempt(f):
             continue
         text = f.read_text(encoding='utf-8', errors='replace')
-        for lineno, found, us in scan_text(text):
+        scan = {'.py': scan_python, '.ipynb': scan_notebook}.get(f.suffix, scan_text)
+        for lineno, found, us in scan(text):
             issues += 1
             print(f'{f.relative_to(ROOT) if f.is_relative_to(ROOT) else f}:{lineno}: "{found}" -> {us}')
     print(f'{issues} ADR-007 issue(s)')
