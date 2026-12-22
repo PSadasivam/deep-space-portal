@@ -49,15 +49,15 @@ def test_milestone_is_historical(client, path):
     html = client.get(path).get_data(as_text=True)
     assert "Voyager 1 became the first human-made object" in html
     assert "Voyager 1 becomes" not in html
-    assert "18 November 2026" in html
+    assert "November 18, 2026" in html
 
 
 def test_light_day_page_states_checked_findings(client):
     resp = client.get("/voyager-light-day")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
-    for expected in ("25,902,068,356 km", "10:16:07 UTC", "4 February 2027", "24 April 2027",
-                     "1.4 minutes", "02:18 UTC on 19 November", "/images/voyager1_light_day.png"):
+    for expected in ("25,902,068,356 km", "10:16:07 UTC", "February 4, 2027", "April 24, 2027",
+                     "1.4 minutes", "02:18 UTC on November 19", "/images/voyager1_light_day.png"):
         assert expected in html
 
 
@@ -73,11 +73,11 @@ def test_light_day_page_in_sitemap(client):
 
 def test_story_revision_four_and_history(client):
     html = client.get("/voyager-story").get_data(as_text=True)
-    for expected in ('id="revisions"', "Revision 6 &mdash; 21 December 2026",
-                     "Revision 5 &mdash; 21 December 2026", "1/30,000",
-                     "Revision 4 &mdash; 20 December 2026",
-                     "Revision 3 &mdash; 1 November 2026", "Revision 2 &mdash; 11 May 2026",
-                     "Revision 1 &mdash; 11 May 2026", "Big Bang", "October 18 and 19", "1.7 light-years",
+    for expected in ('id="revisions"', "Revision 6 &mdash; December 21, 2026",
+                     "Revision 5 &mdash; December 21, 2026", "1/30,000",
+                     "Revision 4 &mdash; December 20, 2026",
+                     "Revision 3 &mdash; November 1, 2026", "Revision 2 &mdash; May 11, 2026",
+                     "Revision 1 &mdash; May 11, 2026", "Big Bang", "October 18 and 19", "1.7 light-years",
                      "faint ring system", 'href="/voyager-light-day"'):
         assert expected in html
     assert "Four faint rings" not in html

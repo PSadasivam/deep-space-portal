@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageOps
 
 IMAGES = Path(__file__).resolve().parents[1] / "Images"
 src = ImageOps.exif_transpose(Image.open(IMAGES / "al-0135.JPG")).convert("RGB")
-# Face centre is ~(735, 640) in the 1680x2520 original; keep hair to collar.
+# Face center is ~(735, 640) in the 1680x2520 original; keep hair to collar.
 size, cx, cy = 1000, 745, 700
 face = src.crop((cx - size // 2, cy - size // 2, cx + size // 2, cy + size // 2))
 

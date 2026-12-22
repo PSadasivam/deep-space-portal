@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,7 @@
     <meta name="description" content="Will the Milky Way merge with Andromeda? A reproducible look at why two 2025-2026 forecasts disagree (52% vs 90%), and a dated forecast published before Gaia Data Release 4.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/andromeda">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Andromeda: How Certain Is Our Galactic Future? | Prabhu's Deep Space Labs">
     <meta property="og:description" content="Same model, one updated measurement, opposite headlines: reproducing the Milky Way-Andromeda merger forecasts ahead of Gaia DR4.">
     <meta property="og:url" content="https://prabhusadasivam.com/andromeda">
@@ -184,7 +185,7 @@
 
         <div class="status-box">
             <span><strong>Research in progress</strong> &middot; DR4 computations complete; independent verification invited</span>
-            <span><a href="/andromeda/dr4-update" style="color:#ffd700;">The 20 December DR4 update</a> &middot; <a href="/andromeda/forecast" style="color:#ffd700;">Original pre-DR4 forecast</a></span>
+            <span><a href="/andromeda/dr4-update" style="color:#ffd700;">The December 20 DR4 update</a> &middot; <a href="/andromeda/forecast" style="color:#ffd700;">Original pre-DR4 forecast</a></span>
         </div>
 
         <aside class="intro-box" aria-label="Latest Andromeda research">
@@ -226,7 +227,7 @@
 
         <h2><span class="beat">1</span>The blueshift is mostly us</h2>
         <p>
-            In 1912 Vesto Slipher measured Andromeda&rsquo;s spectrum and found it shifted toward blue: the galaxy is approaching. Relative to the Sun, it approaches at about <strong>300&nbsp;km/s</strong>. But the Sun itself is orbiting the centre of the Milky Way at about 250&nbsp;km/s, and part of that orbit carries us toward Andromeda. Measured galaxy to galaxy, the approach is only about <strong>110&nbsp;km/s</strong>.
+            In 1912 Vesto Slipher measured Andromeda&rsquo;s spectrum and found it shifted toward blue: the galaxy is approaching. Relative to the Sun, it approaches at about <strong>300&nbsp;km/s</strong>. But the Sun itself is orbiting the center of the Milky Way at about 250&nbsp;km/s, and part of that orbit carries us toward Andromeda. Measured galaxy to galaxy, the approach is only about <strong>110&nbsp;km/s</strong>.
         </p>
         <p>
             Most of the famous blueshift is our own motion. The galaxies are approaching each other, but more gently than the raw number suggests.
@@ -245,10 +246,10 @@
                     Stand on a bridge and watch two cars. One is close, one is far away. Even if both drive at the same speed, the far one <em>looks</em> slower: it creeps across your view. To work out how fast a distant thing is really moving sideways, you need two numbers: how fast it seems to creep across your view, and how far away it is.
                 </p>
                 <ul>
-                    <li><strong>v<sub>&perp;</sub></strong> is the real sideways speed we want, in kilometres per second.</li>
+                    <li><strong>v<sub>&perp;</sub></strong> is the real sideways speed we want, in kilometers per second.</li>
                     <li><strong>&mu;</strong> (the Greek letter &ldquo;mu&rdquo;) is how fast Andromeda appears to creep across the sky, its <em>proper motion</em>. It is measured in milliarcseconds per year, tiny slices of an angle.</li>
                     <li><strong>D</strong> is the distance, in kiloparsecs. One kiloparsec is about 3,260 light-years.</li>
-                    <li><strong>4.74</strong> is just a unit converter. It turns &ldquo;angle per year times distance&rdquo; into &ldquo;kilometres per second&rdquo;, the way 2.54 turns inches into centimetres.</li>
+                    <li><strong>4.74</strong> is just a unit converter. It turns &ldquo;angle per year times distance&rdquo; into &ldquo;kilometers per second&rdquo;, the way 2.54 turns inches into centimetres.</li>
                 </ul>
                 <p>Worked example for Andromeda:</p>
                 <div class="worked">
@@ -267,7 +268,7 @@
 
         <h2><span class="beat">3</span>Same model, one key input, opposite headlines</h2>
         <p>
-            Both published forecasts use the same approach: represent the four largest galaxies of our neighbourhood (the Milky Way, Andromeda, Triangulum/M33, and the Large Magellanic Cloud) as dark-matter halos, sample their uncertain masses, distances, and motions 10,000 times, and integrate every possible future for about ten billion years. I ported the published code, tested it line by line against the original, and re-ran both studies:
+            Both published forecasts use the same approach: represent the four largest galaxies of our neighborhood (the Milky Way, Andromeda, Triangulum/M33, and the Large Magellanic Cloud) as dark-matter halos, sample their uncertain masses, distances, and motions 10,000 times, and integrate every possible future for about ten billion years. I ported the published code, tested it line by line against the original, and re-ran both studies:
         </p>
 
         <details class="explainer">
@@ -294,7 +295,7 @@
                 <span class="zoom-hint">Click to enlarge</span>
             </a>
             <p class="figure-caption">Each line is one simulated future of the Milky Way&ndash;Andromeda distance (200 of 10,000 per panel). Tick marks show when a merger occurs. Left: 2025 inputs. Right: 2026 inputs, with Andromeda&rsquo;s motion re-measured.</p>
-            <p class="figure-provenance">Produced by Prabhu&rsquo;s Deep Space Labs from our own reproduction runs (28 October 2026) of the published Sawala et al. model, using each paper&rsquo;s inputs. This is not a figure taken from either paper.</p>
+            <p class="figure-provenance">Produced by Prabhu&rsquo;s Deep Space Labs from our own reproduction runs (October 28, 2026) of the published Sawala et al. model, using each paper&rsquo;s inputs. This is not a figure taken from either paper.</p>
         </div>
 
         <div class="table-wrap">
@@ -346,9 +347,9 @@
 
         <h2><span class="beat">6</span>A forecast with a date on it</h2>
         <p>
-            ESA plans to publish <strong>Gaia Data Release 4</strong> on <strong>2 December 2026</strong>, with 66 months of observations. Better proper motions for Andromeda will follow&mdash;not on release day, since deriving them takes careful analysis, but in the weeks and months after.
+            ESA plans to publish <strong>Gaia Data Release 4</strong> on <strong>December 2, 2026</strong>, with 66 months of observations. Better proper motions for Andromeda will follow&mdash;not on release day, since deriving them takes careful analysis, but in the weeks and months after.
         </p>
-        <p>On 1 November 2026, a month before the release, I published <a href="/andromeda/forecast">the dated forecast</a>:</p>
+        <p>On November 1, 2026, a month before the release, I published <a href="/andromeda/forecast">the dated forecast</a>:</p>
         <ol>
             <li>The reproduced merger probability under current data, with its uncertainty.</li>
             <li>A map of how the probability changes across Andromeda&rsquo;s possible sideways motions.</li>
@@ -373,7 +374,7 @@
         <ul>
             <li><strong>Model.</strong> A semi-analytic model from Sawala et al. (2025): four galaxies as softened point masses with NFW dark-matter halos, Chandrasekhar dynamical friction, and a merger declared when two galaxies come within 20&nbsp;kpc. Not a full simulation of stars and gas.</li>
             <li><strong>Reproduction.</strong> A vectorized port of the public code (commit <code>e04820e</code>), tested against the original notebook&rsquo;s own functions; 10,000 samples per configuration.</li>
-            <li><strong>Time units.</strong> The published code&rsquo;s time unit is 0.978 billion years, labelled as one billion. This page reports physical years: the published &ldquo;10&nbsp;Gyr&rdquo; horizon is 9.8 billion years.</li>
+            <li><strong>Time units.</strong> The published code&rsquo;s time unit is 0.978 billion years, labeled as one billion. This page reports physical years: the published &ldquo;10&nbsp;Gyr&rdquo; horizon is 9.8 billion years.</li>
             <li><strong>Uncertainty shown.</strong> Monte Carlo sampling error on the merger fractions is under one percentage point; it does not include model or systematic uncertainty. <a href="https://github.com/PSadasivam/andromeda-research/blob/7c45b1d958f73c6dc42ebfae39825a6fe1a9a354/docs/stage3-interactions.md" target="_blank" rel="noopener">Stage 3 diagnostics</a> now test friction and merger-threshold sensitivity. They do not physically validate the model, and none of those changes is folded into the frozen DR4 update.</li>
         </ul>
 
@@ -389,7 +390,7 @@
         </ol>
 
         <div class="paper-footer">
-            Updated 20 December 2026 to link the DR4 experiments &middot; The original reproduction results remain below the dated update notice.<br>
+            Updated December 20, 2026, to link the DR4 experiments &middot; The original reproduction results remain below the dated update notice.<br>
             &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
         </div>
 

@@ -1,6 +1,6 @@
 # ADR-006: An editorial visual system for research pages
 
-**Status:** Accepted · 21 December 2026
+**Status:** Accepted · December 21, 2026
 **Owner:** Prabhu Sadasivam
 **Applies to:** every page that presents research, data or essays. First adopted on the Voyager 1 hub
 (`/voyager`), its data pages (`/voyager/trajectory`, `/voyager/magnetic-field`, `/voyager/plasma`) and essays
@@ -13,8 +13,8 @@ The site is read by two audiences at once: the scientific community, who judge a
 methods and citations, and professional executives, who judge it by clarity and restraint.
 
 The original analytical pages were styled as a "mission-control dashboard": gold headings, gradient
-page titles, gold-bordered perspective cards, filled grey tiles with bright teal values, pink-to-teal
-gradient buttons, per-section colour themes (teal, gold, red, amber, purple), and charts with a
+page titles, gold-bordered perspective cards, filled gray tiles with bright teal values, pink-to-teal
+gradient buttons, per-section color themes (teal, gold, red, amber, purple), and charts with a
 different pastel label box for every milestone. Reviewed in December 2026, these pages read as busy and
 promotional to both audiences, competed with the data for attention, and looked inconsistent with the
 redesigned homepage.
@@ -25,22 +25,22 @@ is looking at, rather than decoration.
 
 ## Decision
 
-Research pages follow one editorial visual system: **one accent colour, white type, thin rules instead
-of boxes, and colour reserved for meaning.**
+Research pages follow one editorial visual system: **one accent color, white type, thin rules instead
+of boxes, and color reserved for meaning.**
 
-### 1. Colour has a job
+### 1. Color has a job
 
-| Colour | Token | Meaning; use only for this |
+| Color | Token | Meaning; use only for this |
 |---|---|---|
 | Teal | `#4ecdc4` / light `#80e5dc` | The single accent: links, section labels, rules beside quotes and notes, chart series |
 | Gold | `#ffd700` | A reference point: "today", the Sun, the reader's current page, the comparison baseline (e.g. Voyager 1 in the field ladder), a chart's headline series |
 | Amber | `#ffc56e` | Caution: the **Simulated** data badge, "About this data" notes, mission-status notices |
 | Green / blue | `#6ee7a8` / `#80c8ff` | The **Measured** and **Model** data badges only |
-| White / greys | `#fff`, `#e8edf6`, `#c5cfdf`, `#b8c2d4`, `#8b97ab` | Headings, body text, secondary text, labels |
+| White / grays | `#fff`, `#e8edf6`, `#c5cfdf`, `#b8c2d4`, `#8b97ab` | Headings, body text, secondary text, labels |
 
-Do not use gradient text, per-section colour themes, or more than one accent on a page. Scientific
-colour maps (for example magma or viridis in a spectrogram) are allowed where colour encodes a measured
-quantity, and must keep a colour bar.
+Do not use gradient text, per-section color themes, or more than one accent on a page. Scientific
+color maps (for example magma or viridis in a spectrogram) are allowed where color encodes a measured
+quantity, and must keep a color bar.
 
 ### 2. Layout and type
 
@@ -58,9 +58,9 @@ quantity, and must keep a colour bar.
 |---|---|---|
 | Hero | Full-bleed image, dark side for the headline, credit line beneath that states exactly what the image is | `voyager.html` |
 | Section bar | Pill bar with chevron arrows for the reading path and a divider before essays; the current page is highlighted in gold | `_voyager_nav.html`, `_andromeda_nav.html` |
-| Stat rows | Large white figure, short grey explanation, thin top rule; 4 → 2 → 1 columns | hub facts, magnetometer "at a glance", trajectory status |
+| Stat rows | Large white figure, short gray explanation, thin top rule; 4 → 2 → 1 columns | hub facts, magnetometer "at a glance", trajectory status |
 | Perspective | Pull quote: teal side rule, small "MY PERSPECTIVE" label, no card. At ≥1100 px a page-level perspective shows the author byline (avatar, name, lab) in the space to its right | all data pages |
-| Poem | Flush-left stanzas in an indented column with a thin rule; no centring, colour or mixed styles | `/voyager-story` epilogue |
+| Poem | Flush-left stanzas in an indented column with a thin rule; no centering, color or mixed styles | `/voyager-story` epilogue |
 | Chart note | Muted text with a thin teal side rule and a teal lead-in | under every chart |
 | Evidence / process steps | Three columns, each under a teal top rule with a small label (Expected / Observed / Resolved) | hub heliopause evidence, field-direction puzzle |
 | Timeline | Vertical rail, chapters, dated milestones with distance and a bar scaled to today; gold marks "today", dashed marks the future | `/voyager/trajectory` |
@@ -73,13 +73,13 @@ quantity, and must keep a colour bar.
 
 - Dark background (`#0c0c0c`), softened grid, white axis text, a plain title.
 - One accent series in teal; gold for the reference series or "today".
-- Label points directly with small plain text; no coloured label boxes.
-- When data is dense, fade the raw series and overlay a clearly labelled average.
+- Label points directly with small plain text; no colored label boxes.
+- When data is dense, fade the raw series and overlay a clearly labeled average.
 - The chart title or legend states the data source and kind, matching the page badge.
 
 ### 5. Content rules that the visual system depends on
 
-- Every chart is labelled **measured**, **model** or **simulated** (`PROVENANCE` in `app.py`).
+- Every chart is labeled **measured**, **model** or **simulated** (`PROVENANCE` in `app.py`).
 - Scientific claims cite their source (author, year and a DOI or official link).
 - Images credit their source; our own renderings say how they were made.
 
@@ -103,7 +103,7 @@ Before merging a UI change to a research page:
 1. Run `python scripts/check_viewports.py <pages>` (ADR-005).
 2. Run `python -m pytest` (provenance and page-structure tests).
 3. Review against this checklist:
-   - [ ] One accent colour; gold and amber used only for their meanings above
+   - [ ] One accent color; gold and amber used only for their meanings above
    - [ ] No gradient text, no gold-bordered or filled content cards, no gradient buttons
    - [ ] Content in the 1120 px column; sections separated by rules, not boxes
    - [ ] Cards used only for navigation
@@ -113,7 +113,7 @@ Before merging a UI change to a research page:
 ## Consequences
 
 - Pages look consistent with the homepage and with each other; the data, not the chrome, draws the eye.
-- Meaning is carried by colour, so readers learn that amber means "simulated" and gold means "today".
+- Meaning is carried by color, so readers learn that amber means "simulated" and gold means "today".
 - Legacy styles remain in older templates and are overridden by `_editorial_theme.html`; they should be
   removed as each page is next rebuilt.
 - **Adoption roadmap:** 3I/ATLAS, Near-Earth Space, Orbital Density and Live Orbit use `_editorial_theme.html`

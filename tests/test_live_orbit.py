@@ -8,7 +8,7 @@ Covers:
   * _generate_scene_narrative — templated narrator branches
   * /api/live-orbit-data — Flask test client (mocked I/O)
 
-The Three.js scene itself is not covered; visual / WebGL behaviour
+The Three.js scene itself is not covered; visual / WebGL behavior
 needs a browser harness that is out of scope for this suite.
 """
 import datetime

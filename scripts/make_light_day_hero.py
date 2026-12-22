@@ -1,7 +1,7 @@
 """Render a homepage hero slide from Voyager 1's one-light-day analysis.
 
 Data: NASA/JPL Horizons ephemeris for Voyager 1, one point per day, 2026-2027, cached by
-voyager1_project/voyager1_light_day.py. Teal: one-way signal time from Earth; grey dashed: distance
+voyager1_project/voyager1_light_day.py. Teal: one-way signal time from Earth; gray dashed: distance
 from the Sun in light-hours; gold: the one light-day line. No axes; the left side stays dark for the
 homepage headline.
 

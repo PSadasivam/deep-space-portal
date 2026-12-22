@@ -91,8 +91,8 @@ The standard applies to everything we write:
 
 ### 6. Language tags
 
-HTML pages declare `lang="en-US"`. Open Graph uses `og:locale` `en_US`, and JSON-LD uses
-`"inLanguage": "en-US"` where a page provides structured data.
+HTML pages declare `lang="en-US"`, and pages with Open Graph tags add `og:locale` `en_US`. Structured
+data (JSON-LD) inherits the page language; add `inLanguage` only where a schema requires it.
 
 ### Implementation
 

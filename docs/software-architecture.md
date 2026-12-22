@@ -381,7 +381,7 @@ All 19 page templates plus 9 shared partials (`_site_bar.html`, `_footer.html`, 
 - SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)
 - Consistent `<header>` → `<main>` → journey navigation → `<footer>` structure
 
-Voyager 1 is organised as a hub with a shared section bar (`_voyager_nav.html`), matching the Andromeda pattern:
+Voyager 1 is organized as a hub with a shared section bar (`_voyager_nav.html`), matching the Andromeda pattern:
 
 ```
 /voyager                    Overview: live figures, mission status, timeline, heliopause evidence, facts
@@ -406,7 +406,7 @@ The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main
   (Stage 3 stress tests underway; Stage 4 on a separate research track)
 ```
 
-`/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/leadership` is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
+`/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/leadership` is a separately labeled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
 
 The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Near-Earth Space and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; `/voyager-light-day` remains as a static explainer.
 
@@ -422,7 +422,7 @@ A small set of scientific constants — Voyager 1's heliopause anchor (`121.0 AU
 | `voyager1_outbound_trajectory.fetch_trajectory_synthetic()` | Synthetic trajectory points and direction vector for `/voyager/trajectory` |
 | `verify_voyager_position.py` | Annual reconciliation against JPL Horizons |
 
-**Why it matters.** *Consistency of message* is a product principle and an architectural one. Two implementations of the same constant inevitably drift; a visitor who notices the inconsistency loses trust in every number on the site. The single-module approach makes drift impossible — a re-anchor against JPL Horizons updates every public surface in one commit. The pattern (constants in one pure-arithmetic module; all consumers import) generalises to any future scientific model the platform exposes.
+**Why it matters.** *Consistency of message* is a product principle and an architectural one. Two implementations of the same constant inevitably drift; a visitor who notices the inconsistency loses trust in every number on the site. The single-module approach makes drift impossible — a re-anchor against JPL Horizons updates every public surface in one commit. The pattern (constants in one pure-arithmetic module; all consumers import) generalizes to any future scientific model the platform exposes.
 
 **Validation cadence.**
 
@@ -444,7 +444,7 @@ ADRs are captured inline in the ticket that introduced them rather than in a ded
 | **003** | No live JPL Horizons / network calls on the request path of storytelling pages (`/`, `/facts`) | Horizons is a *validation* concern, not a serving concern. Real-time queries would couple every page render to an external service with no value to the visitor. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **004** | Server-rendered values; no client-side ticking counters | Spinning digits trivialise the achievement. A single rendered number reads as fact, not as decoration. | [`docs/facts-dynamic-ticket.md`](./facts-dynamic-ticket.md) |
 | **005** | Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200 % zoom) | Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. | [`docs/responsive-viewport-adr.md`](./responsive-viewport-adr.md) |
-| **006** | Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data | Pages are read by scientists and executives; dashboard-style colour competed with the data and obscured provenance. | [`docs/editorial-ui-adr.md`](./editorial-ui-adr.md) |
+| **006** | Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data | Pages are read by scientists and executives; dashboard-style color competed with the data and obscured provenance. | [`docs/editorial-ui-adr.md`](./editorial-ui-adr.md) |
 | **007** | All written content is in US English, with month-first dates in prose and ISO 8601 in data and APIs; checked by `scripts/check_us_english.py` | The site mixed US and UK spelling with no written standard; its primary sources (NASA, JPL, NOAA) and most readers use US English. | [`docs/us-english-adr.md`](./us-english-adr.md) |
 
 ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by `scripts/check_viewports.py` before every UI pull request. When a future decision rises to the level of *“we will not revisit this without a written reason”*, append it to this table.
@@ -764,7 +764,7 @@ These are architectural invariants that hold regardless of scale:
 - **Data provenance on every row** — `source` and `ingested_at` columns are non-negotiable
 - **Graceful degradation** — synthetic fallback remains the failure strategy
 - **Standard SQL** — no ORM, no SQLite-specific syntax, migration-ready at all times
-- **Single source of truth for shared scientific constants (ADR-002)** — Voyager 1's heliopause anchor, drift rate, and pointing direction live in exactly one Python module; every consumer imports. The pattern generalises to any future shared scientific model.
+- **Single source of truth for shared scientific constants (ADR-002)** — Voyager 1's heliopause anchor, drift rate, and pointing direction live in exactly one Python module; every consumer imports. The pattern generalizes to any future shared scientific model.
 
 ## 14. Operational Excellence
 

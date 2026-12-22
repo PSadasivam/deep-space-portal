@@ -128,7 +128,7 @@ def favicon():
                                mimetype='image/x-icon', max_age=86400)
 
 # Matplotlib (including its mathtext tick-label parser) is not thread-safe. Pages such as
-# /voyager/plasma request two charts at once, so rendering is serialised; data fetching is not.
+# /voyager/plasma request two charts at once, so rendering is serialized; data fetching is not.
 _MPL_LOCK = threading.Lock()
 
 
@@ -365,7 +365,7 @@ def create_trajectory_plot():
             ax = fig.add_subplot(111, projection='3d')
 
             # Trajectory path
-            # One accent colour: teal path and milestones, gold for today. Milestone detail lives in the page timeline.
+            # One accent color: teal path and milestones, gold for today. Milestone detail lives in the page timeline.
             ax.plot(trajectory[:, 0], trajectory[:, 1], trajectory[:, 2],
                     color='#4ecdc4', linewidth=2, alpha=0.9, label='Trajectory')
 
@@ -514,19 +514,19 @@ def _voyager1_milestones(current_au: float) -> list[dict]:
 
     tour, out, inter, next_ = ('The planetary tour', 'Heading out', 'Interstellar space', 'What comes next')
     return [
-        item(tour, '1977-09-05', '5 Sep 1977', 'Launch',
+        item(tour, '1977-09-05', 'Sep 5, 1977', 'Launch',
              'Launched 16 days after its twin on a faster path, so it reached Jupiter first: hence &ldquo;Voyager 1&rdquo;.', 1.0),
-        item(tour, '1979-03-05', '5 Mar 1979', 'Jupiter',
+        item(tour, '1979-03-05', 'Mar 5, 1979', 'Jupiter',
              'Discovered active volcanoes on Io, the first seen beyond Earth, and a faint ring around Jupiter. The planet&rsquo;s gravity flung it on toward Saturn.', 5.2),
-        item(tour, '1980-11-12', '12 Nov 1980', 'Saturn and Titan',
+        item(tour, '1980-11-12', 'Nov 12, 1980', 'Saturn and Titan',
              'Mission planners chose a close pass of Titan to study its thick atmosphere. That flyby bent the path north, out of the plane of the planets, and ended Voyager 1&rsquo;s planetary tour.', 9.6),
-        item(out, '1990-02-14', '14 Feb 1990', 'The Pale Blue Dot',
+        item(out, '1990-02-14', 'Feb 14, 1990', 'The Pale Blue Dot',
              'Weeks into the new Voyager Interstellar Mission, it photographed Earth as a single pixel from about 6 billion km. Its cameras were switched off the same day to save power.', 40.0),
-        item(out, '1998-02-17', '17 Feb 1998', 'Farthest human-made object',
+        item(out, '1998-02-17', 'Feb 17, 1998', 'Farthest human-made object',
              'Overtook Pioneer 10 to become the most distant spacecraft ever, a record it has held since.', 69.4),
-        item(out, '2004-12-16', '16 Dec 2004', 'Termination shock',
+        item(out, '2004-12-16', 'Dec 16, 2004', 'Termination shock',
              'The solar wind around it slowed abruptly from supersonic to subsonic speed as Voyager 1 entered the heliosheath, the Sun&rsquo;s outer bubble.', 94.0),
-        item(inter, '2012-08-25', '25 Aug 2012', 'Heliopause',
+        item(inter, '2012-08-25', 'Aug 25, 2012', 'Heliopause',
              'The first human-made object in interstellar space, confirmed by a 40-fold jump in plasma density.', 121.0,
              ('/voyager/plasma', 'How we know')),
         item(inter, '2023-11-14', 'Nov 2023 &ndash; 2024', 'A memory chip fails',
@@ -535,11 +535,11 @@ def _voyager1_milestones(current_au: float) -> list[dict]:
         item(inter, '2025-02-25', '2025 &ndash; 2026', 'Saving power',
              'The cosmic ray instrument was switched off in February 2025 and the low-energy particle instrument in April 2026, leaving the magnetometer and plasma wave instruments.',
              model_au(2025, 2, 25), ('https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/', 'NASA instrument status')),
-        item(inter, '2026-11-18', '18 Nov 2026', 'One light-day',
+        item(inter, '2026-11-18', 'Nov 18, 2026', 'One light-day',
              'The first human-made object a full light-day from Earth.', model_au(2026, 11, 18),
              ('/voyager-light-day', 'Read the explainer')),
         item(inter, '', 'Today', 'Still talking',
-             'Engineering data resumed on 8 December 2026 after a three-week pause; science data is on hold while NASA checks the spacecraft&rsquo;s health.',
+             'Engineering data resumed on December 8, 2026, after a three-week pause; science data is on hold while NASA checks the spacecraft&rsquo;s health.',
              current_au, ('https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/', 'NASA update')),
         item(next_, '', 'Coming years', 'Falling silent',
              'Its plutonium power supply loses about 4 watts a year, so instruments are switched off one by one until the spacecraft can no longer power its radio.'),
@@ -1513,7 +1513,7 @@ def _near_earth_summary():
             'closest_lunar': round(float(closest['miss_lunar']), 1),
             'source': 'NASA NeoWs',
             'as_of': now.isoformat(),
-            'as_of_label': now.strftime('%d %b %H:%M UTC').lstrip('0'),
+            'as_of_label': f"{now:%b} {now.day}, {now:%H:%M} UTC",
             'stale': False,
         }
         try:

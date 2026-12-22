@@ -58,7 +58,7 @@
         centreCurrent();
         window.addEventListener('load', centreCurrent);
         nav.addEventListener('scroll', update, {passive: true});
-        // Re-centre only on width changes; mobile height-only resizes must not undo a reader's swipe.
+        // Re-center only on width changes; mobile height-only resizes must not undo a reader's swipe.
         var lastWidth = window.innerWidth;
         window.addEventListener('resize', function () {
             if (window.innerWidth !== lastWidth) {

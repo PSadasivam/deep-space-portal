@@ -565,7 +565,7 @@ decision, not a setting.
 5. **"Standing watch" cards.** Some signals (e.g., 3I/Atlas this
    year) deserve a persistent slot until they fade, even if other
    short-term events score higher on a given day. Add a small
-   "watchlist" override for editor-pinned items, clearly labelled
+   "watchlist" override for editor-pinned items, clearly labeled
    so it doesn't compromise scoring transparency.
 
 ---
@@ -612,7 +612,7 @@ These tighten the cross-cutting requirements in Section 5.
 - **5.4 Visual Experience** — animations should be reserved for
   *change* (a card moving up the list, a new entry appearing). Avoid
   ambient pulsing unless the event is truly Anomalous; otherwise
-  pulsing becomes wallpaper and stops signalling.
+  pulsing becomes wallpaper and stops signaling.
 
 ---
 

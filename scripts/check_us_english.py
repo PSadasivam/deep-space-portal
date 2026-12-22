@@ -1,7 +1,7 @@
 """ADR-007 check: flag UK English spellings and day-month-year dates in prose.
 
 Usage:
-    python scripts/check_us_english.py [paths...]     # default: templates, docs, README.md, app.py, scripts
+    python scripts/check_us_english.py [paths...]     # default: templates, docs, README.md, app.py, scripts, tests
 
 Exits 1 when it finds anything, listing file:line, the word found and the US form.
 Exceptions (see docs/us-english-adr.md): quotations, proper names and cited titles.
@@ -13,11 +13,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PATHS = ['templates', 'docs', 'README.md', 'app.py', 'scripts']
+DEFAULT_PATHS = ['templates', 'docs', 'README.md', 'app.py', 'scripts', 'tests']
 EXTENSIONS = {'.html', '.md', '.py', '.js', '.txt'}
 IGNORE_MARKER = 'us-english: ignore'
 # The ADR and this script list UK forms on purpose.
-EXEMPT_FILES = {Path(__file__).resolve(), (ROOT / 'docs' / 'us-english-adr.md').resolve()}
+EXEMPT_FILES = {Path(__file__).resolve(), (ROOT / 'docs' / 'us-english-adr.md').resolve(),
+                (ROOT / 'tests' / 'test_us_english.py').resolve()}
 
 # Proper names and cited titles that keep their own spelling.
 ALLOWED_PHRASES = [
@@ -29,6 +30,7 @@ ALLOWED_PHRASES = [
     'Space Situational Awareness Centre',
     'UK Space Agency',
     'Ministry of Defence',
+    'Cosmic Vision programme',
 ]
 
 # (UK pattern, US form). Patterns are matched as whole words, case-insensitively.
@@ -37,7 +39,7 @@ SPELLINGS = [
     (r'neighbour(s|hood|hoods|ing)?', 'neighbor'),
     (r'programme(s)?', 'program'),
     (r'organis(e|es|ed|ing|ation|ations|ational)', 'organiz-'),
-    (r'(re)?centr(e|es|ed|ing)', 'center'),
+    (r'(re|peri|apo)?centr(e|es|ed|ing)', 'center'),
     (r'catalogue(s|d)?', 'catalog'),
     (r'behaviour(s|al)?', 'behavior'),
     (r'favour(s|ed|ite|ites|able)?', 'favor'),
@@ -86,8 +88,23 @@ SPELLINGS = [
     (r'artefact(s)?', 'artifact'),
     (r'enquir(y|ies)', 'inquir-'),
     (r'tonne(s)?', 'metric ton'),
+    (r'sceptic(s|al|ally|ism)?', 'skeptic'),
+    (r'(utilis|specialis|finalis|categoris|stabilis|localis|synchronis|authoris|criticis|hypothesis|'
+     r'theoris|mobilis|familiaris|customis|capitalis|centralis|jeopardis|scrutinis|sanitis|materialis|'
+     r'harmonis|digitis|modernis|initialis|parameteris|randomis|quantis|polaris|ionis|vaporis|crystallis|'
+     r'publicis|personalis|operationalis)(e|es|ed|ing|ation|ations)', '-ize'),
+    (r'(paraly|cataly|electroly)s(e|es|ed|ing)', '-yze'),
+    (r'fulfil(s|ment)?', 'fulfill'),
+    (r'enrol(s|ment)?', 'enroll'),
+    (r'skilful(ly)?', 'skillful'),
+    (r'practis(e|es|ed|ing)', 'practice'),
+    (r'mould(s|ed|ing)?', 'mold'),
+    (r'analogue(s)?', 'analog'),
+    (r'oestrogen|anaemi(a|c)|encyclopaedi(a|as|c)|palaeo\w*|haemo\w*', 'US spelling'),
 ]
-SPELLING_RX = [(re.compile(r'(?<![\w-])' + p + r'(?![\w-])', re.IGNORECASE), us) for p, us in SPELLINGS]
+# Whole words in prose; hyphenated compounds ("first-pericentre") count, identifiers and file names
+# (".pericentre", "_pericentre.png", "/catalogue/") do not.
+SPELLING_RX = [(re.compile(r'(?<![\w./_])' + p + r'(?![\w/_])', re.IGNORECASE), us) for p, us in SPELLINGS]
 
 MONTHS = ('January|February|March|April|May|June|July|August|September|October|November|December'
           '|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec')

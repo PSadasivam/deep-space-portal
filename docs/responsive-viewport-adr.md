@@ -1,6 +1,6 @@
 # ADR-005: Every UI change must work across the supported viewport matrix
 
-**Status:** Accepted · 20 December 2026
+**Status:** Accepted · December 20, 2026
 **Owner:** Prabhu Sadasivam
 **Enforced by:** `scripts/check_viewports.py` (run before every UI pull request)
 
@@ -16,7 +16,7 @@ problems that a single desktop check missed:
 - `/architecture` overflowed by up to 210 px on phones, and `/voyager-light-day` by 32 px.
 
 Each defect was invisible at the 1440 × 900 size used during development. Responsive
-behaviour therefore has to be a written, testable requirement rather than an
+behavior therefore has to be a written, testable requirement rather than an
 after-the-fact spot check.
 
 ## Decision
@@ -59,7 +59,7 @@ script together.
 7. **Motion.** Auto-advancing or animated content can be paused and does not
    auto-play when the visitor prefers reduced motion (WCAG 2.2 SC 2.2.2).
 8. **Sticky elements** leave in-page link targets visible (`scroll-margin-top`).
-9. **Very large screens.** Content keeps a maximum line length and stays centred;
+9. **Very large screens.** Content keeps a maximum line length and stays centered;
    backgrounds may span the full width.
 
 ## How to verify
@@ -72,7 +72,7 @@ python scripts/check_viewports.py / /andromeda       # specific pages
 ```
 
 The script starts the app on a free local port, stubs `/api/*` so results do not
-depend on NASA or catalogue availability, and fails on page overflow (naming the widest
+depend on NASA or catalog availability, and fails on page overflow (naming the widest
 element), hero overlap, brand/navigation collision, a hidden current page in the
 Andromeda bar, failed same-origin requests and script errors.
 

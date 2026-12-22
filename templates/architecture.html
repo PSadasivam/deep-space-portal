@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,7 @@
     <meta name="description" content="Comprehensive solution architecture document for the Deep Space Research Platform — infrastructure, data architecture, API design, resilience, security, scalability, and operational excellence.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/architecture">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Solution Architecture | Prabhu's Deep Space Labs">
     <meta property="og:description" content="Platform-wide solution architecture covering infrastructure, data, APIs, resilience, security, and scalability for the Deep Space Research Platform.">
     <meta property="og:url" content="https://prabhusadasivam.com/architecture">
@@ -623,7 +624,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <li>SEO meta tags (title, description, Open Graph, Twitter Cards, JSON-LD where applicable)</li>
             <li>Consistent <code>&lt;header&gt;</code> → <code>&lt;main&gt;</code> → journey navigation → <code>&lt;footer&gt;</code> structure</li>
         </ul>
-        <p>Voyager 1 is organised as a hub with a shared section bar (<code>_voyager_nav.html</code>), matching the Andromeda pattern:</p>
+        <p>Voyager 1 is organized as a hub with a shared section bar (<code>_voyager_nav.html</code>), matching the Andromeda pattern:</p>
 <pre>/voyager                    Overview: live figures, mission status, timeline, heliopause evidence, facts
   → /voyager/trajectory     Where it is
   → /voyager/plasma         Interstellar plasma: Step 1 spectrogram, Step 2 density (#density)
@@ -637,7 +638,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
   → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
   → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
   (Stage 3 stress tests underway; Stage 4 on a separate research track)</pre>
-        <p><code>/andromeda/dr4-update</code> reads its numbers from a committed results snapshot (<code>Images/andromeda_dr4_results.json</code>) and offers the data and plotting code for download. <code>/andromeda/leadership</code> is a separately labelled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.</p>
+        <p><code>/andromeda/dr4-update</code> reads its numbers from a committed results snapshot (<code>Images/andromeda_dr4_results.json</code>) and offers the data and plotting code for download. <code>/andromeda/leadership</code> is a separately labeled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.</p>
         <p>The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Near-Earth Space and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; <code>/voyager-light-day</code> remains as a static explainer.</p>
 
         <h3>7.5 Shared Scientific Models (ADR-002)</h3>
@@ -650,7 +651,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><code>voyager1_outbound_trajectory.fetch_trajectory_synthetic()</code></td><td>Synthetic trajectory points and direction vector for <code>/voyager/trajectory</code></td></tr>
             <tr><td><code>verify_voyager_position.py</code></td><td>Annual reconciliation against JPL Horizons</td></tr>
         </table>
-        <p><strong>Why it matters.</strong> <em>Consistency of message</em> is a product principle and an architectural one. Two implementations of the same constant inevitably drift; a visitor who notices the inconsistency loses trust in every number on the site. The single-module approach makes drift impossible — a re-anchor against JPL Horizons updates every public surface in one commit. The pattern (constants in one pure-arithmetic module; all consumers import) generalises to any future scientific model the platform exposes.</p>
+        <p><strong>Why it matters.</strong> <em>Consistency of message</em> is a product principle and an architectural one. Two implementations of the same constant inevitably drift; a visitor who notices the inconsistency loses trust in every number on the site. The single-module approach makes drift impossible — a re-anchor against JPL Horizons updates every public surface in one commit. The pattern (constants in one pure-arithmetic module; all consumers import) generalizes to any future scientific model the platform exposes.</p>
         <p><strong>Validation cadence.</strong></p>
         <table>
             <tr><th>Layer</th><th>Cadence</th><th>Mechanism</th></tr>
@@ -669,7 +670,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><strong>003</strong></td><td>No live JPL Horizons / network calls on the request path of storytelling pages (<code>/</code>, <code>/facts</code>)</td><td>Horizons is a <em>validation</em> concern, not a serving concern. Real-time queries would couple every page render to an external service with no value to the visitor.</td></tr>
             <tr><td><strong>004</strong></td><td>Server-rendered values; no client-side ticking counters</td><td>Spinning digits trivialise the achievement. A single rendered number reads as fact, not as decoration.</td></tr>
             <tr><td><strong>005</strong></td><td>Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200&nbsp;% zoom)</td><td>Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/responsive-viewport-adr.md" target="_blank" rel="noopener">docs/responsive-viewport-adr.md</a>.</td></tr>
-            <tr><td><strong>006</strong></td><td>Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data</td><td>Pages are read by scientists and executives; dashboard-style colour competed with the data and obscured provenance. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/editorial-ui-adr.md" target="_blank" rel="noopener">docs/editorial-ui-adr.md</a>.</td></tr>
+            <tr><td><strong>006</strong></td><td>Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data</td><td>Pages are read by scientists and executives; dashboard-style color competed with the data and obscured provenance. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/editorial-ui-adr.md" target="_blank" rel="noopener">docs/editorial-ui-adr.md</a>.</td></tr>
             <tr><td><strong>007</strong></td><td>All written content is in US English, with month-first dates in prose and ISO 8601 in data and APIs; checked by <code>scripts/check_us_english.py</code></td><td>The site mixed US and UK spelling with no written standard; its primary sources (NASA, JPL, NOAA) and most readers use US English. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/us-english-adr.md" target="_blank" rel="noopener">docs/us-english-adr.md</a>.</td></tr>
         </table>
         <p>ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by <code>scripts/check_viewports.py</code> before every UI pull request. When a future decision rises to the level of <em>“we will not revisit this without a written reason”</em>, append it to this table.</p>
@@ -952,7 +953,7 @@ Layer 6: Cloud
             <li><strong>Data provenance on every row</strong> — <code>source</code> and <code>ingested_at</code> columns are non-negotiable</li>
             <li><strong>Graceful degradation</strong> — synthetic fallback remains the failure strategy</li>
             <li><strong>Standard SQL</strong> — no ORM, no SQLite-specific syntax, migration-ready at all times</li>
-            <li><strong>Single source of truth for shared scientific constants (ADR-002)</strong> — Voyager 1's heliopause anchor, drift rate, and pointing direction live in exactly one Python module; every consumer imports. The pattern generalises to any future shared scientific model.</li>
+            <li><strong>Single source of truth for shared scientific constants (ADR-002)</strong> — Voyager 1's heliopause anchor, drift rate, and pointing direction live in exactly one Python module; every consumer imports. The pattern generalizes to any future shared scientific model.</li>
         </ul>
 
         <!-- 14. Operations -->
