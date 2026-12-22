@@ -86,8 +86,11 @@ The standard applies to everything we write:
 - **Identifiers:** existing URLs, routes, API fields, file names, CSS classes, configuration keys and
   third-party parameters are not renamed only for spelling, because renaming them breaks links and
   clients. New identifiers use US spelling. CSS is already US (`color`, `center`).
-- **Published records:** versioned papers with a DOI or arXiv identifier, and git history, are not
-  rewritten. The next version adopts this standard.
+- **Published and dated records:** versioned papers with a DOI or arXiv identifier, and git history, are
+  not rewritten. Neither are dated research records whose wording is part of the evidence: forecasts
+  committed before the data they predict (for example `pre-dr4-forecast.md` in `andromeda-research`),
+  published update notes, reproduction logs, evidence ledgers, run outputs under `runs/`, and text that
+  research runners write into result files. The next record adopts this standard.
 
 ### 6. Language tags
 
@@ -98,7 +101,7 @@ data (JSON-LD) inherits the page language; add `inLanguage` only where a schema 
 
 | File | Role |
 |---|---|
-| `scripts/check_us_english.py` | Flags UK spellings and day-first dates, with file, line, the word found and the US form. Exits 1 when anything is found. Proper names live in `ALLOWED_PHRASES`; a deliberate exception carries the marker `us-english: ignore` on its line. This ADR and the script itself are exempt because they list UK forms on purpose. |
+| `scripts/check_us_english.py` | Flags UK spellings and day-first dates, with file, line, the word found and the US form. Exits 1 when anything is found. In Python files it reads only comments, docstrings and string literals, so identifiers are never flagged; in notebooks it reads cell sources and never saved outputs. Proper names live in `ALLOWED_PHRASES`; a deliberate exception carries the marker `us-english: ignore` on its line. Each repository keeps its own copy, with its scan folders and exempt records set in `DEFAULT_PATHS` and `EXEMPT_PATHS`. This ADR and the script itself are exempt because they list UK forms on purpose. |
 | `docs/us-english-adr.md` | This record. |
 
 ## How to verify
