@@ -108,7 +108,7 @@ def test_pericentre_comparison_includes_physical_times_and_finite_denominators(c
                      "90.10%", "0.00%", ">48<", ">4<"):
         assert expected in table
     for expected in ("26.6-fold increase", "not a matched pair of trajectories",
-                     "centre reassignment", "Representative trajectory-level checks"):
+                     "center reassignment", "Representative trajectory-level checks"):
         assert expected in html
 
 
@@ -118,7 +118,7 @@ def test_existing_pages_link_update_without_losing_reference(client, path):
     assert 'href="/andromeda/dr4-update"' in html
     assert "90.1%" in html
     if path.endswith("/forecast"):
-        assert "below remains the original 1 November record" in html
+        assert "below remains the original November 1 record" in html
         assert "95.1%" in html and "85.1%" in html
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,7 @@
     <meta name="description" content="Independent space research by Prabhu Sadasivam: Voyager 1 beyond the heliopause, the Milky Way–Andromeda forecast after Gaia DR4, and The Scientist-Leader perspective on technology leadership.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Prabhu&rsquo;s Deep Space Labs | Space Research by Prabhu Sadasivam">
     <meta property="og:description" content="Evidence-led space research and The Scientist-Leader: personal insights from Andromeda and Voyager on engineering, AI-SDLC and technology leadership.">
     <meta property="og:url" content="https://prabhusadasivam.com/">
@@ -102,7 +103,7 @@
         .hero-slide { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 1.4s ease; }
         .hero-slide.is-active { opacity: 1; }
         .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(6,11,24,0.94) 0%, rgba(6,11,24,0.78) 38%, rgba(6,11,24,0.25) 70%, rgba(6,11,24,0.10) 100%), linear-gradient(180deg, rgba(6,11,24,0.55) 0%, rgba(6,11,24,0) 22%, rgba(6,11,24,0) 72%, var(--bg) 100%); }
-        /* Content centres in the free space; the credit row sits in normal flow beneath it, so they never overlap. */
+        /* Content centers in the free space; the credit row sits in normal flow beneath it, so they never overlap. */
         .hero .wrap { position: relative; z-index: 2; width: 100%; margin: auto; padding-top: 72px; padding-bottom: 32px; }
         .eyebrow { color: var(--accent-2); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
         .hero h1 { max-width: 28ch; font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.01em; color: #fff; text-wrap: balance; }
@@ -128,7 +129,7 @@
         .hero-pause.is-paused .i-play { display: inline; }
         .hero-pause.is-paused .i-pause { display: none; }
 
-        /* Signals: ADR-006 stat row (white figure, grey unit and note, thin top rule, no panel) */
+        /* Signals: ADR-006 stat row (white figure, gray unit and note, thin top rule, no panel) */
         .signals { position: relative; padding-top: 40px; }
         .signal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
         .signal { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color 0.2s; }
@@ -243,7 +244,7 @@
         {'src': 'hero_heliosphere.jpg', 'pos': 'right center', 'label': 'Voyager 1 and 2 beyond the heliosphere',
          'credit': 'Voyager&nbsp;1 and&nbsp;2 beyond the heliosphere (illustration). Image: <a href="https://science.nasa.gov/photojournal/two-interstellar-travelers/" target="_blank" rel="noopener">NASA/JPL-Caltech &middot; PIA22835</a>'},
         {'src': 'hero_light_day.jpg', 'pos': 'right center', 'label': 'Our research: Voyager 1 crosses one light-day',
-         'credit': 'Voyager&nbsp;1&rsquo;s radio signal time from Earth crossing one light-day on 18&nbsp;Nov&nbsp;2026, from NASA/JPL Horizons ephemeris. <a href="/voyager-light-day">Our research &middot; Prabhu&rsquo;s Deep Space Labs</a>'},
+         'credit': 'Voyager&nbsp;1&rsquo;s radio signal time from Earth crossing one light-day on Nov&nbsp;18,&nbsp;2026, from NASA/JPL Horizons ephemeris. <a href="/voyager-light-day">Our research &middot; Prabhu&rsquo;s Deep Space Labs</a>'},
         {'src': 'hero_voyager_spacecraft.jpg', 'pos': 'right center', 'label': 'Voyager in space, artist concept',
          'credit': 'Voyager in space (artist concept). Image: <a href="https://science.nasa.gov/photojournal/voyager-in-space-artist-concept/" target="_blank" rel="noopener">NASA/JPL-Caltech &middot; PIA17049</a>'},
     ] %}
@@ -255,7 +256,7 @@
         </div>
         <div class="wrap">
             <p class="eyebrow">Prabhu&rsquo;s Deep Space Labs</p>
-            <h1 id="hero-title">Independent research<br> on our cosmic neighbourhood</h1>
+            <h1 id="hero-title">Independent research<br> on our cosmic neighborhood</h1>
             <p class="lede">From Voyager&nbsp;1&rsquo;s measurements beyond the heliopause to the future of the Milky Way and Andromeda &mdash; real data, reproducible simulations and openly stated uncertainty.</p>
             <div class="hero-ctas">
                 <a class="btn-primary" href="#research">Explore the research</a>
@@ -308,14 +309,14 @@
             <div class="band-head">
                 <div>
                     <h2 class="band-title" id="research-title">Research</h2>
-                    <p class="band-intro">Each programme starts with a question, uses public data or reproducible simulations, and states what the evidence can and cannot show.</p>
+                    <p class="band-intro">Each program starts with a question, uses public data or reproducible simulations, and states what the evidence can and cannot show.</p>
                 </div>
             </div>
             <div class="research-grid">
                 <a class="card card--feature" href="/andromeda">
                     <div class="card-figure card-figure--chart"><img src="/images/andromeda_futures.png" alt="Simulated Milky Way-Andromeda distances over time with 2025 and 2026 inputs" loading="lazy"></div>
                     <div class="card-body">
-                        <span class="tag">Updated 20 Dec 2026</span>
+                        <span class="tag">Updated Dec 20, 2026</span>
                         <h3>Andromeda: how certain is our galactic future?</h3>
                         <p>Reproduced published forecasts, a forecast committed before Gaia DR4, and the first frozen-model update &mdash; with the data and code to check it.</p>
                     </div>
@@ -341,7 +342,7 @@
                     <div class="card-body">
                         <span class="tag tag--live">Live data</span>
                         <h3>Near-Earth Space</h3>
-                        <p>Asteroids passing Earth, space weather and the satellites around us, live from public NASA, NOAA and orbital catalogues.</p>
+                        <p>Asteroids passing Earth, space weather and the satellites around us, live from public NASA, NOAA and orbital catalogs.</p>
                         <ul class="card-list">
                             <li>Asteroids &amp; space weather</li>
                             <li>Orbital density</li>

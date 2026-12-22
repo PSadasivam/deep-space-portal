@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
     <meta name="keywords" content="live satellite map 3D, real-time earth orbit, asteroid flyby visualization, satellites in orbit now, three.js earth, Prabhu Sadasivam">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/near-earth/live-orbit">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Live Orbit 3D — Prabhu's Deep Space Labs">
     <meta property="og:description" content="Real-time 3D Earth with active satellites and asteroid flybys. NASA, NOAA, and US Space Command data — visualized through an engineer's lens.">
     <meta property="og:url" content="https://prabhusadasivam.com/near-earth/live-orbit">
@@ -622,7 +623,7 @@
                 </p>
                 <h3>The Moon</h3>
                 <p>
-                    The grey body off in the distance is the <strong>Moon</strong>, placed at its real geocentric position right now (~384,400 km from Earth, roughly 60 Earth radii — zoom out to find it). Its position is computed live from the current UTC using a standard low-precision lunar ephemeris. The Moon is lit by the same directional sunlight that lights Earth, so the <em>phase</em> you see — new, crescent, half, gibbous, full — matches the phase the real Moon is showing tonight. At true scale the Moon would render as a tiny dot, so the body is drawn ~4× oversized for legibility (its position is unchanged); this is the same convention NASA Eyes and most planetariums use. If the Moon appears to sweep across the view, that's the <strong>camera auto-rotation</strong> — toggle <em>Auto-rotate</em> off and the Moon will sit nearly still, as it does in reality (~0.5°/hour). Toggle the body itself with the <strong>Moon</strong> button.
+                    The gray body off in the distance is the <strong>Moon</strong>, placed at its real geocentric position right now (~384,400 km from Earth, roughly 60 Earth radii — zoom out to find it). Its position is computed live from the current UTC using a standard low-precision lunar ephemeris. The Moon is lit by the same directional sunlight that lights Earth, so the <em>phase</em> you see — new, crescent, half, gibbous, full — matches the phase the real Moon is showing tonight. At true scale the Moon would render as a tiny dot, so the body is drawn ~4× oversized for legibility (its position is unchanged); this is the same convention NASA Eyes and most planetariums use. If the Moon appears to sweep across the view, that's the <strong>camera auto-rotation</strong> — toggle <em>Auto-rotate</em> off and the Moon will sit nearly still, as it does in reality (~0.5°/hour). Toggle the body itself with the <strong>Moon</strong> button.
                 </p>
                 <h3>How the Scene Updates</h3>
                 <p>
@@ -1376,11 +1377,11 @@
                     'Satellite catalog is temporarily unreachable from this server. Earth, Sun, and asteroid data below remain live.';
             } else {
                 document.getElementById('cardSatCount').textContent =
-                    (s.rendered_count || 0).toLocaleString() + ' / ' + (s.total_active || 0).toLocaleString();
+                    (s.rendered_count || 0).toLocaleString('en-US') + ' / ' + (s.total_active || 0).toLocaleString('en-US');
                 document.getElementById('cardSatBreakdown').innerHTML =
-                    'Rendered / total active. Breakdown: <strong>' + (od.LEO || 0).toLocaleString() + '</strong> LEO · ' +
-                    '<strong>' + (od.MEO || 0).toLocaleString() + '</strong> MEO · ' +
-                    '<strong>' + (od.GEO || 0).toLocaleString() + '</strong> GEO';
+                    'Rendered / total active. Breakdown: <strong>' + (od.LEO || 0).toLocaleString('en-US') + '</strong> LEO · ' +
+                    '<strong>' + (od.MEO || 0).toLocaleString('en-US') + '</strong> MEO · ' +
+                    '<strong>' + (od.GEO || 0).toLocaleString('en-US') + '</strong> GEO';
             }
 
             const neos = d.neos || [];

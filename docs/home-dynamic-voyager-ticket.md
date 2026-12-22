@@ -97,7 +97,7 @@ Render `/` locally and confirm:
 - **Leadership Philosophy section editorial pass** — captured as `home-leadership-tightening-ticket.md`.
 - **Canonical archetype name unification** — captured as `archetype-naming-canonical-ticket.md`.
 - **Hero meta tag rewrite.** Optional polish; not blocking.
-- **3I/ATLAS apostrophe normalisation, floating-emoji review, "hundreds of millions" copy.** Cosmetic; defer.
+- **3I/ATLAS apostrophe normalization, floating-emoji review, "hundreds of millions" copy.** Cosmetic; defer.
 - **No changes to `/api/position`.** It serves the magnetometer/trajectory page plot; out of scope here.
 
 ---

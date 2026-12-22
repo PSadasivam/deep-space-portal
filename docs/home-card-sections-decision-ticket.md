@@ -16,7 +16,7 @@ This ticket removes the three card sections entirely and replaces them with a si
 
 1. **Don't duplicate navigation.** The hero CTA already exposes every page these cards link to. Repeating the same links lower on the page is sitemap, not story.
 2. **Don't ship asymmetry.** Three of the five top-level areas have card grids; two don't. That visibly downgrades Space Intelligence and Mars without intent. Removing all three card sections fixes the asymmetry by deletion rather than expansion (don't boil the ocean — *Leadership Principle*).
-3. **Honour the page's narrative arc.** Hero → About PDSL → Leadership Philosophy → emphasis block → *"That is who I am"* — and then 12 text cards that read like a navigation menu. The right next beat after the emphasis block is either a clean curated pointer or the footer, not a sitemap.
+3. **Honor the page's narrative arc.** Hero → About PDSL → Leadership Philosophy → emphasis block → *"That is who I am"* — and then 12 text cards that read like a navigation menu. The right next beat after the emphasis block is either a clean curated pointer or the footer, not a sitemap.
 4. **Apply Anthropic's *fewer, sharper* rule beyond prose.** Same edit note that reshaped the Leadership section in #15 applies here: *fewer cards land harder than many.*
 
 ---

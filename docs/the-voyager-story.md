@@ -1,7 +1,7 @@
 # The Voyager Story: A Whisper From the Edge
 ### What humanity's farthest machine teaches us about ambition, resilience, graceful decline, and building work that outlives us
 
-*Last updated: 21 December 2026 · Revision 6 (see Revision history below). Live page: `/voyager-story` (`templates/voyager-story.html`); this file is its text source and must be kept in sync. Distance and mission age on the live page are computed daily; the figures below are as rendered on the revision date.*
+*Last updated: December 21, 2026 · Revision 6 (see Revision history below). Live page: `/voyager-story` (`templates/voyager-story.html`); this file is its text source and must be kept in sync. Distance and mission age on the live page are computed daily; the figures below are as rendered on the revision date.*
 
 ---
 
@@ -23,7 +23,7 @@ This essay follows the mission chapter by chapter. After each, I note what it ha
 
 In the mid-1970s, Jupiter, Saturn, Uranus and Neptune were moving into an alignment that recurs roughly once every 175 years. A spacecraft launched in that window could use each planet’s gravity to swing on to the next. Miss it, and the opportunity would pass to a generation not yet born.
 
-NASA built two spacecraft. Voyager 2 launched on 20 August 1977. Voyager 1 followed on 5 September, on a faster path that overtook its twin by December, which is why it carries the number one.
+NASA built two spacecraft. Voyager 2 launched on August 20, 1977. Voyager 1 followed on September 5, on a faster path that overtook its twin by December, which is why it carries the number one.
 
 Each carried cameras, spectrometers, a magnetometer and particle and plasma instruments, fitted into a tight mass budget. The plan was five years, perhaps ten: reach Jupiter, reach Saturn, send the data home.
 
@@ -79,7 +79,7 @@ In February 1990, thirteen years after launch and with its cameras about to be s
 
 ![The Pale Blue Dot, Earth circled](../Images/pale_blue_dot_story.jpg)
 
-_Earth, circled, from about 3.7 billion miles, photographed by Voyager 1 on 14 February 1990 (reprocessed 2020). Image: NASA / JPL-Caltech, PIA23645; cropped and annotated by Prabhu ’s Deep Space Labs._
+_Earth, circled, from about 3.7 billion miles, photographed by Voyager 1 on February 14, 1990 (reprocessed 2020). Image: NASA / JPL-Caltech, PIA23645; cropped and annotated by Prabhu ’s Deep Space Labs._
 
 Earth came back as a fraction of a pixel. Every war, every empire, every love and every loss in human history sits inside that speck.
 
@@ -93,11 +93,11 @@ Thirty-four minutes after the last of those images, Voyager 1’s cameras were 
 > 
 > The image was not on the science plan. It was an act of perspective at the edge of the budget. I try to build the same moment into long programs: stop, turn around, and show the team how far it has come. It changes how everyone understands the work still ahead.
 
-## 05\. 25 August 2012 — Crossing the heliopause
+## 05\. August 25, 2012 — Crossing the heliopause
 
 The Sun’s wind blows a bubble around the solar system called the heliosphere. Its edge, the heliopause, is where the Sun’s influence gives way to the material between the stars.
 
-On 25 August 2012, Voyager 1 crossed it, about 121 astronomical units from the Sun, and became the first human-made object in interstellar space. Voyager 2 followed in 2018, through a different part of the boundary.
+On August 25, 2012, Voyager 1 crossed it, about 121 astronomical units from the Sun, and became the first human-made object in interstellar space. Voyager 2 followed in 2018, through a different part of the boundary.
 
 Proving the crossing took time. Particle counts changed sharply, but the magnetic field barely changed direction, which made the boundary hard to call. The decisive evidence came from the plasma wave instrument, which in 2013 measured a forty-fold jump in the density of the surrounding plasma. ([How that measurement works](/voyager/plasma).)
 
@@ -115,7 +115,7 @@ There is no day, no night and no sound. Just motion.
 
 Distance does something strange to time.
 
-On 18 November 2026, at 10:16 UTC, Voyager 1 became the first human-made object one light-day from Earth: about 25.9 billion kilometers, the distance light travels in 24 hours. It had taken 49 years, two months and eleven days. Every signal we receive is now more than a day old, and by the time it arrives the spacecraft has moved about 1.5 million kilometers further on. We are not hearing from Voyager. We are hearing from where Voyager was.
+On November 18, 2026, at 10:16 UTC, Voyager 1 became the first human-made object one light-day from Earth: about 25.9 billion kilometers, the distance light travels in 24 hours. It had taken 49 years, two months and eleven days. Every signal we receive is now more than a day old, and by the time it arrives the spacecraft has moved about 1.5 million kilometers further on. We are not hearing from Voyager. We are hearing from where Voyager was.
 
 Even the milestone obeyed that rule. Voyager crossed the line on the 18th; the first signals to spend a full day in flight reached Earth early on the 19th. ([What one light-day means, checked against NASA’s ephemeris](/voyager-light-day).)
 
@@ -141,7 +141,7 @@ It was not the first save of its kind. In 1978, Voyager 2’s primary receiver 
 
 In October 2026, Voyager 1 saved itself. The Deep Space Network heard nothing at scheduled contacts on October 18 and 19. One set of thrusters had gone offline; the spacecraft’s fault protection had switched to the backups, put it into a safe state and waited. The signal returned on October 20, before the team had sent a single command. Fault-protection routines take up roughly a tenth of its command computer’s memory.
 
-Then, in mid-November 2026, just as it reached one light-day, Voyager 1 stopped returning data while still sending its carrier signal. The team reset the flight data subsystem and corrected misconfigured settings, guided in part by records from a similar fault in 1981. Engineering data resumed on 8 December 2026; science data is paused while NASA confirms the spacecraft’s health.
+Then, in mid-November 2026, just as it reached one light-day, Voyager 1 stopped returning data while still sending its carrier signal. The team reset the flight data subsystem and corrected misconfigured settings, guided in part by records from a similar fault in 1981. Engineering data resumed on December 8, 2026; science data is paused while NASA confirms the spacecraft’s health.
 
 > **Leadership reflection**
 > 
@@ -165,7 +165,7 @@ Voyager runs on three radioisotope thermoelectric generators, which turn heat fr
 ---|---|---|---  
 ~470 W| ~215 W| ~4 W / yr| ~200 W  
   
-The cameras went off in 1990, after the Pale Blue Dot; the plasma science instrument in 2007; the planetary radio astronomy instrument in 2008. In February 2025 the cosmic ray subsystem was switched off, not because it failed but to keep the mission going. On 17 April 2026 the low-energy charged particle instrument followed.
+The cameras went off in 1990, after the Pale Blue Dot; the plasma science instrument in 2007; the planetary radio astronomy instrument in 2008. In February 2025 the cosmic ray subsystem was switched off, not because it failed but to keep the mission going. On April 17, 2026, the low-energy charged particle instrument followed.
 
 In September 2026 the team carried out a maneuver they called the “Big Bang”: switching three devices off and three lower-power replacements on at the same moment, because the same devices also keep the spacecraft warm. Without it, another instrument could have gone dark as early as summer 2027.
 
@@ -268,11 +268,11 @@ The leadership reflections and the closing field guide are my own interpretation
 
 ### Revision history
 
-  * **Revision 6 — 21 December 2026.** Editorial revision in the author’s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure; the epilogue recast as a single poem; the essay set in one centred reading column. Updates: distance and mission age now computed daily; the November–December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa’s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA’s account (one-way signal time about 22½ hours; science data back by June 2024), replacing unverified details; Voyager 2’s receiver workaround dated to 1978 and described once.
-  * **Revision 5 — 21 December 2026.** Corrected two physical figures in “Where Voyager is now”: sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).
-  * **Revision 4 — 20 December 2026.** Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.
-  * **Revision 3 — 1 November 2026.** Added the one light-day milestone (18 Nov 2026, 10:16 UTC) to “About time”, with a live countdown and a link to the new light-day explainer; added the September 2026 “Big Bang” power swap and the October 18–20, 2026 communications pause. Corrections: Jupiter “four faint rings” changed to “a faint ring system”; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; “48 years” and “48-year mission” changed to 49; light-time wording updated now that the signal takes a full day.
-  * **Revision 2 — 11 May 2026.** Added the Pale Blue Dot figure (2020 reprocessed, PIA23645), tightened the Leadership Insights callouts, and refined the epilogue.
-  * **Revision 1 — 11 May 2026.** First published.
+  * **Revision 6 — December 21, 2026.** Editorial revision in the author’s first-person voice: tightened prose and reduced emphasis; one reflection per chapter; a new chapter-five reflection on independent evidence; the Pale Blue Dot moved into the narrative as a wide, annotated figure; the epilogue recast as a single poem; the essay set in one centered reading column. Updates: distance and mission age now computed daily; the November–December 2026 data interruption and recovery added; heliopause chapter notes how the crossing was confirmed. Corrections: Europa’s ocean described as later inferred rather than seen by Voyager; the 2023 recovery described from NASA’s account (one-way signal time about 22½ hours; science data back by June 2024), replacing unverified details; Voyager 2’s receiver workaround dated to 1978 and described once.
+  * **Revision 5 — December 21, 2026.** Corrected two physical figures in “Where Voyager is now”: sunlight at Voyager 1 is about 1/30,000 as bright as on Earth (inverse-square law at ~172 AU), not 1/130,000; and interstellar space there holds less than one atom per cubic centimeter, with about 0.1 free electrons per cubic centimeter measured by Voyager 1 (Gurnett et al. 2013; Ocker et al. 2021).
+  * **Revision 4 — December 20, 2026.** Retired the milestone banner and countdown; preserved the one light-day achievement and explainer link as historical content.
+  * **Revision 3 — November 1, 2026.** Added the one light-day milestone (Nov 18, 2026, 10:16 UTC) to “About time”, with a live countdown and a link to the new light-day explainer; added the September 2026 “Big Bang” power swap and the October 18–20, 2026 communications pause. Corrections: Jupiter “four faint rings” changed to “a faint ring system”; Gliese 445 passing distance changed from 1.6 to 1.7 light-years, per NASA; “48 years” and “48-year mission” changed to 49; light-time wording updated now that the signal takes a full day.
+  * **Revision 2 — May 11, 2026.** Added the Pale Blue Dot figure (2020 reprocessed, PIA23645), tightened the Leadership Insights callouts, and refined the epilogue.
+  * **Revision 1 — May 11, 2026.** First published.
 
 Site-wide navigation, footer, and scroll-button changes (May and October 2026) did not alter the text and are not listed.

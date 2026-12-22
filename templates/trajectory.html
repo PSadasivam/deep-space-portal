@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <title>Where Is Voyager 1? Trajectory and Milestones | Prabhu&rsquo;s Deep Space Labs</title>
-    <meta name="description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labelled trajectory model.">
+    <meta name="description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labeled trajectory model.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/voyager/trajectory">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Voyager 1 Trajectory Visualization | Prabhu's Deep Space Labs">
-    <meta property="og:description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, with its data source labelled.">
+    <meta property="og:description" content="Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, with its data source labeled.">
     <meta property="og:url" content="https://prabhusadasivam.com/voyager/trajectory">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
@@ -21,7 +22,7 @@
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Voyager 1 Trajectory Visualization",
-        "description": "Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labelled trajectory model.",
+        "description": "Interactive 3D visualization of Voyager 1's outbound trajectory from Earth to interstellar space, from JPL Horizons when available, otherwise from a clearly labeled trajectory model.",
         "url": "https://prabhusadasivam.com/voyager/trajectory",
         "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
         "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
@@ -370,7 +371,7 @@
             <div><dt>{{ facts.distance_au }} <small>AU</small></dt><dd>From the Sun today, about {{ facts.distance_km_billions }} billion km.</dd></div>
             <div><dt>{{ facts.light_time_one_way_hours }} <small>hours</small></dt><dd>For a radio signal to cross from Earth, one way.</dd></div>
             <div><dt>17 <small>km/s</small></dt><dd>Outbound speed, about 3.6 AU every year.</dd></div>
-            <div><dt>{{ '%.1f' % ((facts.distance_au - 121.0) / 3.6) }} <small>years</small></dt><dd>In interstellar space, since the 25 August 2012 heliopause crossing.</dd></div>
+            <div><dt>{{ '%.1f' % ((facts.distance_au - 121.0) / 3.6) }} <small>years</small></dt><dd>In interstellar space, since the August 25, 2012, heliopause crossing.</dd></div>
         </dl>
 
         <div class="perspective">

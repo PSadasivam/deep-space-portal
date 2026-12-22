@@ -1,0 +1,156 @@
+"""ADR-007 check: flag UK English spellings and day-month-year dates in prose.
+
+Usage:
+    python scripts/check_us_english.py [paths...]     # default: templates, docs, README.md, app.py, scripts, tests
+
+Exits 1 when it finds anything, listing file:line, the word found and the US form.
+Exceptions (see docs/us-english-adr.md): quotations, proper names and cited titles.
+Add the marker ``us-english: ignore`` to a line to accept it deliberately, or add a
+proper name to ALLOWED_PHRASES below.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_PATHS = ['templates', 'docs', 'README.md', 'app.py', 'scripts', 'tests']
+EXTENSIONS = {'.html', '.md', '.py', '.js', '.txt'}
+IGNORE_MARKER = 'us-english: ignore'
+# The ADR and this script list UK forms on purpose.
+EXEMPT_FILES = {Path(__file__).resolve(), (ROOT / 'docs' / 'us-english-adr.md').resolve(),
+                (ROOT / 'tests' / 'test_us_english.py').resolve()}
+
+# Proper names and cited titles that keep their own spelling.
+ALLOWED_PHRASES = [
+    'Monthly Notices of the Royal Astronomical Society',
+    'Royal Astronomical Society',
+    'European Space Operations Centre',
+    'European Space Research and Technology Centre',
+    'Centre National',
+    'Space Situational Awareness Centre',
+    'UK Space Agency',
+    'Ministry of Defence',
+    'Cosmic Vision programme',
+]
+
+# (UK pattern, US form). Patterns are matched as whole words, case-insensitively.
+SPELLINGS = [
+    (r'colour(s|ed|ing|ful)?', 'color'),
+    (r'neighbour(s|hood|hoods|ing)?', 'neighbor'),
+    (r'programme(s)?', 'program'),
+    (r'organis(e|es|ed|ing|ation|ations|ational)', 'organiz-'),
+    (r'(re|peri|apo)?centr(e|es|ed|ing)', 'center'),
+    (r'catalogue(s|d)?', 'catalog'),
+    (r'behaviour(s|al)?', 'behavior'),
+    (r'favour(s|ed|ite|ites|able)?', 'favor'),
+    (r'honour(s|ed)?', 'honor'),
+    (r'labour', 'labor'),
+    (r'analys(e|ed|ing)', 'analyz-'),  # "analyses" is also the US plural of "analysis"
+    (r'(re)?cognis(e|es|ed|ing|able)', 'recogniz-'),
+    (r'summaris(e|es|ed|ing)', 'summariz-'),
+    (r'(de)?serialis(e|es|ed|ing|ation)', 'serializ-'),
+    (r'normalis(e|es|ed|ing|ation)', 'normaliz-'),
+    (r'optimis(e|es|ed|ing|ation)', 'optimiz-'),
+    (r'realis(e|es|ed|ing)', 'realiz-'),
+    (r'characteris(e|es|ed|ing|ation)', 'characteriz-'),
+    (r'visualis(e|es|ed|ing|ation|ations)', 'visualiz-'),
+    (r'emphasis(e|es|ed|ing)', 'emphasiz-'),
+    (r'prioritis(e|es|ed|ing|ation)', 'prioritiz-'),
+    (r'standardis(e|es|ed|ing|ation)', 'standardiz-'),
+    (r'minimis(e|es|ed|ing)', 'minimiz-'),
+    (r'maximis(e|es|ed|ing)', 'maximiz-'),
+    (r'generalis(e|es|ed|ing|ation)', 'generaliz-'),
+    (r'memoris(e|es|ed|ing)', 'memoriz-'),
+    (r'apologis(e|es|ed|ing)', 'apologiz-'),
+    (r'licence(s)?', 'license'),
+    (r'defence(s)?', 'defense'),
+    (r'offence(s)?', 'offense'),
+    (r'travell(ed|er|ers|ing)', 'travel-'),
+    (r'modell(ed|er|ers|ing)', 'model-'),
+    (r'labell(ed|ing)', 'label-'),
+    (r'cancell(ed|ing)', 'cancel-'),
+    (r'signall(ed|ing)', 'signal-'),
+    (r'fuell(ed|ing)', 'fuel-'),
+    (r'metre(s)?', 'meter'),
+    (r'kilometre(s)?', 'kilometer'),
+    (r'litre(s)?', 'liter'),
+    (r'grey(s|ed|ish)?', 'gray'),
+    (r'towards', 'toward'),
+    (r'whilst', 'while'),
+    (r'amongst', 'among'),
+    (r'learnt', 'learned'),
+    (r'spelt', 'spelled'),
+    (r'judgement(s)?', 'judgment'),
+    (r'ageing', 'aging'),
+    (r'manoeuvre(s|d)?', 'maneuver'),
+    (r'aluminium', 'aluminum'),
+    (r'sulphur', 'sulfur'),
+    (r'artefact(s)?', 'artifact'),
+    (r'enquir(y|ies)', 'inquir-'),
+    (r'tonne(s)?', 'metric ton'),
+    (r'sceptic(s|al|ally|ism)?', 'skeptic'),
+    (r'(utilis|specialis|finalis|categoris|stabilis|localis|synchronis|authoris|criticis|hypothesis|'
+     r'theoris|mobilis|familiaris|customis|capitalis|centralis|jeopardis|scrutinis|sanitis|materialis|'
+     r'harmonis|digitis|modernis|initialis|parameteris|randomis|quantis|polaris|ionis|vaporis|crystallis|'
+     r'publicis|personalis|operationalis)(e|es|ed|ing|ation|ations)', '-ize'),
+    (r'(paraly|cataly|electroly)s(e|es|ed|ing)', '-yze'),
+    (r'fulfil(s|ment)?', 'fulfill'),
+    (r'enrol(s|ment)?', 'enroll'),
+    (r'skilful(ly)?', 'skillful'),
+    (r'practis(e|es|ed|ing)', 'practice'),
+    (r'mould(s|ed|ing)?', 'mold'),
+    (r'analogue(s)?', 'analog'),
+    (r'oestrogen|anaemi(a|c)|encyclopaedi(a|as|c)|palaeo\w*|haemo\w*', 'US spelling'),
+]
+# Whole words in prose; hyphenated compounds ("first-pericentre") count, identifiers and file names
+# (".pericentre", "_pericentre.png", "/catalogue/") do not.
+SPELLING_RX = [(re.compile(r'(?<![\w./_])' + p + r'(?![\w/_])', re.IGNORECASE), us) for p, us in SPELLINGS]
+
+MONTHS = ('January|February|March|April|May|June|July|August|September|October|November|December'
+          '|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec')
+# Day before month, with or without a year: "18 November 2026", "18 Nov", "on 18 November".
+DAY_MONTH_YEAR = re.compile(r'\b(\d{1,2})(?:&nbsp;|\s)+(' + MONTHS + r')\b(?:(?:&nbsp;|\s)+(\d{4})\b)?')
+
+
+def scan_text(text):
+    """Yield (line_number, found, suggestion) for every ADR-007 issue in ``text``."""
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if IGNORE_MARKER in line:
+            continue
+        for phrase in ALLOWED_PHRASES:
+            line = line.replace(phrase, '')
+        hits = []
+        for rx, us in SPELLING_RX:
+            hits.extend((m.start(), m.group(0), us) for m in rx.finditer(line))
+        for m in DAY_MONTH_YEAR.finditer(line):
+            day, month, year = m.group(1), m.group(2), m.group(3)
+            hits.append((m.start(), m.group(0).replace('&nbsp;', ' '),
+                         f'{month} {day}, {year}' if year else f'{month} {day}'))
+        for _, word, us in sorted(hits):
+            yield lineno, word, us
+
+
+def iter_files(paths):
+    for p in paths:
+        path = (ROOT / p) if not Path(p).is_absolute() else Path(p)
+        if path.is_file():
+            yield path
+        elif path.is_dir():
+            yield from (f for f in sorted(path.rglob('*')) if f.suffix in EXTENSIONS and f.is_file())
+
+
+def main(argv):
+    issues = 0
+    for f in iter_files(argv or DEFAULT_PATHS):
+        if f.resolve() in EXEMPT_FILES:
+            continue
+        text = f.read_text(encoding='utf-8', errors='replace')
+        for lineno, found, us in scan_text(text):
+            issues += 1
+            print(f'{f.relative_to(ROOT) if f.is_relative_to(ROOT) else f}:{lineno}: "{found}" -> {us}')
+    print(f'{issues} ADR-007 issue(s)')
+    return 1 if issues else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

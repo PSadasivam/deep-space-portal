@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,7 @@
     <meta name="description" content="How Voyager 1's Plasma Wave Subsystem turns a radio tone into a density measurement: spectrogram, plasma frequency, and electrons per cubic centimetre beyond the heliopause.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/voyager/plasma">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Interstellar Plasma: How Voyager 1 Measures Density">
     <meta property="og:description" content="From spectrogram to plasma frequency to electron density, with published Voyager 1 values.">
     <meta property="og:url" content="https://prabhusadasivam.com/voyager/plasma">
@@ -582,7 +583,7 @@
                         '<div class="info-item"><div class="info-label">Min Density</div><div class="info-value">' + s.min + ' cm⁻³</div></div>' +
                         '<div class="info-item"><div class="info-label">Max Density</div><div class="info-value">' + s.max + ' cm⁻³</div></div>' +
                         '<div class="info-item"><div class="info-label">Median Density</div><div class="info-value">' + s.median + ' cm⁻³</div></div>' +
-                        '<div class="info-item"><div class="info-label">Data Points</div><div class="info-value">' + data.data_points.toLocaleString() + '</div></div>' +
+                        '<div class="info-item"><div class="info-label">Data Points</div><div class="info-value">' + data.data_points.toLocaleString('en-US') + '</div></div>' +
                         '<div class="info-item" style="grid-column:1/-1"><div class="info-label">Time Range</div><div class="info-value" style="font-size:0.9em">' + data.time_range + '</div></div>';
                 })
                 .catch(function(err) {
@@ -646,7 +647,7 @@
                         '<div class="info-item"><div class="info-label">Std Deviation</div><div class="info-value">' + s.std_intensity + ' V\u00B2/m\u00B2/Hz</div></div>' +
                         '<div class="info-item"><div class="info-label">Mean Plasma Freq</div><div class="info-value">' + s.mean_plasma_freq + ' Hz</div></div>' +
                         '<div class="info-item"><div class="info-label">Est. Density</div><div class="info-value">' + s.mean_density + ' cm\u207B\u00B3</div></div>' +
-                        '<div class="info-item"><div class="info-label">Data Points</div><div class="info-value">' + data.data_points.toLocaleString() + '</div></div>' +
+                        '<div class="info-item"><div class="info-label">Data Points</div><div class="info-value">' + data.data_points.toLocaleString('en-US') + '</div></div>' +
                         '<div class="info-item"><div class="info-label">Freq Channels</div><div class="info-value">' + data.freq_channels + '</div></div>' +
                         '<div class="info-item" style="grid-column:1/-1"><div class="info-label">Time Range</div><div class="info-value" style="font-size:0.9em">' + data.time_range + '</div></div>';
                 })

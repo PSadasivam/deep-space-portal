@@ -32,14 +32,14 @@ Science decides the content; the story decides the order. Every beat is anchored
 
 ## Headline Milestone: A Forecast Before Gaia DR4
 
-ESA lists Gaia DR4, based on 66 months of data, for **2 December 2026** [R15]. Andromeda's transverse motion is the input to which published forecasts are most sensitive [R3], which makes DR4 a natural, dated test.
+ESA lists Gaia DR4, based on 66 months of data, for **December 2, 2026** [R15]. Andromeda's transverse motion is the input to which published forecasts are most sensitive [R3], which makes DR4 a natural, dated test.
 
-**Publish by 1 December 2026** as a tagged, public commit with a short research note:
+**Publish by December 1, 2026** as a tagged, public commit with a short research note:
 
 1. Reproduced merger statistics for the [R3] fiducial configuration and, if reproduced in time, the [R2] fiducial configuration, each with model, horizon, and sampling uncertainty.
 2. A conditional merger-probability map across the M31 proper-motion plane, reproducing the approach of [R3], with current measurements marked.
 3. Pre-stated regions where a new central value would raise, lower, or leave the probability materially unchanged, using a threshold fixed before DR4.
-4. The decision rule: substitute newly published M31 proper motions (and, separately, M33) with their uncertainties into the frozen configuration, change nothing else in the first update, and report the result beside the pre-DR4 forecast. Model improvements are separate, labelled updates.
+4. The decision rule: substitute newly published M31 proper motions (and, separately, M33) with their uncertainties into the frozen configuration, change nothing else in the first update, and report the result beside the pre-DR4 forecast. Model improvements are separate, labeled updates.
 5. The frozen code commit, environment, seeds, parameter files, and figures.
 
 **Cautions:**
@@ -53,7 +53,7 @@ ESA lists Gaia DR4, based on 66 months of data, for **2 December 2026** [R15]. A
 
 Start by reproducing the [R3] baseline from the public [R10] notebook. Do not start with a collision animation or a countdown.
 
-Before 1 December 2026:
+Before December 1, 2026:
 
 1. Freeze the parameter table for [R2] and [R3]: inputs, units, frames, and distributions.
 2. Reproduce one published baseline and its separation-versus-time ensemble figure.
@@ -66,7 +66,7 @@ The full evidence ledger, the consequence topics, and the stress tests continue 
 
 | Source | Result to investigate | Interpretation constraint |
 |--------|-----------------------|---------------------------|
-| van der Marel et al. (2012), [R1] | First pericentre around 3.9 Gyr and merger around 5.9 Gyr under their inputs | Historical benchmark, not an unconditional present-day forecast |
+| van der Marel et al. (2012), [R1] | First pericenter around 3.9 Gyr and merger around 5.9 Gyr under their inputs | Historical benchmark, not an unconditional present-day forecast |
 | Sawala et al. (2025), [R2] | Approximately half of sampled systems merge within 10 Gyr | Conditional on their input distributions, model, and merger criterion |
 | Wu et al. (March 2026), [R3] | Fiducial merger fraction of 90%; median merger time of about 6.5 Gyr among merging cases | Updated proper motions change the result; significant sensitivity remains |
 | Wu et al. (September 2026), [R5] | M31 mass inference depends on halo profile and velocity anisotropy | Candidate input for a controlled extension, not a replacement mass to insert without checking definitions |
@@ -86,9 +86,9 @@ Topics 1-3 form the quantitative core and feed the pre-DR4 forecast.
 
 **Work:** Trace the forecast from [R1] through [R2]-[R4]. Record radial velocities, both proper-motion components, distances, coordinate conventions, statistical errors, systematic errors, and available covariances. Explain why approaching does not imply a direct hit or a merger within a chosen horizon. Open the public explanation with the frame correction: about -300 km/s heliocentric versus about -110 km/s Galactocentric radial velocity [R3].
 
-**Method:** Published measurements first; Monte Carlo propagation through an established semi-analytic framework. Do not initially reprocess the full Gaia catalogue.
+**Method:** Published measurements first; Monte Carlo propagation through an established semi-analytic framework. Do not initially reprocess the full Gaia catalog.
 
-**Deliverable:** Evidence timeline, blueshift frame-correction explainer, baseline orbit ensemble, and distributions of first-pericentre time, first-pericentre distance, and merger time.
+**Deliverable:** Evidence timeline, blueshift frame-correction explainer, baseline orbit ensemble, and distributions of first-pericenter time, first-pericenter distance, and merger time.
 
 **Boundary:** No merger within 10 Gyr is not equivalent to no merger ever. Report merger-time distributions conditional on merging, alongside the unconditional fraction that has merged by each time.
 
@@ -130,7 +130,7 @@ Act II turns orbits into consequences. Topic 5 is the centrepiece; Topics 6 and 
 
 **Deliverable:** A scale comparison and a mechanism diagram separating stars, gas, and dark matter.
 
-**Boundary:** A low impact probability for an individual star is not a proof of zero impacts throughout two galaxies. Future gas supply is uncertain; a spectacular starburst is not guaranteed. Four halo-centre trajectories cannot predict stellar migration or star formation.
+**Boundary:** A low impact probability for an individual star is not a proof of zero impacts throughout two galaxies. Future gas supply is uncertain; a spectacular starburst is not guaranteed. Four halo-center trajectories cannot predict stellar migration or star formation.
 
 ### Topic 5: Three Clocks: Earth, the Sun, and the Galaxies
 
@@ -138,23 +138,23 @@ Act II turns orbits into consequences. Topic 5 is the centrepiece; Topics 6 and 
 
 **Work:** Keep three clocks separate: Earth's surface habitability, solar and planetary evolution, and galactic encounters. Track main-sequence evolution, giant phases, mass loss, and the white-dwarf endpoint using published solar-calibrated models [R7]-[R8]. Add a dedicated modern climate/habitability source before assigning a numerical habitability deadline.
 
-**Method:** Overlay encounter-time ensembles, including the LMC merger, on selected solar-evolution tracks. Use slow isotropic mass loss as an illustrative planetary-orbit calculation, not as a substitute for tides and engulfment modelling.
+**Method:** Overlay encounter-time ensembles, including the LMC merger, on selected solar-evolution tracks. Use slow isotropic mass loss as an illustrative planetary-orbit calculation, not as a substitute for tides and engulfment modeling.
 
 **Deliverable:** The three-clock timeline, the central storytelling figure of this research, and, where inputs support it, the conditional fraction of encounter realizations occurring during each solar phase.
 
 **Boundary:** The Sun is not expected to become a neutron star. Main-sequence departure, red-giant maximum radius, and white-dwarf formation are distinct events. Do not assume a white dwarf at 4.5 or 6.5 Gyr from now: [R7], for example, places the red-giant-branch tip about 7.59 Gyr from now in its model. Determine phase from the chosen track. Habitability, physical survival, and gravitational binding are different outcomes.
 
-**Reader question (received 2026-11-01, after the Phase 1 page):** *"Is there an effect one galaxy has on another as they approach each other long before they actually collide? If there is, then there may be an effect of galactic motion long before the effect of our sun's demise."* Answer it explicitly on the three-clock timeline, and credit it as a reader question. Separate (a) mutual gravity acting now, the cause of the approach itself; (b) the onset of tidal distortion near first pericentre; (c) the redistribution of the Sun's galactic orbit during the merger; and (d) whether any of these reaches the Sun or Earth before the solar clock does. Reply already sent: gravity acts now, but local effects are negligible until about first pericentre. Source the merger-era claims before publishing (candidate: Cox & Loeb 2008, *The collision between the Milky Way and Andromeda*, MNRAS 386, 461; [arXiv:0705.1170](https://arxiv.org/abs/0705.1170)).
+**Reader question (received 2026-11-01, after the Phase 1 page):** *"Is there an effect one galaxy has on another as they approach each other long before they actually collide? If there is, then there may be an effect of galactic motion long before the effect of our sun's demise."* Answer it explicitly on the three-clock timeline, and credit it as a reader question. Separate (a) mutual gravity acting now, the cause of the approach itself; (b) the onset of tidal distortion near first pericenter; (c) the redistribution of the Sun's galactic orbit during the merger; and (d) whether any of these reaches the Sun or Earth before the solar clock does. Reply already sent: gravity acts now, but local effects are negligible until about first pericenter. Source the merger-era claims before publishing (candidate: Cox & Loeb 2008, *The collision between the Milky Way and Andromeda*, MNRAS 386, 461; [arXiv:0705.1170](https://arxiv.org/abs/0705.1170)).
 
 ### Topic 6 (Explainer): Our Place in the Galaxy and the Future Sky
 
 **Question:** How could the Solar System's galactic location and the apparent sky change across plausible outcomes?
 
-**Work:** Separate a changed orbit around the galaxy from changed planetary orbits around the Sun. Examine the solar-analogue results in [R1] with their original assumptions. Begin visual calculations with angular size along validated trajectories.
+**Work:** Separate a changed orbit around the galaxy from changed planetary orbits around the Sun. Examine the solar-analog results in [R1] with their original assumptions. Begin visual calculations with angular size along validated trajectories.
 
 **Method:** Geometric illustrations first. Quantitative solar migration requires appropriate stellar tracer or N-body simulations; the four-body baseline does not provide it. Brightness predictions additionally require stellar-population, dust, and viewing models.
 
-**Deliverable:** Scenario-labelled angular-size curves and optional future-sky illustrations with explicit observer and brightness assumptions.
+**Deliverable:** Scenario-labeled angular-size curves and optional future-sky illustrations with explicit observer and brightness assumptions.
 
 **Boundary:** Never present a hypothetical viewpoint as a surviving observer on Earth. Greater angular extent does not itself imply greater surface brightness. Constellations already change through stellar motions without a galactic merger. Documentary screenshots are inspiration, not observational data or automatically licensed publication assets.
 
@@ -258,13 +258,13 @@ This is the angular diameter for a simplified face-on circular extent with physi
 
 Stages 1 and 2 are deadline-driven by Gaia DR4. Stages 3 and 4 can run in parallel afterwards. Stage 5 waits for credible DR4-based measurements.
 
-### Stage 1: Reproduce the Baseline (target: 18 November 2026)
+### Stage 1: Reproduce the Baseline (target: November 18, 2026)
 
 **Covers:** Topics 1-2, with inputs for Topics 3 and 8.
 
 - Read the final [R2] publication alongside its preprint/notebook and [R3]-[R4]. Freeze the exact versions used.
 - Assemble a parameter table with quantity, units, frame, epoch, central value, distribution, covariance, source location, and mass definition.
-- Define first pericentre, closest approach over the integration window, merger flag, time origin, and the 10 Gyr horizon.
+- Define first pericenter, closest approach over the integration window, merger flag, time origin, and the 10 Gyr horizon.
 - Run the public [R10] notebook in the separate research repository (see Scope); preserve its provenance and respect GPL-3.0 requirements for redistributed derivatives.
 - Record dependency versions, upstream commit, parameter configuration, seed, and numerical settings. Do not add a simulation dependency to the production portal.
 - Run a small smoke-test ensemble and measure runtime, then a size justified by the desired sampling precision; 10,000 independent realizations is the planning target.
@@ -273,7 +273,7 @@ Stages 1 and 2 are deadline-driven by Gaia DR4. Stages 3 and 4 can run in parall
 
 **Exit gate:** Recover the selected paper's result within a predeclared tolerance based on sampling uncertainty and input/version fidelity. A practical initial target is a difference below two combined sampling standard errors; discrepancies must be explained, not tuned away. Confirm timestep convergence and frame/unit correctness before interpreting outcomes.
 
-### Stage 2: Publish the Pre-DR4 Forecast (deadline: 1 December 2026)
+### Stage 2: Publish the Pre-DR4 Forecast (deadline: December 1, 2026)
 
 **Covers:** Topics 1 and 8; story beats 2 and 6.
 
@@ -281,7 +281,7 @@ Stages 1 and 2 are deadline-driven by Gaia DR4. Stages 3 and 4 can run in parall
 - Write the forecast note: what was reproduced, the pre-stated regions, the decision rule, and the limitations.
 - Tag the commit and publish the note. A short static note is sufficient; the full Deep Research page comes later.
 
-**Exit gate:** The forecast note, frozen code, and decision rule are public and timestamped before 2 December 2026. No numbers that failed Stage 1 validation.
+**Exit gate:** The forecast note, frozen code, and decision rule are public and timestamped before December 2, 2026. No numbers that failed Stage 1 validation.
 
 ### Stage 3: Reconcile and Stress-Test
 
@@ -308,10 +308,10 @@ Stages 1 and 2 are deadline-driven by Gaia DR4. Stages 3 and 4 can run in parall
 - Answer the Topic 5 reader question (pre-collision effects) on the timeline, with sources.
 - Assign solar phases from selected tracks; report alternative tracks separately unless defensible model weights exist. An initial independent-track overlay is a stated approximation, not a coupled simulation of stellar and galactic evolution.
 - Produce the bounded stellar-collision and planetary mass-loss examples with assumptions and units visible.
-- Build an angular-size illustration from validated trajectories. Defer predictive stellar migration, gas/starburst modelling, and photorealistic future skies unless suitable validated simulations are available.
+- Build an angular-size illustration from validated trajectories. Defer predictive stellar migration, gas/starburst modeling, and photorealistic future skies unless suitable validated simulations are available.
 - Review black-hole evolution conditionally on galaxy merger, including hardening uncertainty.
 
-**Exit gate:** Each consequence is labelled calculated, literature-derived, or illustrative. No unsupported Earth-survival probability, fixed habitability deadline, guaranteed starburst, or guaranteed black-hole-coalescence time.
+**Exit gate:** Each consequence is labeled calculated, literature-derived, or illustrative. No unsupported Earth-survival probability, fixed habitability deadline, guaranteed starburst, or guaranteed black-hole-coalescence time.
 
 ### Stage 5: Update Against DR4 and Publish the Deep Research Experience
 
@@ -320,8 +320,8 @@ Stages 1 and 2 are deadline-driven by Gaia DR4. Stages 3 and 4 can run in parall
 - When credible DR4-based proper motions for M31 and M33 are published, apply the decision rule and publish the update beside the pre-DR4 forecast, whatever the result.
 - Build one research page in three acts with depth-on-demand sections; split into separate pages only when the material warrants it.
 - Lead with the story beats and the evidence, not an inevitable-collision countdown. Make the model, date, and horizon visible beside each probability.
-- Present the baseline ensemble, the LMC's "next collision", satellite comparisons, robustness results, the three-clock timeline, and the before/after DR4 comparison. Treat future-sky imagery as an optional, explicitly labelled companion.
-- Optional epilogue: the far-future isolation of the Local Group as other galaxies recede, labelled as beyond the 10 Gyr horizon and sourced before use.
+- Present the baseline ensemble, the LMC's "next collision", satellite comparisons, robustness results, the three-clock timeline, and the before/after DR4 comparison. Treat future-sky imagery as an optional, explicitly labeled companion.
+- Optional epilogue: the far-future isolation of the Local Group as other galaxies recede, labeled as beyond the 10 Gyr horizon and sourced before use.
 - Keep long-running simulations offline. Publish versioned, precomputed outputs and link to reproducible research code.
 - Include sources, methods, limitations, data provenance, asset credits, and a concise change history. Reflect later findings as revisions, not silent number changes.
 - Add one grounded scientist-leader archetype reflection, the leadership insight in the story section, kept separate from scientific evidence.
@@ -334,18 +334,18 @@ Stages 1 and 2 are deadline-driven by Gaia DR4. Stages 3 and 4 can run in parall
 - With dynamical friction enabled, test momentum accounting and expected orbital energy transfer; do not incorrectly demand conserved orbital energy from a dissipative approximation.
 - Check timestep sensitivity, softening, merger threshold, and the bookkeeping of masses and momenta after a merger flag.
 - Preserve uncertainty covariances where supplied; explicitly document independence assumptions in reproduction runs and test them only with justified alternatives.
-- Keep numerical error, sampling error, observational uncertainty, systematic scenarios, and model spread separately labelled.
+- Keep numerical error, sampling error, observational uncertainty, systematic scenarios, and model spread separately labeled.
 - Report both all-realization summaries and merger-conditional summaries with clear denominators.
 - Treat selected N-body cross-checks as validation of those examples, not proof that the full ensemble is validated.
 - Freeze comparison criteria before inspecting extension results. Retain null results, failures, and version-specific discrepancies.
 - Seek review by a galactic-dynamics specialist before claiming a novel astrophysical result; use a clear independent-research label if specialist review has not occurred.
-- Pre-registration: the pre-DR4 forecast, threshold, and decision rule are fixed in a tagged commit before 2 December 2026. Later changes are new versions, never edits to the original.
+- Pre-registration: the pre-DR4 forecast, threshold, and decision rule are fixed in a tagged commit before December 2, 2026. Later changes are new versions, never edits to the original.
 
 ## Scope and Dependencies
 
 **Core quantitative study:** Topics 1, 2, 3, 8, and 9, followed by the Topic 5 timeline overlay.
 
-**Companion analysis:** Topics 4, 6, and 7 use cited synthesis and bounded calculations first. Detailed stellar migration, gas hydrodynamics, planetary tides, and relativistic black-hole dynamics are separate modelling projects, not hidden requirements for the first release.
+**Companion analysis:** Topics 4, 6, and 7 use cited synthesis and bounded calculations first. Detailed stellar migration, gas hydrodynamics, planetary tides, and relativistic black-hole dynamics are separate modeling projects, not hidden requirements for the first release.
 
 **Sequence:** Stage 1 -> Stage 2 (DR4 deadline) -> Stages 3 and 4 in parallel -> Stage 5 (after credible DR4-based measurements). Literature work for Stage 4 can start at any time, but encounter-dependent conclusions wait for validated ensembles.
 
@@ -368,8 +368,8 @@ Check these claims from the supplied material during Stage 3, before any reuse:
 
 ## Milestone Checklist
 
-- [x] M1 (target 18 November 2026): Parameter table frozen, [R3] baseline reproduced, validation report written. Completed 2026-10-28 in the sibling `andromeda-research` repository (commit `22f7b8d`): Wu (2026) 90.1% and Sawala (2025) 52.3% merger fractions reproduced; see its `docs/reproduction-log.md`.
-- [x] M2 (deadline 1 December 2026): Pre-DR4 forecast, threshold, and decision rule public and timestamped. Completed 2026-11-01: threshold and rule committed in `andromeda-research` (`2fd80a2`) before the 100,000-sample M31 proper-motion scan; results `b39e80f`, tag `pre-dr4-forecast-v1`; note `docs/pre-dr4-forecast.md`; portal page `/andromeda/forecast` deployed (portal `26b43ed`).
+- [x] M1 (target November 18, 2026): Parameter table frozen, [R3] baseline reproduced, validation report written. Completed 2026-10-28 in the sibling `andromeda-research` repository (commit `22f7b8d`): Wu (2026) 90.1% and Sawala (2025) 52.3% merger fractions reproduced; see its `docs/reproduction-log.md`.
+- [x] M2 (deadline December 1, 2026): Pre-DR4 forecast, threshold, and decision rule public and timestamped. Completed 2026-11-01: threshold and rule committed in `andromeda-research` (`2fd80a2`) before the 100,000-sample M31 proper-motion scan; results `b39e80f`, tag `pre-dr4-forecast-v1`; note `docs/pre-dr4-forecast.md`; portal page `/andromeda/forecast` deployed (portal `26b43ed`).
 - [ ] M3: Forecasts reconciled, Topic 9 checks run, evidence ledger complete.
 - [ ] M4: Three-clock timeline and Act II explainers complete.
 - [ ] M5: DR4 update published; scientific review, reproducibility package, and Deep Research publication complete.
@@ -380,7 +380,7 @@ This is a starting bibliography, not a completed systematic review. Prefer final
 
 | ID | Source | Role |
 |----|--------|------|
-| R1 | van der Marel et al. (2012), [The M31 Velocity Vector. III. Future Milky Way-M31-M33 Orbital Evolution, Merging, and Fate of the Sun](https://arxiv.org/abs/1205.6865) | Historical encounter model and solar-analogue outcomes |
+| R1 | van der Marel et al. (2012), [The M31 Velocity Vector. III. Future Milky Way-M31-M33 Orbital Evolution, Merging, and Fate of the Sun](https://arxiv.org/abs/1205.6865) | Historical encounter model and solar-analog outcomes |
 | R2 | Sawala et al. (2025), [No certainty of a Milky Way-Andromeda collision](https://doi.org/10.1038/s41550-025-02563-1); [2024 preprint](https://arxiv.org/abs/2408.00064) | Uncertain four-body forecast; reconcile publication/code versions |
 | R3 | Wu et al. (2026), [The Fate of the Milky Way-Andromeda System: To Merge or Not?](https://arxiv.org/abs/2603.22863) | Updated forecast, geometric satellite effects, and precision sensitivity |
 | R4 | Wu et al. (2025), [Revisiting the proper motions of M31 and M33 using massive supergiant stars with Gaia DR3](https://doi.org/10.1051/0004-6361/202555477) | Measurement and astrometric-systematics basis of R3; full review pending |
@@ -394,6 +394,6 @@ This is a starting bibliography, not a completed systematic review. Prefer final
 | R12 | Sawala et al. (2023), [The timeless timing argument and the total mass of the Local Group](https://arxiv.org/abs/2307.13732) | Past-history constraint on Local Group mass |
 | R13 | Wempe et al. (2024), [Constrained cosmological simulations of the Local Group using Bayesian hierarchical field-level inference](https://arxiv.org/abs/2406.02228) | Constrained Local Group simulations; full review pending |
 | R14 | Woudenberg et al. (2026), [Alignment of the Milky Way and M31 with their cosmic environment](https://arxiv.org/abs/2607.13005) | Constrained Local Group simulations; submitted, full review pending |
-| R15 | ESA, [Gaia data release scenario](https://www.cosmos.esa.int/web/gaia/release) | Gaia DR4 date of 2 December 2026; recheck before the deadline |
+| R15 | ESA, [Gaia data release scenario](https://www.cosmos.esa.int/web/gaia/release) | Gaia DR4 date of December 2, 2026; recheck before the deadline |
 
-**Explicit source gaps:** Modern Earth-climate/habitability modelling; a dedicated gas/star-formation response study; a current massive-black-hole hardening review; a source for the far-future isolation epilogue; machine-readable solar-track availability and reuse terms; final publication metadata and any subsequent relevant results. Filling these gaps is part of Stage 3, not evidence already established here.
+**Explicit source gaps:** Modern Earth-climate/habitability modeling; a dedicated gas/star-formation response study; a current massive-black-hole hardening review; a source for the far-future isolation epilogue; machine-readable solar-track availability and reuse terms; final publication metadata and any subsequent relevant results. Filling these gaps is part of Stage 3, not evidence already established here.

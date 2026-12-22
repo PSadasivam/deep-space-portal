@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,7 @@
     <meta name="keywords" content="satellite orbital density, LEO congestion, Starlink satellite count, how many satellites in orbit, Kessler syndrome, orbital debris, space sustainability, Prabhu Sadasivam">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/near-earth/orbital-density">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Orbital Density — Prabhu's Deep Space Labs">
     <meta property="og:description" content="Live satellite congestion analysis — LEO density, Starlink tracking, operator breakdown — with perspective from a VP of Technology on shared infrastructure and cascading failure.">
     <meta property="og:url" content="https://prabhusadasivam.com/near-earth/orbital-density">
@@ -629,7 +630,7 @@
         }
 
         function numFormat(n) {
-            return Number(n).toLocaleString();
+            return Number(n).toLocaleString('en-US');
         }
 
         var chartDefaults = {

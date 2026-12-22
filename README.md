@@ -52,13 +52,13 @@ Run that command **in the research repository**, not the portal. No simulation
 or research-repository import runs on a website request. Check the page and all three
 chart enlargements on desktop/mobile before publication. Solar-track and
 three-clock work remain separate.
-The first-pericentre schematic uses common-scale centre separations, not galaxy
+The first-pericenter schematic uses common-scale center separations, not galaxy
 sizes or simulated trajectories. Its comparison table reports physical Gyr,
 finite-outcome denominators, and censoring from the same committed summaries.
 
 ### Leadership reflections
 
-`/andromeda/leadership` is a first-person essay, explicitly labelled personal
+`/andromeda/leadership` is a first-person essay, explicitly labeled personal
 commentary rather than scientific evidence. A distinct executive summary follows
 the DR4 page's reproducibility materials. The homepage's `#leadership-insights`
 section links directly to the Andromeda essay and Voyager story, following the
@@ -92,7 +92,7 @@ contents and article text remain usable without JavaScript; quote-copy
 controls and reading progress progressively enhance the page. Clipboard failures
 offer selectable text instead of reporting success.
 The essay's outer panels share the header's width and dark surface, while the
-text retains a constrained reading width. The credited pericentre schematic is
+text retains a constrained reading width. The credited pericenter schematic is
 not shown in the essay; it remains on `/andromeda/dr4-update` with its caveats
 and serves only as the essay's social-sharing preview image.
 
@@ -101,7 +101,7 @@ leadership flow), rounded up at 200 words/minute; navigation is excluded. Public
 values in the article template and sitemap, not the request date. Confirm these
 against the actual release date before publishing a later-reviewed batch.
 
-Source comparison checked on 20 December 2026:
+Source comparison checked on December 20, 2026:
 - Wu, Huang and Zhang, [arXiv:2612.10982v2](https://arxiv.org/html/2612.10982v2):
   1,713 M31 and 1,292 M33 disk supergiants; proper motions
   `(36.57 +/- 2.15, -24.93 +/- 2.29)` and
@@ -116,7 +116,7 @@ Source comparison checked on 20 December 2026:
   while the measurement table's displayed caption is "Table 4". The measured
   values and full-sample interpretation agree with the preserved research report;
   the page cites the displayed Table 4 and Section 4.3. Neither source establishes
-  how much each input or modelling difference contributes to the differing outcomes.
+  how much each input or modeling difference contributes to the differing outcomes.
 
 Discoverability uses the existing sitemap and `/ai-index`, with commentary
 separated from research. No chatbot, internal search index or `llms.txt` source
@@ -155,6 +155,17 @@ whether it shows measured, model or simulated data. The Voyager 1 hub
 (`templates/voyager.html`) is the reference implementation; the Voyager data
 pages apply it through `templates/_editorial_theme.html`. Review UI changes
 against the checklist in the ADR as well as the ADR-005 viewport matrix.
+
+### US English (ADR-007)
+
+All written content (pages, metadata, docs, comments, commit messages and research write-ups) is in US
+English, with month-first dates in prose (*December 22, 2026*) and ISO 8601 in data and APIs. See
+[docs/us-english-adr.md](docs/us-english-adr.md) for the rules and exceptions (quotations, proper
+names, existing identifiers). Check before opening a PR:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\check_us_english.py
+```
 
 ## Related Repositories
 

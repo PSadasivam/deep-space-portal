@@ -23,20 +23,21 @@
     <meta name="description" content="{{ description }}">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="{{ canonical }}">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
     <meta property="og:image" content="https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png">
-    <meta property="og:image:alt" content="Deep Space Labs' common-scale schematic of recorded first-pericentre medians; not galaxy trajectories.">
+    <meta property="og:image:alt" content="Deep Space Labs' common-scale schematic of recorded first-pericenter medians; not galaxy trajectories.">
     <meta property="article:published_time" content="{{ published }}">
     <meta property="article:modified_time" content="{{ published }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ title }}">
     <meta name="twitter:description" content="{{ description }}">
     <meta name="twitter:image" content="https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png">
-    <meta name="twitter:image:alt" content="Common-scale pericentre schematic by Prabhu's Deep Space Labs; not simulated trajectories.">
+    <meta name="twitter:image:alt" content="Common-scale pericenter schematic by Prabhu's Deep Space Labs; not simulated trajectories.">
     <script type="application/ld+json">
     {{ {
         '@context': 'https://schema.org', '@type': 'Article',
@@ -47,7 +48,7 @@
         'author': {'@type': 'Person', 'name': 'Prabhu Sadasivam', 'url': 'https://prabhusadasivam.com/',
                    'sameAs': ['https://www.linkedin.com/in/prabhusadasivam/', 'https://orcid.org/0009-0008-0069-693X']},
         'image': {'@type': 'ImageObject', 'url': 'https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png',
-                  'creditText': "Prabhu's Deep Space Labs", 'caption': 'Common-scale centre separations from recorded first-pericentre medians. Galaxy shapes are schematic, not trajectories or physically scaled galaxy sizes.'},
+                  'creditText': "Prabhu's Deep Space Labs", 'caption': 'Common-scale center separations from recorded first-pericenter medians. Galaxy shapes are schematic, not trajectories or physically scaled galaxy sizes.'},
         'isPartOf': {'@type': 'WebSite', 'name': "Prabhu's Deep Space Labs", 'url': 'https://prabhusadasivam.com/'}
     }|tojson }}
     </script>
@@ -149,7 +150,7 @@
 {% block story_heading %}
     <h1>Beyond Andromeda &mdash; The Courage to Reconsider</h1>
     <p class="subtitle">What studying the future of two galaxies reminded me about leading enterprise transformation.</p>
-    <p class="byline"><time datetime="{{ published }}">20 December 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
+    <p class="byline"><time datetime="{{ published }}">December 20, 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
     <p class="byline"><a href="/andromeda/dr4-update">&larr; Explore the Andromeda research</a></p>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
 {% endblock %}

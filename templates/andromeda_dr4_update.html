@@ -6,6 +6,7 @@
     <meta name="description" content="Three completed, frozen-model M31-only experiments beside the original 90.1% reference. Explore generated charts, uncertainty conventions, reproducible results, and an invitation for independent verification.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/andromeda/dr4-update">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Andromeda After Gaia DR4: Results Open for Verification">
     <meta property="og:description" content="0, 0, and 122 merger flags in three 10,000-realization experiments. Conditional computational results, not proof of zero astrophysical probability.">
     <meta property="og:url" content="https://prabhusadasivam.com/andromeda/dr4-update">
@@ -71,13 +72,13 @@
         ORCID: <a href="https://orcid.org/0009-0008-0069-693X" target="_blank" rel="noopener">0009-0008-0069-693X</a>
     </div>
     <div class="status-box">
-        <span><strong>Computational research complete</strong> &middot; 20 December 2026</span>
+        <span><strong>Computational research complete</strong> &middot; December 20, 2026</span>
         <span><strong>Independent verification invited</strong> &middot; not independently validated</span>
     </div>
 
     <div class="intro-box">
         <div class="intro-label">What changed &mdash; and what did not</div>
-        <p>In November, we committed a <a href="/andromeda/forecast">90.1% reference forecast</a> before Gaia Data Release 4. We have now substituted only Andromeda&rsquo;s measured proper motion and uncertainty into that same frozen model. The primary experiment recorded <strong>0 merger flags in 10,000 realizations</strong> within 9.77792221 billion years; two separately labelled uncertainty sensitivities recorded <strong>0 and 122</strong>.</p>
+        <p>In November, we committed a <a href="/andromeda/forecast">90.1% reference forecast</a> before Gaia Data Release 4. We have now substituted only Andromeda&rsquo;s measured proper motion and uncertainty into that same frozen model. The primary experiment recorded <strong>0 merger flags in 10,000 realizations</strong> within 9.77792221 billion years; two separately labeled uncertainty sensitivities recorded <strong>0 and 122</strong>.</p>
         <p><strong>Zero sampled events does not establish zero astrophysical probability.</strong> These are conditional simulation results, not a claim that the galaxies will never merge. We are publishing the methods and all outcomes to make reproduction, criticism, and independent research possible. Publication is an invitation to validation, not validation itself.</p>
         <p><a href="#results">See the results</a> &middot; <a href="#encounter">Compare the encounters</a> &middot; <a href="#inputs">Understand the inputs</a> &middot; <a href="#verify">Reproduce or challenge the work</a></p>
     </div>
@@ -116,35 +117,35 @@
     {% set original = results.rows[0] %}
     {% set primary = results.rows[1] %}
     <h2 id="encounter">A wider first encounter, not simply a later merger</h2>
-    <p>What does the change look like in distance? The model&rsquo;s recorded median first-pericentre distance moves from <strong>{{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc</strong> to <strong>{{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc</strong>. The schematic below places galaxy centres on the same distance scale in both rows; it does not trace any particular simulated future.</p>
+    <p>What does the change look like in distance? The model&rsquo;s recorded median first-pericenter distance moves from <strong>{{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc</strong> to <strong>{{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc</strong>. The schematic below places galaxy centers on the same distance scale in both rows; it does not trace any particular simulated future.</p>
     <figure class="figure-block">
-        <a href="/images/andromeda_dr4_pericentre_large.png" class="zoomable" aria-label="Enlarge the common-scale first-pericentre schematic">
-            <img src="/images/andromeda_dr4_pericentre.png" alt="Common-scale comparison of median recorded first-pericentre separations: original reference {{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc, DR4 primary {{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc. Galaxy shapes are schematic, not simulated trajectories or to-scale galaxy sizes." width="1500" height="1200" loading="lazy">
+        <a href="/images/andromeda_dr4_pericentre_large.png" class="zoomable" aria-label="Enlarge the common-scale first-pericenter schematic">
+            <img src="/images/andromeda_dr4_pericentre.png" alt="Common-scale comparison of median recorded first-pericenter separations: original reference {{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc, DR4 primary {{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc. Galaxy shapes are schematic, not simulated trajectories or to-scale galaxy sizes." width="1500" height="1200" loading="lazy">
             <span class="zoom-hint">Click to enlarge</span>
         </a>
-        <figcaption class="figure-caption">Our data-driven schematic, inspired by the comparison proposed during review. Only centre-to-centre separations share a physical scale. Galaxy shapes, sizes, and orientations are illustrative. Each row represents a separate finite-subset median, not a matched pair of trajectories.</figcaption>
+        <figcaption class="figure-caption">Our data-driven schematic, inspired by the comparison proposed during review. Only center-to-center separations share a physical scale. Galaxy shapes, sizes, and orientations are illustrative. Each row represents a separate finite-subset median, not a matched pair of trajectories.</figcaption>
     </figure>
-    <p>That is approximately a <strong>{{ '%.1f'|format(results.pericentre_distance_ratio) }}-fold increase in median recorded first-pericentre distance</strong>, calculated from the unrounded values.</p>
+    <p>That is approximately a <strong>{{ '%.1f'|format(results.pericentre_distance_ratio) }}-fold increase in median recorded first-pericenter distance</strong>, calculated from the unrounded values.</p>
     <div class="table-wrap" role="region" aria-label="Scrollable first-encounter comparison" tabindex="0">
         <table id="dr4-encounter">
-            <caption>Original reference versus DR4 primary; finite first-pericentre outcomes</caption>
+            <caption>Original reference versus DR4 primary; finite first-pericenter outcomes</caption>
             <thead><tr><th scope="col">Encounter characteristic</th><th scope="col">Original reference</th><th scope="col">DR4 primary</th></tr></thead>
             <tbody>
-                <tr><th scope="row">Median first-pericentre time</th><td class="num">{{ '%.3f'|format(original.pericentre.median_time_gyr) }} Gyr</td><td class="num">{{ '%.3f'|format(primary.pericentre.median_time_gyr) }} Gyr</td></tr>
-                <tr><th scope="row">Median first-pericentre distance</th><td class="num">{{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc</td><td class="num">{{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc</td></tr>
+                <tr><th scope="row">Median first-pericenter time</th><td class="num">{{ '%.3f'|format(original.pericentre.median_time_gyr) }} Gyr</td><td class="num">{{ '%.3f'|format(primary.pericentre.median_time_gyr) }} Gyr</td></tr>
+                <tr><th scope="row">Median first-pericenter distance</th><td class="num">{{ '%.1f'|format(original.pericentre.median_distance_kpc) }} kpc</td><td class="num">{{ '%.2f'|format(primary.pericentre.median_distance_kpc) }} kpc</td></tr>
                 <tr><th scope="row">Distance in light-years (approx.)</th><td class="num">{{ '{:,.0f}'.format(original.pericentre.median_distance_ly|round(-2)) }}</td><td class="num">{{ '%.2f'|format(primary.pericentre.median_distance_ly / 1000000) }} million</td></tr>
-                <tr><th scope="row">Finite pericentres / realizations</th><td class="num">{{ '{:,}'.format(original.pericentre.n_finite) }} / {{ '{:,}'.format(original.n) }}</td><td class="num">{{ '{:,}'.format(primary.pericentre.n_finite) }} / {{ '{:,}'.format(primary.n) }}</td></tr>
-                <tr><th scope="row">Undefined or censored pericentres</th><td>{{ original.pericentre.n_undefined_or_censored }}</td><td>{{ primary.pericentre.n_undefined_or_censored }}</td></tr>
+                <tr><th scope="row">Finite pericenters / realizations</th><td class="num">{{ '{:,}'.format(original.pericentre.n_finite) }} / {{ '{:,}'.format(original.n) }}</td><td class="num">{{ '{:,}'.format(primary.pericentre.n_finite) }} / {{ '{:,}'.format(primary.n) }}</td></tr>
+                <tr><th scope="row">Undefined or censored pericenters</th><td>{{ original.pericentre.n_undefined_or_censored }}</td><td>{{ primary.pericentre.n_undefined_or_censored }}</td></tr>
                 <tr><th scope="row">Merger fraction (all 10,000 draws)</th><td>{{ '%.2f'|format(original.percent) }}%</td><td>{{ '%.2f'|format(primary.percent) }}%</td></tr>
             </tbody>
         </table>
     </div>
     <p>The recorded median first encounter is <strong>earlier and much wider</strong> in the primary ensemble, suggesting different encounter geometry within this model rather than merely a delayed merger. These are marginal medians over different finite subsets; the distance ratio is not the median change between matched realizations, nor do the median distance and time necessarily describe the same orbit.</p>
-    <p class="note"><strong>Detector caveat:</strong> the first-pericentre detector uses a rebound criterion and operates after satellite absorption and centre reassignment. Those operations can affect recorded minima. If absorption precedes a rebound, it records the merger radius as an upper bound. Representative trajectory-level checks are still needed to distinguish physical close approaches from bookkeeping effects; independent investigation of this limitation is welcome.</p>
+    <p class="note"><strong>Detector caveat:</strong> the first-pericenter detector uses a rebound criterion and operates after satellite absorption and center reassignment. Those operations can affect recorded minima. If absorption precedes a rebound, it records the merger radius as an upper bound. Representative trajectory-level checks are still needed to distinguish physical close approaches from bookkeeping effects; independent investigation of this limitation is welcome.</p>
 
     <h2 id="inputs">The measurement and the retrospective clarification</h2>
-    <p>The earliest qualifying paper located in our chronology audit is <a href="{{ results.source }}" target="_blank" rel="noopener">Gaia Collaboration / Jimenez-Arranz et al., arXiv:2612.04025v1</a>, dated 2 December 2026. Its adopted full stellar sample gives M31 proper motion <strong>(19, &minus;68) microarcseconds/year</strong>, in RA cosine-declination and declination. Its Table 4 and section 4.3 report asymmetric statistical and systematic percentile errors, with sample-selection and systematic cautions.</p>
-    <p><strong>The uncertainty convention was explicitly approved after the measurements became public.</strong> Approval on 20 December 2026 at 08:19 UTC preceded these runs, but does not make the conversion part of the original pre-DR4 preregistration. Central values were never shifted.</p>
+    <p>The earliest qualifying paper located in our chronology audit is <a href="{{ results.source }}" target="_blank" rel="noopener">Gaia Collaboration / Jimenez-Arranz et al., arXiv:2612.04025v1</a>, dated December 2, 2026. Its adopted full stellar sample gives M31 proper motion <strong>(19, &minus;68) microarcseconds/year</strong>, in RA cosine-declination and declination. Its Table 4 and section 4.3 report asymmetric statistical and systematic percentile errors, with sample-selection and systematic cautions.</p>
+    <p><strong>The uncertainty convention was explicitly approved after the measurements became public.</strong> Approval on December 20, 2026, at 08:19 UTC preceded these runs, but does not make the conversion part of the original pre-DR4 preregistration. Central values were never shifted.</p>
     <ol>
         <li><strong>Primary:</strong> average each lower/upper statistical-error pair and each systematic-error pair, then combine those two widths in quadrature.</li>
         <li><strong>Sensitivity A:</strong> combine statistical and systematic errors in quadrature separately on each side, then average the two sides.</li>
@@ -159,12 +160,12 @@
     </div>
     <figure class="figure-block">
         <a href="/images/andromeda_dr4_inputs_large.png" class="zoomable" aria-label="Enlarge the proper-motion inputs and map-support chart">
-            <img src="/images/andromeda_dr4_inputs.png" alt="Proper-motion sampling rectangles around the original centre (45.9, −20.5) and the new centre (19, −68), in microarcseconds/year. The new centre and parts of all three updated priors lie outside the shaded original scan support. These are input ranges, not merger probabilities." width="1350" height="1200" loading="lazy">
+            <img src="/images/andromeda_dr4_inputs.png" alt="Proper-motion sampling rectangles around the original center (45.9, −20.5) and the new center (19, −68), in microarcseconds/year. The new center and parts of all three updated priors lie outside the shaded original scan support. These are input ranges, not merger probabilities." width="1350" height="1200" loading="lazy">
             <span class="zoom-hint">Click to enlarge</span>
         </a>
         <figcaption class="figure-caption">Our visualization of the committed inputs. Rectangles show coordinatewise &plusmn;2-sigma sampling bounds, not two-dimensional confidence regions. Shading shows only the original scan&rsquo;s support, not a probability surface.</figcaption>
     </figure>
-    <p><strong>No forecast-map extrapolation was performed.</strong> The original scan covers M31 declination &minus;53.5 to +12.5 &micro;as/yr; the new centre is &minus;68. There is no valid quantitative map prediction for these inputs. All three results come from direct frozen-model runs, not reweighting a partly covered prior.</p>
+    <p><strong>No forecast-map extrapolation was performed.</strong> The original scan covers M31 declination &minus;53.5 to +12.5 &micro;as/yr; the new center is &minus;68. There is no valid quantitative map prediction for these inputs. All three results come from direct frozen-model runs, not reweighting a partly covered prior.</p>
 
     <h2>What the computational checks establish</h2>
     <ul>
@@ -180,13 +181,13 @@
         <p><a href="https://arxiv.org/abs/2612.10982v2" target="_blank" rel="noopener">Wu, Huang and Zhang (version 2)</a> report a <strong>94.3%</strong> probability of a Milky Way&ndash;Andromeda merger within 10 billion years. Their Gaia DR4 analysis updates the measured motions of both Andromeda (M31) and Triangulum (M33).</p>
         <p>Our experiment asks a narrower question. What happens when we update only Andromeda&rsquo;s proper motion and its uncertainties in the model we froze before Gaia DR4?</p>
         <p>We used the full stellar sample from the <a href="https://arxiv.org/abs/2612.04025v1" target="_blank" rel="noopener">Gaia Collaboration paper by Jim&eacute;nez-Arranz and colleagues, Table 4 and Section 4.3 (version 1)</a>, the earliest qualifying measurement identified in our review. We retained the original M33 inputs and the 9.77792221-billion-year simulation horizon.</p>
-        <p>The two studies use different inputs. Their results alone cannot tell us which measurement best represents Andromeda&rsquo;s motion or how much each difference contributes. Stellar sample selection, foreground contamination, uncertainty estimates and modelling assumptions all warrant further investigation.</p>
+        <p>The two studies use different inputs. Their results alone cannot tell us which measurement best represents Andromeda&rsquo;s motion or how much each difference contributes. Stellar sample selection, foreground contamination, uncertainty estimates and modeling assumptions all warrant further investigation.</p>
         <p>We welcome independent work that helps explain the difference.</p>
     </section>
 
     <section class="review-callout publication-links" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">Reproduce, challenge, or improve this result</h2>
-        <p>We welcome astronomers, numerical modellers, statisticians, and interested independent researchers. The question to test is whether the documented source-to-input conversion and frozen model reproduce these counts&mdash;and whether the assumptions support any broader physical interpretation. Disagreement and negative findings are welcome.</p>
+        <p>We welcome astronomers, numerical modelers, statisticians, and interested independent researchers. The question to test is whether the documented source-to-input conversion and frozen model reproduce these counts&mdash;and whether the assumptions support any broader physical interpretation. Disagreement and negative findings are welcome.</p>
         <ol>
             <li><strong>Audit the source:</strong> check the full-sample selection, units, reference frame, uncertainty budget, and earliest-publication chronology.</li>
             <li><strong>Reproduce all three runs:</strong> retain the reference and every convention; report software versions, seeds, settings, counts, and discrepancies.</li>
@@ -254,7 +255,7 @@ Remove-Item ..\andromeda-frozen\runs\reproduction_reference
     {% include '_andromeda_stages.html' %}
 
     <div class="paper-footer">
-        Research completed 20 December 2026 &middot; Shared for independent verification<br>
+        Research completed December 20, 2026 &middot; Shared for independent verification<br>
         Original reference and pre-DR4 commitment preserved &middot; No independent validation claimed<br>
         &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
     </div>

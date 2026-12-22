@@ -2,13 +2,13 @@
 
 ## Summary
 
-On **18 November 2026 at 10:16:07 UTC** (NASA), Voyager 1 became the first human-made object one light-day (25,902,068,356 km) from Earth. This ticket originally added a live countdown across the Voyager pages, a short explainer page `/voyager-light-day`, Revision 3 of `/voyager-story`, and switched the `/facts` light-time from Sun distance to Earth distance.
+On **November 18, 2026, at 10:16:07 UTC** (NASA), Voyager 1 became the first human-made object one light-day (25,902,068,356 km) from Earth. This ticket originally added a live countdown across the Voyager pages, a short explainer page `/voyager-light-day`, Revision 3 of `/voyager-story`, and switched the `/facts` light-time from Sun distance to Earth distance.
 
-**20 December 2026 update ([#22](https://github.com/PSadasivam/deep-space-portal/issues/22)):** Retired the shared banner and countdown from `/`, `/facts`, `/voyager-story`, and `/voyager-light-day`. Removed the banner template and countdown-only context fields; retained `light_day.passed` for the existing light-time wording. The explainer, figures, navigation links, and milestone history remain. Updated historical wording in the explainer, story (Revision 4), and AI index.
+**December 20, 2026, update ([#22](https://github.com/PSadasivam/deep-space-portal/issues/22)):** Retired the shared banner and countdown from `/`, `/facts`, `/voyager-story`, and `/voyager-light-day`. Removed the banner template and countdown-only context fields; retained `light_day.passed` for the existing light-time wording. The explainer, figures, navigation links, and milestone history remain. Updated historical wording in the explainer, story (Revision 4), and AI index.
 
-Started from two reader-shared items (`PDSL_Ideation/Voyager/`, local only): a news screenshot (verified accurate against NASA's 29 Oct 2026 post) and a social carousel (captions true; slides 1–6 AI-generated and scientifically inaccurate, slide 7 is NASA's PIA23645). Neither is used on the site.
+Started from two reader-shared items (`PDSL_Ideation/Voyager/`, local only): a news screenshot (verified accurate against NASA's Oct 29, 2026, post) and a social carousel (captions true; slides 1–6 AI-generated and scientifically inaccurate, slide 7 is NASA's PIA23645). Neither is used on the site.
 
-**Sources:** NASA, *What Is a Light-Day?*; NASA Voyager blog, 29 Oct 2026; NASA Voyager FAQ; JPL Horizons (target −31, observer 500@399).
+**Sources:** NASA, *What Is a Light-Day?*; NASA Voyager blog, Oct 29, 2026; NASA Voyager FAQ; JPL Horizons (target −31, observer 500@399).
 
 ---
 
@@ -29,10 +29,10 @@ Started from two reader-shared items (`PDSL_Ideation/Voyager/`, local only): a n
 
 | Finding | Value |
 |---------|-------|
-| NASA milestone (geometric Earth distance) | 18 Nov 2026, 10:16:07 UTC |
-| Earth one-way light-time first reaches 1,440 min (signal arrival) | 19 Nov 2026, ~02:18 UTC |
-| Sun distance reaches one light-day | ~4 Feb 2027 |
-| Post-crossing minimum light-time | 1,441.4 min on 24 Apr 2027 (1.4 min above a light-day; never recrosses) |
+| NASA milestone (geometric Earth distance) | Nov 18, 2026, 10:16:07 UTC |
+| Earth one-way light-time first reaches 1,440 min (signal arrival) | Nov 19, 2026, ~02:18 UTC |
+| Sun distance reaches one light-day | ~Feb 4, 2027 |
+| Post-crossing minimum light-time | 1,441.4 min on Apr 24, 2027 (1.4 min above a light-day; never recrosses) |
 | Model vs Horizons | Earth offset within 0.02 AU; radial model ~0.11–0.15 AU behind (rate 3.6 vs 3.56 AU/yr) |
 
 ---
@@ -41,7 +41,7 @@ Started from two reader-shared items (`PDSL_Ideation/Voyager/`, local only): a n
 
 - [x] Countdown on `/`, `/facts`, `/voyager-story`, `/voyager-light-day`, targeting `2026-11-18T10:16:07Z`; switches to "Milestone reached" without a deploy.
 - [x] Banner spans the page content width on `/facts`, `/voyager-story`, and `/voyager-light-day`; on `/` it sits in the hero text column, aligned with the title and buttons.
-- [x] `/facts` light-time uses Earth distance (24.0 h on 18 Nov 2026); wording switches from "almost/nearly" to "more than" after the milestone.
+- [x] `/facts` light-time uses Earth distance (24.0 h on Nov 18, 2026); wording switches from "almost/nearly" to "more than" after the milestone.
 - [x] `/voyager-light-day`: comparison table, Horizons chart, three findings, one leadership insight (state the frame of reference), method, sources. In the sitemap and `/ai-index`.
 - [x] `/voyager-story` Revision 3: milestone in "About time"; Oct 18–20 self-recovery in section 7 (no new callout); Sept 2026 "Big Bang" in section 8; corrections (Jupiter ring system, Gliese 445 at 1.7 ly, 49 years); dated revision history (Revisions 1–3, from git history).
 - [x] `docs/the-voyager-story.md` synced to Revision 3.
