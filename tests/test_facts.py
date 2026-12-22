@@ -426,3 +426,33 @@ def test_near_earth_summary_unavailable_returns_503(client, monkeypatch, tmp_pat
     monkeypatch.setattr(portal_app, '_fetch_neo_data', lambda: [])
     assert client.get('/api/near-earth-summary').status_code == 503
     assert 'data-neo="value" hidden' in client.get('/').get_data(as_text=True)
+
+
+# ---------------------------------------------------------------------------
+# Historical baselines freshness (/api/status)
+# ---------------------------------------------------------------------------
+
+def test_status_reports_baseline_freshness(client, monkeypatch, tmp_path):
+    import sqlite3
+    import app as portal_app
+    db = tmp_path / 'baselines.db'
+    now = datetime.datetime.now(datetime.timezone.utc)
+    iso = lambda dt: dt.strftime('%Y-%m-%dT%H:%M:%SZ')  # noqa: E731
+    with sqlite3.connect(db) as conn:
+        conn.execute('CREATE TABLE baseline_ingest_state (source_key TEXT PRIMARY KEY, last_ingested_utc TEXT, '
+                     'last_run_utc TEXT, last_status TEXT, last_message TEXT, rows_total INTEGER, updated_at TEXT)')
+        conn.executemany('INSERT INTO baseline_ingest_state VALUES (?, ?, ?, ?, "", ?, "")', [
+            ('kp', iso(now), iso(now - datetime.timedelta(hours=3)), 'ok', 277517),
+            ('neo_ca', iso(now), iso(now - datetime.timedelta(days=3)), 'ok', 34029),
+        ])
+    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(db))
+    body = client.get('/api/status').get_json()
+    assert body['baselines']['sources']['kp']['stale'] is False
+    assert body['baselines']['sources']['neo_ca']['stale'] is True
+    assert body['baselines']['sources']['kp']['rows'] == 277517
+    assert body['baselines_ok'] is False
+
+    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(tmp_path / 'missing.db'))
+    body = client.get('/api/status').get_json()
+    assert body['baselines'] == {'available': False, 'reason': 'database not found'}
+    assert body['baselines_ok'] is False

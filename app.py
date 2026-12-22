@@ -21,6 +21,7 @@ import json
 import base64
 import datetime
 import os
+import sqlite3
 import sys
 import tempfile
 import time
@@ -2198,7 +2199,8 @@ def api_live_orbit_data():
 @app.route('/api/status')
 @limiter.limit('10/minute')
 def api_status():
-    """API endpoint for system status."""
+    """API endpoint for system status, including the freshness of the historical baselines."""
+    baselines = _baseline_freshness()
     return jsonify({
         'status': 'online',
         'timestamp': datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -2208,8 +2210,49 @@ def api_status():
             'NASA SPDF Archives (Magnetometer)',
             'Realistic Synthetic Fallback',
             'CelesTrak GP API (Orbital Density)',
-        ]
+        ],
+        'baselines': baselines,
+        'baselines_ok': bool(baselines.get('available')) and not any(
+            s['stale'] for s in baselines.get('sources', {}).values()),
     })
+
+
+# Historical baselines (deep_space_db): a sibling checkout on the server and in local development.
+DEEP_SPACE_DB_PATH = os.environ.get('DEEP_SPACE_DB_PATH') or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'deep_space_db', 'deep_space_research.db')
+_BASELINE_STALE_AFTER = datetime.timedelta(days=2)
+
+
+def _baseline_freshness():
+    """Per-source ingest state from deep_space_db, read-only; never raises."""
+    if not os.path.exists(DEEP_SPACE_DB_PATH):
+        return {'available': False, 'reason': 'database not found'}
+    try:
+        conn = sqlite3.connect(DEEP_SPACE_DB_PATH, timeout=2)
+        try:
+            conn.execute('PRAGMA query_only=ON')
+            rows = conn.execute(
+                'SELECT source_key, last_ingested_utc, last_run_utc, last_status, rows_total '
+                'FROM baseline_ingest_state').fetchall()
+        finally:
+            conn.close()
+    except sqlite3.Error as exc:
+        return {'available': False, 'reason': f'database error: {exc.__class__.__name__}'}
+    now = datetime.datetime.now(datetime.timezone.utc)
+    sources = {}
+    for key, last_ingested, last_run, status, total in rows:
+        try:
+            ran = datetime.datetime.fromisoformat(last_run.replace('Z', '+00:00'))
+        except (AttributeError, ValueError):
+            ran = None
+        sources[key] = {
+            'last_ingested_utc': last_ingested,
+            'last_run_utc': last_run,
+            'last_status': status,
+            'rows': total,
+            'stale': ran is None or status != 'ok' or now - ran > _BASELINE_STALE_AFTER,
+        }
+    return {'available': True, 'sources': sources}
 
 if __name__ == '__main__':
     print("Starting Voyager 1 Web Analysis Dashboard...")
