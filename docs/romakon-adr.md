@@ -60,6 +60,9 @@ Usage rules:
   registered; never ® before registration.
 - List a collection as live only when its records are in the archive and refreshed on a schedule;
   label others "In development" or "Planned".
+- Every public count says what it counts and when: **recorded** (dated up to the moment of counting),
+  **predicted** (future dates, excluded from history) or **held** (both). Field Notes are dated snapshots;
+  correct them with a dated note, never silently (see `/romakon#counting`).
 - Do not use internal repository, file, table or column names in any public material.
 - Trademark clearance and filing (likely classes 9, 41 and 42) are handled outside the
   repositories. On December 23, 2026, romakon.com, .org, .net, .io and .ai appeared unregistered.

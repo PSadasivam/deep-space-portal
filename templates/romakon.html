@@ -67,7 +67,7 @@
                 <div class="rk-glance" aria-label="ROMAKON at a glance">
                     <div><span class="n">{{ '{:,}'.format(holdings.records) if holdings else '300,000+' }}</span><span class="l">curated records</span></div>
                     <div><span class="n">{{ holdings.span_years if holdings and holdings.span_years else '126' }} years</span><span class="l">of historical coverage</span></div>
-                    <div><span class="n">{{ '{:,}'.format(neo.records) if neo else '34,000+' }}</span><span class="l">asteroid close approaches</span></div>
+                    <div><span class="n">{{ '{:,}'.format(neo.records) if neo else '34,000+' }}</span><span class="l">recorded asteroid close approaches</span></div>
                     <div><span class="n">Since {{ kp.since if kp else '1932' }}</span><span class="l">geomagnetic history</span></div>
                     <div><span class="n">3 hours</span><span class="l">between geomagnetic readings</span></div>
                     <div><span class="n">Daily</span><span class="l">refresh, checks and backup</span></div>
@@ -82,7 +82,7 @@
                             <td>Asteroid close approaches to Earth<small>Within 0.05 au; updated daily, fully refreshed monthly</small></td>
                             <td class="hide-sm">{% if neo %}{{ neo.since }} to {{ neo.through }}{% else %}1900 to present{% endif %}</td>
                             <td>NASA/JPL</td>
-                            <td class="num hide-sm">{% if neo %}{{ '{:,}'.format(neo.records) }}{% else %}&mdash;{% endif %}</td>
+                            <td class="num hide-sm">{% if neo %}{{ '{:,}'.format(neo.records) }}{% if neo.predicted %}<small>+ {{ neo.predicted }} predicted, to {{ neo.predicted_through }}</small>{% endif %}{% else %}&mdash;{% endif %}</td>
                             <td><span class="rk-status rk-status--live">Live</span></td>
                         </tr>
                         <tr>
@@ -110,6 +110,15 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <h3 id="counting">How we count</h3>
+                <p>Every figure on this site says what it counts and when, so any two can be reconciled:</p>
+                <ul>
+                    <li><strong>Recorded</strong> approaches are dated up to the moment of counting{% if neo %}: {{ '{:,}'.format(neo.records) }} right now{% endif %}. They include passes computed backward from today&rsquo;s orbits for asteroids discovered later.</li>
+                    <li><strong>Predicted</strong> approaches lie ahead{% if neo and neo.predicted %}: {{ neo.predicted }}, through {{ neo.predicted_through }}{% endif %}. They are excluded from history and rankings, because they change as orbits improve. The archive status at <a href="/api/status">/api/status</a> reports both, and their sum as the records held.</li>
+                    <li><strong>Field Notes are dated snapshots.</strong> Their figures are fixed at a stated cutoff; the live figures on this page move daily as predictions become history.</li>
+                    <li><strong>History itself moves.</strong> JPL adds past approaches when asteroids are discovered and drops them when revised orbits move them out of range. On December 23, 2026, for example, the newly discovered <em>2026 XM12</em> added five approaches between 1910 and 1989, while revised orbits for <em>2010 JZ124</em> and <em>2010 FE80</em> removed four. A monthly full refresh keeps the archive in step.</li>
+                </ul>
 
                 <p class="layer">ROMAKON Insights</p>
                 <h2 id="insights">What have we discovered?</h2>

@@ -25,7 +25,8 @@ def test_index_lists_the_note(client):
 
 def test_note_states_its_figures_sources_and_prediction(client):
     html = client.get(NOTE).get_data(as_text=True)
-    for fact in ("0.96", "93.5%", "1,682", "Prediction, registered December 22, 2026", "March 31, 2028",
+    assert html.count("34,034 passes in all") == 1 and "as &ldquo;34,034 passes in all&rdquo;" in html  # only quoted in the correction
+    for fact in ("0.96", "93.5%", "1,682", "34,009 recorded", 'id="correction"', "Prediction, registered December 22, 2026", "March 31, 2028",
                  "https://ssd-api.jpl.nasa.gov/doc/cad.html", "https://cneos.jpl.nasa.gov/stats/",
                  "/images/field_note_01_close_approaches.png"):
         assert fact in html

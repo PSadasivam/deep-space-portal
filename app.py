@@ -729,6 +729,7 @@ def romakon():
         for d in holdings['datasets']:
             d['since'] = d['first_utc'][:4] if d.get('first_utc') else None
             d['through'] = us_date(d['last_utc']) if d.get('last_utc') else None
+            d['predicted_through'] = us_date(d['predicted_through_utc']) if d.get('predicted_through_utc') else None
         if holdings.get('last_refresh_utc'):
             ts = datetime.datetime.fromisoformat(holdings['last_refresh_utc'].replace('Z', '+00:00'))
             holdings['refreshed'] = f'{us_date(holdings["last_refresh_utc"])}, {ts:%H:%M} UTC'
@@ -2394,7 +2395,11 @@ def _baseline_freshness():
             'rows': total,
             'stale': ran is None or status != 'ok' or now - ran > _BASELINE_STALE_AFTER,
         }
-    return {'available': True, 'sources': sources}
+        # Counting rule: rows (held) = rows_recorded (dated up to now) + rows_predicted (future dates).
+        for field in ('rows_recorded', 'rows_predicted', 'predicted_through_utc'):
+            if field in row:
+                sources[key][field] = row[field]
+    return {'available': True, 'sources': sources, 'counting': 'https://prabhusadasivam.com/romakon#counting'}
 
 if __name__ == '__main__':
     print("Starting Voyager 1 Web Analysis Dashboard...")
