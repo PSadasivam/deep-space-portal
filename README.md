@@ -167,13 +167,17 @@ names, existing identifiers). Check before opening a PR:
 .\.venv\Scripts\python.exe scripts\check_us_english.py
 ```
 
-### The curated data asset (ADR-008)
+### Romakon, the curated archive (ADR-008, ADR-009)
 
-The historical baselines in deep_space_db are a proprietary asset: the site shares what they show
-(rankings, aggregates, coverage and freshness), never the corpus itself. There are no downloads, no
-row-level or bulk endpoints, and no endpoints that rank caller-supplied values against the corpus.
-Upstream sources are always credited and linked. See [docs/data-asset-adr.md](docs/data-asset-adr.md),
-including the pull-request checklist.
+The site's historical context comes from **Romakon**, our curated archive of a century of space
+records. It is a proprietary asset: the site shares what it shows (rankings, aggregates, coverage and
+freshness), never the records. There are no downloads, no row-level or bulk endpoints, and no
+endpoints that rank caller-supplied values. The archive's code and schema are private; the portal
+reaches it only through the `romakon.py` interface in the directory named by `ROMAKON_HOME`, and every
+page works without it. Upstream sources are always credited and linked. See
+[docs/data-asset-adr.md](docs/data-asset-adr.md) and [docs/romakon-adr.md](docs/romakon-adr.md),
+including their pull-request checklists. Findings are published at `/romakon`, in the Field Notes and
+in the public [romakon-insights](https://github.com/PSadasivam/romakon-insights) repository.
 
 ## Related Repositories
 
@@ -181,7 +185,7 @@ including the pull-request checklist.
 |------------|---------|
 | [deep-space-portal](https://github.com/PSadasivam/deep-space-portal) | Web portal (this repo) |
 | [voyager1-analysis](https://github.com/PSadasivam/voyager1-analysis) | Voyager 1 science modules |
-| [deep-space-db](https://github.com/PSadasivam/deep-space-db) | SQLite analytics database + S3 backup |
+| [romakon-insights](https://github.com/PSadasivam/romakon-insights) | Field Notes, published aggregates and the predictions record from the Romakon archive |
 
 ## Documentation
 

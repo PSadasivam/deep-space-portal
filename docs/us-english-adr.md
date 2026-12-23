@@ -4,7 +4,7 @@
 **Owner:** Prabhu Sadasivam
 **Applies to:** everything Prabhu's Deep Space Labs writes or publishes, in this repository and the companion
 research repositories (`voyager1-analysis`, `andromeda-research`, `3I-Atlas-Research`,
-`universe-inside-blackhole`, `deep-space-db`).
+`universe-inside-blackhole` and the archive repository, now private under ADR-009).
 **Builds on:** ADR-006 (editorial visual system), which sets the tone; this ADR sets the language.
 
 ## Context
@@ -18,7 +18,7 @@ UK spellings mixed in:
 | andromeda-research | 79 in 17 files | 64 | centre, colour, labelled |
 | voyager1_project | 4 | 117 | centre, visualisation |
 | universe-inside-blackhole | 5 | 9 | analyse, summarise, programme |
-| 3I-Atlas-Research, deep_space_db | 0 | 27, 18 | none |
+| 3I-Atlas-Research, archive repository | 0 | 27, 18 | none |
 
 Much of the UK spelling arrived with recent editorial copy, including the homepage tagline ("our cosmic
 neighbourhood") and the word "programme". Dates were written day-first ("18 November 2026") in prose,

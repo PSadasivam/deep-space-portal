@@ -709,7 +709,7 @@ UI yet. The single piece of work everything else depends on:
    function and unit-test it.
 
 Schema and ingest plan: see
-[deep_space_db/docs/historical-baseline-plan.md](../../deep_space_db/docs/historical-baseline-plan.md).
+the historical-baseline plan in the archive's repository (private since ADR-009).
 
 ---
 

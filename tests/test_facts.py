@@ -433,55 +433,64 @@ def test_near_earth_summary_unavailable_returns_503(client, monkeypatch, tmp_pat
 # Historical baselines freshness (/api/status)
 # ---------------------------------------------------------------------------
 
-def test_status_reports_baseline_freshness(client, monkeypatch, tmp_path):
-    import sqlite3
+class FakeRomakon:
+    """Stands in for the private archive interface (ADR-009): same contract, no schema."""
+
+    def __init__(self, freshness=(), kp=(), neo=()):
+        self._freshness, self._kp, self._neo = list(freshness), list(kp), list(neo)
+
+    def available(self):
+        return True
+
+    def freshness(self):
+        return self._freshness
+
+    def summary(self, dataset):
+        rows = [r for r in getattr(self, '_' + dataset) if r[0] <= '2026']
+        return {'count': len(rows), 'first_utc': min(r[0] for r in rows), 'last_utc': max(r[0] for r in rows)}
+
+    def percentile(self, dataset, value):  # share of past records strictly less extreme
+        vals = [v for ts, v in getattr(self, '_' + dataset) if ts <= '2026']
+        less = [v for v in vals if (v < value if dataset == 'kp' else v > value)]
+        return 100.0 * len(less) / len(vals)
+
+
+def test_status_reports_baseline_freshness(client, monkeypatch):
     import app as portal_app
-    db = tmp_path / 'baselines.db'
     now = datetime.datetime.now(datetime.timezone.utc)
     iso = lambda dt: dt.strftime('%Y-%m-%dT%H:%M:%SZ')  # noqa: E731
-    with sqlite3.connect(db) as conn:
-        conn.execute('CREATE TABLE baseline_ingest_state (source_key TEXT PRIMARY KEY, last_ingested_utc TEXT, '
-                     'last_run_utc TEXT, last_status TEXT, last_message TEXT, rows_total INTEGER, updated_at TEXT)')
-        conn.executemany('INSERT INTO baseline_ingest_state VALUES (?, ?, ?, ?, "", ?, "")', [
-            ('kp', iso(now), iso(now - datetime.timedelta(hours=3)), 'ok', 277517),
-            ('neo_ca', iso(now), iso(now - datetime.timedelta(days=3)), 'ok', 34029),
-        ])
-    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(db))
+    fake = FakeRomakon(freshness=[
+        {'source': 'kp', 'last_ingested_utc': iso(now), 'last_run_utc': iso(now - datetime.timedelta(hours=3)),
+         'last_status': 'ok', 'rows': 277517},
+        {'source': 'neo_ca', 'last_ingested_utc': iso(now), 'last_run_utc': iso(now - datetime.timedelta(days=3)),
+         'last_status': 'ok', 'rows': 34029},
+    ])
+    monkeypatch.setattr(portal_app, '_romakon', lambda: fake)
     body = client.get('/api/status').get_json()
     assert body['baselines']['sources']['kp']['stale'] is False
     assert body['baselines']['sources']['neo_ca']['stale'] is True
     assert body['baselines']['sources']['kp']['rows'] == 277517
     assert body['baselines_ok'] is False
 
-    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(tmp_path / 'missing.db'))
+    monkeypatch.setattr(portal_app, '_romakon', lambda: None)
     body = client.get('/api/status').get_json()
-    assert body['baselines'] == {'available': False, 'reason': 'database not found'}
+    assert body['baselines'] == {'available': False, 'reason': 'archive not available'}
     assert body['baselines_ok'] is False
 
 
 # ---------------------------------------------------------------------------
-# Historical context from the baselines (stage 2 of PSadasivam/deep-space-db#4)
+# Historical context from the Romakon archive (stage 2 of the archive work)
 # ---------------------------------------------------------------------------
 
 @pytest.fixture
-def baselines_db(tmp_path, monkeypatch):
-    import sqlite3
+def baselines_db(monkeypatch):
     import app as portal_app
-    if not os.path.exists(os.path.join(portal_app.DEEP_SPACE_DB_DIR, 'baseline_queries.py')):
-        pytest.skip('deep_space_db checkout not available next to the portal')
-    db = tmp_path / 'baselines.db'
-    with sqlite3.connect(db) as conn:
-        conn.execute('CREATE TABLE baseline_kp_index (timestamp_utc TEXT, kp_value REAL)')
-        conn.executemany('INSERT INTO baseline_kp_index VALUES (?, ?)',
-                         [(f'19{32 + i}-01-01T00:00:00Z', float(i)) for i in range(10)])  # Kp 0..9, from 1932
-        conn.execute('CREATE TABLE baseline_neo_close_approach (cd_utc TEXT, miss_distance_au REAL)')
-        conn.executemany('INSERT INTO baseline_neo_close_approach VALUES (?, ?)',
-                         [('1900-01-04T00:00:00Z', 0.04), ('1950-01-01T00:00:00Z', 0.03),
-                          ('2000-01-01T00:00:00Z', 0.02), ('2020-01-01T00:00:00Z', 0.01),
-                          ('2099-01-01T00:00:00Z', 0.001)])  # the last one is a prediction
-    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(db))
+    fake = FakeRomakon(
+        kp=[(f'19{32 + i}-01-01T00:00:00Z', float(i)) for i in range(10)],  # Kp 0..9, from 1932
+        neo=[('1900-01-04T00:00:00Z', 0.04), ('1950-01-01T00:00:00Z', 0.03), ('2000-01-01T00:00:00Z', 0.02),
+             ('2020-01-01T00:00:00Z', 0.01), ('2099-01-01T00:00:00Z', 0.001)])  # the last one is a prediction
+    monkeypatch.setattr(portal_app, '_romakon', lambda: fake)
     return portal_app
-
 
 def test_kp_context_says_how_often_this_level_was_reached(baselines_db):
     ctx = baselines_db._kp_context(7.0)
@@ -499,8 +508,8 @@ def test_neo_context_ranks_passes_within_range_and_says_when_outside(baselines_d
                        'text': 'outside the 0.05 AU close-approach range'}
 
 
-def test_context_is_omitted_without_the_archive(client, monkeypatch, tmp_path):
+def test_context_is_omitted_without_the_archive(monkeypatch, tmp_path):
     import app as portal_app
-    monkeypatch.setattr(portal_app, 'DEEP_SPACE_DB_PATH', str(tmp_path / 'missing.db'))
+    monkeypatch.setattr(portal_app, 'ROMAKON_HOME', str(tmp_path))  # no romakon.py here
+    monkeypatch.setattr(portal_app, '_romakon_module', None)
     assert portal_app._kp_context(5.0) is None and portal_app._neo_context(0.01) is None
-    assert not (tmp_path / 'missing.db').exists()  # never creates an empty database
