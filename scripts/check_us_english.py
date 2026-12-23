@@ -37,6 +37,7 @@ ALLOWED_PHRASES = [
     'European Space Research and Technology Centre',
     'Centre National',
     'Space Situational Awareness Centre',
+    'GFZ German Research Centre for Geosciences',
     'UK Space Agency',
     'Ministry of Defence',
     'Cosmic Vision programme',

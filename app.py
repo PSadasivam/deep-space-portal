@@ -713,6 +713,27 @@ def field_note_better_at_looking():
     """Field Note 01: recorded close approaches track discoveries, not asteroids."""
     return render_template('field_note_better_at_looking.html')
 
+@app.route('/romakon')
+def romakon():
+    """Romakon, the curated archive behind the Field Notes, described in aggregate only (ADR-008, ADR-009)."""
+    holdings, rk = None, _romakon()
+    if rk is not None:
+        try:
+            holdings = rk.holdings()
+        except Exception as exc:  # the page still tells the story without live figures
+            print(f'[romakon] holdings unavailable: {exc}')
+    if holdings:
+        def us_date(ts):
+            d = datetime.datetime.fromisoformat(ts.replace('Z', '+00:00'))
+            return f'{d:%b} {d.day}, {d.year}'
+        for d in holdings['datasets']:
+            d['since'] = d['first_utc'][:4] if d.get('first_utc') else None
+            d['through'] = us_date(d['last_utc']) if d.get('last_utc') else None
+        if holdings.get('last_refresh_utc'):
+            ts = datetime.datetime.fromisoformat(holdings['last_refresh_utc'].replace('Z', '+00:00'))
+            holdings['refreshed'] = f'{us_date(holdings["last_refresh_utc"])}, {ts:%H:%M} UTC'
+    return render_template('romakon.html', holdings=holdings)
+
 @app.route('/ai-index')
 def ai_index():
     """AI-friendly structured knowledge index for LLM and search crawlers."""
@@ -735,6 +756,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/voyager/magnetic-field', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/romakon', 'priority': '0.9', 'changefreq': 'daily', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/field-notes', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/field-notes/better-at-looking', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
@@ -2238,25 +2260,26 @@ def api_status():
     })
 
 
-# Historical baselines (deep_space_db): a sibling checkout on the server and in local development.
-DEEP_SPACE_DB_DIR = os.environ.get('DEEP_SPACE_DB_DIR') or os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'deep_space_db')
-DEEP_SPACE_DB_PATH = os.environ.get('DEEP_SPACE_DB_PATH') or os.path.join(DEEP_SPACE_DB_DIR, 'deep_space_research.db')
+# Romakon, the private curated archive (ADR-009). The server points ROMAKON_HOME at its checkout; the
+# portal sees only the romakon.py interface (aggregates), and every page works without it.
+ROMAKON_HOME = os.environ.get('ROMAKON_HOME', '')
 _BASELINE_STALE_AFTER = datetime.timedelta(days=2)
-_baseline_module = None
+_romakon_module = None
 
 
-def _baseline_queries():
-    """deep_space_db's baseline_queries module: the single implementation of historical rankings."""
-    global _baseline_module
-    if _baseline_module is None:
+def _romakon():
+    """The archive interface, or None when the archive is not available on this machine."""
+    global _romakon_module
+    if _romakon_module is None:
+        path = os.path.join(ROMAKON_HOME, 'romakon.py') if ROMAKON_HOME else ''
+        if not path or not os.path.exists(path):
+            return None
         import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            'dsdb_baseline_queries', os.path.join(DEEP_SPACE_DB_DIR, 'baseline_queries.py'))
+        spec = importlib.util.spec_from_file_location('romakon', path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        _baseline_module = module
-    return _baseline_module
+        _romakon_module = module
+    return _romakon_module if _romakon_module.available() else None
 
 
 def _share_label(pct):
@@ -2276,16 +2299,16 @@ def _share_label(pct):
 
 def _kp_context(kp):
     """How often Kp has been at this level or higher since 1932; None if the archive is unavailable."""
-    if kp is None or not os.path.exists(DEEP_SPACE_DB_PATH):
+    rk = _romakon() if kp is not None else None
+    if rk is None:
         return None
     try:
-        bq = _baseline_queries()
-        corpus = bq.corpus_summary('kp', 'kp_value', db_path=DEEP_SPACE_DB_PATH)
+        corpus = rk.summary('kp')
         if not corpus['count']:
             return None
-        share = 100.0 - bq.percentile('kp', 'kp_value', float(kp), db_path=DEEP_SPACE_DB_PATH)
+        share = 100.0 - rk.percentile('kp', float(kp))
         # Readings at or below this level: everything below the next third.
-        at_or_below = bq.percentile('kp', 'kp_value', float(kp) + 1 / 3, db_path=DEEP_SPACE_DB_PATH)
+        at_or_below = rk.percentile('kp', float(kp) + 1 / 3)
     except Exception as exc:  # the live page must never fail because of the archive
         print(f'[baselines] Kp context unavailable: {exc}')
         return None
@@ -2310,17 +2333,17 @@ _CLOSE_APPROACH_AU = 0.05  # JPL's close-approach archive covers passes within 0
 
 def _neo_context(miss_au):
     """How this week's closest pass compares with recorded close approaches since 1900."""
-    if miss_au is None or not os.path.exists(DEEP_SPACE_DB_PATH):
+    rk = _romakon() if miss_au is not None else None
+    if rk is None:
         return None
     try:
-        bq = _baseline_queries()
-        corpus = bq.corpus_summary('neo', 'miss_distance_au', db_path=DEEP_SPACE_DB_PATH)
+        corpus = rk.summary('neo')
         if not corpus['count']:
             return None
         if miss_au > _CLOSE_APPROACH_AU:
             return {'within_range': False, 'approaches': corpus['count'], 'since': corpus['first_utc'][:4],
                     'text': 'outside the 0.05 AU close-approach range'}
-        farther = bq.percentile('neo', 'miss_distance_au', float(miss_au), db_path=DEEP_SPACE_DB_PATH)
+        farther = rk.percentile('neo', float(miss_au))
     except Exception as exc:
         print(f'[baselines] close-approach context unavailable: {exc}')
         return None
@@ -2338,23 +2361,19 @@ def _neo_context(miss_au):
 
 
 def _baseline_freshness():
-    """Per-source ingest state from deep_space_db, read-only; never raises."""
-    if not os.path.exists(DEEP_SPACE_DB_PATH):
-        return {'available': False, 'reason': 'database not found'}
+    """Per-source ingest state from the Romakon archive, read-only; never raises."""
+    rk = _romakon()
+    if rk is None:
+        return {'available': False, 'reason': 'archive not available'}
     try:
-        conn = sqlite3.connect(DEEP_SPACE_DB_PATH, timeout=2)
-        try:
-            conn.execute('PRAGMA query_only=ON')
-            rows = conn.execute(
-                'SELECT source_key, last_ingested_utc, last_run_utc, last_status, rows_total '
-                'FROM baseline_ingest_state').fetchall()
-        finally:
-            conn.close()
-    except sqlite3.Error as exc:
-        return {'available': False, 'reason': f'database error: {exc.__class__.__name__}'}
+        rows = rk.freshness()
+    except Exception as exc:
+        return {'available': False, 'reason': f'archive error: {exc.__class__.__name__}'}
     now = datetime.datetime.now(datetime.timezone.utc)
     sources = {}
-    for key, last_ingested, last_run, status, total in rows:
+    for row in rows:
+        key, last_ingested, last_run = row['source'], row['last_ingested_utc'], row['last_run_utc']
+        status, total = row['last_status'], row['rows']
         try:
             ran = datetime.datetime.fromisoformat(last_run.replace('Z', '+00:00'))
         except (AttributeError, ValueError):

@@ -151,6 +151,11 @@
         .card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color 0.2s, transform 0.2s, background 0.2s; }
         .card:hover { border-color: rgba(78,205,196,0.45); background: var(--panel-2); transform: translateY(-2px); color: inherit; }
         .card--feature { grid-column: span 2; }
+        .card--wide { grid-column: 1 / -1; flex-direction: row; }
+        .card--wide .card-figure { flex: 0 0 44%; aspect-ratio: auto; }
+        .card--wide .card-figure img { object-fit: contain; padding: 12px; }
+        .card-stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 4px; color: #d4dcea; font-size: 0.92rem; }
+        .card-stats strong { color: #fff; }
         .card-figure { aspect-ratio: 16 / 9; background: #f6f7fb; overflow: hidden; }
         .card--feature .card-figure { aspect-ratio: 21 / 9; }
         .card-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -218,6 +223,8 @@
             .hero-credit { text-align: left; }
             .signal-grid, .research-grid, .insights .project-grid, .pillars { grid-template-columns: 1fr; }
             .card--feature { grid-column: auto; }
+            .card--wide { flex-direction: column; }
+            .card--wide .card-figure { flex: none; aspect-ratio: 16 / 9; }
             .band { padding-top: 72px; }
             .wrap { padding: 0 18px; }
         }
@@ -356,6 +363,15 @@
                         <span class="tag tag--hypothesis">Hypothesis</span>
                         <h3>Could our universe exist within a black hole?</h3>
                         <p>A speculative strand grounded in general relativity, kept clearly separate from established observations.</p>
+                    </div>
+                </a>
+                <a class="card card--wide" href="/romakon">
+                    <div class="card-figure card-figure--chart"><img src="/images/field_note_01_close_approaches.png" alt="Field Note 01 chart: recorded asteroid passes closer than the Moon rising in step with discoveries, 1995 to 2026" loading="lazy"></div>
+                    <div class="card-body">
+                        <span class="tag">The archive</span>
+                        <h3>Romakon&trade;: The Deep Space Archive</h3>
+                        <p>A century of space records from NASA, NOAA and GFZ, unified, corrected and kept current every day. Our Field Notes report what it reveals, starting with why the sky only <em>seems</em> to be getting busier.</p>
+                        <div class="card-stats"><span><strong>300,000+</strong> records</span><span>Since <strong>1900</strong></span><span>Refreshed <strong>daily</strong></span></div>
                     </div>
                 </a>
             </div>

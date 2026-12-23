@@ -38,7 +38,7 @@ VIEWPORTS = [
 PAGES = ["/", "/voyager", "/voyager/trajectory", "/voyager/plasma", "/voyager/magnetic-field", "/voyager-story",
          "/voyager-light-day", "/near-earth", "/near-earth/orbital-density", "/near-earth/live-orbit",
          "/andromeda", "/andromeda/forecast", "/andromeda/dr4-update", "/andromeda/leadership",
-         "/atlas", "/blackhole", "/mars", "/field-notes", "/field-notes/better-at-looking", "/ai-index", "/architecture"]
+         "/atlas", "/blackhole", "/mars", "/romakon", "/field-notes", "/field-notes/better-at-looking", "/ai-index", "/architecture"]
 
 PROBE = """() => {
   const R = s => { const e = document.querySelector(s); if (!e) return null;

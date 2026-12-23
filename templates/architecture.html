@@ -346,7 +346,7 @@
 │              ┌───────────────────────┐                                   │
 │              │    Unified Analytics  │                                   │
 │              │    Database           │                                   │
-│              │    (deep_space_db)    │                                   │
+│              │  Romakon (private)    │                                   │
 │              └───────────────────────┘                                   │
 └──────────────────────────────────────────────────────────────────────────┘</pre>
 
@@ -357,7 +357,7 @@
             <tr><td><strong>3I/ATLAS Research</strong></td><td><a href="https://github.com/PSadasivam/3I-ATLAS-research" target="_blank">PSadasivam/3I-ATLAS-research</a></td><td>Jupyter pipeline for interstellar comet C/2025 N1 (ATLAS): ephemerides, MAST archive queries, orbital elements</td></tr>
             <tr><td><strong>Black Hole Simulation</strong></td><td><a href="https://github.com/PSadasivam/universe-inside-blackhole" target="_blank">PSadasivam/universe-inside-blackhole</a></td><td>Bouncing cosmology: Schwarzschild radius of total universe mass using Planck 2018 parameters</td></tr>
             <tr><td><strong>Andromeda Research</strong></td><td><a href="https://github.com/PSadasivam/andromeda-research" target="_blank">PSadasivam/andromeda-research</a> (GPL-3.0)</td><td>Monte Carlo Milky Way&ndash;Andromeda merger forecasts: vectorized port of the Sawala et al. (2025) model, parity-tested against upstream; preregistered Stage 3 robustness screening and the frozen-model Gaia DR4 M31-only update. Feeds <code>/andromeda</code>, <code>/andromeda/forecast</code>, and <code>/andromeda/dr4-update</code> with precomputed figures and versioned run summaries</td></tr>
-            <tr><td><strong>Unified Analytics DB</strong></td><td><a href="https://github.com/PSadasivam/deep-space-db" target="_blank">PSadasivam/deep-space-db</a></td><td>SQLite database consolidating research data and a historical baseline corpus (Kp index, NEO close approaches) with S3 backup and audit logging</td></tr>
+            <tr><td><strong>Romakon archive</strong></td><td>Private (ADR-009)</td><td>The curated archive: a century of historical baselines (Kp index since 1932, asteroid close approaches since 1900), refreshed on a schedule and backed up to S3. Findings are published in <a href="https://github.com/PSadasivam/romakon-insights" target="_blank" rel="noopener">PSadasivam/romakon-insights</a></td></tr>
         </table>
 
         <!-- 3. System Context -->
@@ -412,9 +412,9 @@
             <tr><th>#</th><th>Principle</th><th>Rationale</th><th>Application</th></tr>
             <tr><td>1</td><td><strong>Graceful degradation over hard failure</strong></td><td>NASA APIs are unreliable; pages must always render</td><td>Synthetic fallback generators for every data source</td></tr>
             <tr><td>2</td><td><strong>Server-side rendering over client-side frameworks</strong></td><td>Eliminates JavaScript build toolchain, reduces attack surface, ensures SEO</td><td>Flask + Jinja2 templates with base64-embedded plots</td></tr>
-            <tr><td>3</td><td><strong>Zero third-party runtime dependencies where possible</strong></td><td>Minimizes supply chain risk and dependency management</td><td><code>deep_space_db</code> uses Python stdlib only; client-side libraries are pinned to exact CDN versions. Portal Python dependencies are not yet pinned (tracked as WA-7)</td></tr>
+            <tr><td>3</td><td><strong>Zero third-party runtime dependencies where possible</strong></td><td>Minimizes supply chain risk and dependency management</td><td>The Romakon archive uses the Python standard library only; client-side libraries are pinned to exact CDN versions. Portal Python dependencies are not yet pinned (tracked as WA-7)</td></tr>
             <tr><td>4</td><td><strong>Additive extension, not modification</strong></td><td>New research projects should not require changes to existing code</td><td>New tables, new ingestion functions, new Flask routes — each additive</td></tr>
-            <tr><td>5</td><td><strong>Data provenance on every record</strong></td><td>Research integrity requires knowing where data came from</td><td><code>source</code> column on every row; <code>ingestion_log</code> table</td></tr>
+            <tr><td>5</td><td><strong>Data provenance on every record</strong></td><td>Research integrity requires knowing where data came from</td><td>A source recorded for every record; every load audited</td></tr>
             <tr><td>6</td><td><strong>Cost proportional to value</strong></td><td>Research infrastructure should not cost more than the research itself</td><td>SQLite (free), single EC2 (~$15/mo), S3 (&lt; $0.01/mo)</td></tr>
             <tr><td>7</td><td><strong>Operational simplicity over architectural elegance</strong></td><td>One person operates the entire platform</td><td>Single process, single instance, systemd restart, git-pull deploys</td></tr>
         </table>
@@ -633,7 +633,7 @@ proxy_pass http://127.0.0.1:8000;</pre>
         <p>The pre-hub addresses (<code>/facts</code>, <code>/trajectory</code>, <code>/plasma</code>, <code>/plasma-waves</code>, <code>/density</code>, <code>/dashboard</code>) answer with 301 redirects (<code>VOYAGER_REDIRECTS</code> in <code>app.py</code>) so shared links and search rankings carry over.</p>
         <p><strong>Data provenance.</strong> Every Voyager data API returns <code>data_kind</code> (<code>measured</code>, <code>model</code> or <code>simulated</code>) and a <code>data_source</code> label from one <code>PROVENANCE</code> table in <code>app.py</code>; pages render them with <code>_data_badge.html</code>. The plasma and density charts use simulated Plasma Wave Subsystem spectra whose plasma line sits at Voyager 1&rsquo;s published interstellar values (2.6&ndash;3.1 kHz, 0.08&ndash;0.12 cm&#8315;&sup3;; Gurnett et al. 2013, Ocker et al. 2021). <code>tests/test_provenance.py</code> keeps the labels and values honest.</p>
         <p>Each Voyager data page also keeps "Previous" / "Next" links, creating a guided research narrative through the data.</p>
-        <p><strong>Field Notes from the Archive.</strong> <code>/field-notes</code> indexes short research notes derived from the curated <code>deep_space_db</code> archive; the first is <code>/field-notes/better-at-looking</code>. Following ADR-008, notes publish findings, charts and aggregates only and link the public upstream sources for raw data. Chart images are generated offline by <code>scripts/make_field_note_charts.py</code> and committed under <code>Images/</code>.</p>
+        <p><strong>Field Notes from the Archive.</strong> <code>/field-notes</code> indexes short research notes derived from Romakon, the curated archive (<a href="/romakon">/romakon</a>); the first is <code>/field-notes/better-at-looking</code>. Following ADR-008, notes publish findings, charts and aggregates only and link the public upstream sources for raw data. Chart images are generated offline in the archive's private repository (ADR-009) and committed under <code>Images/</code>; the aggregates behind them are published in <code>romakon-insights</code>.</p>
         <p>The Andromeda pages share a section bar (<code>_andromeda_nav.html</code>) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by <code>_andromeda_stages.html</code>:</p>
 <pre>/andromeda                 Stage 1: reproduced published forecasts
   → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
@@ -673,7 +673,8 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><strong>005</strong></td><td>Every UI change must work across the supported viewport matrix (phones, foldables, landscape, tablets, short laptops, large and ultrawide monitors, 200&nbsp;% zoom)</td><td>Layout defects are invisible at the single desktop size used in development; responsiveness must be a testable requirement. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/responsive-viewport-adr.md" target="_blank" rel="noopener">docs/responsive-viewport-adr.md</a>.</td></tr>
             <tr><td><strong>006</strong></td><td>Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data</td><td>Pages are read by scientists and executives; dashboard-style color competed with the data and obscured provenance. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/editorial-ui-adr.md" target="_blank" rel="noopener">docs/editorial-ui-adr.md</a>.</td></tr>
             <tr><td><strong>007</strong></td><td>All written content is in US English, with month-first dates in prose and ISO 8601 in data and APIs; checked by <code>scripts/check_us_english.py</code></td><td>The site mixed US and UK spelling with no written standard; its primary sources (NASA, JPL, NOAA) and most readers use US English. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/us-english-adr.md" target="_blank" rel="noopener">docs/us-english-adr.md</a>.</td></tr>
-            <tr><td><strong>008</strong></td><td>The curated deep_space_db corpus is shared as insight, never as raw data: no downloads, row-level or bulk endpoints, or arbitrary-value queries; sources credited; method code stays public; the moat compounds through an append-only vintage archive</td><td>The corpus is reproducible from public sources today, so its value lies in curation, operation and the history sources do not keep, which must not leak through the site. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/data-asset-adr.md" target="_blank" rel="noopener">docs/data-asset-adr.md</a>.</td></tr>
+            <tr><td><strong>008</strong></td><td>The curated corpus is shared as insight, never as raw data: no downloads, row-level or bulk endpoints, or arbitrary-value queries; sources credited; the moat compounds through an append-only vintage archive (section 5, open method code, superseded by ADR-009)</td><td>The corpus is reproducible from public sources today, so its value lies in curation, operation and the history sources do not keep, which must not leak through the site. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/data-asset-adr.md" target="_blank" rel="noopener">docs/data-asset-adr.md</a>.</td></tr>
+            <tr><td><strong>009</strong></td><td>The archive is named Romakon; its code, schema and scripts are private; insights are public at <code>/romakon</code>, in the Field Notes and in the <code>romakon-insights</code> repository; the portal reaches the archive only through the <code>romakon.py</code> interface</td><td>The archive has become the product, and the method lessons behind it are part of the moat; findings stay checkable against the named public sources. See <a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/romakon-adr.md" target="_blank" rel="noopener">docs/romakon-adr.md</a>.</td></tr>
         </table>
         <p>ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by <code>scripts/check_viewports.py</code> before every UI pull request. When a future decision rises to the level of <em>“we will not revisit this without a written reason”</em>, append it to this table.</p>
 
@@ -689,71 +690,14 @@ proxy_pass http://127.0.0.1:8000;</pre>
             <tr><td><strong>Near-Earth Space</strong></td><td>NEO approaches + solar activity</td><td>Streaming-like (15-min refresh)</td><td>NASA NeoWs, DONKI, NOAA SWPC</td></tr>
             <tr><td><strong>Orbital Population</strong></td><td>Active satellite catalog (OMM records)</td><td>Fetched on demand; cached 2 hours; not persisted</td><td>Space-Track.org, CelesTrak</td></tr>
             <tr><td><strong>Andromeda Forecasts</strong></td><td>Monte Carlo summary statistics and figures</td><td>Batch; immutable, versioned run summaries</td><td><code>andromeda-research</code> (<code>runs/</code>, <code>scripts/</code>), published proper-motion measurements including Gaia DR4</td></tr>
-            <tr><td><strong>Historical Baselines</strong></td><td>Multi-year event distributions for percentile ranking</td><td>Bulk backfill, resumable ingest (~308k rows locally)</td><td>NOAA SWPC Kp, JPL SBDB close approaches; GOES X-ray and Space-Track decay tables defined but not yet loaded</td></tr>
+            <tr><td><strong>Historical Baselines (Romakon)</strong></td><td>A century of event records for historical context</td><td>About 311,000 records; refreshed on a schedule</td><td>GFZ Potsdam and NOAA SWPC Kp, NASA/JPL SBDB close approaches</td></tr>
             <tr><td><strong>Research Insights</strong></td><td>Cross-project findings and hypotheses</td><td>Append-only (human-authored)</td><td>Manual entry</td></tr>
         </table>
 
-        <h3>8.2 Unified Database Schema</h3>
-<pre>┌──────────────────────────────────────────────────────────────────┐
-│                     deep_space_research.db                        │
-│                                                                   │
-│  VOYAGER 1 (5 tables)          3I/ATLAS (4 tables)               │
-│  ┌────────────────────┐        ┌────────────────────┐            │
-│  │ magnetic_field     │        │ ephemerides        │            │
-│  │ plasma_wave        │        │ mast_observations  │            │
-│  │ electron_density   │        │ orbital_elements   │            │
-│  │ trajectory         │        │ datasets           │            │
-│  │ events             │        └────────────────────┘            │
-│  └────────────────────┘                                          │
-│                                                                   │
-│  BLACK HOLE (1 table)          SPACE INTEL (2 tables)            │
-│  ┌────────────────────┐        ┌────────────────────┐            │
-│  │ simulations        │        │ neos               │            │
-│  └────────────────────┘        │ solar              │            │
-│                                └────────────────────┘            │
-│                                                                   │
-│  HISTORICAL BASELINE (5 tables)                                  │
-│  ┌────────────────────┐                                          │
-│  │ kp_index           │  ← ~276k rows (NOAA SWPC, 1932→)         │
-│  │ neo_close_approach │  ← ~32k rows (JPL SBDB)                  │
-│  │ goes_xray          │  ← defined, not yet loaded               │
-│  │ satellite_decay    │  ← defined, not yet loaded               │
-│  │ ingest_state       │  ← resumable ingest watermarks           │
-│  └────────────────────┘                                          │
-│                                                                   │
-│  METADATA (3 tables)                                             │
-│  ┌────────────────────┐                                          │
-│  │ research_insights  │  ← cross-project analytical findings     │
-│  │ ingestion_log      │  ← every data load audited               │
-│  │ s3_backup_log      │  ← every backup audited                  │
-│  └────────────────────┘                                          │
-└──────────────────────────────────────────────────────────────────┘</pre>
+        <h3>8.2 The Romakon Archive</h3>
+        <p>Historical context on the site comes from <a href="/romakon">Romakon</a>, the curated archive (ADR-008, ADR-009). It runs on the same EC2 host as the portal, under its own scheduled jobs, with nightly backups to a private, versioned S3 bucket. Its schema, ingest and storage are documented only in its private repository.</p>
+        <p>The portal loads <code>romakon.py</code> from the directory named by <code>ROMAKON_HOME</code> and calls four functions, all of which return aggregates: <code>summary</code> and <code>percentile</code> (the Kp and close-approach context sentences), <code>freshness</code> (<code>/api/status</code>) and <code>holdings</code> (<code>/romakon</code>). If the archive is absent, every page still renders without historical context.</p>
 
-        <p>The baseline tables are read only through <code>deep_space_db/baseline_queries.py</code> (<code>percentile(event_type, metric, value)</code>), the single query API reserved for the planned Signal vs Noise Engine. The corpus currently lives on the operator workstation; the database is not deployed to EC2, and the web app does not read it.</p>
-
-        <h3>8.3 Schema Design Invariants</h3>
-        <table>
-            <tr><th>Invariant</th><th>Implementation</th><th>Purpose</th></tr>
-            <tr><td><strong>Temporal key</strong></td><td><code>timestamp_utc TEXT NOT NULL</code> (ISO 8601)</td><td>Range queries via string comparison</td></tr>
-            <tr><td><strong>Provenance</strong></td><td><code>source TEXT DEFAULT '&lt;origin&gt;'</code></td><td>Distinguish real vs. synthetic vs. derived data</td></tr>
-            <tr><td><strong>Audit timestamp</strong></td><td><code>ingested_at TEXT DEFAULT (datetime('now'))</code></td><td>Track when data entered the system, independent of observation time</td></tr>
-            <tr><td><strong>Indexed access</strong></td><td>B-tree index on primary timestamp column</td><td>Sub-millisecond range scans on time-series data</td></tr>
-            <tr><td><strong>Parameterized writes</strong></td><td>All SQL uses <code>?</code> placeholders</td><td>Prevent injection regardless of data content</td></tr>
-        </table>
-
-        <h3>8.4 Data Lineage</h3>
-<pre>NASA SPDF → voyager1_magneticfield_nTS_analysis.py → /api/magnetometer → JSON
-                                                   ↘
-                                                    → init_db.py → voyager1_magnetic_field table
-                                                                              ↓
-                                                                   s3_backup.py → S3
-
-JPL HORIZONS → astroquery → /api/trajectory → JSON
-             → astroquery → 3I_ATLAS_research_notebook.ipynb → ephemerides.csv
-                                                              → init_db.py → atlas_3i_ephemerides table</pre>
-        <p>Every data point can be traced from its NASA/JPL origin through the ingestion pipeline to the database row, identified by the <code>source</code> column.</p>
-
-        <!-- 9. API Design -->
         <h2 id="api">9. API Design &amp; Contract</h2>
 
         <h3>9.1 API Inventory</h3>
@@ -797,8 +741,8 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
 
         <h3>10.1 Integration Architecture</h3>
 <pre>┌──────────────┐    File System     ┌──────────────┐
-│  3I/ATLAS    │ ──── CSVs/JSONs ──►│  deep_space  │
-│  Research    │                     │      _db     │
+│  3I/ATLAS    │ ──── CSVs/JSONs ──►│  Romakon     │
+│  Research    │                     │  (private)   │
 └──────┬───────┘                     └──────────────┘
        │                                    ▲
        │ PNGs to Images/                    │ CSVs/JSONs
@@ -814,11 +758,11 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
 
         <table>
             <tr><th>Mechanism</th><th>Pattern</th><th>Example</th></tr>
-            <tr><td><strong>File-system sharing</strong></td><td>Sibling directories</td><td><code>init_db.py</code> reads <code>../3I-Atlas-Research/ephemerides.csv</code></td></tr>
+            <tr><td><strong>File-system sharing</strong></td><td>Sibling directories</td><td>The archive reads research outputs from sibling projects</td></tr>
             <tr><td><strong>Python path import</strong></td><td>Portal adds <code>../voyager1_project</code> to <code>sys.path</code></td><td><code>from voyager1_magneticfield_nTS_analysis import fetch_ephemeris</code></td></tr>
             <tr><td><strong>Presentation integration</strong></td><td>Portal Flask renders templates for all projects</td><td><code>/atlas</code>, <code>/blackhole</code>, <code>/andromeda/*</code>, <code>/mars</code> pages in portal app</td></tr>
             <tr><td><strong>Precomputed artifacts</strong></td><td>Research repo writes figures and result snapshots into the portal&rsquo;s <code>Images/</code>; no simulation code runs in the web app</td><td><code>andromeda-research/scripts/plot_tracks.py</code> &rarr; <code>Images/andromeda_futures.png</code>; <code>scripts/plot_dr4_update.py</code> &rarr; <code>Images/andromeda_dr4_*.png</code> plus <code>andromeda_dr4_results.json</code> (rendered by <code>/andromeda/dr4-update</code>)</td></tr>
-            <tr><td><strong>Analytical integration</strong></td><td><code>research_insights</code> table links findings across domains</td><td>"Voyager 1 measures the interstellar medium that 3I/ATLAS traveled through"</td></tr>
+            <tr><td><strong>Archive interface</strong></td><td>Portal loads <code>romakon.py</code> from <code>ROMAKON_HOME</code>; aggregates only (ADR-009)</td><td>Kp and close-approach context on <code>/near-earth</code> and the home page; <code>/romakon</code> holdings</td></tr>
         </table>
 
         <h3>10.2 Integration Design Rationale</h3>
@@ -844,7 +788,7 @@ JPL HORIZONS → astroquery → /api/trajectory → JSON
             <tr><td><strong>No satellite-catalog provider reachable</strong></td><td>Space-Track and CelesTrak both fail</td><td><code>503</code> JSON; negative cache prevents hammering</td><td><code>/orbital-density</code> and <code>/live-orbit</code> show &ldquo;temporarily unavailable&rdquo;; Live Orbit stays navigable</td></tr>
             <tr><td><strong>Flask worker crash</strong></td><td>systemd detects exit code ≠ 0</td><td><code>Restart=always</code>, <code>RestartSec=3</code></td><td>&lt; 3 seconds of unavailability</td></tr>
             <tr><td><strong>EC2 instance reboot</strong></td><td>systemd <code>WantedBy=multi-user.target</code></td><td>Auto-start on boot</td><td>Minutes of unavailability</td></tr>
-            <tr><td><strong>Database corruption</strong></td><td><code>PRAGMA integrity_check</code> failure</td><td><code>python s3_backup.py restore</code></td><td>Database queries fail until restored (web app is unaffected)</td></tr>
+            <tr><td><strong>Archive unavailable or corrupt</strong></td><td><code>/api/status</code> reports <code>baselines_ok: false</code></td><td>Restore from the private S3 backups (private runbook)</td><td>Pages render without historical context; <code>/romakon</code> shows its story without live figures</td></tr>
             <tr><td><strong>S3 backup deletion</strong></td><td>Missing object on <code>aws s3 ls</code></td><td>S3 versioning recovers previous version</td><td>No user impact</td></tr>
             <tr><td><strong>Let's Encrypt renewal failure</strong></td><td>Certbot logs / browser TLS error</td><td>Manual <code>certbot renew</code></td><td>HTTPS certificate warning</td></tr>
             <tr><td><strong>Disk full</strong></td><td>Write failure</td><td>WAL checkpoint + cleanup</td><td>Ingestion/backup fails; web app continues serving</td></tr>
@@ -972,16 +916,8 @@ Layer 6: Cloud
             <tr><td>Uptime monitoring</td><td>Manual</td><td>External ping service (UptimeRobot / AWS Route 53 health check)</td></tr>
         </table>
 
-        <h3>14.2 Database Operations</h3>
-        <table>
-            <tr><th>Operation</th><th>Command</th><th>Frequency</th></tr>
-            <tr><td>Full init</td><td><code>python init_db.py</code></td><td>On schema change</td></tr>
-            <tr><td>Re-ingest</td><td><code>python init_db.py --ingest-only</code></td><td>When source data updates</td></tr>
-            <tr><td>Schema update</td><td><code>python init_db.py --schema-only</code></td><td>On table additions</td></tr>
-            <tr><td>Backup</td><td><code>python s3_backup.py backup</code></td><td>After each ingestion (manual; daily cron recommended)</td></tr>
-            <tr><td>Restore</td><td><code>python s3_backup.py restore</code></td><td>On corruption or data loss</td></tr>
-            <tr><td>Audit query</td><td><code>SELECT * FROM ingestion_log ORDER BY ingested_at DESC</code></td><td>Ad-hoc</td></tr>
-        </table>
+        <h3>14.2 Archive Operations</h3>
+        <p>The Romakon archive's ingest schedule, backups, restores and catalog are infrastructure as code in its private repository (ADR-009). The public signal is <code>/api/status</code> (<code>baselines</code> and <code>baselines_ok</code>).</p>
 
         <h3>14.3 Observability</h3>
         <table>
@@ -1112,7 +1048,7 @@ Layer 6: Cloud
             <tr><td>3I/ATLAS Research</td><td><a href="https://github.com/PSadasivam/3I-ATLAS-research" target="_blank">github.com/PSadasivam/3I-ATLAS-research</a></td><td><code>master</code></td></tr>
             <tr><td>Black Hole Simulation</td><td><a href="https://github.com/PSadasivam/universe-inside-blackhole" target="_blank">github.com/PSadasivam/universe-inside-blackhole</a></td><td><code>master</code></td></tr>
             <tr><td>Andromeda Research</td><td><a href="https://github.com/PSadasivam/andromeda-research" target="_blank">github.com/PSadasivam/andromeda-research</a></td><td><code>main</code></td></tr>
-            <tr><td>Unified Analytics DB</td><td><a href="https://github.com/PSadasivam/deep-space-db" target="_blank">github.com/PSadasivam/deep-space-db</a></td><td><code>main</code></td></tr>
+            <tr><td>Romakon insights</td><td><a href="https://github.com/PSadasivam/romakon-insights" target="_blank" rel="noopener">github.com/PSadasivam/romakon-insights</a></td><td><code>main</code></td></tr>
         </table>
 
         <h3>B. External API Reference</h3>
@@ -1138,15 +1074,12 @@ Layer 6: Cloud
             <tr><td><code>deep_space_portal.service.d/override.conf</code></td><td>/etc/systemd/system/ (EC2)</td><td>Space-Track credentials as environment variables (root-readable)</td></tr>
             <tr><td><code>requirements.txt</code></td><td>deep_space_portal/</td><td>Web + science dependencies</td></tr>
             <tr><td><code>requirements.txt</code></td><td>voyager1_project/</td><td>Science-only dependencies</td></tr>
-            <tr><td><code>schema.sql</code></td><td>deep_space_db/</td><td>Database DDL</td></tr>
-            <tr><td><code>.gitignore</code></td><td>deep_space_db/</td><td>Excludes .db, WAL, .env</td></tr>
         </table>
 
         <h3>D. Related Documentation</h3>
         <table>
             <tr><th>Document</th><th>Location</th><th>Scope</th></tr>
-            <tr><td>Database Architecture</td><td><a href="https://github.com/PSadasivam/deep-space-db/blob/main/docs/database-architecture.md" target="_blank">deep_space_db/docs/database-architecture.md</a></td><td>Schema design, ingestion, queries, scalability</td></tr>
-            <tr><td>Historical Baseline Plan</td><td><a href="https://github.com/PSadasivam/deep-space-db/blob/main/docs/historical-baseline-plan.md" target="_blank">deep_space_db/docs/historical-baseline-plan.md</a></td><td>Baseline corpus schema, ingest jobs, percentile API</td></tr>
+            <tr><td>Romakon ADR</td><td><a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/romakon-adr.md" target="_blank" rel="noopener">docs/romakon-adr.md</a></td><td>The archive's name, private implementation and public insight layer</td></tr>
             <tr><td>Security Threat Model</td><td><a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/security-threat-model.md" target="_blank">deep_space_portal/docs/security-threat-model.md</a></td><td>STRIDE analysis, controls, incident response</td></tr>
             <tr><td>AWS Deployment Guide</td><td><a href="https://github.com/PSadasivam/deep-space-portal/blob/main/docs/aws-deployment.md" target="_blank">deep_space_portal/docs/aws-deployment.md</a></td><td>EC2 setup, Nginx, Certbot, systemd</td></tr>
             <tr><td>Getting Started</td><td><a href="https://github.com/PSadasivam/voyager1-analysis/blob/main/docs/getting-started.md" target="_blank">voyager1_project/docs/getting-started.md</a></td><td>Local development setup</td></tr>
