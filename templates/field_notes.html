@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Field Notes from the Archive | Prabhu's Deep Space Labs</title>
+    <meta name="description" content="Short research notes from a curated archive of a century of geomagnetic and asteroid close-approach records: findings, why they matter for decision-makers, and open questions for researchers.">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="https://prabhusadasivam.com/field-notes">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Field Notes from the Archive">
+    <meta property="og:description" content="What a century of space records reveals: findings, implications and open questions.">
+    <meta property="og:url" content="https://prabhusadasivam.com/field-notes">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/field_note_01_close_approaches.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWorkSeries",
+        "name": "Field Notes from the Archive",
+        "url": "https://prabhusadasivam.com/field-notes",
+        "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
+        "hasPart": [{ "@type": "Article", "headline": "The Sky Didn't Get Busier. We Got Better at Looking.", "url": "https://prabhusadasivam.com/field-notes/better-at-looking" }]
+    }
+    </script>
+    {% include '_field_note_styles.html' %}
+</head>
+<body>
+    {% include '_site_bar.html' %}
+    {% include '_editorial_theme.html' %}
+    <div class="container v-essay">
+        <div class="header">
+            <p class="kicker">Research series</p>
+            <h1>Field Notes from the Archive</h1>
+            <p class="subtitle">What a century of space records reveals when you keep them carefully and keep asking questions.</p>
+        </div>
+
+        <div class="essay-layout">
+            <article class="article">
+                <p>Behind the live pages on this site sits an archive we have built and curate every day: every three-hour reading of Earth&rsquo;s geomagnetic activity since 1932, and every asteroid close approach to Earth since 1900. Over 300,000 records, checked, corrected and kept with their history.</p>
+                <p>Field Notes are what we find in it. Each note is short and has three layers:</p>
+                <ul>
+                    <li><strong>The science.</strong> A finding, the evidence for it and how it was checked.</li>
+                    <li><strong>For decision-makers.</strong> What the finding teaches about data, measurement and strategy beyond astronomy.</li>
+                    <li><strong>For students and researchers.</strong> The open questions it raises, and where possible a dated prediction that can prove us wrong.</li>
+                </ul>
+                <p class="note">We publish findings and aggregates, not the archive itself. Every underlying record comes from public sources, named in each note, so anyone can check our work.</p>
+
+                <h2 id="notes">Notes</h2>
+                <ul class="notes-list">
+                    <li>
+                        <div class="meta">No. 01 &middot; Asteroids &middot; December 22, 2026</div>
+                        <h3><a href="/field-notes/better-at-looking">The Sky Didn&rsquo;t Get Busier. We Got Better at Looking.</a></h3>
+                        <p>Recorded passes closer than the Moon rose from 13 in the 1990s to 189 in 2025, in lockstep with discoveries. What the record really measures, and a prediction about the Rubin Observatory.</p>
+                    </li>
+                </ul>
+
+                <h2 id="coming">In preparation</h2>
+                <ul class="notes-list">
+                    <li>
+                        <div class="meta">Space weather</div>
+                        <h3>Why storms prefer the equinoxes</h3>
+                        <p>Nine decades of readings show a seasonal rhythm in geomagnetic storms, and an old explanation that still holds up.</p>
+                    </li>
+                    <li>
+                        <div class="meta">Space weather</div>
+                        <h3>The Sun&rsquo;s 27-day memory</h3>
+                        <p>How much does today&rsquo;s activity tell you about one solar rotation from now?</p>
+                    </li>
+                    <li>
+                        <div class="meta">Space weather</div>
+                        <h3>The rarest storms come in clusters</h3>
+                        <p>The most extreme readings bunch into a handful of years, with long silences between them. What that means for planning around rare events.</p>
+                    </li>
+                </ul>
+            </article>
+            <aside class="essay-rail" aria-label="Archive and contents">
+                <p class="rail-label">The archive</p>
+                <dl class="rail-dates">
+                    <dt>Since 1932</dt><dd>Geomagnetic activity, every three hours</dd>
+                    <dt>Since 1900</dt><dd>Asteroid close approaches within 0.05 au</dd>
+                    <dt>Daily</dt><dd>Refreshed, checked and backed up</dd>
+                </dl>
+                <p class="rail-label">On this page</p>
+                <ol>
+                    <li><a href="#notes">Notes</a></li>
+                    <li><a href="#coming">In preparation</a></li>
+                </ol>
+            </aside>
+        </div>
+
+        {% set data_links = [
+            {'url': 'https://kp.gfz.de/en/', 'label': 'GFZ Kp index', 'external': True},
+            {'url': 'https://ssd-api.jpl.nasa.gov/doc/cad.html', 'label': 'JPL Close-Approach Data', 'external': True}
+        ] %}
+        {% set data_credit = 'Kp: GFZ Potsdam (CC BY 4.0); close approaches: NASA/JPL SBDB' %}
+        {% set disclaimer = 'Independent research by Prabhu Sadasivam. Not affiliated with or endorsed by NASA or GFZ. Kp data from GFZ Potsdam under CC BY 4.0; NASA data is public domain.' %}
+        {% include '_footer.html' %}
+    </div>
+    {% include '_scroll_top.html' %}
+</body>
+</html>

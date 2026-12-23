@@ -1,0 +1,48 @@
+{# Page styles shared by the Field Notes index and individual notes (layout follows voyager-light-day.html). #}
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%); color: #ffffff; min-height: 100vh; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .header { text-align: center; margin-bottom: 30px; padding: 24px; position: relative; z-index: 10; }
+    .header .kicker { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+    .header h1 { font-size: 2.4em; margin-bottom: 8px; line-height: 1.2; }
+    .header .subtitle { font-size: 1.05em; opacity: 0.85; max-width: 800px; margin: 0 auto; }
+    .header .updated { font-size: 0.85em; opacity: 0.55; margin-top: 10px; letter-spacing: 1px; }
+    .article { padding: 8px 0; }
+    .article p { font-size: 1.05em; line-height: 1.75; opacity: 0.92; margin-bottom: 18px; }
+    .article p strong, .article li strong { color: #fff; }
+    .article h2 { font-size: 1.6em; margin: 40px 0 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); color: #fff; }
+    .article h3 { font-size: 1.15em; margin: 26px 0 10px; color: #fff; }
+    .article ul, .article ol { margin: 0 0 18px 24px; }
+    .article li { font-size: 1em; line-height: 1.7; opacity: 0.92; margin-bottom: 8px; }
+    .article a { color: #80e5dc; text-decoration: none; border-bottom: 1px dotted rgba(78,205,196,0.4); }
+    .article a:hover { color: #fff; }
+    .layer { color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin: 44px 0 0; }
+    .article .layer + h2 { margin-top: 6px; }
+    .figure { margin: 26px 0; }
+    .figure a { border-bottom: none; display: inline-block; }
+    .figure img { max-width: 100%; height: auto; border-radius: 6px; background: #fff; }
+    .figure figcaption { font-size: 0.88em; color: #b8c2d4; margin-top: 10px; line-height: 1.6; }
+    .scale { width: 100%; border-collapse: collapse; margin: 10px 0 22px; font-size: 0.98em; }
+    .scale th, .scale td { padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; }
+    .scale th { color: #80e5dc; font-weight: 600; }
+    .scale td.num, .scale th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    @media (max-width: 420px) { .scale { font-size: 0.86em; } .scale th, .scale td { padding: 8px 6px; } }
+    .finding { margin: 18px 0; padding: 4px 0 4px 22px; border-left: 3px solid #4ecdc4; }
+    .finding h3 { margin: 0 0 8px; }
+    .finding p:last-child { margin-bottom: 0; }
+    .prediction { margin: 24px 0; padding: 18px 22px; border: 1px solid rgba(255,215,0,0.45); border-radius: 6px; }
+    .prediction .lesson-title { color: #ffd700; }
+    .prediction dl { margin: 10px 0 0; }
+    .prediction dt { color: #fff; font-weight: 600; margin-top: 10px; }
+    .prediction dd { color: #c5cfdf; line-height: 1.65; }
+    .sources li { font-size: 0.92em; }
+    .note { font-size: 0.9em; opacity: 0.75; }
+    .notes-list { list-style: none; margin: 0 !important; }
+    .notes-list li { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .notes-list .meta { color: #8b97ab; font-size: 0.85em; letter-spacing: 0.06em; text-transform: uppercase; }
+    .notes-list h3 { margin: 6px 0 6px; }
+    .notes-list p { margin-bottom: 0; }
+    .lesson { margin: 30px 0; }
+    @media (max-width: 720px) { .header h1 { font-size: 1.9em; } }
+</style>
