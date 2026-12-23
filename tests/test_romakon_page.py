@@ -46,7 +46,8 @@ def test_page_shows_live_holdings_and_credits(client, monkeypatch):
     for text in ('ROMAKON<span class="tm">&trade;</span>', '311,531', '277,519', '34,012', '1932 to Dec 22, 2026',
                  '1900 to Dec 23, 2026', 'last refreshed Dec 23, 2026, 01:30 UTC', 'doi.org/10.5880/Kp.0001',
                  'CC BY 4.0', 'Romaka Siddh', 'href="/field-notes/better-at-looking"', 'Since 1932', 'Planned',
-                 '+ 21 predicted, to Jan 17, 2027', 'id="counting"', '2026 XM12'):
+                 '+ 21 predicted, to Jan 17, 2027', 'id="counting"', '2026 XM12',
+                 'id="reveals"', '31 &rarr; 143', '+3.9%', '932 &rarr; 968', 'retroactive_growth.csv'):
         assert text in html
 
 
