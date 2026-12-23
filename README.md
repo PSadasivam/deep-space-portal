@@ -167,6 +167,14 @@ names, existing identifiers). Check before opening a PR:
 .\.venv\Scripts\python.exe scripts\check_us_english.py
 ```
 
+### The curated data asset (ADR-008)
+
+The historical baselines in deep_space_db are a proprietary asset: the site shares what they show
+(rankings, aggregates, coverage and freshness), never the corpus itself. There are no downloads, no
+row-level or bulk endpoints, and no endpoints that rank caller-supplied values against the corpus.
+Upstream sources are always credited and linked. See [docs/data-asset-adr.md](docs/data-asset-adr.md),
+including the pull-request checklist.
+
 ## Related Repositories
 
 | Repository | Purpose |
