@@ -703,6 +703,16 @@ def voyager_light_day():
     """Voyager 1 one light-day milestone explainer."""
     return render_template('voyager-light-day.html')
 
+@app.route('/field-notes')
+def field_notes():
+    """Field Notes from the Archive: insights derived from the curated archive (ADR-008)."""
+    return render_template('field_notes.html')
+
+@app.route('/field-notes/better-at-looking')
+def field_note_better_at_looking():
+    """Field Note 01: recorded close approaches track discoveries, not asteroids."""
+    return render_template('field_note_better_at_looking.html')
+
 @app.route('/ai-index')
 def ai_index():
     """AI-friendly structured knowledge index for LLM and search crawlers."""
@@ -725,6 +735,8 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/voyager/magnetic-field', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/field-notes', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/field-notes/better-at-looking', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth/orbital-density', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth/live-orbit', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
