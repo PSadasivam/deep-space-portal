@@ -239,6 +239,9 @@
             margin-bottom: 6px;
         }
         .kp-label { font-size: 0.95em; opacity: 0.8; }
+        .kp-context { max-width: 34rem; margin: 12px auto 0; color: #d4dcea; font-size: 0.95em; line-height: 1.6; }
+        .kp-context .kp-source { display: block; margin-top: 4px; color: #9aa8bd; font-size: 0.85em; }
+        .kp-context a { color: #80e5dc; }
         .kp-green  { color: #4caf50; }
         .kp-yellow { color: #ffd700; }
         .kp-orange { color: #ffa500; }
@@ -474,7 +477,8 @@
             <strong>Data Sources:</strong><br>
             • Near-Earth Objects: NASA Center for Near Earth Object Studies (CNEOS), Jet Propulsion Laboratory<br>
             • Solar &amp; CME Events: NASA DONKI, Goddard Space Flight Center<br>
-            • Geomagnetic Indices: NOAA Space Weather Prediction Center (SWPC)<br><br>
+            • Geomagnetic Indices: NOAA Space Weather Prediction Center (SWPC)<br>
+            • Kp record since 1932: GFZ Potsdam, <a href="https://doi.org/10.5880/Kp.0001" target="_blank" rel="noopener">doi:10.5880/Kp.0001</a> (Matzka et al. 2021, <em>Space Weather</em> 19, e2020SW002641), CC BY 4.0<br><br>
             All data retrieved via public APIs. Timestamps reflect your local time.<br>
             <span id="creditsRefreshed"></span>
         </div>
@@ -499,7 +503,7 @@
             {'url': 'https://cneos.jpl.nasa.gov/', 'label': 'NASA CNEOS', 'external': True}
         ] %}
         {% set data_credit = 'Data courtesy of NASA JPL, CNEOS, DONKI &amp; NOAA SWPC' %}
-        {% set disclaimer = 'Independent research by Prabhu Sadasivam. Not affiliated with or endorsed by NASA or NOAA. All data used under public domain.' %}
+        {% set disclaimer = 'Independent research by Prabhu Sadasivam. Not affiliated with or endorsed by NASA, NOAA or GFZ. NASA and NOAA data are in the public domain; the Kp record is GFZ Potsdam data under CC BY 4.0.' %}
         {% include '_footer.html' %}
     </div>
 
@@ -633,10 +637,12 @@
                     nEl.innerHTML = '<div class="empty-state">NEO data temporarily unavailable. Cached data will appear on next refresh.</div>';
                 }
 
-                // Kp Gauge
+                // Kp Gauge, with its place in the record since 1932 when the archive is available
                 var kEl = document.getElementById('kpGauge');
                 if (d.kp_info && d.kp_info.kp !== undefined) {
-                    kEl.innerHTML = '<div class="kp-gauge"><div class="kp-value ' + kpColor(d.kp_info.kp) + '">' + Math.round(d.kp_info.kp) + '</div><div class="kp-label">Current Kp Index — ' + esc(d.kp_info.gScale) + '</div></div>';
+                    var kpCtx = d.kp_context ? '<p class="kp-context">' + esc(d.kp_context.text) +
+                        ' <span class="kp-source">GFZ Potsdam (<a href="https://doi.org/10.5880/Kp.0001" target="_blank" rel="noopener">Matzka et al. 2021</a>, CC BY 4.0) and NOAA SWPC; recent values provisional.</span></p>' : '';
+                    kEl.innerHTML = '<div class="kp-gauge"><div class="kp-value ' + kpColor(d.kp_info.kp) + '">' + Math.round(d.kp_info.kp) + '</div><div class="kp-label">Current Kp Index — ' + esc(d.kp_info.gScale) + '</div>' + kpCtx + '</div>';
                 }
 
                 // Kp Forecast
