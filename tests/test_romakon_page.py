@@ -77,3 +77,10 @@ def test_public_repository_never_names_archive_internals():
             if INTERNAL.search(line):
                 leaks.append(f'{name}:{n}')
     assert leaks == []
+
+
+def test_insights_doi_is_cited(client, monkeypatch):
+    monkeypatch.setattr(portal_app, '_romakon', lambda: None)
+    assert 'https://doi.org/10.5281/zenodo.25577019' in client.get('/romakon').get_data(as_text=True)
+    note = client.get('/field-notes/better-at-looking').get_data(as_text=True)
+    assert 'https://doi.org/10.5281/zenodo.25577020' in note and 'https://doi.org/10.5281/zenodo.25577019' in note
