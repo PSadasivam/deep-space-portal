@@ -92,7 +92,7 @@ per release (exact content).
 | Repository | Concept DOI | Releases |
 |---|---|---|
 | `romakon-insights` | [10.5281/zenodo.25577019](https://doi.org/10.5281/zenodo.25577019) | v1.0.0, December 23, 2026: Field Note 01 and prediction P-2026-01, [10.5281/zenodo.25577020](https://doi.org/10.5281/zenodo.25577020) |
-| `andromeda-research` | none yet | none yet |
+| `andromeda-research` | [10.5281/zenodo.25578706](https://doi.org/10.5281/zenodo.25578706) | v1.0.0, December 23, 2026: reproduction, pre-DR4 forecast (tag `pre-dr4-forecast-v1`), Stage 3 screening and the first Gaia DR4 update, [10.5281/zenodo.25578707](https://doi.org/10.5281/zenodo.25578707) |
 
 Add a row or release here in the same change that cites a new DOI.
 
