@@ -103,3 +103,9 @@ def test_header_and_home_give_romakon_its_own_identity(client):
     band = re.search(r'<section class="romakon-band"(.*?)</section>', html, re.S)[1]
     for href in ('/romakon', '/romakon#insights', '/romakon#method', '/romakon/story'):
         assert f'href="{href}"' in band
+
+
+@pytest.mark.parametrize("path", ["/", "/andromeda", "/field-notes/better-at-looking"])
+def test_default_footer_states_licenses_accurately(client, path):
+    footer = re.search(r'<footer id="site-footer">(.*?)</footer>', client.get(path).get_data(as_text=True), re.S)[1]
+    assert 'All data used under public domain' not in footer and 'CC BY 4.0' in footer

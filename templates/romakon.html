@@ -58,7 +58,7 @@
             <article class="article">
 
                 <p>ROMAKON is the continuously evolving astronomical research archive developed and maintained by Prabhu&rsquo;s Deep Space Labs. Drawing on publicly available scientific data from leading space agencies and research institutions, it brings historical observations, computational analysis, independent research and derived insights together in one research environment.</p>
-                <p>Every day, the archive grows. Every new observation adds context to the past and creates opportunities to question what we think we know.</p>
+                <p>The archive is refreshed every day as observations are added, corrected and reconciled. Each refresh adds context to the past and creates opportunities to question what we think we know.</p>
 
                 <p class="layer">The archive</p>
                 <h2 id="glance">ROMAKON at a glance</h2>
@@ -78,7 +78,7 @@
                 <div class="rk-reveals">
                     <div>
                         <span class="n">0.96</span>
-                        <p>Correlation between recorded asteroid passes closer than the Moon and new asteroid discoveries, 2000&ndash;2025. The record measures our telescopes, not the asteroids.</p>
+                        <p>Correlation between recorded asteroid passes closer than the Moon and new asteroid discoveries, 2000&ndash;2025, consistent with changing observational capability rather than a busier sky.</p>
                         <a href="/field-notes/better-at-looking">Field Note 01 &rarr;</a>
                     </div>
                     <div>
@@ -104,7 +104,7 @@
                     <thead><tr><th>Research collection</th><th class="hide-sm">Coverage</th><th>Primary sources</th><th class="num hide-sm">Records</th><th>Status</th></tr></thead>
                     <tbody>
                         <tr>
-                            <td>Asteroid close approaches to Earth<small>Within 0.05 au; updated daily, fully refreshed monthly</small></td>
+                            <td>Asteroid close approaches to Earth<small>Within 0.05 au, as listed in NASA/JPL&rsquo;s close-approach data (near-Earth objects: almost all asteroids, a few comets); updated daily, fully refreshed monthly</small></td>
                             <td class="hide-sm">{% if neo %}{{ neo.since }} to {{ neo.through }}{% else %}1900 to present{% endif %}</td>
                             <td>NASA/JPL</td>
                             <td class="num hide-sm">{% if neo %}{{ '{:,}'.format(neo.records) }}{% if neo.predicted %}<small>+ {{ neo.predicted }} predicted, to {{ neo.predicted_through }}</small>{% endif %}{% else %}&mdash;{% endif %}</td>
@@ -153,7 +153,7 @@
                         <div class="meta"><span>01 &middot; Asteroid research</span><span class="rk-status rk-status--live">Published Dec 22, 2026</span></div>
                         <h3><a href="/field-notes/better-at-looking">Is our cosmic neighborhood becoming more dangerous, or are we becoming better observers?</a></h3>
                         <p class="rk-figure"><strong>13</strong> recorded passes inside one lunar distance in the entire 1990s. <strong>189</strong> in 2025 alone.</p>
-                        <p>An investigation into observation bias, technological advancement and what historical records actually tell us. The count tracks discoveries (r&nbsp;=&nbsp;0.96), not asteroids.</p>
+                        <p>An investigation into observation bias, technological advancement and what historical records actually tell us. The recorded count closely tracks discovery activity (r&nbsp;=&nbsp;0.96), consistent with improving survey capability.</p>
                         <a class="rk-more" href="/field-notes/better-at-looking">Read the Field Note &rarr;</a>
                     </article>
                     <article class="rk-insight">
