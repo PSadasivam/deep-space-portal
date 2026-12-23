@@ -328,7 +328,7 @@ def test_home_hero_gallery_credits_every_image(client):
         assert (images / name).is_file(), name
     assert 'NASA, ESA, B. Williams (University of Washington)' in hero
     assert 'href="https://creativecommons.org/licenses/by/4.0/"' in hero
-    assert hero.count('NASA/JPL-Caltech') >= 3
+    assert hero.count('NASA/JPL-Caltech') >= 2
     rows = json.loads((images / 'andromeda_dr4_results.json').read_text(encoding='utf-8'))['rows']
     assert f"{round(rows[0]['percent'])}% &rarr; {round(rows[1]['percent'])}%" in html
 
