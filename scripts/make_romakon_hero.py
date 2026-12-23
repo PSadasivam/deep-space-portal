@@ -6,7 +6,7 @@ Each particle is one recorded asteroid pass closer than the Moon, stacked into a
 near-Earth asteroid discoveries per year; gold marks today, the top of the still-growing current year (ADR-006). No axes or text; the left side stays dark for the homepage headline. Seeded, so the
 image is reproducible.
 
-    python scripts/make_romakon_hero.py   ->  Images/hero_romakon.jpg (2400x900)
+    python scripts/make_romakon_hero.py   ->  Images/hero_romakon_particles.jpg (2400x900)
 """
 import csv
 from pathlib import Path
@@ -104,6 +104,6 @@ floor[..., :3] = BG
 floor[..., 3] = np.linspace(1, 0, 256).reshape(-1, 1) ** 2  # opaque at the bottom edge
 ax.imshow(floor, extent=(x_min, x_max, y_min, 0.07 * top), origin="lower", aspect="auto", zorder=6)
 
-out = ROOT / "Images" / "hero_romakon.jpg"
+out = ROOT / "Images" / "hero_romakon_particles.jpg"
 fig.savefig(out, dpi=DPI, facecolor=fig.get_facecolor(), pil_kwargs={"quality": 86, "optimize": True, "progressive": True})
 print(out, out.stat().st_size // 1024, "KB")
