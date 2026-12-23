@@ -1,6 +1,6 @@
-# ADR-009: Romakon, a named private archive with a public insight layer
+# ADR-009: ROMAKON, a named private archive with a public insight layer
 
-**Status:** Accepted · December 23, 2026
+**Status:** Accepted · December 23, 2026 · Amended December 23, 2026 (wordmark, brand family, story page)
 **Owner:** Prabhu Sadasivam
 **Supersedes:** ADR-008 section 5 ("The method stays open"). ADR-008's other sections still apply.
 **Applies to:** the curated archive, every repository that touches it, every page and API on
@@ -28,21 +28,38 @@ accepted; history is not rewritten.
 
 ## Decision
 
-### 1. The archive is named Romakon
+### 1. The archive is named ROMAKON
 
-**Romakon** (written with a capital R only) is the name of the curated archive. Its descriptor is
-"Romakon: The Deep Space Archive".
+**ROMAKON** (pronounced *ROH-mah-kon*, always written in capitals as a wordmark) is the name of the
+curated archive. Its descriptor is "A Living Archive of Our Cosmic Neighborhood". Lowercase `romakon`
+appears only in identifiers and URLs (`/romakon`, `romakon.py`, `romakon-insights`).
 
 The name comes from the *Romaka Siddhānta*, "the doctrine of the Romans", one of the five schools of
-astronomy that Varāhamihira summarized in the *Pañcasiddhāntikā* around 505 CE in Ujjain. The
-Romaka drew on astronomy that reached India from the Roman world and was reworked into a tradition of
-its own. Its original text is lost; it survives only because Varāhamihira collected, condensed and
+astronomy that Varāhamihira summarized in the sixth-century *Pañcasiddhāntikā* at Ujjain. The
+Romaka drew on Greek astronomy (the epicycle theory, Hipparchus's tropical year and the Metonic cycle,
+per MacTutor) that reached India from the Greco-Roman world and was reworked into a tradition of its
+own. ROMAKON is a modern coinage inspired by that tradition; the *-on* ending echoes photon and
+electron and nods to the tradition's Greek roots. The founder's story, including the ROMAKA license
+plate he has carried for more than a decade, is at `/romakon/story`. Its original text is lost; it survives only because Varāhamihira collected, condensed and
 preserved it. That is the archive's purpose: draw on the work of many agencies, curate it into
 something new, and keep what would otherwise be lost.
 
+Brand family:
+
+| Name | Purpose |
+|---|---|
+| Prabhu's Deep Space Labs | The independent research practice and parent identity |
+| ROMAKON | The curated astronomical research archive |
+| ROMAKON Insights | Scientific findings and analytical research (`romakon-insights`) |
+| Field Notes | Accessible, story-driven research publications |
+| ROMAKON Predictions | Dated, measurable, falsifiable predictions |
+| ROMAKON Intelligence | Future: AI-assisted research and discovery (not yet built; label it "Future") |
+
 Usage rules:
-- Mark the name **Romakon™** at its first prominent use on a page until it is registered; never ®
-  before registration.
+- Mark the name **ROMAKON™** at its first prominent use on a page and in the site header until it is
+  registered; never ® before registration.
+- List a collection as live only when its records are in the archive and refreshed on a schedule;
+  label others "In development" or "Planned".
 - Do not use internal repository, file, table or column names in any public material.
 - Trademark clearance and filing (likely classes 9, 41 and 42) are handled outside the
   repositories. On December 23, 2026, romakon.com, .org, .net, .io and .ai appeared unregistered.

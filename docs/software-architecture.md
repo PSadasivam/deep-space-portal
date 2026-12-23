@@ -79,7 +79,7 @@ The Deep Space Research Platform comprises six interconnected projects published
 │              ┌───────────────────────┐                                   │
 │              │    Unified Analytics  │                                   │
 │              │    Database           │                                   │
-│              │  Romakon (private)    │                                   │
+│              │  ROMAKON (private)    │                                   │
 │              └───────────────────────┘                                   │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
@@ -91,7 +91,7 @@ The Deep Space Research Platform comprises six interconnected projects published
 | **3I/ATLAS Research** | `PSadasivam/3I-ATLAS-research` | Jupyter pipeline for interstellar comet C/2025 N1 (ATLAS): ephemerides, MAST archive queries, orbital elements |
 | **Black Hole Simulation** | `PSadasivam/universe-inside-blackhole` | Bouncing cosmology: Schwarzschild radius of total universe mass using Planck 2018 parameters |
 | **Andromeda Research** | `PSadasivam/andromeda-research` (GPL-3.0) | Monte Carlo Milky Way-Andromeda merger forecasts: vectorized port of the Sawala et al. (2025) model, parity-tested against upstream; preregistered Stage 3 robustness screening and the frozen-model Gaia DR4 M31-only update. Feeds `/andromeda`, `/andromeda/forecast`, and `/andromeda/dr4-update` with precomputed figures and versioned run summaries |
-| **Romakon archive** | Private (ADR-009) | The curated archive: a century of historical baselines (Kp index since 1932, asteroid close approaches since 1900), refreshed on a schedule and backed up to S3. Findings are published in `PSadasivam/romakon-insights` |
+| **ROMAKON archive** | Private (ADR-009) | The curated archive: a century of historical baselines (Kp index since 1932, asteroid close approaches since 1900), refreshed on a schedule and backed up to S3. Findings are published in `PSadasivam/romakon-insights` |
 
 ## 3. System Context & Integration Landscape
 
@@ -150,7 +150,7 @@ These principles govern all design decisions across the platform:
 |---|-----------|-----------|-------------|
 | 1 | **Graceful degradation over hard failure** | NASA APIs are unreliable; pages must always render | Synthetic fallback generators for every data source |
 | 2 | **Server-side rendering over client-side frameworks** | Eliminates JavaScript build toolchain, reduces attack surface, ensures SEO | Flask + Jinja2 templates with base64-embedded plots |
-| 3 | **Zero third-party runtime dependencies where possible** | Minimizes supply chain risk and dependency management | The Romakon archive uses the Python standard library only; client-side libraries are pinned to exact CDN versions. Portal Python dependencies are not yet pinned (tracked as WA-7) |
+| 3 | **Zero third-party runtime dependencies where possible** | Minimizes supply chain risk and dependency management | The ROMAKON archive uses the Python standard library only; client-side libraries are pinned to exact CDN versions. Portal Python dependencies are not yet pinned (tracked as WA-7) |
 | 4 | **Additive extension, not modification** | New research projects should not require changes to existing code | New tables, new ingestion functions, new Flask routes — each additive |
 | 5 | **Data provenance on every record** | Research integrity requires knowing where data came from | A source recorded for every record; every load audited |
 | 6 | **Cost proportional to value** | Research infrastructure should not cost more than the research itself | SQLite (free), single EC2 (~$15/mo), S3 (< $0.01/mo) |
@@ -447,7 +447,7 @@ ADRs are captured inline in the ticket that introduced them rather than in a ded
 | **006** | Research pages follow one editorial visual system: one teal accent, white type, rules instead of boxes, gold reserved for reference points and amber for simulated data | Pages are read by scientists and executives; dashboard-style color competed with the data and obscured provenance. | [`docs/editorial-ui-adr.md`](./editorial-ui-adr.md) |
 | **007** | All written content is in US English, with month-first dates in prose and ISO 8601 in data and APIs; checked by `scripts/check_us_english.py` | The site mixed US and UK spelling with no written standard; its primary sources (NASA, JPL, NOAA) and most readers use US English. | [`docs/us-english-adr.md`](./us-english-adr.md) |
 | **008** | The curated corpus is shared as insight, never as raw data: no downloads, row-level or bulk endpoints, or arbitrary-value queries; sources credited; the moat compounds through an append-only vintage archive (section 5, open method code, superseded by ADR-009) | The corpus is reproducible from public sources today, so its value lies in curation, operation and the history sources do not keep, which must not leak through the site. | [`docs/data-asset-adr.md`](./data-asset-adr.md) |
-| **009** | The archive is named Romakon; its code, schema and scripts are private; insights are public at `/romakon`, in the Field Notes and in the `romakon-insights` repository; the portal reaches the archive only through the `romakon.py` interface | The archive has become the product, and the method lessons behind it are part of the moat; findings stay checkable against the named public sources. | [`docs/romakon-adr.md`](./romakon-adr.md) |
+| **009** | The archive is named ROMAKON; its code, schema and scripts are private; insights are public at `/romakon`, in the Field Notes and in the `romakon-insights` repository; the portal reaches the archive only through the `romakon.py` interface | The archive has become the product, and the method lessons behind it are part of the moat; findings stay checkable against the named public sources. | [`docs/romakon-adr.md`](./romakon-adr.md) |
 | **010** | Zenodo archives deliberate research releases with permanent DOIs: only `romakon-insights` and `andromeda-research` are connected, never the portal or the private archive; releases follow a checklist; cite the concept DOI generally and the version DOI for registered predictions | Predictions and findings need citable, independent timestamps, and every Zenodo release is public and permanent. | [`docs/zenodo-adr.md`](./zenodo-adr.md) |
 
 ADRs 001 and 004 are editorial decisions encoded in code; 002 and 003 are structural and enforced by the test suite (§7.5); 005 is enforced by `scripts/check_viewports.py` before every UI pull request. When a future decision rises to the level of *“we will not revisit this without a written reason”*, append it to this table.
@@ -466,12 +466,12 @@ The platform processes data across five analytical domains:
 | **Near-Earth Space** | NEO approaches + solar activity | Streaming-like (15-min refresh) | NASA NeoWs, DONKI, NOAA SWPC |
 | **Orbital Population** | Active satellite catalog (OMM records) | Fetched on demand; cached 2 hours; not persisted | Space-Track.org, CelesTrak |
 | **Andromeda Forecasts** | Monte Carlo summary statistics and figures | Batch; immutable, versioned run summaries | `andromeda-research` (`runs/`, `scripts/`), published proper-motion measurements including Gaia DR4 |
-| **Historical Baselines (Romakon)** | A century of event records for historical context | About 311,000 records; refreshed on a schedule | GFZ Potsdam and NOAA SWPC Kp, NASA/JPL SBDB close approaches |
+| **Historical Baselines (ROMAKON)** | A century of event records for historical context | About 311,000 records; refreshed on a schedule | GFZ Potsdam and NOAA SWPC Kp, NASA/JPL SBDB close approaches |
 | **Research Insights** | Cross-project findings and hypotheses | Append-only (human-authored) | Manual entry |
 
-### 8.2 The Romakon Archive
+### 8.2 The ROMAKON Archive
 
-Historical context on the site comes from Romakon, the curated archive (ADR-008, ADR-009). It runs on the
+Historical context on the site comes from ROMAKON, the curated archive (ADR-008, ADR-009). It runs on the
 same EC2 host as the portal, under its own scheduled jobs, with nightly backups to a private, versioned S3
 bucket. Its schema, ingest and storage are documented only in its private repository.
 
@@ -537,7 +537,7 @@ The five projects are loosely coupled through four integration mechanisms:
 
 ```
 ┌──────────────┐    File System     ┌──────────────┐
-│  3I/ATLAS    │ ──── CSVs/JSONs ──►│  Romakon     │
+│  3I/ATLAS    │ ──── CSVs/JSONs ──►│  ROMAKON     │
 │  Research    │                     │  (private)  │
 └──────┬───────┘                     └─────────────┘
        │                                    ▲
@@ -726,7 +726,7 @@ These are architectural invariants that hold regardless of scale:
 
 ### 14.2 Archive Operations
 
-The Romakon archive's ingest schedule, backups, restores and catalog are infrastructure as code in its private repository (ADR-009). The public signal is `/api/status` (`baselines` and `baselines_ok`).
+The ROMAKON archive's ingest schedule, backups, restores and catalog are infrastructure as code in its private repository (ADR-009). The public signal is `/api/status` (`baselines` and `baselines_ok`).
 
 ### 14.3 Observability
 
@@ -800,7 +800,7 @@ The Romakon archive's ingest schedule, backups, restores and catalog are infrast
 - [x] One light-day explainer (`/voyager-light-day`); countdown banner retired after the milestone
 - [x] Mars 1993 mission page; AI-index structured knowledge page; this Architecture page
 - [x] 157-test pytest regression suite (routes, home page, position model, Andromeda pages, Live Orbit, rate limiting)
-- [x] Curated archive (Romakon): historical baselines on SQLite, refreshed on a schedule and backed up to S3
+- [x] Curated archive (ROMAKON): historical baselines on SQLite, refreshed on a schedule and backed up to S3
 - [x] S3 backup with versioning and audit logging
 - [x] EC2 deployment with Nginx, Gunicorn, HTTPS, systemd
 - [x] Security threat model and architecture documentation
@@ -818,7 +818,7 @@ The Romakon archive's ingest schedule, backups, restores and catalog are infrast
 
 ### Phase 3 — Data Pipeline Automation
 
-- [ ] Scheduled historical-baseline ingest (Kp, GOES X-ray, NEO close approach, satellite decay) in the Romakon archive (private repository)
+- [ ] Scheduled historical-baseline ingest (Kp, GOES X-ray, NEO close approach, satellite decay) in the ROMAKON archive (private repository)
 - [ ] Scheduled ingestion from Flask `/api/*` endpoints into database
 - [ ] Near-Earth space data persistence (NEOs, solar events)
 - [ ] Staleness detection and alerting on aged data
@@ -848,7 +848,7 @@ The Romakon archive's ingest schedule, backups, restores and catalog are infrast
 | Voyager 1 Analysis | `github.com/PSadasivam/voyager1-analysis` | `main` |
 | 3I/ATLAS Research | `github.com/PSadasivam/3I-ATLAS-research` | `master` |
 | Black Hole Simulation | `github.com/PSadasivam/universe-inside-blackhole` | `master` |
-| Romakon insights | `github.com/PSadasivam/romakon-insights` | `main` |
+| ROMAKON insights | `github.com/PSadasivam/romakon-insights` | `main` |
 | Andromeda Research | `github.com/PSadasivam/andromeda-research` | `main` |
 
 ### B. External API Reference
@@ -880,7 +880,7 @@ The Romakon archive's ingest schedule, backups, restores and catalog are infrast
 
 | Document | Location | Scope |
 |----------|----------|-------|
-| Romakon ADR | `deep_space_portal/docs/romakon-adr.md` | The archive's name, private implementation and public insight layer |
+| ROMAKON ADR | `deep_space_portal/docs/romakon-adr.md` | The archive's name, private implementation and public insight layer |
 | Security Threat Model | `deep_space_portal/docs/security-threat-model.md` | STRIDE analysis, controls, incident response |
 | AWS Deployment Guide | `deep_space_portal/docs/aws-deployment.md` | EC2 setup, Nginx, Certbot, systemd |
 | Getting Started | `voyager1_project/docs/getting-started.md` | Local development setup |

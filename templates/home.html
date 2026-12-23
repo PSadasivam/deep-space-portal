@@ -151,11 +151,6 @@
         .card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color 0.2s, transform 0.2s, background 0.2s; }
         .card:hover { border-color: rgba(78,205,196,0.45); background: var(--panel-2); transform: translateY(-2px); color: inherit; }
         .card--feature { grid-column: span 2; }
-        .card--wide { grid-column: 1 / -1; flex-direction: row; }
-        .card--wide .card-figure { flex: 0 0 44%; aspect-ratio: auto; }
-        .card--wide .card-figure img { object-fit: contain; padding: 12px; }
-        .card-stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 4px; color: #d4dcea; font-size: 0.92rem; }
-        .card-stats strong { color: #fff; }
         .card-figure { aspect-ratio: 16 / 9; background: #f6f7fb; overflow: hidden; }
         .card--feature .card-figure { aspect-ratio: 21 / 9; }
         .card-figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -171,6 +166,22 @@
         .card-list { list-style: none; display: grid; gap: 6px; margin-top: 4px; color: #d4dcea; font-size: 0.92rem; }
         .card-list li::before { content: '\2192'; color: var(--accent); margin-right: 8px; }
         .archive-link { margin-top: 22px; color: var(--muted); font-size: 0.92rem; }
+
+        /* ROMAKON identity band: the archive's own artwork, darkened on the left for the text. */
+        .romakon-band { position: relative; margin-top: 96px; padding: 88px 0 80px; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg) url('/images/hero_romakon.jpg') right center / cover no-repeat; }
+        .romakon-band::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,11,24,0.97) 0%, rgba(6,11,24,0.9) 42%, rgba(6,11,24,0.45) 72%, rgba(6,11,24,0.2) 100%); }
+        .romakon-band .wrap { position: relative; }
+        .rk-mark { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: 0.14em; line-height: 1; color: #fff; }
+        .rk-mark sup { font-size: 0.3em; font-weight: 500; letter-spacing: 0; margin-left: 4px; vertical-align: super; }
+        .rk-say { margin-top: 10px; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.06em; }
+        .rk-tagline { margin-top: 18px; color: var(--accent-2); font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 600; line-height: 1.3; }
+        .rk-lede { max-width: 36rem; margin-top: 10px; color: #fff; font-size: 1.08rem; line-height: 1.6; }
+        .rk-copy { max-width: 36rem; margin-top: 16px; color: #c5cfdf; line-height: 1.75; }
+        .rk-figures { display: flex; flex-wrap: wrap; gap: 14px 36px; margin-top: 26px; }
+        .rk-figures div { padding-top: 10px; border-top: 2px solid rgba(78,205,196,0.55); }
+        .rk-figures strong { display: block; color: #fff; font-size: 1.5rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+        .rk-figures span { color: var(--muted); font-size: 0.85rem; }
+        .rk-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
 
         /* Scientist-Leader */
         .leader-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -223,8 +234,8 @@
             .hero-credit { text-align: left; }
             .signal-grid, .research-grid, .insights .project-grid, .pillars { grid-template-columns: 1fr; }
             .card--feature { grid-column: auto; }
-            .card--wide { flex-direction: column; }
-            .card--wide .card-figure { flex: none; aspect-ratio: 16 / 9; }
+            .romakon-band { margin-top: 72px; padding: 64px 0 56px; background-position: 70% center; }
+            .romakon-band::before { background: linear-gradient(180deg, rgba(6,11,24,0.9) 0%, rgba(6,11,24,0.82) 100%); }
             .band { padding-top: 72px; }
             .wrap { padding: 0 18px; }
         }
@@ -252,8 +263,8 @@
          'credit': 'Voyager&nbsp;1 and&nbsp;2 beyond the heliosphere (illustration). Image: <a href="https://science.nasa.gov/photojournal/two-interstellar-travelers/" target="_blank" rel="noopener">NASA/JPL-Caltech &middot; PIA22835</a>'},
         {'src': 'hero_light_day.jpg', 'pos': 'right center', 'label': 'Our research: Voyager 1 crosses one light-day',
          'credit': 'Voyager&nbsp;1&rsquo;s radio signal time from Earth crossing one light-day on Nov&nbsp;18,&nbsp;2026, from NASA/JPL Horizons ephemeris. <a href="/voyager-light-day">Our research &middot; Prabhu&rsquo;s Deep Space Labs</a>'},
-        {'src': 'hero_romakon.jpg', 'pos': 'right center', 'label': 'Our research: Field Note 01 from the Romakon archive',
-         'credit': 'Each point is one recorded asteroid pass closer than the Moon, stacked by year; they rise in step with discoveries (line), 1995&ndash;2026. The sky didn&rsquo;t get busier; we got better at looking. <a href="/field-notes/better-at-looking">Our research &middot; the Romakon archive</a>'},
+        {'src': 'hero_romakon.jpg', 'pos': 'right center', 'label': 'Our research: Field Note 01 from the ROMAKON archive',
+         'credit': 'Each point is one recorded asteroid pass closer than the Moon, stacked by year; they rise in step with discoveries (line), 1995&ndash;2026. The sky didn&rsquo;t get busier; we got better at looking. <a href="/field-notes/better-at-looking">Our research &middot; the ROMAKON archive</a>'},
     ] %}
     <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-slides" aria-hidden="true">
@@ -365,17 +376,30 @@
                         <p>A speculative strand grounded in general relativity, kept clearly separate from established observations.</p>
                     </div>
                 </a>
-                <a class="card card--wide" href="/romakon">
-                    <div class="card-figure card-figure--chart"><img src="/images/field_note_01_close_approaches.png" alt="Field Note 01 chart: recorded asteroid passes closer than the Moon rising in step with discoveries, 1995 to 2026" loading="lazy"></div>
-                    <div class="card-body">
-                        <span class="tag">The archive</span>
-                        <h3>Romakon&trade;: The Deep Space Archive</h3>
-                        <p>A century of space records from NASA, NOAA and GFZ, unified, corrected and kept current every day. Our Field Notes report what it reveals, starting with why the sky only <em>seems</em> to be getting busier.</p>
-                        <div class="card-stats"><span><strong>300,000+</strong> records</span><span>Since <strong>1900</strong></span><span>Refreshed <strong>daily</strong></span></div>
-                    </div>
-                </a>
             </div>
             <p class="archive-link">From the archive: <a href="/mars">Mission to Mars (1993)</a> &mdash; an early paper that started the journey.</p>
+        </div>
+    </section>
+
+    <section class="romakon-band" id="romakon" aria-labelledby="romakon-title">
+        <div class="wrap">
+            <p class="eyebrow">The archive</p>
+            <h2 class="rk-mark" id="romakon-title">ROMAKON<sup>&trade;</sup></h2>
+            <p class="rk-say">Pronounced <em>ROH-mah-kon</em></p>
+            <p class="rk-tagline">A Living Archive of Our Cosmic Neighborhood</p>
+            <p class="rk-lede">Over a century of observations. Years of independent research. New questions every day.</p>
+            <p class="rk-copy">ROMAKON is the continuously evolving astronomical research archive developed and maintained by Prabhu&rsquo;s Deep Space Labs. It brings historical observations from leading space agencies, computational analysis, independent research and derived insights together in one research environment. Every day, the archive grows, adding context to the past and new reasons to question what we think we know.</p>
+            <div class="rk-figures">
+                <div><strong>300,000+</strong><span>curated records</span></div>
+                <div><strong>Since 1900</strong><span>historical coverage</span></div>
+                <div><strong>Daily</strong><span>refresh and checks</span></div>
+            </div>
+            <div class="rk-ctas">
+                <a class="btn-primary" href="/romakon">Explore the archive <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                <a class="text-link" href="/romakon#insights">Discover insights <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                <a class="text-link" href="/romakon#method">Our methodology <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                <a class="text-link" href="/romakon/story">The ROMAKON story <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
         </div>
     </section>
 

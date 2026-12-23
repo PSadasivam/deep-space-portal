@@ -4,7 +4,7 @@
 **Owner:** Prabhu Sadasivam
 **Applies to:** every PSadasivam repository connected to Zenodo, every release made from one, and every
 page or document that cites the resulting DOIs.
-**Builds on:** ADR-008 (shared as insight, never as raw data) and ADR-009 (Romakon: private archive, public
+**Builds on:** ADR-008 (shared as insight, never as raw data) and ADR-009 (ROMAKON: private archive, public
 insights).
 
 ## Context
@@ -34,7 +34,7 @@ So enabling a repository is a publishing decision, and every release from it is 
 | `andromeda-research` | **Enabled** | Software | Publishes the forecast committed before Gaia DR4, with its data and code, for verification |
 | `voyager1-analysis`, `3I-ATLAS-research`, `universe-inside-blackhole` | Off | — | Enable only for a deliberate, citable release, recorded by amending this table |
 | `deep-space-portal` | **Never** | — | Website code; routine releases would clutter the scholarly record |
-| `deep-space-db` (Romakon archive) | **Never** | — | Private (ADR-009); Zenodo would publish its code and schema permanently |
+| `deep-space-db` (ROMAKON archive) | **Never** | — | Private (ADR-009); Zenodo would publish its code and schema permanently |
 
 Zenodo login is through the GitHub account `PSadasivam`; the creator on every record is Prabhu Sadasivam,
 ORCID 0009-0008-0069-693X.
@@ -105,7 +105,7 @@ Add a row or release here in the same change that cites a new DOI.
 ## Consequences
 
 **Positive**
-- **Citable:** researchers can cite Romakon's findings with a DOI, and those citations count toward the
+- **Citable:** researchers can cite ROMAKON's findings with a DOI, and those citations count toward the
   author's ORCID record.
 - **Independent timestamps:** predictions are frozen outside our own infrastructure, which strengthens
   the credibility ADR-009 relies on.

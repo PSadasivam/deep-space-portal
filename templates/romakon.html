@@ -4,27 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <title>Romakon: The Deep Space Archive | Prabhu's Deep Space Labs</title>
-    <meta name="description" content="Romakon is Prabhu's Deep Space Labs' curated archive of a century of space records from NASA, NOAA and GFZ: unified, corrected and kept current. What it holds, what it adds, and what it has revealed.">
+    <title>ROMAKON: A Living Archive of Our Cosmic Neighborhood | Prabhu's Deep Space Labs</title>
+    <meta name="description" content="ROMAKON is the continuously evolving astronomical research archive of Prabhu's Deep Space Labs: over a century of observations from NASA, NOAA and GFZ, unified, corrected and kept current, and the insights and predictions derived from it.">
     <meta name="author" content="Prabhu Sadasivam">
     <link rel="canonical" href="https://prabhusadasivam.com/romakon">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Romakon: The Deep Space Archive">
-    <meta property="og:description" content="A century of space records, curated daily since 2026. The archive behind our Field Notes.">
+    <meta property="og:title" content="ROMAKON: A Living Archive of Our Cosmic Neighborhood">
+    <meta property="og:description" content="Over a century of observations. Years of independent research. New questions every day.">
     <meta property="og:url" content="https://prabhusadasivam.com/romakon">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Prabhu's Deep Space Labs">
-    <meta property="og:image" content="https://prabhusadasivam.com/images/field_note_01_close_approaches.png">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/hero_romakon.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Romakon: The Deep Space Archive">
-    <meta name="twitter:description" content="A century of space records from NASA, NOAA and GFZ, curated daily since 2026.">
+    <meta name="twitter:title" content="ROMAKON: A Living Archive of Our Cosmic Neighborhood">
+    <meta name="twitter:description" content="Over a century of observations from NASA, NOAA and GFZ, curated daily by Prabhu's Deep Space Labs.">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": "Romakon: The Deep Space Archive",
-        "alternateName": "Romakon",
-        "description": "A curated, proprietary archive of historical space records: the planetary Kp index since 1932 and asteroid close approaches to Earth since 1900, unified, corrected and kept current from GFZ Potsdam, NOAA SWPC and NASA/JPL. Findings are published as Field Notes; the records themselves are not distributed.",
+        "name": "ROMAKON: A Living Archive of Our Cosmic Neighborhood",
+        "alternateName": "ROMAKON",
+        "description": "A curated, proprietary archive of historical space records: the planetary Kp index since 1932 and asteroid close approaches to Earth since 1900, unified, corrected and kept current from GFZ Potsdam, NOAA SWPC and NASA/JPL. Findings are published as ROMAKON Insights; the records themselves are not distributed.",
         "url": "https://prabhusadasivam.com/romakon",
         "temporalCoverage": "1900-01-01/..",
         "isAccessibleForFree": false,
@@ -34,91 +34,124 @@
     }
     </script>
     {% include '_field_note_styles.html' %}
-    <style>
-        .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 6px 0 30px; }
-        .stats div { padding-top: 12px; border-top: 2px solid rgba(78,205,196,0.55); }
-        .stats .n { display: block; color: #fff; font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
-        .stats .l { color: #b8c2d4; font-size: 0.88rem; line-height: 1.45; }
-        @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; } }
-        .scale td small { display: block; color: #8b97ab; font-size: 0.85em; }
-        .tm { font-size: 0.45em; vertical-align: super; font-weight: 400; }
-        @media (max-width: 560px) { .scale .hide-sm { display: none; } }
-    </style>
+    {% include '_romakon_styles.html' %}
 </head>
 <body>
     {% include '_site_bar.html' %}
     {% include '_editorial_theme.html' %}
     <div class="container v-essay">
-        <div class="header">
-            <p class="kicker">The Deep Space Archive</p>
-            <h1>Romakon<span class="tm">&trade;</span></h1>
-            <p class="subtitle">A century of space records from NASA, NOAA and GFZ, unified, corrected and kept current. The archive behind our Field Notes.</p>
+        <div class="header rk-header">
+            <p class="kicker">Prabhu&rsquo;s Deep Space Labs</p>
+            <h1 class="rk-wordmark">ROMAKON<span class="tm">&trade;</span></h1>
+            <p class="rk-say">Pronounced <em>ROH-mah-kon</em></p>
+            <p class="rk-tagline">A Living Archive of Our Cosmic Neighborhood</p>
+            <p class="subtitle">Over a century of observations. Years of independent research. New questions every day.</p>
             {% if holdings and holdings.refreshed %}<div class="updated">Live figures &middot; last refreshed {{ holdings.refreshed }}</div>{% endif %}
         </div>
+
+        <blockquote class="rk-quote">
+            <p>&ldquo;The universe has been leaving us clues for billions of years. Our responsibility is to preserve what we observe, question what we assume, and discover what we may have overlooked.&rdquo;</p>
+            <cite>Prabhu Sadasivam</cite>
+        </blockquote>
 
         <div class="essay-layout">
             <article class="article">
 
-                <h2 id="holdings">What the archive holds</h2>
-                {% if holdings %}
-                <div class="stats" aria-label="Archive at a glance">
-                    <div><span class="n">{{ '{:,}'.format(holdings.records) }}</span><span class="l">records</span></div>
-                    <div><span class="n">{{ holdings.datasets|length }}</span><span class="l">curated datasets</span></div>
-                    <div><span class="n">{{ holdings.datasets|map(attribute='since')|min }}</span><span class="l">earliest record</span></div>
+                <p>ROMAKON is the continuously evolving astronomical research archive developed and maintained by Prabhu&rsquo;s Deep Space Labs. Drawing on publicly available scientific data from leading space agencies and research institutions, it brings historical observations, computational analysis, independent research and derived insights together in one research environment.</p>
+                <p>Every day, the archive grows. Every new observation adds context to the past and creates opportunities to question what we think we know.</p>
+
+                <p class="layer">The archive</p>
+                <h2 id="glance">ROMAKON at a glance</h2>
+                {% set kp = holdings.by_key.kp if holdings else None %}
+                {% set neo = holdings.by_key.neo if holdings else None %}
+                <div class="rk-glance" aria-label="ROMAKON at a glance">
+                    <div><span class="n">{{ '{:,}'.format(holdings.records) if holdings else '300,000+' }}</span><span class="l">curated records</span></div>
+                    <div><span class="n">{{ holdings.span_years if holdings and holdings.span_years else '126' }} years</span><span class="l">of historical coverage</span></div>
+                    <div><span class="n">{{ '{:,}'.format(neo.records) if neo else '34,000+' }}</span><span class="l">asteroid close approaches</span></div>
+                    <div><span class="n">Since {{ kp.since if kp else '1932' }}</span><span class="l">geomagnetic history</span></div>
+                    <div><span class="n">3 hours</span><span class="l">between geomagnetic readings</span></div>
                     <div><span class="n">Daily</span><span class="l">refresh, checks and backup</span></div>
                 </div>
-                <table class="scale">
-                    <thead><tr><th>Dataset</th><th class="num">Records</th><th class="hide-sm">Coverage</th><th class="hide-sm">Updates</th></tr></thead>
+
+                <h2 id="inside">Inside ROMAKON</h2>
+                <p>Two research collections are live today. The rest of the inventory shows where the archive is heading; a collection is listed as live only when its records are in the archive and refreshed on a schedule.</p>
+                <table class="scale rk-inventory">
+                    <thead><tr><th>Research collection</th><th class="hide-sm">Coverage</th><th>Primary sources</th><th class="num hide-sm">Records</th><th>Status</th></tr></thead>
                     <tbody>
-                        {% for d in holdings.datasets %}
                         <tr>
-                            <td>{{ d.title }}<small>{{ d.sources|map(attribute='name')|join('; ') }}</small></td>
-                            <td class="num">{{ '{:,}'.format(d.records) }}</td>
-                            <td class="hide-sm">{{ d.since }} to {{ d.through }}</td>
-                            <td class="hide-sm">{{ d.cadence }}</td>
+                            <td>Asteroid close approaches to Earth<small>Within 0.05 au; updated daily, fully refreshed monthly</small></td>
+                            <td class="hide-sm">{% if neo %}{{ neo.since }} to {{ neo.through }}{% else %}1900 to present{% endif %}</td>
+                            <td>NASA/JPL</td>
+                            <td class="num hide-sm">{% if neo %}{{ '{:,}'.format(neo.records) }}{% else %}&mdash;{% endif %}</td>
+                            <td><span class="rk-status rk-status--live">Live</span></td>
                         </tr>
-                        {% endfor %}
+                        <tr>
+                            <td>Geomagnetic activity (Kp index)<small>Every three hours; updated every six hours</small></td>
+                            <td class="hide-sm">{% if kp %}{{ kp.since }} to {{ kp.through }}{% else %}1932 to present{% endif %}</td>
+                            <td>GFZ Potsdam; NOAA SWPC</td>
+                            <td class="num hide-sm">{% if kp %}{{ '{:,}'.format(kp.records) }}{% else %}&mdash;{% endif %}</td>
+                            <td><span class="rk-status rk-status--live">Live</span></td>
+                        </tr>
+                        <tr class="rk-planned">
+                            <td>Solar X-ray flares</td><td class="hide-sm">&mdash;</td><td>NOAA GOES</td><td class="num hide-sm">&mdash;</td>
+                            <td><span class="rk-status">In development</span></td>
+                        </tr>
+                        <tr class="rk-planned">
+                            <td>Voyager 1 magnetic field and plasma waves</td><td class="hide-sm">&mdash;</td><td>NASA SPDF; Planetary Data System</td><td class="num hide-sm">&mdash;</td>
+                            <td><span class="rk-status">Planned</span></td>
+                        </tr>
+                        <tr class="rk-planned">
+                            <td>Interstellar objects</td><td class="hide-sm">&mdash;</td><td>NASA/JPL Horizons; Minor Planet Center</td><td class="num hide-sm">&mdash;</td>
+                            <td><span class="rk-status">Planned</span></td>
+                        </tr>
+                        <tr class="rk-planned">
+                            <td>Orbital population and reentries</td><td class="hide-sm">&mdash;</td><td>Space-Track; CelesTrak</td><td class="num hide-sm">&mdash;</td>
+                            <td><span class="rk-status">Planned</span></td>
+                        </tr>
                     </tbody>
                 </table>
-                {% else %}
-                <p>Two curated datasets: Earth&rsquo;s geomagnetic activity every three hours since 1932, and every asteroid close approach to Earth within 0.05 au since 1900. Live figures are temporarily unavailable.</p>
-                {% endif %}
-                <p>We began building it in April 2026, and it is now refreshed every day. The records reach back a century because we gathered them from the agencies that made them; what is ours is everything done to them since.</p>
 
-                <h2 id="adds">What Romakon adds</h2>
-                <p>Every observation in Romakon belongs to, and remains freely available from, the agency that made it. The value is in what happens next:</p>
-                <div class="finding">
-                    <h3>Unified</h3>
-                    <p>Different agencies, formats and timelines, brought onto one timeline with one quality bar, so a reading from 1932 and one from last night can be compared directly.</p>
+                <p class="layer">ROMAKON Insights</p>
+                <h2 id="insights">What have we discovered?</h2>
+                <p>Each insight starts with a scientific question and answers it with a finding, the data behind it and the full research.</p>
+                <div class="rk-insights">
+                    <article class="rk-insight is-published">
+                        <div class="meta"><span>01 &middot; Asteroid research</span><span class="rk-status rk-status--live">Published Dec 22, 2026</span></div>
+                        <h3><a href="/field-notes/better-at-looking">Is our cosmic neighborhood becoming more dangerous, or are we becoming better observers?</a></h3>
+                        <p class="rk-figure"><strong>13</strong> recorded passes inside one lunar distance in the entire 1990s. <strong>189</strong> in 2025 alone.</p>
+                        <p>An investigation into observation bias, technological advancement and what historical records actually tell us. The count tracks discoveries (r&nbsp;=&nbsp;0.96), not asteroids.</p>
+                        <a class="rk-more" href="/field-notes/better-at-looking">Read the Field Note &rarr;</a>
+                    </article>
+                    <article class="rk-insight">
+                        <div class="meta"><span>02 &middot; Geomagnetic research</span><span class="rk-status">In preparation</span></div>
+                        <h3>Why do geomagnetic storms prefer the equinoxes?</h3>
+                        <p>An investigation spanning more than nine decades of geomagnetic measurements.</p>
+                    </article>
+                    <article class="rk-insight">
+                        <div class="meta"><span>03 &middot; Solar research</span><span class="rk-status">In preparation</span></div>
+                        <h3>Does the Sun have a 27-day memory?</h3>
+                        <p>Whether geomagnetic activity today can help anticipate activity one solar rotation later.</p>
+                    </article>
+                    <article class="rk-insight">
+                        <div class="meta"><span>04 &middot; Extreme events</span><span class="rk-status">In preparation</span></div>
+                        <h3>Why do the rarest geomagnetic storms arrive in clusters?</h3>
+                        <p>Extreme events, long periods of apparent calm, and what they mean for assessing rare risks.</p>
+                    </article>
                 </div>
-                <div class="finding">
-                    <h3>Corrected</h3>
-                    <p>Sources disagree in small ways that matter. GFZ and NOAA round the Kp index&rsquo;s thirds differently; left alone, that made readings at the strongest storm levels appear less than a quarter as often as they really did (31 instead of 143). Predicted asteroid passes that JPL later refines are replaced, never double-counted.</p>
-                </div>
-                <div class="finding">
-                    <h3>Current</h3>
-                    <p>Scheduled updates, freshness checks and nightly backups. Its health is public at <a href="/api/status">/api/status</a>.</p>
-                </div>
-                <div class="finding">
-                    <h3>Remembered</h3>
-                    <p>Sources revise their records as instruments and orbits improve, and keep only the latest version. Romakon&rsquo;s next step is to keep the versions they discard, a history that cannot be recreated later by anyone. As <a href="/field-notes/better-at-looking">Field Note 01</a> shows, a century-old record can change by 4% in eight months.</p>
-                </div>
+                <p class="note">Every insight is published as a <a href="/field-notes">Field Note</a>, with its aggregates in the public <a href="https://github.com/PSadasivam/romakon-insights" target="_blank" rel="noopener">romakon-insights</a> repository, archived at Zenodo: <a href="https://doi.org/10.5281/zenodo.25577019" target="_blank" rel="noopener">doi:10.5281/zenodo.25577019</a>.</p>
 
-                <h2 id="insights">What it has revealed</h2>
-                <ul class="notes-list">
-                    <li>
-                        <div class="meta">Field Note 01 &middot; Asteroids &middot; December 22, 2026</div>
-                        <h3><a href="/field-notes/better-at-looking">The Sky Didn&rsquo;t Get Busier. We Got Better at Looking.</a></h3>
-                        <p>Recorded passes closer than the Moon rose from 13 in the 1990s to 189 in 2025, in lockstep with discoveries (r = 0.96). The record measures our telescopes, not the asteroids.</p>
-                    </li>
-                    <li>
-                        <div class="meta">In preparation &middot; Space weather</div>
-                        <h3>Why storms prefer the equinoxes; the Sun&rsquo;s 27-day memory; the rarest storms come in clusters</h3>
-                        <p>Three notes from nine decades of geomagnetic readings.</p>
-                    </li>
-                </ul>
-                <p class="note">All notes: <a href="/field-notes">Field Notes from the Archive</a>.</p>
+                <p class="layer">Methodology</p>
+                <h2 id="method">How ROMAKON is built</h2>
+                <ol class="rk-steps">
+                    <li><span>01</span><h3>Collect</h3><p>Scheduled jobs gather observations from the agencies that made them: GFZ Potsdam, NOAA and NASA/JPL.</p></li>
+                    <li><span>02</span><h3>Unify</h3><p>Different formats and timelines become one timeline in universal time, with one quality bar, so a reading from 1932 and one from last night compare directly.</p></li>
+                    <li><span>03</span><h3>Correct</h3><p>Sources disagree in small ways that matter. GFZ and NOAA round Kp&rsquo;s thirds differently; left alone, the strongest storm readings appeared less than a quarter as often as they really did (31 instead of 143). Predicted asteroid passes that JPL refines are replaced, never double-counted.</p></li>
+                    <li><span>04</span><h3>Verify</h3><p>Daily quality checks for freshness, gaps, off-scale values and duplicates. The archive&rsquo;s health is public at <a href="/api/status">/api/status</a>.</p></li>
+                    <li><span>05</span><h3>Preserve</h3><p>Nightly backups to versioned storage. Next: keeping the versions sources revise and discard, a history no one can recreate later. A century-old record can change by 4% in eight months.</p></li>
+                    <li><span>06</span><h3>Derive and publish</h3><p>Findings, not records. Each insight states its method in plain language, links its public sources, and is archived with a permanent DOI.</p></li>
+                </ol>
 
+                <p class="layer">ROMAKON Predictions</p>
                 <h2 id="predictions">Predictions on the record</h2>
                 <p>A finding is strongest when it risks being wrong. Where we can, we register a dated prediction before the data exists and publish the result either way.</p>
                 <table class="scale">
@@ -131,12 +164,25 @@
                         </tr>
                     </tbody>
                 </table>
-                <p class="note">The record is also kept, timestamped by git, in the public <a href="https://github.com/PSadasivam/romakon-insights" target="_blank" rel="noopener">romakon-insights</a> repository, archived at Zenodo with a permanent DOI: <a href="https://doi.org/10.5281/zenodo.25577019" target="_blank" rel="noopener">doi:10.5281/zenodo.25577019</a>.</p>
+                <p class="note">Frozen at Zenodo in release v1.0.0: <a href="https://doi.org/10.5281/zenodo.25577020" target="_blank" rel="noopener">doi:10.5281/zenodo.25577020</a>.</p>
 
-                <h2 id="name">Why &ldquo;Romakon&rdquo;</h2>
-                <p>Around 505 CE in Ujjain, the astronomer Var&#257;hamihira wrote the <em>Pa&ntilde;casiddh&#257;ntik&#257;</em>, a summary of the five schools of astronomy then known in India. One was the <em>Romaka Siddh&#257;nta</em>, &ldquo;the doctrine of the Romans&rdquo;: astronomy that reached India from the Roman world and was reworked into a tradition of its own.</p>
-                <p>The original Romaka text is lost. It survives only because Var&#257;hamihira collected it, condensed it and kept it.</p>
-                <p>That is what this archive is for. It draws on the work of many agencies, curates it into something new, and keeps what would otherwise be lost. Romakon is our name for it, in that tradition.</p>
+                <h2 id="family">The ROMAKON family</h2>
+                <table class="scale">
+                    <thead><tr><th>Name</th><th>Purpose</th><th class="hide-sm">Status</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="/">Prabhu&rsquo;s Deep Space Labs</a></td><td>The independent research practice and parent identity</td><td class="hide-sm">Live</td></tr>
+                        <tr><td><strong>ROMAKON</strong></td><td>The curated astronomical research archive</td><td class="hide-sm">Live</td></tr>
+                        <tr><td><a href="#insights">ROMAKON Insights</a></td><td>Scientific findings and analytical research</td><td class="hide-sm">Live</td></tr>
+                        <tr><td><a href="/field-notes">Field Notes</a></td><td>Accessible, story-driven research publications</td><td class="hide-sm">Live</td></tr>
+                        <tr><td><a href="#predictions">ROMAKON Predictions</a></td><td>Dated, measurable, falsifiable predictions</td><td class="hide-sm">Live</td></tr>
+                        <tr><td>ROMAKON Intelligence</td><td>AI-assisted research and discovery</td><td class="hide-sm">Future</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 id="story">Why &ldquo;ROMAKON&rdquo;</h2>
+                <p>In the sixth century, the astronomer Var&#257;hamihira summarized the five schools of astronomy then known in India in the <em>Pa&ntilde;casiddh&#257;ntik&#257;</em>. One was the <em>Romaka Siddh&#257;nta</em>, &ldquo;the doctrine of the Romans&rdquo;: astronomy that reached India from the Greco-Roman world and was reworked into a tradition of its own. Its original text is lost; it survives because Var&#257;hamihira collected it and kept it.</p>
+                <p>ROMAKON is a modern name in that tradition: draw on the work of many, examine it from a new perspective, and keep what would otherwise be lost. The word ROMAKA has also been on my car&rsquo;s license plate for more than a decade, long before it needed to be a brand.</p>
+                <p><a class="rk-more" href="/romakon/story">Read the ROMAKON story &rarr;</a></p>
 
                 <div class="lesson">
                     <div class="lesson-title">Leadership Insight</div>
@@ -147,7 +193,7 @@
                 <ul>
                     <li><strong>Findings, not records.</strong> We publish insights, charts and aggregates. Every underlying observation is available from its source, linked below, so anyone can check our work.</li>
                     <li><strong>Methods in plain view.</strong> Each Field Note says which records, filters and statistics it used.</li>
-                    <li><strong>An open door for research.</strong> Students and researchers who want to pursue a question a note raises are welcome to reach out on <a href="https://www.linkedin.com/in/prabhusadasivam/" target="_blank" rel="noopener">LinkedIn</a>.</li>
+                    <li><strong>An open door for research.</strong> Students and researchers who want to pursue a question an insight raises are welcome to reach out on <a href="https://www.linkedin.com/in/prabhusadasivam/" target="_blank" rel="noopener">LinkedIn</a>.</li>
                 </ul>
 
                 <h2 id="sources">Sources and credits</h2>
@@ -155,27 +201,26 @@
                     <li>Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. and Morschhauser, A. (2021). The geomagnetic Kp index and derived indices of geomagnetic activity. <em>Space Weather</em>, 19, e2020SW002641. Data: GFZ German Research Centre for Geosciences, <a href="https://doi.org/10.5880/Kp.0001" target="_blank" rel="noopener">doi:10.5880/Kp.0001</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
                     <li>NOAA Space Weather Prediction Center. Planetary K-index (provisional values for the most recent days). <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">swpc.noaa.gov</a>. Public domain.</li>
                     <li>NASA/JPL Solar System Dynamics. Small-Body Database close-approach data. <a href="https://ssd-api.jpl.nasa.gov/doc/cad.html" target="_blank" rel="noopener">ssd-api.jpl.nasa.gov</a>. Public domain.</li>
-                    <li>On the name: Plofker, K. (2009). <em>Mathematics in India.</em> Princeton University Press; and Wikipedia, <a href="https://en.wikipedia.org/wiki/Pancha-siddhantika" target="_blank" rel="noopener">Pancha-siddhantika</a> and <a href="https://en.wikipedia.org/wiki/Romaka_Siddhanta" target="_blank" rel="noopener">Romaka Siddhanta</a>.</li>
+                    <li>On the name: O&rsquo;Connor, J. J. and Robertson, E. F. <em>Varahamihira</em>, MacTutor History of Mathematics, University of St Andrews (<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Varahamihira/" target="_blank" rel="noopener">mathshistory.st-andrews.ac.uk</a>); Neugebauer, O. and Pingree, D. (1970&ndash;71). <em>The Pa&ntilde;casiddh&#257;ntik&#257; of Var&#257;hamihira.</em> Copenhagen; Plofker, K. (2009). <em>Mathematics in India.</em> Princeton University Press.</li>
                 </ol>
-                <p class="note">Romakon is not affiliated with or endorsed by NASA, NOAA or GFZ.</p>
+                <p class="note">ROMAKON is not affiliated with or endorsed by NASA, NOAA or GFZ.</p>
             </article>
-            <aside class="essay-rail" aria-label="Key numbers and contents">
-                {% if holdings %}
-                <p class="rail-label">At a glance</p>
-                <dl class="rail-dates">
-                    <dt>{{ '{:,}'.format(holdings.records) }}</dt><dd>Records in the archive</dd>
-                    {% for d in holdings.datasets %}<dt>Since {{ d.since }}</dt><dd>{{ d.title }}</dd>{% endfor %}
-                </dl>
-                {% endif %}
+            <aside class="essay-rail" aria-label="Contents">
                 <p class="rail-label">On this page</p>
                 <ol>
-                    <li><a href="#holdings">What the archive holds</a></li>
-                    <li><a href="#adds">What Romakon adds</a></li>
-                    <li><a href="#insights">What it has revealed</a></li>
-                    <li><a href="#predictions">Predictions on the record</a></li>
-                    <li><a href="#name">Why &ldquo;Romakon&rdquo;</a></li>
-                    <li><a href="#sharing">How we share it</a></li>
+                    <li><a href="#glance">At a glance</a></li>
+                    <li><a href="#inside">Inside ROMAKON</a></li>
+                    <li><a href="#insights">Insights</a></li>
+                    <li><a href="#method">How it is built</a></li>
+                    <li><a href="#predictions">Predictions</a></li>
+                    <li><a href="#family">The ROMAKON family</a></li>
+                    <li><a href="#story">Why &ldquo;ROMAKON&rdquo;</a></li>
                     <li><a href="#sources">Sources and credits</a></li>
+                </ol>
+                <p class="rail-label">Read next</p>
+                <ol>
+                    <li><a href="/romakon/story">The ROMAKON story</a></li>
+                    <li><a href="/field-notes/better-at-looking">Field Note 01</a></li>
                 </ol>
             </aside>
         </div>
@@ -187,9 +232,9 @@
                 <div class="journey-teaser">This week, in the archive&rsquo;s historical context</div>
             </div>
             <div class="journey-next">
-                <div class="journey-label">Read the findings &rarr;</div>
-                <a href="/field-notes">Field Notes from the Archive</a>
-                <div class="journey-teaser">What a century of records reveals</div>
+                <div class="journey-label">The founding story &rarr;</div>
+                <a href="/romakon/story">Why ROMAKON?</a>
+                <div class="journey-teaser">An idea that began centuries ago</div>
             </div>
         </div>
 
@@ -199,7 +244,7 @@
             {'url': 'https://ssd-api.jpl.nasa.gov/doc/cad.html', 'label': 'JPL Close-Approach Data', 'external': True}
         ] %}
         {% set data_credit = 'Kp: GFZ Potsdam (CC BY 4.0) and NOAA SWPC; close approaches: NASA/JPL SBDB' %}
-        {% set disclaimer = 'Romakon is a trademark of Prabhu Sadasivam. Independent research; not affiliated with or endorsed by NASA, NOAA or GFZ. Kp data from GFZ Potsdam under CC BY 4.0; NASA and NOAA data are public domain.' %}
+        {% set disclaimer = 'ROMAKON is a trademark of Prabhu Sadasivam. Independent research; not affiliated with or endorsed by NASA, NOAA or GFZ. Kp data from GFZ Potsdam under CC BY 4.0; NASA and NOAA data are public domain.' %}
         {% include '_footer.html' %}
     </div>
     {% include '_scroll_top.html' %}
