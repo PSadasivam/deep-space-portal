@@ -20,6 +20,7 @@ HOLDINGS = {
          'sources': [{'name': 'GFZ German Research Centre for Geosciences, Potsdam'}, {'name': 'NOAA Space Weather Prediction Center'}]},
         {'key': 'neo', 'title': 'Asteroid close approaches to Earth (within 0.05 au)', 'records': 34012,
          'first_utc': '1900-01-04T22:25:00Z', 'last_utc': '2026-12-23T11:21:00Z',
+         'predicted': 21, 'predicted_through_utc': '2027-01-17T19:48:00Z',
          'cadence': 'Updated daily; fully refreshed monthly as orbits improve',
          'sources': [{'name': 'NASA/JPL Solar System Dynamics'}]},
     ],
@@ -44,7 +45,8 @@ def test_page_shows_live_holdings_and_credits(client, monkeypatch):
     html = client.get('/romakon').get_data(as_text=True)
     for text in ('ROMAKON<span class="tm">&trade;</span>', '311,531', '277,519', '34,012', '1932 to Dec 22, 2026',
                  '1900 to Dec 23, 2026', 'last refreshed Dec 23, 2026, 01:30 UTC', 'doi.org/10.5880/Kp.0001',
-                 'CC BY 4.0', 'Romaka Siddh', 'href="/field-notes/better-at-looking"', 'Since 1932', 'Planned'):
+                 'CC BY 4.0', 'Romaka Siddh', 'href="/field-notes/better-at-looking"', 'Since 1932', 'Planned',
+                 '+ 21 predicted, to Jan 17, 2027', 'id="counting"', '2026 XM12'):
         assert text in html
 
 

@@ -463,13 +463,17 @@ def test_status_reports_baseline_freshness(client, monkeypatch):
         {'source': 'kp', 'last_ingested_utc': iso(now), 'last_run_utc': iso(now - datetime.timedelta(hours=3)),
          'last_status': 'ok', 'rows': 277517},
         {'source': 'neo_ca', 'last_ingested_utc': iso(now), 'last_run_utc': iso(now - datetime.timedelta(days=3)),
-         'last_status': 'ok', 'rows': 34029},
+         'last_status': 'ok', 'rows': 34029, 'rows_recorded': 34008, 'rows_predicted': 21,
+         'predicted_through_utc': '2027-01-17T19:48:00Z'},
     ])
     monkeypatch.setattr(portal_app, '_romakon', lambda: fake)
     body = client.get('/api/status').get_json()
     assert body['baselines']['sources']['kp']['stale'] is False
     assert body['baselines']['sources']['neo_ca']['stale'] is True
     assert body['baselines']['sources']['kp']['rows'] == 277517
+    neo = body['baselines']['sources']['neo_ca']
+    assert neo['rows'] == neo['rows_recorded'] + neo['rows_predicted']  # held = recorded + predicted
+    assert body['baselines']['counting'].endswith('/romakon#counting')
     assert body['baselines_ok'] is False
 
     monkeypatch.setattr(portal_app, '_romakon', lambda: None)
