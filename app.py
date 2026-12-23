@@ -715,7 +715,7 @@ def field_note_better_at_looking():
 
 @app.route('/romakon')
 def romakon():
-    """Romakon, the curated archive behind the Field Notes, described in aggregate only (ADR-008, ADR-009)."""
+    """ROMAKON, the curated archive behind the Field Notes, described in aggregate only (ADR-008, ADR-009)."""
     holdings, rk = None, _romakon()
     if rk is not None:
         try:
@@ -732,7 +732,15 @@ def romakon():
         if holdings.get('last_refresh_utc'):
             ts = datetime.datetime.fromisoformat(holdings['last_refresh_utc'].replace('Z', '+00:00'))
             holdings['refreshed'] = f'{us_date(holdings["last_refresh_utc"])}, {ts:%H:%M} UTC'
+        starts = [int(d['since']) for d in holdings['datasets'] if d.get('since')]
+        holdings['span_years'] = datetime.datetime.now(datetime.timezone.utc).year - min(starts) if starts else None
+        holdings['by_key'] = {d['key']: d for d in holdings['datasets']}
     return render_template('romakon.html', holdings=holdings)
+
+@app.route('/romakon/story')
+def romakon_story():
+    """Why ROMAKON: the founding story behind the archive's name."""
+    return render_template('romakon_story.html')
 
 @app.route('/ai-index')
 def ai_index():
@@ -757,6 +765,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/voyager-story', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/voyager-light-day', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/romakon', 'priority': '0.9', 'changefreq': 'daily', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/romakon/story', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/field-notes', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/field-notes/better-at-looking', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
@@ -2260,7 +2269,7 @@ def api_status():
     })
 
 
-# Romakon, the private curated archive (ADR-009). The server points ROMAKON_HOME at its checkout; the
+# ROMAKON, the private curated archive (ADR-009). The server points ROMAKON_HOME at its checkout; the
 # portal sees only the romakon.py interface (aggregates), and every page works without it.
 ROMAKON_HOME = os.environ.get('ROMAKON_HOME', '')
 _BASELINE_STALE_AFTER = datetime.timedelta(days=2)
@@ -2361,7 +2370,7 @@ def _neo_context(miss_au):
 
 
 def _baseline_freshness():
-    """Per-source ingest state from the Romakon archive, read-only; never raises."""
+    """Per-source ingest state from the ROMAKON archive, read-only; never raises."""
     rk = _romakon()
     if rk is None:
         return {'available': False, 'reason': 'archive not available'}

@@ -1,0 +1,56 @@
+{# ROMAKON identity styles shared by /romakon and /romakon/story (editorial system, ADR-006: rules, not boxes; one teal accent). #}
+<style>
+    .rk-header { padding-bottom: 8px; }
+    .rk-wordmark { font-size: clamp(2.6rem, 7vw, 4.4rem) !important; font-weight: 800; letter-spacing: 0.14em; line-height: 1.05; margin-bottom: 4px !important; padding-left: 0.14em; }
+    .rk-wordmark .tm, .tm { font-size: 0.32em; vertical-align: super; font-weight: 500; letter-spacing: 0; margin-left: 0.15em; }
+    body .header .rk-say { color: #8b97ab; font-size: 0.9rem; letter-spacing: 0.06em; margin: 0 0 18px; }
+    body .header .rk-say em { color: #b8c2d4; }
+    body .header .rk-tagline { color: #80e5dc; font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 600; margin: 0 0 8px; }
+    .rk-quote { max-width: 52rem; margin: 18px 0 34px; padding: 6px 0 6px 26px; border-left: 3px solid #4ecdc4; }
+    .rk-quote p { color: #eef2f8; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.6; font-style: italic; }
+    .rk-quote cite { display: block; margin-top: 10px; color: #80e5dc; font-style: normal; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .rk-quote cite::before { content: "\2014\00a0"; }
+
+    .rk-glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 30px; margin: 8px 0 34px; }
+    .rk-glance div { padding-top: 12px; border-top: 2px solid rgba(78,205,196,0.55); }
+    .rk-glance .n { display: block; color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .rk-glance .l { color: #b8c2d4; font-size: 0.9rem; line-height: 1.45; }
+
+    .scale td small { display: block; color: #8b97ab; font-size: 0.85em; }
+    .rk-inventory .rk-planned td { color: #8b97ab; }
+    .rk-status { display: inline-block; padding: 2px 9px; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; color: #a8b3c7; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+    .rk-status--live { color: #80e5dc; border-color: rgba(78,205,196,0.5); }
+
+    .rk-insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 34px; margin: 18px 0 20px; }
+    .rk-insight { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14); }
+    .rk-insight.is-published { grid-column: 1 / -1; border-top: 2px solid #4ecdc4; }
+    .rk-insight .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #80e5dc; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+    .rk-insight .meta .rk-status { letter-spacing: 0.04em; text-transform: none; }
+    .article .rk-insight h3 { margin: 0 0 8px; font-size: 1.12em; line-height: 1.4; }
+    .article .rk-insight.is-published h3 { font-size: 1.3em; }
+    .article .rk-insight h3 a { color: #fff; border-bottom: 0; }
+    .article .rk-insight h3 a:hover { color: #80e5dc; }
+    .article .rk-insight p { font-size: 0.98em; margin-bottom: 10px; }
+    .article .rk-figure { color: #d4dcea; }
+    .article .rk-figure strong { color: #fff; font-size: 1.5em; font-variant-numeric: tabular-nums; }
+    .article a.rk-more { font-weight: 600; border-bottom: 0; }
+
+    .rk-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 30px; margin: 18px 0 28px !important; counter-reset: none; }
+    .rk-steps li { margin: 0 !important; padding-top: 12px; border-top: 2px solid rgba(78,205,196,0.55); }
+    .rk-steps span { color: #80e5dc; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; }
+    .article .rk-steps h3 { margin: 4px 0 6px; font-size: 1.08em; }
+    .article .rk-steps p { font-size: 0.93em; line-height: 1.6; margin-bottom: 0; color: #c5cfdf; }
+
+    .rk-arc { list-style: none; margin: 18px 0 26px !important; border-left: 2px solid rgba(78,205,196,0.45); }
+    .rk-arc li { position: relative; margin: 0 0 16px !important; padding-left: 22px; }
+    .rk-arc li::before { content: ""; position: absolute; left: -6px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: #4ecdc4; }
+    .rk-arc li.is-now::before { background: #ffd700; box-shadow: 0 0 0 5px rgba(255,215,0,0.15); }
+    .rk-arc strong { color: #fff; }
+    .rk-signature { margin: 30px 0 6px; color: #80e5dc; font-style: italic; font-size: 1.05em; }
+
+    @media (max-width: 760px) {
+        .rk-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .rk-insights, .rk-steps { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) { .scale .hide-sm { display: none; } .rk-wordmark { letter-spacing: 0.08em; } }
+</style>

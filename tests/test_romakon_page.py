@@ -1,4 +1,4 @@
-"""Romakon showcase page and the ADR-009 boundary: aggregates in public, internals private."""
+"""ROMAKON showcase page and the ADR-009 boundary: aggregates in public, internals private."""
 
 import pathlib
 import re
@@ -42,9 +42,9 @@ def client():
 def test_page_shows_live_holdings_and_credits(client, monkeypatch):
     monkeypatch.setattr(portal_app, '_romakon', lambda: FakeRomakon())
     html = client.get('/romakon').get_data(as_text=True)
-    for text in ('Romakon<span class="tm">&trade;</span>', '311,531', '277,519', '1932 to Dec 22, 2026',
+    for text in ('ROMAKON<span class="tm">&trade;</span>', '311,531', '277,519', '34,012', '1932 to Dec 22, 2026',
                  '1900 to Dec 23, 2026', 'last refreshed Dec 23, 2026, 01:30 UTC', 'doi.org/10.5880/Kp.0001',
-                 'CC BY 4.0', 'Romaka Siddh', 'href="/field-notes/better-at-looking"'):
+                 'CC BY 4.0', 'Romaka Siddh', 'href="/field-notes/better-at-looking"', 'Since 1932', 'Planned'):
         assert text in html
 
 
@@ -53,7 +53,7 @@ def test_page_tells_the_story_without_the_archive(client, monkeypatch):
     resp = client.get('/romakon')
     html = resp.get_data(as_text=True)
     assert resp.status_code == 200
-    assert 'Live figures are temporarily unavailable' in html and 'Why &ldquo;Romakon&rdquo;' in html
+    assert '300,000+' in html and 'Why &ldquo;ROMAKON&rdquo;' in html and 'Live figures' not in html
 
 
 def test_romakon_is_discoverable(client):
@@ -84,3 +84,19 @@ def test_insights_doi_is_cited(client, monkeypatch):
     assert 'https://doi.org/10.5281/zenodo.25577019' in client.get('/romakon').get_data(as_text=True)
     note = client.get('/field-notes/better-at-looking').get_data(as_text=True)
     assert 'https://doi.org/10.5281/zenodo.25577020' in note and 'https://doi.org/10.5281/zenodo.25577019' in note
+
+
+def test_story_page_tells_the_founding_story(client):
+    html = client.get('/romakon/story').get_data(as_text=True)
+    for text in ('Why ROMAKON?', 'ROMAKA', 'ROH-mah-kon', 'Metonic cycle', 'Neugebauer', 'href="/mars"', 'href="/andromeda"'):
+        assert text in html
+    assert '505' not in html  # the Pancasiddhantika is dated to the sixth century, not a single year
+
+
+def test_header_and_home_give_romakon_its_own_identity(client):
+    html = client.get('/').get_data(as_text=True)
+    bar = re.search(r'<header id="site-bar">(.*?)</header>', html, re.S)[1]
+    assert 'href="/romakon"' in bar and 'ROMAKON<sup>&trade;</sup>' in bar
+    band = re.search(r'<section class="romakon-band"(.*?)</section>', html, re.S)[1]
+    for href in ('/romakon', '/romakon#insights', '/romakon#method', '/romakon/story'):
+        assert f'href="{href}"' in band

@@ -6,10 +6,10 @@
 
 ## Table of Contents
 
-1–12. The curated archive (Romakon) — private; see below
+1–12. The curated archive (ROMAKON) — private; see below
 13. [Web Portal Threat Model (deep_space_portal)](#13-web-portal-threat-model-deep_space_portal)
 
-## 1–12. The curated archive (Romakon)
+## 1–12. The curated archive (ROMAKON)
 
 The threat model for the curated archive (its storage, ingest, backups, secrets, supply chain and incident response) lives in the archive's private repository, as [ADR-009](./romakon-adr.md) requires. Its public surface is covered in section 13: the portal reads it only through the `romakon.py` interface, which returns aggregates, and ADR-008 forbids downloads, row-level endpoints and rankings of caller-supplied values.
 

@@ -2,7 +2,7 @@
 
 **Status:** Accepted · December 22, 2026 · Section 5 superseded by [ADR-009](./romakon-adr.md) on December 23, 2026
 **Owner:** Prabhu Sadasivam
-**Applies to:** the curated corpus, named Romakon in ADR-009 (historical baselines and the planned vintage archive), every
+**Applies to:** the curated corpus, named ROMAKON in ADR-009 (historical baselines and the planned vintage archive), every
 page and API on prabhusadasivam.com that draws on it, its backups, and any future export or
 integration.
 **Builds on:** ADR-006 (every figure states its provenance) and ADR-007 (US English).

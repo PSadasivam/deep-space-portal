@@ -14,7 +14,8 @@ SECTIONS = {
     "/near-earth/live-orbit": "Near-Earth Space",
     "/andromeda": "Research", "/andromeda/forecast": "Research", "/andromeda/dr4-update": "Research",
     "/atlas": "Research", "/blackhole": "Research", "/mars": "Research",
-    "/field-notes": "Research", "/field-notes/better-at-looking": "Research", "/romakon": "Research",
+    "/field-notes": "ROMAKON", "/field-notes/better-at-looking": "ROMAKON", "/romakon": "ROMAKON",
+    "/romakon/story": "ROMAKON",
     "/andromeda/leadership": "Leadership",
     "/architecture": None,
 }

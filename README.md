@@ -167,9 +167,9 @@ names, existing identifiers). Check before opening a PR:
 .\.venv\Scripts\python.exe scripts\check_us_english.py
 ```
 
-### Romakon, the curated archive (ADR-008, ADR-009)
+### ROMAKON, the curated archive (ADR-008, ADR-009)
 
-The site's historical context comes from **Romakon**, our curated archive of a century of space
+The site's historical context comes from **ROMAKON**, our curated archive of a century of space
 records. It is a proprietary asset: the site shares what it shows (rankings, aggregates, coverage and
 freshness), never the records. There are no downloads, no row-level or bulk endpoints, and no
 endpoints that rank caller-supplied values. The archive's code and schema are private; the portal
@@ -182,7 +182,7 @@ in the public [romakon-insights](https://github.com/PSadasivam/romakon-insights)
 ### Zenodo releases (ADR-010)
 
 `romakon-insights` and `andromeda-research` are connected to Zenodo: each GitHub release becomes a
-permanent, public record with a DOI (Romakon Insights: [10.5281/zenodo.25577019](https://doi.org/10.5281/zenodo.25577019)).
+permanent, public record with a DOI (ROMAKON Insights: [10.5281/zenodo.25577019](https://doi.org/10.5281/zenodo.25577019)).
 Releases are deliberate research milestones and follow the checklist in
 [docs/zenodo-adr.md](docs/zenodo-adr.md). This repository and the private archive are never connected.
 
@@ -192,7 +192,7 @@ Releases are deliberate research milestones and follow the checklist in
 |------------|---------|
 | [deep-space-portal](https://github.com/PSadasivam/deep-space-portal) | Web portal (this repo) |
 | [voyager1-analysis](https://github.com/PSadasivam/voyager1-analysis) | Voyager 1 science modules |
-| [romakon-insights](https://github.com/PSadasivam/romakon-insights) | Field Notes, published aggregates and the predictions record from the Romakon archive |
+| [romakon-insights](https://github.com/PSadasivam/romakon-insights) | Field Notes, published aggregates and the predictions record from the ROMAKON archive |
 
 ## Documentation
 
