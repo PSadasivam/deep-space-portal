@@ -26,11 +26,15 @@ def test_index_lists_the_note(client):
 def test_note_states_its_figures_sources_and_prediction(client):
     html = client.get(NOTE).get_data(as_text=True)
     assert html.count("34,034 passes in all") == 1 and "as &ldquo;34,034 passes in all&rdquo;" in html  # only quoted in the correction
-    for fact in ("0.96", "93.5%", "1,682", "34,009 recorded", 'id="correction"', "Prediction, registered December 22, 2026", "March 31, 2028",
+    assert "by 4%" not in html and "+4%" not in html  # stated precisely: 3.9%, with its snapshots
+    for fact in ("0.96", "93.5%", "1,682", "34,009 recorded", 'id="correction"', "up 3.9%", "retroactive_growth.csv", "Prediction, registered December 22, 2026", "March 31, 2028",
                  "https://ssd-api.jpl.nasa.gov/doc/cad.html", "https://cneos.jpl.nasa.gov/stats/",
                  "/images/field_note_01_close_approaches.png"):
         assert fact in html
-    assert not re.search(r'href="[^"]*(\.db|\.sqlite|\.csv|download)|<a [^>]*\bdownload\b', html)
+    # ADR-008: no archive downloads. Published aggregates may be linked only from the public insights repository.
+    assert not re.search(r'href="[^"]*(\.db|\.sqlite)|<a [^>]*\bdownload\b', html)
+    for href in re.findall(r'href="([^"]*(?:\.csv|download)[^"]*)"', html):
+        assert href.startswith('https://github.com/PSadasivam/romakon-insights/'), href
 
 
 def test_chart_image_is_served(client):

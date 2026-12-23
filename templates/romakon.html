@@ -73,6 +73,31 @@
                     <div><span class="n">Daily</span><span class="l">refresh, checks and backup</span></div>
                 </div>
 
+                <h2 id="reveals">What curation reveals</h2>
+                <p>Record counts show the archive&rsquo;s size. These show what careful curation finds.</p>
+                <div class="rk-reveals">
+                    <div>
+                        <span class="n">0.96</span>
+                        <p>Correlation between recorded asteroid passes closer than the Moon and new asteroid discoveries, 2000&ndash;2025. The record measures our telescopes, not the asteroids.</p>
+                        <a href="/field-notes/better-at-looking">Field Note 01 &rarr;</a>
+                    </div>
+                    <div>
+                        <span class="n">31 &rarr; 143</span>
+                        <p>Readings at Kp 9&minus; or higher since 1932. A query using NOAA&rsquo;s rounding (8.67) against GFZ&rsquo;s values (8.667) finds only the 31 at Kp 9; reconciling the two conventions finds all 143.</p>
+                        <a href="#method">How we correct &rarr;</a>
+                    </div>
+                    <div>
+                        <span class="n">+3.9%</span>
+                        <p>Growth of the 1900&ndash;1909 close-approach record between our April 30 and December 22, 2026 snapshots (932 &rarr; 968), as newly found asteroids add history. Only a kept snapshot can show it.</p>
+                        <a href="https://github.com/PSadasivam/romakon-insights/blob/main/field-notes/01-better-at-looking/data/retroactive_growth.csv" target="_blank" rel="noopener">Decade-by-decade data &rarr;</a>
+                    </div>
+                    <div>
+                        <span class="n">2028</span>
+                        <p>First scheduled scoring of a published ROMAKON prediction, against data as of March 31, 2028. Registered before the data exists, and archived with a permanent DOI.</p>
+                        <a href="#predictions">The prediction &rarr;</a>
+                    </div>
+                </div>
+
                 <h2 id="inside">Inside ROMAKON</h2>
                 <p>Two research collections are live today. The rest of the inventory shows where the archive is heading; a collection is listed as live only when its records are in the archive and refreshed on a schedule.</p>
                 <table class="scale rk-inventory">
@@ -156,7 +181,7 @@
                     <li><span>02</span><h3>Unify</h3><p>Different formats and timelines become one timeline in universal time, with one quality bar, so a reading from 1932 and one from last night compare directly.</p></li>
                     <li><span>03</span><h3>Correct</h3><p>Sources disagree in small ways that matter. GFZ and NOAA round Kp&rsquo;s thirds differently; left alone, the strongest storm readings appeared less than a quarter as often as they really did (31 instead of 143). Predicted asteroid passes that JPL refines are replaced, never double-counted.</p></li>
                     <li><span>04</span><h3>Verify</h3><p>Daily quality checks for freshness, gaps, off-scale values and duplicates. The archive&rsquo;s health is public at <a href="/api/status">/api/status</a>.</p></li>
-                    <li><span>05</span><h3>Preserve</h3><p>Nightly backups to versioned storage. Next: keeping the versions sources revise and discard, a history no one can recreate later. A century-old record can change by 4% in eight months.</p></li>
+                    <li><span>05</span><h3>Preserve</h3><p>Nightly backups to versioned storage. Next: keeping the versions sources revise and discard, a history no one can recreate later. Our April 2026 snapshot already shows why: the 1900&ndash;1909 record has since grown 3.9%.</p></li>
                     <li><span>06</span><h3>Derive and publish</h3><p>Findings, not records. Each insight states its method in plain language, links its public sources, and is archived with a permanent DOI.</p></li>
                 </ol>
 
@@ -218,6 +243,7 @@
                 <p class="rail-label">On this page</p>
                 <ol>
                     <li><a href="#glance">At a glance</a></li>
+                    <li><a href="#reveals">What curation reveals</a></li>
                     <li><a href="#inside">Inside ROMAKON</a></li>
                     <li><a href="#insights">Insights</a></li>
                     <li><a href="#method">How it is built</a></li>
