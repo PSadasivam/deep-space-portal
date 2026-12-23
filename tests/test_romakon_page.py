@@ -109,3 +109,11 @@ def test_header_and_home_give_romakon_its_own_identity(client):
 def test_default_footer_states_licenses_accurately(client, path):
     footer = re.search(r'<footer id="site-footer">(.*?)</footer>', client.get(path).get_data(as_text=True), re.S)[1]
     assert 'All data used under public domain' not in footer and 'CC BY 4.0' in footer
+
+
+def test_explore_paths_replace_the_brand_table(client, monkeypatch):
+    monkeypatch.setattr(portal_app, '_romakon', lambda: None)
+    html = client.get('/romakon').get_data(as_text=True)
+    explore = re.search(r'<nav class="rk-explore"(.*?)</nav>', html, re.S)[1]
+    assert re.findall(r'href="([^"]+)"', explore) == ['#inside', '#insights', '#predictions', '/romakon/story']
+    assert 'ROMAKON Intelligence' not in html and 'The ROMAKON family' not in html
