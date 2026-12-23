@@ -179,6 +179,13 @@ page works without it. Upstream sources are always credited and linked. See
 including their pull-request checklists. Findings are published at `/romakon`, in the Field Notes and
 in the public [romakon-insights](https://github.com/PSadasivam/romakon-insights) repository.
 
+### Zenodo releases (ADR-010)
+
+`romakon-insights` and `andromeda-research` are connected to Zenodo: each GitHub release becomes a
+permanent, public record with a DOI (Romakon Insights: [10.5281/zenodo.25577019](https://doi.org/10.5281/zenodo.25577019)).
+Releases are deliberate research milestones and follow the checklist in
+[docs/zenodo-adr.md](docs/zenodo-adr.md). This repository and the private archive are never connected.
+
 ## Related Repositories
 
 | Repository | Purpose |
