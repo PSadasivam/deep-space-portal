@@ -53,7 +53,10 @@ Brand family:
 | ROMAKON Insights | Scientific findings and analytical research (`romakon-insights`) |
 | Field Notes | Accessible, story-driven research publications |
 | ROMAKON Predictions | Dated, measurable, falsifiable predictions |
-| ROMAKON Intelligence | Future: AI-assisted research and discovery (not yet built; label it "Future") |
+| ROMAKON Intelligence | Reserved: AI-assisted research and discovery. Not shown publicly until it has demonstrable research capabilities |
+
+The family above is an internal naming guide. Public pages present it to visitors as four paths only:
+The Archive, Insights, Predictions and Our Story (`/romakon#explore`).
 
 Usage rules:
 - Mark the name **ROMAKON™** at its first prominent use on a page and in the site header until it is
