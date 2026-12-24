@@ -41,7 +41,7 @@ def test_note_states_its_figures_sources_and_prediction(client):
 def test_note_02_states_its_measurement_causes_and_uncertainty(client):
     html = client.get(NOTE_02).get_data(as_text=True)
     for fact in ("932", "968", "+3.9%", "10,820", "11,339", "31,440", "32,190", "New discoveries: 15", "known asteroids: 16",
-                 "Other newcomers: 9", "Removals: 4", "406 of 553", "&plusmn;10.9 hours", "2026 PS9", "April 30, 2027",
+                 "Other newcomers: 9", "Removals: 4", "406 of 553", "&plusmn;10.9 hours", "2026 PS9", "April 30, 2027", "10.5281/zenodo.25584672",
                  "How often do we revisit them when our understanding of the past changes?",
                  "https://ssd-api.jpl.nasa.gov/doc/cad.html", "/images/field_note_02_past_changing.png"):
         assert fact in html, fact
