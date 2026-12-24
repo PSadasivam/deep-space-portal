@@ -713,6 +713,11 @@ def field_note_better_at_looking():
     """Field Note 01: recorded close approaches track discoveries, not asteroids."""
     return render_template('field_note_better_at_looking.html')
 
+@app.route('/field-notes/past-still-changing')
+def field_note_past_still_changing():
+    """Field Note 02: the recorded history of close approaches keeps changing, measured between two snapshots."""
+    return render_template('field_note_past_still_changing.html')
+
 @app.route('/romakon')
 def romakon():
     """ROMAKON, the curated archive behind the Field Notes, described in aggregate only (ADR-008, ADR-009)."""
@@ -769,6 +774,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/romakon/story', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/field-notes', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/field-notes/better-at-looking', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/field-notes/past-still-changing', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth', 'priority': '0.9', 'changefreq': 'hourly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth/orbital-density', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/near-earth/live-orbit', 'priority': '0.8', 'changefreq': 'daily', 'lastmod': today},
