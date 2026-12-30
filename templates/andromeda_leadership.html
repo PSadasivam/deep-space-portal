@@ -3,6 +3,7 @@
 {% set title = 'Beyond Andromeda: The Courage to Reconsider' %}
 {% set description = 'Seven leadership lessons from Andromeda research on strategic conviction, enterprise transformation, AI-enabled development and intellectual humility.' %}
 {% set published = '2026-12-20' %}
+{% set modified = '2026-12-30' %}
 {% set essay %}{% include '_andromeda_leadership_essay.html' %}{% endset %}
 {% set word_count = (essay|replace('</', ' </'|safe)|striptags).split()|length %}
 {% set sections = [
@@ -32,7 +33,7 @@
     <meta property="og:image" content="https://prabhusadasivam.com/images/andromeda_dr4_pericentre.png">
     <meta property="og:image:alt" content="Deep Space Labs' common-scale schematic of recorded first-pericenter medians; not galaxy trajectories.">
     <meta property="article:published_time" content="{{ published }}">
-    <meta property="article:modified_time" content="{{ published }}">
+    <meta property="article:modified_time" content="{{ modified }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ title }}">
     <meta name="twitter:description" content="{{ description }}">
@@ -42,7 +43,7 @@
     {{ {
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': title, 'description': description, 'url': canonical,
-        'mainEntityOfPage': canonical, 'datePublished': published, 'dateModified': published,
+        'mainEntityOfPage': canonical, 'datePublished': published, 'dateModified': modified,
         'articleSection': 'Technology Leadership \u00b7 Scientific Thinking \u00b7 Enterprise Transformation',
         'genre': 'Personal commentary', 'wordCount': word_count,
         'author': {'@type': 'Person', 'name': 'Prabhu Sadasivam', 'url': 'https://prabhusadasivam.com/',
@@ -167,6 +168,8 @@
             <h2>Continue exploring</h2>
             <ul>
                 <li><a href="/andromeda/dr4-update">Scientific findings, sources and reproducibility &rarr;</a></li>
+                <li><a href="/andromeda/stress-tests">Stress-testing the forecast (Stage 3) &rarr;</a></li>
+                <li><a href="/andromeda/three-clocks">Three clocks: the Sun, Earth and the galaxies (Stage 4) &rarr;</a></li>
                 <li><a href="/andromeda">Andromeda research overview &rarr;</a></li>
                 <li><a href="/voyager-story">The Voyager Story &rarr;</a></li>
                 <li><a href="/#pdsl">About Prabhu&rsquo;s Deep Space Labs &rarr;</a></li>
