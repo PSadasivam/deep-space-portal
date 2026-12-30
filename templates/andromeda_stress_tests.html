@@ -64,7 +64,7 @@
             <li><strong>One number explains the headline flip.</strong> Of the {{ '%.1f'|format(fac.total.pp) }}-point gap between the 2025 (&ldquo;coin flip&rdquo;) and 2026 (&ldquo;likely&rdquo;) forecasts, Andromeda&rsquo;s measured sideways motion accounts for <strong>{{ '%.1f'|format(fac.shapley.A.pp) }}</strong>.</li>
             <li><strong>&ldquo;Merger&rdquo; is partly a definition.</strong> On identical simulated paths, changing the distance that counts as a merger moves the answer by up to {{ '%.0f'|format(-dfn.event_fractions.s20_signed.e10 * 100 + dfn.event_fractions.s20_signed.e20 * 100) }} points. Changing how small galaxies are absorbed barely matters.</li>
             <li><strong>The Large Magellanic Cloud matters; the Sun&rsquo;s exact position does not.</strong></li>
-            <li><strong>We report what failed.</strong> One validation tolerance failed. Our port does not reproduce the 2025 paper&rsquo;s headline within our own tolerance. The systematic-floor hypothesis is not supported on its registered measure.</li>
+            <li><strong>We report what failed.</strong> One validation tolerance failed, and the systematic-floor hypothesis is not supported on its registered measure. We also published, and then retracted, a mistaken claim that our port misses the 2025 paper&rsquo;s headline (<a href="#reproduction">see below</a>).</li>
         </ul>
         <p>All experiments were <a href="https://github.com/PSadasivam/andromeda-research/issues/7" target="_blank" rel="noopener">registered publicly before they ran</a>. These are diagnostics of the frozen model, not new forecasts; the <a href="/andromeda/forecast">90.1% pre-DR4 reference</a> and the <a href="/andromeda/dr4-update">DR4 update</a> are unchanged.</p>
     </div>
@@ -147,9 +147,20 @@
     {% set fs = d.floor.c10_sawala.limitation %}
     <p>We tested whether a realistic systematic &ldquo;floor&rdquo; in Gaia measurements (the systematic uncertainty quoted with the DR4 Andromeda measurement) limits how much sharper random precision can settle the forecast. <strong>On the measure we registered in advance, it does not:</strong> the effect is {{ '%.1f'|format(100 * fw.primary_5_95) }} and {{ '%.1f'|format(100 * fs.primary_5_95) }} points for the two halo assumptions, below our 5-point threshold. The reason is instructive. Even with very precise Andromeda motions, the model&rsquo;s forecast almost never rises above 95%, because the galaxies&rsquo; masses and halos remain uncertain. On a secondary measure (a 10&ndash;90% band), the floor leaves about {{ '%.0f'|format(100 * fw.secondary_10_90) }} points more outcomes unsettled. That is reported as a secondary result, not a confirmed hypothesis.</p>
 
-    <h2 id="reproduction">A correction to our own record</h2>
+    <h2 id="reproduction">A correction to our own correction</h2>
     {% set sw = d.sawala_50000 %}
-    <p>The 2025 paper reports 54% from <strong>50,000</strong> futures; we had compared against it as if it came from 2,500. Rerunning with 50,000 gives <strong>{{ '%.2f'|format(100 * sw.fraction) }}%</strong>, which is {{ '%.1f'|format(-sw.difference_pp) }} points low and outside our own tolerance. <strong>We therefore do not claim to reproduce that headline number.</strong> The cause is untested; library versions are one candidate. Our <a href="/andromeda/forecast">pre-DR4 forecast</a> rests on the 2026 configuration, which does reproduce (90.1% versus 90%). The <a href="{{ research }}/docs/reproduction-log.md" target="_blank" rel="noopener">reproduction log</a> carries a dated addendum; the original record is unchanged.</p>
+    {% set f2 = d.sawala_figure2 %}
+    <p>When this page was first published, it said our port does not reproduce the 2025 paper&rsquo;s headline 54%. The paper&rsquo;s text says its main model used 50,000 simulated futures, so we compared 54% with our own 50,000-future run ({{ '%.2f'|format(100 * sw.fraction) }}%) and found a gap. <strong>That comparison was wrong.</strong> Tracing the number to the code that draws the paper&rsquo;s Figure 2 showed the 54% comes from 2,500-future runs. At that size, all four of the figure&rsquo;s percentages reproduce:</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable Sawala reproduction table" tabindex="0">
+        <table id="sawala-figure2">
+            <caption>Sawala et al. (2025) Figure 2, rerun with the same 2,500 draws</caption>
+            <thead><tr><th scope="col">Galaxies</th><th scope="col">Ours</th><th scope="col">Published</th><th scope="col">Within tolerance</th></tr></thead>
+            <tbody>{% for row in f2.figure2_systems %}
+                <tr><th scope="row">{{ row.galaxies|join(', ') }}</th><td class="num">{{ '%.2f'|format(100 * row.fraction) }}%</td><td class="num">{{ '%.0f'|format(100 * row.published) }}%</td><td>{{ 'Yes' if row.within_two_combined_se else 'No' }}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p>The {{ '%.2f'|format(100 * sw.fraction) }}% from 50,000 futures is consistent with the paper&rsquo;s own &ldquo;just over 50%&rdquo;; separate 2,500-future slices of it range from {{ '%.1f'|format(100 * f2.n50000_run.disjoint_2500_blocks.min) }}% to {{ '%.1f'|format(100 * f2.n50000_run.disjoint_2500_blocks.max) }}%. The <a href="{{ research }}/docs/reproduction-log.md" target="_blank" rel="noopener">reproduction log</a> keeps both dated addenda, the mistaken one and its retraction, and the <a href="{{ research }}/docs/stage5-review.md" target="_blank" rel="noopener">Stage 5 review</a> explains how the error happened.</p>
 
     <h2 id="ranking">Why we could be wrong</h2>
     <div class="table-wrap" role="region" aria-label="Scrollable limitation ranking" tabindex="0">

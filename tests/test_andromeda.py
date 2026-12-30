@@ -102,6 +102,7 @@ def test_dr4_page_reports_every_convention_from_downloadable_snapshot(client):
         assert expected in html
     assert "Stages 3 and 4, the model stress tests and the three-clock timeline, were completed" in html
     assert "Wempe &amp; Laporte (arXiv:2612.35499v1)" in html
+    assert 'href="#stage5-review"' in html and "likely biased" in html
     assert len(re.findall(r'class="zoomable"', html)) == 3
 
 
@@ -281,8 +282,14 @@ def test_stress_test_page_reports_attribution_failures_and_nulls_from_snapshot(c
     assert data["definition"]["diagonal_exact"] and data["definition"]["gates_passed"]
     assert data["validation"]["gravity_only"]["passed"] is False
     assert f'{100 * data["sawala_50000"]["fraction"]:.2f}%' in html
+    figure2 = data["sawala_figure2"]["figure2_systems"]
+    assert len(figure2) == 4 and all(row["within_two_combined_se"] for row in figure2)
+    table = re.search(r'<table id="sawala-figure2">.*?</table>', html, re.S)[0]
+    for row in figure2:
+        assert f'{100 * row["fraction"]:.2f}%' in table
+    assert "do not claim to reproduce" not in html
     for expected in ("Independent research", "not specialist-reviewed", "We report what failed",
-                     "We therefore do not claim to reproduce that headline number",
+                     "A correction to our own correction", "That comparison was wrong",
                      "registered publicly before they ran", "https://github.com/PSadasivam/andromeda-research/issues/7",
                      f'/blob/{data["results_commit"]}/docs/stage3-completion.md'):
         assert expected in html
