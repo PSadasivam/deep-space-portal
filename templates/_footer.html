@@ -12,8 +12,8 @@
                        page-specific disclosures, e.g. on /facts:
                        "Position from a calibrated linear model; reconciled
                        annually against NASA JPL Horizons."
-    disclaimer         Override for the small disclaimer line. The footer always appends that views
-                       are the author's own and do not represent his employer.
+    disclaimer         Override for the small disclaimer line. The footer always adds a separate line
+                       stating that views are the author's own and do not represent his employer.
 
   Universal navigation links never change. Page-specific data-source links
   and credits go in `data_links` / `data_credit`.
@@ -40,7 +40,9 @@
     #site-footer .sf-note { margin-bottom: 28px; font-style: italic; }
     #site-footer .sf-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.8rem; line-height: 1.6; }
     #site-footer .sf-bottom p { font-size: inherit; color: #a8b3c7; }
-    #site-footer .sf-bottom p:last-child { color: #7f8aa0; flex: 1 1 100%; }
+    #site-footer .sf-bottom .sf-disclaimer, #site-footer .sf-bottom .sf-views { color: #7f8aa0; flex: 1 1 100%; }
+    /* Keep text clear of the fixed back-to-top buttons (48-55px wide, 30px from the right edge). */
+    @media (max-width: 1280px) and (min-width: 561px) { #site-footer .sf-bottom { padding-right: 72px; } }
     @media (max-width: 900px) { #site-footer .sf-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } #site-footer .sf-brand { grid-column: 1 / -1; max-width: none; } }
     @media (max-width: 560px) { #site-footer .sf-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } #site-footer .sf-wrap { padding: 44px 18px 96px; } #site-footer .sf-bottom { flex-direction: column; } }
 </style>
@@ -79,7 +81,8 @@
         </div>
         <div class="sf-bottom">
             <p>&copy; {{ current_year }} Prabhu Sadasivam &middot; Prabhu&rsquo;s Deep Space Labs{% if data_credit %} &middot; {{ data_credit|safe }}{% endif %}</p>
-            <p>{{ _disclaimer|safe }} Views are my own and do not represent my employer.</p>
+            <p class="sf-disclaimer">{{ _disclaimer|safe }}</p>
+            <p class="sf-views">Views are my own and do not represent my employer.</p>
         </div>
     </div>
 </footer>
