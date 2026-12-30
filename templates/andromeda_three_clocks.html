@@ -1,0 +1,209 @@
+{% extends 'andromeda_forecast.html' %}
+{% set research = 'https://github.com/PSadasivam/andromeda-research/blob/' ~ d.results_commit %}
+{% set ep = d.solar.epochs.meteoritic %}
+{% set ep_l = d.solar.epochs.luminosity_matched %}
+{% set gal = d.galactic.frozen_pre_dr4_wu2026 %}
+{% set dr4 = d.galactic.dr4_m31_only_primary %}
+{% set ov = d.overlap.meteoritic %}
+
+{% block article_metadata %}
+    <title>Three Clocks: The Sun, Earth and the Andromeda Encounter — Prabhu's Deep Space Labs</title>
+    <meta name="description" content="Stage 4 of the Andromeda research: the Sun's evolution from a validated stellar track, Earth's climate scenarios and the galactic encounter on one timeline, with bounded calculations of tides, stellar collisions and Andromeda's size in the sky.">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="https://prabhusadasivam.com/andromeda/three-clocks">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Three Clocks: The Sun, Earth and the Andromeda Encounter">
+    <meta property="og:description" content="The Sun leaves the main sequence about {{ '%.1f'|format(ep.terminal_main_sequence.gyr_from_present) }} billion years from now. In the pre-DR4 forecast, the first close passage usually comes first. Independent research, not specialist-reviewed.">
+    <meta property="og:url" content="https://prabhusadasivam.com/andromeda/three-clocks">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/andromeda_three_clocks.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Three Clocks: The Sun, Earth and the Andromeda Encounter">
+    <meta name="twitter:description" content="Solar, climate and galactic clocks on one axis, with every value labeled calculated, literature-derived or illustrative.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Three Clocks: The Sun, Earth and the Andromeda Encounter",
+        "description": "Stage 4 of the Andromeda research: solar, climate and galactic clocks with bounded consequence calculations.",
+        "url": "https://prabhusadasivam.com/andromeda/three-clocks",
+        "image": "https://prabhusadasivam.com/images/andromeda_three_clocks.png",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
+        "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
+    }
+    </script>
+{% endblock %}
+
+{% block article_styles %}
+    .figure-block img { height: auto; }
+    .publication-links { overflow-wrap: anywhere; }
+    table caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
+    .evidence-label { display: inline-block; font: 700 0.7rem/1.4 'Segoe UI', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #087f73; }
+    .reader-question { border-left: 3px solid #4ecdc4; padding: 4px 0 4px 18px; margin: 20px 0; }
+    #solar, #galactic, #overlap, #reader, #bounded, #explainers, #claims, #verify { scroll-margin-top: 24px; }
+{% endblock %}
+
+{% block andromeda_nav %}{% with andromeda_page = 'stage4' %}{% include '_andromeda_nav.html' %}{% endwith %}{% endblock %}
+
+{% block article_content %}
+    <h1 class="paper-title">Three Clocks</h1>
+    <p class="paper-subtitle">The Sun, Earth&rsquo;s climate and the galaxies keep different time. We put them on one axis without pretending they are one simulation.</p>
+    <div class="author-block">
+        <strong>Prabhu Sadasivam</strong><br>
+        ORCID: <a href="https://orcid.org/0009-0008-0069-693X" target="_blank" rel="noopener">0009-0008-0069-693X</a>
+    </div>
+    <div class="status-box">
+        <span><strong>Stage 4 complete</strong> &middot; December 30, 2026</span>
+        <span><strong>Independent research</strong> &middot; not specialist-reviewed</span>
+    </div>
+
+    <div class="intro-box">
+        <div class="intro-label">In one paragraph</div>
+        <p>Using a stellar-evolution track that reproduces today&rsquo;s Sun, the Sun brightens by 10% in about <strong>{{ '%.2f'|format(ep.luminosity_plus_10pct.gyr_from_present) }} billion years</strong>, leaves the main sequence at about <strong>{{ '%.2f'|format(ep.terminal_main_sequence.gyr_from_present) }}</strong>, and reaches the red-giant tip at about <strong>{{ '%.2f'|format(ep.rgb_tip.gyr_from_present) }}</strong>. In our pre-DR4 forecast, the first close passage of Andromeda comes before the end of the main sequence in <strong>{{ '%.1f'|format(100 * ov.first_pericentre_before_terminal_main_sequence) }}%</strong> of simulated futures. In the DR4 M31-only experiment, no encounter happens within the horizon at all. Andromeda&rsquo;s tide never meaningfully touches Earth&rsquo;s orbit; the Sun decides Earth&rsquo;s fate.</p>
+        <p>Every value below is labeled <span class="evidence-label">calculated</span>, <span class="evidence-label">literature-derived</span> or <span class="evidence-label">illustrative</span>.</p>
+        <p><a href="#solar">The Sun</a> &middot; <a href="#galactic">The galaxies</a> &middot; <a href="#overlap">Where the clocks overlap</a> &middot; <a href="#reader">A reader&rsquo;s question</a> &middot; <a href="#bounded">Collisions and the sky</a> &middot; <a href="#claims">Popular claims checked</a></p>
+    </div>
+
+    <figure class="figure-block">
+        <a href="/images/andromeda_three_clocks_large.png" class="zoomable" aria-label="Enlarge the three-clock timeline">
+            <img src="/images/andromeda_three_clocks.png" alt="Timeline from today to 10 billion years. Climate: land-plant scenarios end at 1.3 and 1.8 billion years. Sun: 10% brighter at {{ '%.2f'|format(ep.luminosity_plus_10pct.gyr_from_present) }}, main sequence ends at {{ '%.2f'|format(ep.terminal_main_sequence.gyr_from_present) }}, red-giant tip at {{ '%.2f'|format(ep.rgb_tip.gyr_from_present) }}, white dwarf at {{ '%.2f'|format(ep.white_dwarf_cooling_start.gyr_from_present) }} billion years. Pre-DR4 forecast: LMC merges at a median {{ '%.2f'|format(gal.lmc_mw_merge_time_gyr.q50) }}, first pericenter {{ '%.2f'|format(gal.first_pericentre_time_gyr.q50) }}, merger flag {{ '%.2f'|format(gal.merge_time_gyr_conditional.q50) }} billion years. DR4 M31-only experiment: no merger flag within the horizon." width="1650" height="840">
+            <span class="zoom-hint">Click to enlarge</span>
+        </a>
+        <figcaption class="figure-caption">Our computation. Bars show 16th&ndash;84th percentiles and markers show medians. The clocks are independent approximations overlaid on one time axis, not a coupled simulation of stars and galaxies.</figcaption>
+        <p class="figure-provenance"><a href="/images/andromeda_stage4_results.json">Download the chart and table data (JSON)</a>.</p>
+    </figure>
+
+    <h2 id="solar">The Sun&rsquo;s clock <span class="evidence-label">calculated</span></h2>
+    <p>We used the native <a href="https://mist.science/" target="_blank" rel="noopener">MIST v2.5</a> stellar tracks for a one-solar-mass star, interpolated to the composition of the MIST2 solar calibration. Before trusting it, we checked it against today&rsquo;s Sun at the meteoritic age of 4.567 billion years (Connelly et al. 2012):</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable present-Sun validation" tabindex="0">
+        <table id="present-sun">
+            <caption>Validation of the solar track against the present Sun</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Track</th><th scope="col">Required</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Luminosity (log L/L&#8857;)</th><td class="num">{{ '%+.4f'|format(d.solar.present_sun.log_L) }}</td><td>&plusmn;0.02</td><td>{{ 'Pass' if d.solar.present_sun.checks.log_L else 'Fail' }}</td></tr>
+                <tr><th scope="row">Radius (log R/R&#8857;)</th><td class="num">{{ '%+.4f'|format(d.solar.present_sun.log_R) }}</td><td>&plusmn;0.01</td><td>{{ 'Pass' if d.solar.present_sun.checks.log_R else 'Fail' }}</td></tr>
+                <tr><th scope="row">Surface temperature</th><td class="num">{{ '{:,.0f}'.format(d.solar.present_sun.Teff_K) }} K</td><td>5,772 &plusmn; 50 K</td><td>{{ 'Pass' if d.solar.present_sun.checks.Teff_K else 'Fail' }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>The uninterpolated grid tracks either side fail this check, and would move the red-giant tip by more than two billion years. That is why calibration matters. A second anchor, the age at which the track reaches today&rsquo;s luminosity, shifts every epoch by only {{ '%.0f'|format((d.solar.anchors_yr.luminosity_matched - d.solar.anchors_yr.meteoritic) / 1e6) }} million years.</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable solar epochs" tabindex="0">
+        <table id="solar-epochs">
+            <caption>Solar epochs, billions of years from today (luminosity-matched anchor in parentheses)</caption>
+            <thead><tr><th scope="col">Epoch</th><th scope="col">Time from today</th><th scope="col">State</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">10% brighter than today</th><td class="num">{{ '%.2f'|format(ep.luminosity_plus_10pct.gyr_from_present) }} ({{ '%.2f'|format(ep_l.luminosity_plus_10pct.gyr_from_present) }})</td><td>A luminosity milestone, not a habitability deadline</td></tr>
+                <tr><th scope="row">Main sequence ends</th><td class="num">{{ '%.2f'|format(ep.terminal_main_sequence.gyr_from_present) }} ({{ '%.2f'|format(ep_l.terminal_main_sequence.gyr_from_present) }})</td><td>Core hydrogen exhausted</td></tr>
+                <tr><th scope="row">Red-giant-branch tip</th><td class="num">{{ '%.2f'|format(ep.rgb_tip.gyr_from_present) }} ({{ '%.2f'|format(ep_l.rgb_tip.gyr_from_present) }})</td><td>{{ '%.0f'|format(ep.rgb_tip.radius_rsun) }} solar radii ({{ '%.2f'|format(ep.rgb_tip.radius_au) }} AU), {{ '{:,.0f}'.format(ep.rgb_tip.luminosity_lsun) }} times today&rsquo;s luminosity</td></tr>
+                <tr><th scope="row">Largest size</th><td class="num">{{ '%.2f'|format(ep.maximum_radius.gyr_from_present) }} ({{ '%.2f'|format(ep_l.maximum_radius.gyr_from_present) }})</td><td>{{ '%.2f'|format(ep.maximum_radius.radius_au) }} AU on the asymptotic giant branch</td></tr>
+                <tr><th scope="row">White dwarf begins cooling</th><td class="num">{{ '%.2f'|format(ep.white_dwarf_cooling_start.gyr_from_present) }} ({{ '%.2f'|format(ep_l.white_dwarf_cooling_start.gyr_from_present) }})</td><td>{{ '%.3f'|format(ep.white_dwarf_cooling_start.mass_msun) }} solar masses; not a neutron star</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>For comparison <span class="evidence-label">literature-derived</span>, <a href="https://arxiv.org/abs/0801.4031" target="_blank" rel="noopener">Schr&ouml;der &amp; Smith (2008)</a> place the red-giant tip 7.59 billion years from their present and end with a 0.5405-solar-mass white dwarf, close to our values. Their red giant is larger (256 versus {{ '%.0f'|format(ep.rgb_tip.radius_rsun) }} solar radii), reflecting different stellar physics; we do not choose between them.</p>
+    <h3>The planets as the Sun loses mass</h3>
+    <p>As the Sun sheds mass slowly, planetary orbits widen. This simple calculation ignores tides, which <a href="https://arxiv.org/abs/0801.4031" target="_blank" rel="noopener">Schr&ouml;der &amp; Smith</a> find pull Earth inward to engulfment. It cannot decide Earth&rsquo;s fate.</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable planetary orbit table" tabindex="0">
+        <table id="planets">
+            <caption>Slow mass loss without tides: largest solar radius divided by the widening orbit</caption>
+            <thead><tr><th scope="col">Planet</th><th scope="col">Final orbit</th><th scope="col">Radius / orbit</th><th scope="col">Reading</th></tr></thead>
+            <tbody>{% for name, p in d.solar.planets.items() %}
+                <tr><th scope="row">{{ name }}</th><td class="num">{{ '%.2f'|format(p.a_final_adiabatic_au) }} AU</td><td class="num">{{ '%.2f'|format(p.max_radius_over_orbit) }}</td><td>{% if p.radius_exceeds_adiabatic_orbit %}Reached even without tides{% else %}Not reached without tides{% if name == 'Earth' %}; tides favor engulfment{% endif %}{% endif %}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="galactic">The galaxies&rsquo; clock <span class="evidence-label">calculated</span></h2>
+    <p>In our <a href="/andromeda/forecast">pre-DR4 forecast</a> (10,000 simulated futures), the Large Magellanic Cloud merges with the Milky Way first, after a median <strong>{{ '%.2f'|format(gal.lmc_mw_merge_time_gyr.q50) }} billion years</strong>. Andromeda&rsquo;s first close passage comes at a median <strong>{{ '%.2f'|format(gal.first_pericentre_time_gyr.q50) }}</strong> ({{ '%.2f'|format(gal.first_pericentre_time_gyr.q16) }}&ndash;{{ '%.2f'|format(gal.first_pericentre_time_gyr.q84) }}). The galaxies merge within the horizon in {{ '%.1f'|format(100 * gal.merger_fraction) }}% of futures, at a median <strong>{{ '%.2f'|format(gal.merge_time_gyr_conditional.q50) }}</strong> among those that do. <a href="https://arxiv.org/abs/1809.09116" target="_blank" rel="noopener">Cautun et al. (2019)</a> give 2.4 billion years for the LMC with a different model <span class="evidence-label">literature-derived</span>; we show both rather than averaging them.</p>
+    <p>In the <a href="/andromeda/dr4-update">DR4 M31-only experiment</a>, there is <strong>no merger flag in {{ '{:,}'.format(dr4.n) }} futures</strong>, and the galaxies come no closer than a median {{ '%.0f'|format(dr4.minimum_separation_kpc.q50) }} kpc within the horizon. A December 21 preprint (<a href="https://arxiv.org/abs/2612.35499v1" target="_blank" rel="noopener">Wempe &amp; Laporte</a>) reports that Milky Way foreground stars bias that DR4 measurement; we have not yet reviewed it, so both galactic clocks are shown and neither is replaced.</p>
+
+    <h2 id="overlap">Where the clocks overlap <span class="evidence-label">calculated</span></h2>
+    <div class="table-wrap" role="region" aria-label="Scrollable overlap table" tabindex="0">
+        <table id="overlap-table">
+            <caption>Share of all 10,000 pre-DR4 futures in which the event comes before each solar epoch</caption>
+            <thead><tr><th scope="col">Galactic event</th><th scope="col">Before Sun is 10% brighter</th><th scope="col">Before main sequence ends</th><th scope="col">Before red-giant tip</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">First close passage</th><td class="num">{{ '%.2f'|format(100 * ov.first_pericentre_before_luminosity_plus_10pct) }}%</td><td class="num">{{ '%.1f'|format(100 * ov.first_pericentre_before_terminal_main_sequence) }}%</td><td class="num">{{ '%.1f'|format(100 * ov.first_pericentre_before_rgb_tip) }}%</td></tr>
+                <tr><th scope="row">Merger flag</th><td class="num">{{ '%.2f'|format(100 * ov.merger_before_luminosity_plus_10pct) }}%</td><td class="num">{{ '%.1f'|format(100 * ov.merger_before_terminal_main_sequence) }}%</td><td class="num">{{ '%.1f'|format(100 * ov.merger_before_rgb_tip) }}%</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>So in the pre-DR4 forecast, Andromeda usually arrives while the Sun is still an ordinary main-sequence star. But Earth&rsquo;s climate clock runs out first: in <a href="https://arxiv.org/abs/2409.10714" target="_blank" rel="noopener">Graham et al. (2024)</a>, land plants survive about {{ d.climate.scenarios_gyr.CK92_weathering_land_plants }} to {{ d.climate.scenarios_gyr.KT17_weathering_land_plants }} billion years under two weathering models <span class="evidence-label">literature-derived</span>. That is well before the earliest first passage in our ensemble ({{ '%.2f'|format(gal.first_pericentre_time_gyr['q2.5']) }} billion years at the 2.5th percentile). These are scenarios for land plants, not a deadline for all life.</p>
+
+    <h2 id="reader">A reader&rsquo;s question</h2>
+    <blockquote class="reader-question"><em>&ldquo;Is there an effect one galaxy has on another as they approach each other long before they actually collide? If there is, then there may be an effect of galactic motion long before the effect of our sun&rsquo;s demise.&rdquo;</em> &mdash; a reader, November 1, 2026</blockquote>
+    {% set now = d.tides.rows.now_heliocentric %}
+    {% set peri = d.tides.rows.first_pericentre_q50 %}
+    <p><span class="evidence-label">calculated</span> Yes, gravity acts now; it is why the galaxies are approaching. But the local effect is tiny. Today Andromeda&rsquo;s tide on the Sun is about <strong>{{ '%.0e'|format(now.m31_tide_on_sun_over_mw_centripetal) }}</strong> of the Milky Way&rsquo;s own pull. At a typical first close passage ({{ '%.0f'|format(peri.distance_kpc) }} kpc), it can reach about <strong>{{ '%.2f'|format(peri.m31_tide_on_sun_over_mw_centripetal) }}</strong> of the Milky Way&rsquo;s pull, enough to rearrange the Sun&rsquo;s orbit around the galaxy. <a href="https://arxiv.org/abs/0705.1170" target="_blank" rel="noopener">Cox &amp; Loeb (2008)</a> find a 12% chance that Sun-like stars join tidal debris after the first passage <span class="evidence-label">literature-derived</span>.</p>
+    <p>Earth&rsquo;s orbit around the Sun is another matter. Even at that close passage, Andromeda&rsquo;s tide on the Earth&ndash;Sun pair is about <strong>{{ '%.0e'|format(peri.m31_tide_on_earth_sun_over_sun_gravity) }}</strong> of the Sun&rsquo;s gravity, comparable to the Milky Way&rsquo;s present tide. <strong>The Sun&rsquo;s own evolution, not Andromeda, decides Earth&rsquo;s fate.</strong></p>
+    <p class="note">Andromeda is treated as a point mass of 1.3 trillion solar masses. Inside overlapping dark-matter halos, this overstates the tide, so these are upper bounds.</p>
+
+    <h2 id="bounded">Stellar collisions and the future sky</h2>
+    <p><span class="evidence-label">calculated</span> Stars almost never hit each other when galaxies collide. For one passage of the Sun through Andromeda&rsquo;s disk, across a grid of stated assumptions (disk mass, crossing radius, typical star mass and speed), with gravity&rsquo;s focusing included:</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable stellar encounter table" tabindex="0">
+        <table id="encounters">
+            <caption>Probability that another star passes within each distance of the Sun, per disk crossing</caption>
+            <thead><tr><th scope="col">Closest approach</th><th scope="col">Lowest</th><th scope="col">Highest</th></tr></thead>
+            <tbody>
+                {% for key, label in [('physical_contact_2Rsun', 'Physical contact'), ('1_AU', 'Within 1 AU'), ('100_AU', 'Within 100 AU'), ('1000_AU', 'Within 1,000 AU')] %}
+                <tr><th scope="row">{{ label }}</th><td class="num">{{ '%.1e'|format(d.encounters[key].min) }}</td><td class="num">{{ '%.1e'|format(d.encounters[key].max) }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p>A direct collision with the Sun is effectively ruled out. A distant flyby that could disturb comets in the outer Solar System is not negligible in the densest crossings. Inputs: disk mass and share from <a href="https://arxiv.org/abs/1208.5712" target="_blank" rel="noopener">Tamm et al. (2012)</a> and scale length from <a href="https://arxiv.org/abs/1106.3564" target="_blank" rel="noopener">Courteau et al. (2011)</a>; mean star mass and speed are stated assumptions.</p>
+    {% set ang = d.angular.frozen_pre_dr4_wu2026.angular_diameter_deg %}
+    {% set ang_dr4 = d.angular.dr4_m31_only_primary.angular_diameter_deg %}
+    <p><span class="evidence-label">illustrative</span> How large will Andromeda look? Taking a {{ '%.0f'|format(d.angular.radius_kpc) }}-kiloparsec radius (the extent to which Courteau et al. trace its structure) along our simulated paths, it spans about <strong>{{ '%.1f'|format(ang['0_gyr'].q50) }}&deg;</strong> today, roughly six full Moons. In the pre-DR4 forecast it grows to about {{ '%.1f'|format(ang['3_gyr'].q50) }}&deg; in 3 billion years and {{ '%.1f'|format(ang['5_gyr'].q50) }}&deg; in 5 billion; in the DR4 experiment it shrinks to {{ '%.1f'|format(ang_dr4['5_gyr'].q50) }}&deg;. A larger angle is not a brighter sky.</p>
+
+    <h2 id="explainers">Black holes and gas <span class="evidence-label">literature-derived</span></h2>
+    <p><strong>If</strong> the galaxies merge, their central black holes must first sink to the center, pair up, and shed energy to surrounding stars and gas before gravitational waves can finish the job. <a href="https://arxiv.org/abs/2510.07534" target="_blank" rel="noopener">Krause et al. (2025)</a> report hardening times of 100 million to a billion years in present-day spiral cores, depending strongly on the orbit; one simulation (<a href="https://arxiv.org/abs/2102.10938" target="_blank" rel="noopener">Schiavi et al. 2021</a>) finds coalescence within 16.6 million years. There is no fixed date.</p>
+    <p>Nor is a spectacular starburst guaranteed. <a href="https://arxiv.org/abs/0705.1170" target="_blank" rel="noopener">Cox &amp; Loeb (2008)</a> find star formation &ldquo;barely enhanced&rdquo; because the disks are gas-poor by then, and <a href="https://arxiv.org/abs/0709.3511" target="_blank" rel="noopener">Cox et al. (2008)</a> show bursts depend strongly on orbit and gas content.</p>
+
+    <h2 id="claims">Popular claims, checked</h2>
+    <div class="table-wrap" role="region" aria-label="Scrollable documentary claims table" tabindex="0">
+        <table id="claims-table">
+            <caption>Claims from popular documentaries compared with sources and our results</caption>
+            <thead><tr><th scope="col">Claim</th><th scope="col">Verdict</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Andromeda spans about six full Moons</th><td>Consistent with the illustrative extent ({{ '%.1f'|format(ang['0_gyr'].q50) }}&deg;)</td></tr>
+                <tr><th scope="row">A first close passage in 4&ndash;5 billion years is inevitable</th><td>Not inevitable. Pre-DR4 median {{ '%.1f'|format(gal.first_pericentre_time_gyr.q50) }} billion years; no encounter in the DR4 M31-only experiment</td></tr>
+                <tr><th scope="row">About 2 billion years from first contact to merger</th><td>Model-dependent. NASA&rsquo;s 2012 release says so; our forecast gives a shorter median, and over a third of futures merge on first approach</td></tr>
+                <tr><th scope="row">Andromeda fills half the sky in 3 billion years</th><td>Not supported: about {{ '%.0f'|format(ang['3_gyr'].q50) }}&deg; at 3 billion years in our paths. NASA&rsquo;s illustration shows it filling the field of view at 3.75</td></tr>
+                <tr><th scope="row">The Sun will probably survive; Earth would likely survive</th><td>Separate the clocks: a stellar impact is improbable, but the Sun&rsquo;s evolution, with tides, likely engulfs Earth</td></tr>
+                <tr><th scope="row">A trillion stars; a 200,000-light-year disk; black-hole waves outshine all starlight</th><td>Not verified in our audit; we do not repeat them</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="publication-links" id="verify" aria-labelledby="verify-title">
+        <h2 id="verify-title">Open evidence and reproducibility</h2>
+        <ul>
+            <li><a href="{{ research }}/docs/stage4-consequences.md" target="_blank" rel="noopener">Full Stage 4 report</a> and <a href="{{ research }}/runs/stage4_consequences/report.json" target="_blank" rel="noopener">machine-readable results</a>, pinned to commit <code>{{ d.results_commit[:7] }}</code>.</li>
+            <li><a href="https://github.com/PSadasivam/andromeda-research/issues/7" target="_blank" rel="noopener">Protocol registered before the results</a>, with every source in the <a href="{{ research }}/docs/evidence-ledger.csv" target="_blank" rel="noopener">evidence ledger</a>.</li>
+            <li>The MIST stellar tracks are &copy; MIST and not redistributed here; download them from <a href="https://mist.science/model_grids.html" target="_blank" rel="noopener">mist.science</a>. Please cite {{ d.solar.citation }}.</li>
+        </ul>
+        <p class="note">Independent research, not specialist-reviewed. Questions, checks and disagreements are welcome on <a href="https://github.com/PSadasivam/andromeda-research/issues/7" target="_blank" rel="noopener">GitHub</a>.</p>
+    </section>
+
+    {% set current_stage = 4 %}
+    {% include '_andromeda_stages.html' %}
+
+    <div class="paper-footer">
+        Stage 4 completed December 30, 2026 &middot; Independent research, not specialist-reviewed<br>
+        &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
+    </div>
+{% endblock %}
+
+{% block article_footer %}
+    {% set data_links = [
+        {'url': research ~ '/docs/stage4-consequences.md', 'label': 'Stage 4 report', 'external': True},
+        {'url': 'https://mist.science/', 'label': 'MIST stellar tracks', 'external': True},
+        {'url': 'https://github.com/PSadasivam/andromeda-research/issues/7', 'label': 'Protocol and questions', 'external': True}
+    ] %}
+    {% set data_credit = 'Our computations; solar tracks: MIST v2.5 (Dotter 2016; Choi et al. 2016; Dotter et al. 2026; Bauer et al. 2025); galactic model: Sawala et al. (2025) with Wu et al. (2026) inputs' %}
+    {% include '_footer.html' %}
+{% endblock %}

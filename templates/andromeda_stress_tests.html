@@ -1,0 +1,197 @@
+{% extends 'andromeda_forecast.html' %}
+{% set research = 'https://github.com/PSadasivam/andromeda-research/blob/' ~ d.results_commit %}
+{% set fac = d.factorial %}
+{% set val = d.validation %}
+{% set dfn = d.definition %}
+{% set dec = dfn.decomposition %}
+
+{% block article_metadata %}
+    <title>Stress-Testing the Andromeda Forecast — Prabhu's Deep Space Labs</title>
+    <meta name="description" content="Stage 3 of the Andromeda research: validating the orbit model, explaining why the 2025 and 2026 forecasts differ, testing what counts as a merger, and reporting the failures and null results alongside the findings.">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="https://prabhusadasivam.com/andromeda/stress-tests">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Stress-Testing the Andromeda Forecast">
+    <meta property="og:description" content="Andromeda's sideways motion explains {{ '%.1f'|format(fac.shapley.A.pp) }} of the {{ '%.1f'|format(fac.total.pp) }} points between the 2025 and 2026 forecasts. Independent research, not specialist-reviewed.">
+    <meta property="og:url" content="https://prabhusadasivam.com/andromeda/stress-tests">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    <meta property="og:image" content="https://prabhusadasivam.com/images/andromeda_stage3_attribution.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stress-Testing the Andromeda Forecast">
+    <meta name="twitter:description" content="What the model gets right, where it fails, and which assumptions actually move the merger probability.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Stress-Testing the Andromeda Forecast",
+        "description": "Stage 3 of the Andromeda research: validation, attribution, event definitions and a systematic-floor test.",
+        "url": "https://prabhusadasivam.com/andromeda/stress-tests",
+        "image": "https://prabhusadasivam.com/images/andromeda_stage3_attribution.png",
+        "datePublished": "2026-12-30",
+        "dateModified": "2026-12-30",
+        "author": { "@type": "Person", "name": "Prabhu Sadasivam", "url": "https://prabhusadasivam.com/" },
+        "isPartOf": { "@type": "WebSite", "name": "Prabhu's Deep Space Labs", "url": "https://prabhusadasivam.com/" }
+    }
+    </script>
+{% endblock %}
+
+{% block article_styles %}
+    .figure-block img { height: auto; }
+    .publication-links { overflow-wrap: anywhere; }
+    table caption { text-align: left; font-weight: 600; padding-bottom: 10px; }
+    .verdict-fail { font-weight: 700; color: #9a3412; }
+    #summary, #validation, #attribution, #satellites, #definition, #floor, #reproduction, #ranking, #verify { scroll-margin-top: 24px; }
+{% endblock %}
+
+{% block andromeda_nav %}{% with andromeda_page = 'stage3' %}{% include '_andromeda_nav.html' %}{% endwith %}{% endblock %}
+
+{% block article_content %}
+    <h1 class="paper-title">Stress-Testing the Forecast</h1>
+    <p class="paper-subtitle">What the model gets right, where it fails, and which assumptions actually move the answer.</p>
+    <div class="author-block">
+        <strong>Prabhu Sadasivam</strong><br>
+        ORCID: <a href="https://orcid.org/0009-0008-0069-693X" target="_blank" rel="noopener">0009-0008-0069-693X</a>
+    </div>
+    <div class="status-box">
+        <span><strong>Stage 3 complete</strong> &middot; December 30, 2026</span>
+        <span><strong>Independent research</strong> &middot; not specialist-reviewed</span>
+    </div>
+
+    <div class="intro-box" id="summary">
+        <div class="intro-label">What we found</div>
+        <ul>
+            <li><strong>One number explains the headline flip.</strong> Of the {{ '%.1f'|format(fac.total.pp) }}-point gap between the 2025 (&ldquo;coin flip&rdquo;) and 2026 (&ldquo;likely&rdquo;) forecasts, Andromeda&rsquo;s measured sideways motion accounts for <strong>{{ '%.1f'|format(fac.shapley.A.pp) }}</strong>.</li>
+            <li><strong>&ldquo;Merger&rdquo; is partly a definition.</strong> On identical simulated paths, changing the distance that counts as a merger moves the answer by up to {{ '%.0f'|format(-dfn.event_fractions.s20_signed.e10 * 100 + dfn.event_fractions.s20_signed.e20 * 100) }} points. Changing how small galaxies are absorbed barely matters.</li>
+            <li><strong>The Large Magellanic Cloud matters; the Sun&rsquo;s exact position does not.</strong></li>
+            <li><strong>We report what failed.</strong> One validation tolerance failed. Our port does not reproduce the 2025 paper&rsquo;s headline within our own tolerance. The systematic-floor hypothesis is not supported on its registered measure.</li>
+        </ul>
+        <p>All experiments were <a href="https://github.com/PSadasivam/andromeda-research/issues/7" target="_blank" rel="noopener">registered publicly before they ran</a>. These are diagnostics of the frozen model, not new forecasts; the <a href="/andromeda/forecast">90.1% pre-DR4 reference</a> and the <a href="/andromeda/dr4-update">DR4 update</a> are unchanged.</p>
+    </div>
+
+    <h2 id="attribution">Why the 2025 and 2026 forecasts disagree</h2>
+    <p>Sawala et al. (2025) and Wu et al. (2026) used largely the same model and inputs that differ in exactly three ways: Andromeda&rsquo;s proper motion, Triangulum&rsquo;s (M33&rsquo;s) proper motion, and the concentration of Andromeda&rsquo;s dark-matter halo. We ran all eight combinations on the same 10,000 simulated futures. Both end points reproduce our earlier runs exactly.</p>
+    <figure class="figure-block">
+        <a href="/images/andromeda_stage3_attribution_large.png" class="zoomable" aria-label="Enlarge the forecast attribution chart">
+            <img src="/images/andromeda_stage3_attribution.png" alt="Attribution of the {{ '%.1f'|format(fac.total.pp) }}-point change from the Sawala to the Wu forecast: M31 proper motion {{ '%+.1f'|format(fac.shapley.A.pp) }} points, M33 proper motion {{ '%+.1f'|format(fac.shapley.B.pp) }}, M31 concentration {{ '%+.1f'|format(fac.shapley.C.pp) }}." width="1500" height="630">
+            <span class="zoom-hint">Click to enlarge</span>
+        </a>
+        <figcaption class="figure-caption">Our computation (model). Order-averaged (Shapley) attribution sums exactly to the total change; lines are 95% paired-bootstrap sampling intervals.</figcaption>
+        <p class="figure-provenance"><a href="/images/andromeda_stage3_results.json">Download the chart and table data (JSON)</a>.</p>
+    </figure>
+    <div class="table-wrap" role="region" aria-label="Scrollable factorial table" tabindex="0">
+        <table id="factorial">
+            <caption>Merger-flag fraction for every combination of the three differing inputs</caption>
+            <thead><tr><th scope="col">Andromeda motion</th><th scope="col">Triangulum motion</th><th scope="col">Andromeda halo</th><th scope="col">Merges within 9.78 Gyr</th></tr></thead>
+            <tbody>
+            {% for key, cell in fac.cells.items() %}
+                <tr data-cell="{{ key }}"><td>{{ 'Wu 2026' if key[11] == '1' else 'Sawala 2025' }}</td><td>{{ 'Wu 2026' if key[13] == '1' else 'Sawala 2025' }}</td><td>{{ 'Wu 2026' if key[15] == '1' else 'Sawala 2025' }}</td><td class="num">{{ '%.2f'|format(100 * cell.fraction) }}%</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p>Andromeda&rsquo;s proper motion contributes <strong>{{ '%+.1f'|format(fac.shapley.A.pp) }} points</strong> ({{ '%.1f'|format(fac.shapley.A.ci[0]) }} to {{ '%.1f'|format(fac.shapley.A.ci[1]) }}); Triangulum&rsquo;s {{ '%+.1f'|format(fac.shapley.B.pp) }} (interval includes zero); the halo concentration {{ '%+.1f'|format(fac.shapley.C.pp) }}. Every interaction is below 2 points. This quantifies the sensitivity <a href="https://doi.org/10.3847/2041-8213/ae5799" target="_blank" rel="noopener">Wu et al.</a> emphasize: a few tens of microarcseconds per year of sideways motion decide the headline.</p>
+
+    <h2 id="satellites">The smaller galaxies</h2>
+    {% set sat = fac.satellites %}
+    <p>Removing satellites from the 2026 configuration, with the same futures:</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable satellite table" tabindex="0">
+        <table id="satellites-table">
+            <caption>Effect of the Large Magellanic Cloud (LMC) and Triangulum (M33)</caption>
+            <thead><tr><th scope="col">Galaxies included</th><th scope="col">Merges</th><th scope="col">Change from all four</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Milky Way, Andromeda, LMC, M33</th><td class="num">90.10%</td><td>Reference</td></tr>
+                <tr><th scope="row">Milky Way, Andromeda, LMC</th><td class="num">{{ '%.2f'|format(100 * sat.MW_M31_LMC.fraction) }}%</td><td class="num">{{ '%+.1f'|format(sat.MW_M31_LMC.delta_pp) }} pts ({{ '%.1f'|format(sat.MW_M31_LMC.ci[0]) }} to {{ '%.1f'|format(sat.MW_M31_LMC.ci[1]) }})</td></tr>
+                <tr><th scope="row">Milky Way, Andromeda, M33</th><td class="num">{{ '%.2f'|format(100 * sat.MW_M31_M33.fraction) }}%</td><td class="num">{{ '%+.1f'|format(sat.MW_M31_M33.delta_pp) }} pts ({{ '%.1f'|format(sat.MW_M31_M33.ci[0]) }} to {{ '%.1f'|format(sat.MW_M31_M33.ci[1]) }})</td></tr>
+                <tr><th scope="row">Milky Way and Andromeda only</th><td class="num">{{ '%.2f'|format(100 * sat.MW_M31.fraction) }}%</td><td class="num">{{ '%+.1f'|format(sat.MW_M31.delta_pp) }} pts ({{ '%.1f'|format(sat.MW_M31.ci[0]) }} to {{ '%.1f'|format(sat.MW_M31.ci[1]) }})</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>The LMC raises the merger probability by about {{ '%.0f'|format(-sat.MW_M31.delta_pp) }} points; Triangulum has no net effect. Hundreds of individual futures change in each direction, so the LMC does not always help.</p>
+    {% set sol = d.solar_parameters.fraction %}
+    <p>Sampling the Sun&rsquo;s own distance and velocity within their measured uncertainties (<a href="https://doi.org/10.3847/2515-5172/aaef8b" target="_blank" rel="noopener">Drimmel &amp; Poggio 2018</a>) changes the merger fraction by <strong>{{ '%+.2f'|format(sol.delta_percentage_points) }} points</strong> ({{ '%.2f'|format(sol.delta_95ci_percentage_points[0]) }} to {{ '%+.2f'|format(sol.delta_95ci_percentage_points[1]) }}): a clean null result.</p>
+
+    <h2 id="definition">What counts as a merger?</h2>
+    <p>The model calls two galaxies &ldquo;merged&rdquo; when their centers come within 20 kpc. Earlier tests showed the answer changes a lot with that distance, but the distance also controls when small galaxies are absorbed. We separated the two by recording, on the same simulated paths, when Andromeda first comes within 10, 20 or 30 kpc, while changing the absorption distance independently.</p>
+    <div class="table-wrap" role="region" aria-label="Scrollable event-definition table" tabindex="0">
+        <table id="definition-table">
+            <caption>Fraction of futures crossing each distance (columns) for each absorption distance (rows); standard friction</caption>
+            <thead><tr><th scope="col">Absorption distance</th><th scope="col">Within 10 kpc</th><th scope="col">Within 20 kpc</th><th scope="col">Within 30 kpc</th></tr></thead>
+            <tbody>{% for s in (10, 20, 30) %}{% set row = dfn.event_fractions['s%d_signed'|format(s)] %}
+                <tr><th scope="row">{{ s }} kpc</th><td class="num">{{ '%.1f'|format(100 * row.e10) }}%</td><td class="num">{{ '%.1f'|format(100 * row.e20) }}%</td><td class="num">{{ '%.1f'|format(100 * row.e30) }}%</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p><strong>Read across a row and the answer changes; read down a column and it barely moves.</strong> The sensitivity is about the definition of a merger applied to the same trajectories, not about how absorption changes those trajectories. The earlier friction-threshold interaction (+{{ '%.1f'|format(dec.batch2_interaction_pp) }} points) splits into {{ '%.1f'|format(dec.event_definition_part_pp) }} points of definition and {{ '%.1f'|format(dec.absorption_part_pp) }} of absorption. A model &ldquo;merger probability&rdquo; should always be quoted with its distance.</p>
+
+    <h2 id="validation">Does the integrator do what it should?</h2>
+    <div class="table-wrap" role="region" aria-label="Scrollable validation table" tabindex="0">
+        <table id="validation-table">
+            <caption>Registered validation checks and outcomes</caption>
+            <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Verdict</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Two-body orbit against the exact solution</th><td>{{ '%.4f'|format(val.kepler.full.max_separation_error_kpc) }} kpc; energy {{ '%.1e'|format(val.kepler.full.max_relative_energy_error) }}</td><td>{{ 'Pass' if val.kepler.passed else 'Fail' }}</td></tr>
+                <tr><th scope="row">Halving the step cuts the error fourfold</th><td>{{ '%.3f'|format(val.kepler.energy_error_ratio_full_over_half) }}&times;</td><td>Pass</td></tr>
+                <tr><th scope="row">Four galaxies, gravity only: peak energy error &le; 0.1%</th><td>{{ '%.2f'|format(100 * val.gravity_only.energy_p99) }}% (99th percentile)</td><td class="verdict-fail">{{ 'Pass' if val.gravity_only.passed else 'Fail' }}</td></tr>
+                <tr><th scope="row">Friction energy accounting</th><td>All draws within tolerance</td><td>{{ 'Pass' if val.friction_passed.signed and val.friction_passed.nonnegative else 'Fail' }}</td></tr>
+                <tr><th scope="row">Mass and momentum when galaxies merge</th><td>Conserved to round-off</td><td>{{ 'Pass' if val.absorption_passed else 'Fail' }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p><strong>The failed check.</strong> With mergers switched off, simulated galaxies pass through one another, and energy errors peak during those passages. The real model merges them before that point, and the end-of-run error is far smaller ({{ '%.3f'|format(100 * val.gravity_only.final_energy_p99) }}%). Still, the registered tolerance was not met, and we report it as a failure.</p>
+    <p><strong>An inherited bookkeeping defect.</strong> After a merger, the original code reuses forces computed before the merger for half a step. That breaks momentum conservation (median {{ '%.1f'|format(100 * val.stale_momentum_median) }}%). Fixing it changed <strong>{{ val.refresh_effect.gains + val.refresh_effect.losses }}</strong> of 1,000 merger outcomes, so it is real but immaterial here.</p>
+    <p><strong>Friction that pushes instead of pulls.</strong> Inside about 32 kpc, the model&rsquo;s friction formula turns negative and adds energy. Before a merger it injects a median {{ '%.0f'|format(100 * val.injection.injected.median) }}% of the galaxies&rsquo; initial orbital energy, which is small against total dissipation. Futures that never merge received about ten times more.</p>
+
+    <h2 id="floor">Would better telescopes settle it?</h2>
+    {% set fw = d.floor.c15_wu.limitation %}
+    {% set fs = d.floor.c10_sawala.limitation %}
+    <p>We tested whether a realistic systematic &ldquo;floor&rdquo; in Gaia measurements (the systematic uncertainty quoted with the DR4 Andromeda measurement) limits how much sharper random precision can settle the forecast. <strong>On the measure we registered in advance, it does not:</strong> the effect is {{ '%.1f'|format(100 * fw.primary_5_95) }} and {{ '%.1f'|format(100 * fs.primary_5_95) }} points for the two halo assumptions, below our 5-point threshold. The reason is instructive. Even with very precise Andromeda motions, the model&rsquo;s forecast almost never rises above 95%, because the galaxies&rsquo; masses and halos remain uncertain. On a secondary measure (a 10&ndash;90% band), the floor leaves about {{ '%.0f'|format(100 * fw.secondary_10_90) }} points more outcomes unsettled. That is reported as a secondary result, not a confirmed hypothesis.</p>
+
+    <h2 id="reproduction">A correction to our own record</h2>
+    {% set sw = d.sawala_50000 %}
+    <p>The 2025 paper reports 54% from <strong>50,000</strong> futures; we had compared against it as if it came from 2,500. Rerunning with 50,000 gives <strong>{{ '%.2f'|format(100 * sw.fraction) }}%</strong>, which is {{ '%.1f'|format(-sw.difference_pp) }} points low and outside our own tolerance. <strong>We therefore do not claim to reproduce that headline number.</strong> The cause is untested; library versions are one candidate. Our <a href="/andromeda/forecast">pre-DR4 forecast</a> rests on the 2026 configuration, which does reproduce (90.1% versus 90%). The <a href="{{ research }}/docs/reproduction-log.md" target="_blank" rel="noopener">reproduction log</a> carries a dated addendum; the original record is unchanged.</p>
+
+    <h2 id="ranking">Why we could be wrong</h2>
+    <div class="table-wrap" role="region" aria-label="Scrollable limitation ranking" tabindex="0">
+        <table id="ranking-table">
+            <caption>Model limitations ranked by their tested effect on the merger fraction</caption>
+            <thead><tr><th scope="col">Assumption</th><th scope="col">Tested effect</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Andromeda&rsquo;s proper motion</th><td>Dominant: {{ '%+.0f'|format(fac.shapley.A.pp) }} points between published inputs; DR4 input drives it to 0%</td></tr>
+                <tr><th scope="row">Distance that counts as a merger</th><td>&minus;17 to +5 points (definition, not dynamics)</td></tr>
+                <tr><th scope="row">Friction at close range</th><td>+4 points at 20 kpc; +17 at 10 kpc</td></tr>
+                <tr><th scope="row">Including the LMC</th><td>{{ '%+.0f'|format(-sat.MW_M31.delta_pp) }} points</td></tr>
+                <tr><th scope="row">Softening, halo concentration, Triangulum&rsquo;s motion</th><td>Under 2 points each</td></tr>
+                <tr><th scope="row">The Sun&rsquo;s position and velocity; time step; post-merger forces</th><td>No detectable effect</td></tr>
+                <tr><th scope="row">Rigid halos, no tidal stripping, friction formula for equal masses, cosmic environment</th><td><strong>Untested here.</strong> A December 2026 cosmological study (<a href="https://arxiv.org/abs/2612.24092" target="_blank" rel="noopener">H&auml;kkinen et al.</a>) finds more mergers than orbital models predict</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="publication-links" id="verify" aria-labelledby="verify-title">
+        <h2 id="verify-title">Open evidence and reproducibility</h2>
+        <ul>
+            <li><a href="{{ research }}/docs/stage3-completion.md" target="_blank" rel="noopener">Full Stage 3 report</a> and the <a href="{{ research }}/docs/stage3-4-protocol.md" target="_blank" rel="noopener">registered protocol</a>, pinned to commit <code>{{ d.results_commit[:7] }}</code>.</li>
+            <li>Machine-readable reports under <a href="https://github.com/PSadasivam/andromeda-research/tree/{{ d.results_commit }}/runs" target="_blank" rel="noopener"><code>runs/stage3c_*</code></a>; earlier <a href="{{ research }}/docs/stage3-screening.md" target="_blank" rel="noopener">screening</a> and <a href="{{ research }}/docs/stage3-interactions.md" target="_blank" rel="noopener">interaction</a> studies.</li>
+            <li>Every source and its locator: <a href="{{ research }}/docs/evidence-ledger.csv" target="_blank" rel="noopener">evidence ledger</a>.</li>
+        </ul>
+        <p class="note">Independent research, not specialist-reviewed. Checks, reproductions and disagreements are welcome on <a href="https://github.com/PSadasivam/andromeda-research/issues/7" target="_blank" rel="noopener">GitHub</a>.</p>
+    </section>
+
+    {% set current_stage = 3 %}
+    {% include '_andromeda_stages.html' %}
+
+    <div class="paper-footer">
+        Stage 3 completed December 30, 2026 &middot; Independent research, not specialist-reviewed<br>
+        &copy; 2026 Prabhu Sadasivam &middot; Prabhu's Deep Space Labs
+    </div>
+{% endblock %}
+
+{% block article_footer %}
+    {% set data_links = [
+        {'url': research ~ '/docs/stage3-completion.md', 'label': 'Stage 3 report', 'external': True},
+        {'url': 'https://github.com/PSadasivam/andromeda-research/issues/7', 'label': 'Registered protocol', 'external': True}
+    ] %}
+    {% set data_credit = 'Our computations with the Sawala et al. (2025) model and Sawala (2025) / Wu et al. (2026) inputs' %}
+    {% include '_footer.html' %}
+{% endblock %}

@@ -2,15 +2,13 @@
   Andromeda section navigation: research stages 1-5 and Leadership Insights.
   Include with the current page set, e.g.
     {% with andromeda_page = 'stage2' %}{% include '_andromeda_nav.html' %}{% endwith %}
-  Values: 'stage1', 'stage2', 'stage5', 'leadership'.
-  Stages 3 and 4 have no pages yet, so they show their status instead of a link;
-  keep these statuses in step with _andromeda_stages.html.
+  Values: 'stage1' to 'stage5', 'leadership'. Keep statuses in step with _andromeda_stages.html.
 #}
 {% set _steps = [
     ('stage1', 1, 'Reproduce', '/andromeda', 'done', ''),
     ('stage2', 2, 'Forecast', '/andromeda/forecast', 'done', ''),
-    ('stage3', 3, 'Stress-test', None, 'pending', 'underway'),
-    ('stage4', 4, 'Consequences', None, 'pending', 'separate track'),
+    ('stage3', 3, 'Stress-test', '/andromeda/stress-tests', 'done', ''),
+    ('stage4', 4, 'Consequences', '/andromeda/three-clocks', 'done', ''),
     ('stage5', 5, 'DR4 update', '/andromeda/dr4-update', 'open', ''),
 ] %}
 <style>
