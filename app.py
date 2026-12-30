@@ -804,7 +804,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/andromeda/dr4-update', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': '2026-12-20'},
         {'loc': 'https://prabhusadasivam.com/andromeda/stress-tests', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': '2026-12-30'},
         {'loc': 'https://prabhusadasivam.com/andromeda/three-clocks', 'priority': '0.9', 'changefreq': 'monthly', 'lastmod': '2026-12-30'},
-        {'loc': 'https://prabhusadasivam.com/andromeda/leadership', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': '2026-12-20'},
+        {'loc': 'https://prabhusadasivam.com/andromeda/leadership', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': '2026-12-30'},
         {'loc': 'https://prabhusadasivam.com/mars', 'priority': '0.7', 'changefreq': 'yearly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/ai-index', 'priority': '0.6', 'changefreq': 'weekly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/architecture', 'priority': '0.7', 'changefreq': 'monthly', 'lastmod': today},

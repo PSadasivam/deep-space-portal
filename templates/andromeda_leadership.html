@@ -1,22 +1,23 @@
 {% extends 'voyager-story.html' %}
 {% set canonical = 'https://prabhusadasivam.com/andromeda/leadership' %}
-{% set title = 'Beyond Andromeda: The Courage to Reconsider' %}
-{% set description = 'Seven leadership lessons from Andromeda research on strategic conviction, enterprise transformation, AI-enabled development and intellectual humility.' %}
+{% set title = 'Beyond Andromeda — The Discipline of Strategic Judgment' %}
+{% set description = 'Prabhu Sadasivam reflects on the Andromeda study, testing assumptions, scaling AI-assisted engineering and building platforms for future teams.' %}
 {% set published = '2026-12-20' %}
 {% set modified = '2026-12-30' %}
 {% set essay %}{% include '_andromeda_leadership_essay.html' %}{% endset %}
 {% set word_count = (essay|replace('</', ' </'|safe)|striptags).split()|length %}
 {% set sections = [
     ('introduction', 'Opening'),
-    ('alignment', '01. Alignment'),
-    ('challenge-success', '02. Challenge success'),
-    ('responsibility-of-speed', '03. Responsibility of speed'),
-    ('define-success', '04. Define success'),
-    ('reproducibility', '05. The Second Team Test'),
-    ('customer-co-development', '06. Customer co-development'),
-    ('leadership-culture', '07. Leadership culture'),
-    ('leadership-paradox', 'The leadership paradox'),
-    ('future-leaders', 'For future leaders')
+    ('shared-purpose', '1. Shared purpose'),
+    ('foundations', '2. Building on foundations'),
+    ('responsibility-of-speed', '3. The responsibility of speed'),
+    ('define-success', '4. Defining success'),
+    ('second-team-test', '5. The Second Team Test'),
+    ('customer-discovery', '6. Customers in discovery'),
+    ('continuous-learning', '7. Continuous learning'),
+    ('stress-testing', '8. Stress-testing assumptions'),
+    ('time-horizons', '9. Multiple time horizons'),
+    ('what-we-leave', 'What we leave for others')
 ] %}
 
 {% block story_metadata %}
@@ -44,7 +45,7 @@
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': title, 'description': description, 'url': canonical,
         'mainEntityOfPage': canonical, 'datePublished': published, 'dateModified': modified,
-        'articleSection': 'Technology Leadership \u00b7 Scientific Thinking \u00b7 Enterprise Transformation',
+        'articleSection': 'Technology Leadership \u00b7 Scientific Thinking \u00b7 Strategic Judgment',
         'genre': 'Personal commentary', 'wordCount': word_count,
         'author': {'@type': 'Person', 'name': 'Prabhu Sadasivam', 'url': 'https://prabhusadasivam.com/',
                    'sameAs': ['https://www.linkedin.com/in/prabhusadasivam/', 'https://orcid.org/0009-0008-0069-693X']},
@@ -85,24 +86,12 @@
     .article p { line-height: 1.85; }
     .article a { color: #80e5dc; }
     .article h2 { line-height: 1.35; color: #80e5dc; }
-    .article section { scroll-margin-top: 28px; }
+    .article section, .article .fragment-alias { scroll-margin-top: 28px; }
+    .article .fragment-alias { display: block; }
     .article .reflection { margin: 30px 0; padding: 20px 24px; border-left: 3px solid #80e5dc; background: #1e304a; border-radius: 0 8px 8px 0; }
     .reflection p { font-size: 1.15rem; font-weight: 600; }
     .reflection footer { margin: 12px 0; color: #d4dcea; font-size: 0.9rem; }
     .article .editorial-disclosure { padding-top: 22px; margin-top: 26px; color: #d4dcea; font-size: 0.95rem; }
-    .article .paired-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 24px 0; font-size: 0.95rem; }
-    .paired-table caption { text-align: left; color: #d4dcea; padding-bottom: 12px; line-height: 1.6; }
-    .paired-table th, .paired-table td { text-align: left; vertical-align: top; padding: 14px 12px; border: 1px solid #62718b; line-height: 1.65; overflow-wrap: anywhere; }
-    .paired-table thead { background: #263b57; color: #fff; }
-    .paired-table tbody th { font-weight: 500; }
-    .paired-table tr:nth-child(even) { background: #1e304a; }
-    .article .adoption-flow { margin: 28px 0; padding: 24px; border: 1px solid #62718b; border-radius: 12px; background: #101c2f; }
-    .adoption-flow figcaption { color: #d4dcea; line-height: 1.6; margin-bottom: 20px; }
-    .article .flow-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-    .article .flow-steps li { position: relative; counter-increment: step; margin: 0 0 26px; padding: 14px 18px; background: #263b57; border: 1px solid #62718b; border-radius: 8px; text-align: center; }
-    .flow-steps li::before { content: counter(step) ". "; color: #80e5dc; font-weight: 700; }
-    .flow-steps li:not(:last-child)::after { content: "\2193"; position: absolute; bottom: -27px; left: calc(50% - 6px); color: #80e5dc; }
-    .article .feedback-path { font-size: 0.95rem; border-left: 2px dashed #80e5dc; padding-left: 14px; }
     .toc { padding: 24px 40px; }
     .toc summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
     .toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; list-style: none; padding: 8px 0; }
@@ -128,8 +117,6 @@
         .header { padding: 20px 16px; }
         .article, .toc, .related-reading { padding: 24px 18px; }
         .toc ol { grid-template-columns: 1fr; }
-        .paired-table th, .paired-table td { padding: 12px 8px; }
-        .article .adoption-flow { padding: 16px; }
         .article .reflection { padding: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -149,9 +136,9 @@
 {% endblock %}
 
 {% block story_heading %}
-    <h1>Beyond Andromeda &mdash; The Courage to Reconsider</h1>
-    <p class="subtitle">What studying the future of two galaxies reminded me about leading enterprise transformation.</p>
-    <p class="byline"><time datetime="{{ published }}">December 20, 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
+    <h1>Beyond Andromeda &mdash; The Discipline of Strategic Judgment</h1>
+    <p class="subtitle"><em>What studying the future of two galaxies taught me about evidence, engineering and leading for the long horizon.</em></p>
+    <p class="byline">By Prabhu Sadasivam &middot; <time datetime="{{ published }}">December 20, 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
     <p class="byline"><a href="/andromeda/dr4-update">&larr; Explore the Andromeda research</a></p>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
 {% endblock %}
@@ -186,7 +173,7 @@
 {% block story_footer %}
     {% set data_links = [{'url': '/andromeda/dr4-update', 'label': 'Scientific findings and credits', 'external': false}] %}
     {% set data_credit = 'Leadership commentary: Prabhu&rsquo;s Deep Space Labs' %}
-    {% set disclaimer = 'Personal interpretations of the research experience, not the views of the author&rsquo;s employer or the scientific organizations referenced. No scientific endorsement or independent validation is implied.' %}
+    {% set disclaimer = 'Personal interpretations of the research experience, not the views of the scientific organizations referenced. No scientific endorsement or independent validation is implied.' %}
     {% include '_footer.html' %}
 {% endblock %}
 

@@ -163,37 +163,43 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     assert response.status_code == 200
     html = response.get_data(as_text=True)
     assert len(re.findall(r"<h1\b", html)) == 1
+    assert "Beyond Andromeda &mdash; The Discipline of Strategic Judgment</h1>" in html
+    assert "taught me about evidence, engineering and leading for the long horizon" in html
+    assert '<time datetime="2026-12-20">December 20, 2026</time>' in html and "Revised <time" not in html
+    assert "First published December 20, 2026; revised December 30, 2026" in html
     article = re.search(r'<article[^>]*id="essay-content"[^>]*>(.*?)</article>', html, re.S)[1]
     section_ids = re.findall(r'<section id="([^"]+)"', article)
     assert section_ids == [
-        "introduction", "alignment", "challenge-success", "responsibility-of-speed",
-        "define-success", "reproducibility", "customer-co-development",
-        "leadership-culture", "leadership-paradox", "future-leaders",
+        "introduction", "shared-purpose", "foundations", "responsibility-of-speed",
+        "define-success", "second-team-test", "customer-discovery", "continuous-learning",
+        "stress-testing", "time-horizons", "what-we-leave",
     ]
     for section_id in section_ids:
         assert f'href="#{section_id}"' in html
-    assert len(re.findall(r'<blockquote class="reflection">', article)) == 10
-    assert article.count('<table class="paired-table">') == 2
-    assert article.index("For nearly two decades") < article.index("In November 2026")
+    numbered = re.findall(r'<h2 id="[^"]+">(\d)\. ', article)
+    assert numbered == [str(n) for n in range(1, 10)]
+    # Old fragment links keep landing in the matching place.
+    for old in ("alignment", "challenge-success", "reproducibility", "customer-co-development",
+                "leadership-culture", "leadership-paradox", "future-leaders"):
+        assert f'<span class="fragment-alias" id="{old}"></span>' in article
+    assert len(re.findall(r'<blockquote class="reflection">', article)) == 1
+    assert "Great leaders appreciate the foundations they inherit" in article
+    assert "paired-table" not in article and "adoption-flow" not in article
     for expected in (
-        "from waterfall to agile delivery", "automated testing and shared enterprise libraries",
-        "https://spring.io/projects/spring-framework", "open-source ecosystem",
-        "https://github.com/awslabs/aidlc-workflows", "AWS AI-DLC extension",
-        "remain accountable for their intent, quality and customer outcomes",
-        "zero and 122 events", "cannot establish that the galaxies will never merge",
-        "not that the original forecast was disproven",
-        "after the measurements were public and before running the new simulations",
-        "As execution accelerates, incorrect assumptions can propagate further",
-        "The Second Team Test: reproducibility at enterprise scale",
-        "The first team demonstrates feasibility. The second team exposes what the organization has yet to institutionalize.",
-        "In an AI-SDLC transformation",
-        "not proof of enterprise readiness",
-        "Independent validation feeds back to Product and Engineering partnership",
-        "Scale and adoption feeds back to customer discovery and co-design",
-        "do not represent the views of my employer",
+        "zero and 122 mergers", "cannot establish that the galaxies will never merge",
+        "https://doi.org/10.1038/s41550-025-02563-1", "https://doi.org/10.3847/2041-8213/ae5799",
+        "https://arxiv.org/abs/2612.04025", "https://arxiv.org/abs/2612.35499",
+        'href="/andromeda"', 'href="/andromeda/forecast"', 'href="/andromeda/dr4-update"',
+        'href="/andromeda/stress-tests"', 'href="/andromeda/three-clocks"',
+        "Neither reanalysis has completed peer review",
+        "<strong>the Second Team Test</strong>", "plant life on land",
+        "https://github.com/github/spec-kit", "https://github.com/awslabs/aidlc-workflows",
     ):
         assert expected in article
-    for excluded in ("BEGIN COPY", "END COPY", "Agent instructions", "Acceptance checklist",
+    footer = re.search(r'<footer id="site-footer">.*?</footer>', html, re.S)[0]
+    assert footer.count("do not represent my employer") == 1
+    for excluded in ("BEGIN COPY", "END COPY", "Agent instructions", "Acceptance checklist", "Manuscript",
+                     "Courage to Reconsider", "Seven lessons", "seven lessons",
                      "exponentially faster", 'href="/leadership"', "The Voyager Story: A Whisper From the Edge</h1>"):
         assert excluded not in html
 
