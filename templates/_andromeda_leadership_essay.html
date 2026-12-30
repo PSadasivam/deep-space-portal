@@ -3,158 +3,100 @@
 {%- endmacro %}
 
 <section id="introduction" aria-label="Opening">
-    <p>For nearly two decades, I have led and witnessed engineering transformations firsthand: from waterfall to agile delivery, through automated testing and shared enterprise libraries, to adopting frameworks such as <a href="https://spring.io/projects/spring-framework" target="_blank" rel="noopener">Spring</a> and drawing on the wider open-source ecosystem. Today, AI is helping generate the artifacts through which we specify, build and validate software.</p>
-    <p>Each evolution has brought me back to the same leadership challenge: how do we keep our engineering relevant to the industry, respond at the speed of the market and build the organizational capability to scale? Adopting a tool is only part of the answer. Teams need to understand what changes in their decisions, responsibilities and ways of working.</p>
-    <p>My latest chapter is AI-SDLC transformation using the <a href="https://github.com/awslabs/aidlc-workflows" target="_blank" rel="noopener">AWS AI-DLC extension</a>. I see it as another step in that continuing evolution, not an end to the need for engineering judgment. AI can help produce artifacts; leaders and teams remain accountable for their intent, quality and customer outcomes.</p>
-    <p>This is why I connect my engineering journey with scientific research. Both ask me to distinguish what I know from what I assume, test an approach and change it when the evidence warrants. My Andromeda research brought that discipline into particularly sharp focus.</p>
-    <p>In November 2026, I committed to a reference forecast of 90.1% for a Milky Way&ndash;Andromeda merger within the model&rsquo;s time horizon.</p>
-    <p>A few weeks later, I replaced Andromeda&rsquo;s measured motion and its uncertainty. The same computational model recorded zero merger events in 10,000 simulations in the primary experiment. Two other ways of representing uncertainty produced zero and 122 events.</p>
-    <p>The <a href="/andromeda/dr4-update">original forecast and all three outcomes</a> remain publicly available. Zero events in a finite experiment cannot establish that the galaxies will never merge. I have invited others to check the work independently.</p>
-    <p>These conditional results demonstrate sensitivity to the inputs, not that the original forecast was disproven or that the newer measurement is definitively better.</p>
-    <p>The evidence has kept moving. Within weeks, two independent research groups reanalyzed the same Gaia data and reported that foreground stars had biased the measurement I used. Having reviewed their work, I think that is likely. The December result stays on the record, labeled for what it is. Before running the corrected measurement, I registered the experiment publicly and wrote down what my November forecast map predicted for it: 88%. The model then gave 87.6%. The model behaved exactly as committed; what moved was the input.</p>
-    <p>What stayed with me was how closely this experience resembled some of the most consequential decisions I have encountered throughout my technology leadership journey.</p>
-    <p>We spend years developing strategies, building platforms, investing in architectures, developing talent and earning the confidence of our customers. Many of those decisions become the foundation of successful businesses.</p>
-    <p>Then something changes.</p>
-    <p>A technological breakthrough. A shift in customer expectations. A new competitive landscape. An observation that challenges what we believed to be true.</p>
-    <p>Today, artificial intelligence and agentic systems are creating precisely that moment for technology leaders.</p>
-    {{ reflection('How do you lead when new evidence challenges the very strategy you previously advocated?') }}
+    <p>When I saw zero mergers in 10,000 simulations, I went back to the question I had asked.</p>
+    <p>A few weeks earlier, my reference run had produced 9,010 mergers in 10,000 simulated futures. I had kept the computational model fixed and updated the estimate of Andromeda&rsquo;s motion across the sky and the uncertainty around it. The result was striking. How much confidence should I place in it?</p>
+    <p>I owe the opportunity to ask that question to a community of astronomers and researchers whose work spans many years. <a href="https://doi.org/10.1038/s41550-025-02563-1" target="_blank" rel="noopener">Till Sawala and colleagues</a> made <a href="https://github.com/TillSawala/MW-M31" target="_blank" rel="noopener">their model</a> available for others to examine. <a href="https://doi.org/10.3847/2041-8213/ae5799" target="_blank" rel="noopener">Hao Wu and colleagues</a> explored how the measured motion of Andromeda could alter the forecast. The teams behind <a href="https://www.cosmos.esa.int/web/gaia" target="_blank" rel="noopener">Gaia</a> and the researchers who interpreted its observations, including the <a href="https://arxiv.org/abs/2612.04025" target="_blank" rel="noopener">Gaia Collaboration&rsquo;s first measurement of Andromeda&rsquo;s motion</a> from the new data, made it possible to revisit the question with new evidence.</p>
+    <p>Their willingness to share their work gave me a place to begin. <a href="/andromeda">Reproducing earlier forecasts</a> taught me how much judgment sits behind a single percentage.</p>
+    <p>Before the new data release, <a href="/andromeda/forecast">I recorded how I would evaluate a change in the forecast</a>. Once the measurements were available, I also had to make a choice about how to represent their uneven error ranges. I documented that choice separately before running the <a href="/andromeda/dr4-update">updated experiments</a>. The two additional treatments produced zero and 122 mergers, respectively, in 10,000 runs each.</p>
+    <p>Those counts describe what happened in a particular model over roughly 9.8 billion years. Zero events in a sample cannot establish that the galaxies will never merge. The earlier forecast and the new results remain available together so that others can examine both.</p>
+    <p>Then the measurement itself came into question. Two independent reanalyses of the same Gaia observations, by <a href="https://arxiv.org/abs/2612.35499" target="_blank" rel="noopener">Ewoud Wempe and Chervin Laporte</a> and by <a href="https://arxiv.org/abs/2612.10982" target="_blank" rel="noopener">Hao Wu and colleagues</a>, reported that foreground stars from our own galaxy had likely skewed it. Before running their estimates, I recorded what my November forecast map predicted for them: about 88%. The same frozen model then produced <a href="/andromeda/dr4-update#later-measurements">87.6%</a>. Neither reanalysis has completed peer review, and every result, including the zero, remains on the record.</p>
+    <p>The part of the experience I keep coming back to is how easy it would have been to give the newest result more authority simply because it surprised me.</p>
+    <p>I recognize that temptation in my own work as a technology leader. When a promising idea arrives, how do I decide what deserves to change, what continues to serve our customers well and what I need to understand more deeply?</p>
 </section>
 
-<section id="alignment" aria-labelledby="alignment-heading">
-    <h2 id="alignment-heading">01. Alignment without intellectual conformity</h2>
-    <p>When I ask leadership peers to support a transformation, I want us to be able to walk into different rooms and give our teams a consistent answer to three questions. Why are we doing this? What outcome are we committed to? How will we know we are making progress?</p>
-    <p>That takes real work. Product Management and Engineering need to agree on the customer problem, own the outcome together and understand which decisions still need evidence.</p>
-    <p>Opening my research for independent verification made me think about a fourth question. What would cause us to change our minds?</p>
-    <p>If the answer is difficult to express in front of the person sponsoring the strategy, we have work to do as leaders. I want the engineer who spots a flaw to know exactly where to raise it and what will happen next.</p>
-    {{ reflection('Alignment creates momentum. Constructive disagreement improves the direction of that momentum.') }}
+<section id="shared-purpose" aria-labelledby="shared-purpose-heading">
+    <span class="fragment-alias" id="alignment"></span>
+    <h2 id="shared-purpose-heading">1. Shared Purpose and Diverse Perspectives</h2>
+    <p>Two teams can ask whether the Milky Way and Andromeda will merge and arrive at very different estimates. To understand the difference, I had to look closely at what each team measured, what it held constant and how it defined the outcome.</p>
+    <p>I find a similar discipline useful when Product and Engineering come together. If we agree that a customer needs a faster answer, do we mean a faster response from a service or less time until the customer can confidently make a decision?</p>
+    <p>I want us to agree on the outcome first. Then I want to hear where our understanding differs. Often, that is where we discover something useful about the problem.</p>
 </section>
 
-<section id="challenge-success" aria-labelledby="challenge-success-heading">
-    <h2 id="challenge-success-heading">02. The courage to challenge your own success</h2>
-    <p>One of the hardest things for a leader to do is objectively reassess a strategy they personally championed, particularly when that strategy has been successful.</p>
-    <p>Imagine spending years building a platform that supports critical customer experiences, generates substantial revenue and becomes a cornerstone of the business. Now imagine that your customers want AI agents to use those capabilities in ways the original architecture never anticipated.</p>
-    <p>Which parts of the platform still serve them well? Where does the design constrain what they can do next? What would we build today if we were making the decision for the first time?</p>
-    <p>Keeping my original forecast visible reminded me of the value of preserving the reasoning behind a decision. A strategy can have been right for its time and still require fundamental change.</p>
-    {{ reflection('Never become so invested in yesterday\u2019s success that you lose the ability to recognize tomorrow\u2019s opportunity.') }}
+<section id="foundations" aria-labelledby="foundations-heading">
+    <span class="fragment-alias" id="challenge-success"></span>
+    <h2 id="foundations-heading">2. Building on the Foundations of Success</h2>
+    <p>My responsibilities have grown from leading MVR to the Insurance Platform, the Health Intelligence Platform and, more recently, the broader portfolio of Healthcare Technology products and solutions.</p>
+    <p>With each expansion in responsibility, I have come to appreciate how much of a platform&rsquo;s value is invisible to someone encountering it for the first time. An exception in a workflow may represent a promise to a customer. A safeguard that looks unnecessarily cautious may carry years of operating experience.</p>
+    <p>One question I try to ask early is, <em>What do the people who built and operate this system know that I have yet to learn?</em></p>
+    <p>I am grateful to the leaders, engineers, product teams and customers who have shaped my understanding of these businesses. Their work gives us choices today. My responsibility is to understand which strengths we should carry forward and where a new investment could help customers accomplish something they could not do before.</p>
 </section>
 
 <section id="responsibility-of-speed" aria-labelledby="responsibility-of-speed-heading">
-    <h2 id="responsibility-of-speed-heading">03. The responsibility that comes with speed</h2>
-    <p>In the Andromeda experiment, the computational model remained unchanged. Updating one observational input distribution dramatically altered the outcome.</p>
-    <p>Later <a href="/andromeda/stress-tests">stress tests</a> made that concrete. Two published forecasts, one close to a coin flip and one near 90%, differ in three inputs. When I varied each in turn, a single measurement, Andromeda&rsquo;s sideways motion, accounted for about 37 of the 38 percentage points between them. Most decisions have an input like that. It is worth knowing which one it is before the work begins, not after.</p>
-    <p>Consider what this means for Spec-Driven Development and an AI-enabled software development lifecycle (AI-SDLC). An agent may interpret a specification, generate code, create tests and help deploy a solution. What happens when the specification itself leaves out an important customer need?</p>
-    <p>Imagine a requirement to return an insurance quote in seconds. A team could meet that target and still leave the customer stranded when a required data source is unavailable. Someone has to ask what the customer should see, what can safely proceed and when a person needs to step in.</p>
-    <p>As execution accelerates, leaders need to spend more time with Product, Engineering and customers defining those expectations.</p>
-    <h3>How I connect scientific research with AI-enabled engineering</h3>
-    <p>This is a leadership analogy drawn from my experience.</p>
-    <table class="paired-table">
-        <caption>Scientific research and AI-enabled engineering: a leadership analogy</caption>
-        <thead><tr><th scope="col">Scientific research</th><th scope="col">AI-enabled engineering</th></tr></thead>
-        <tbody>
-            <tr><th scope="row">Observational measurements</th><td>Business requirements and customer intent</td></tr>
-            <tr><th scope="row">Scientific assumptions</th><td>Business rules and domain knowledge</td></tr>
-            <tr><th scope="row">Computational model</th><td>Engineering execution framework</td></tr>
-            <tr><th scope="row">Simulation</th><td>AI-assisted implementation</td></tr>
-            <tr><th scope="row">Sensitivity experiments</th><td>Alternative scenarios and edge cases</td></tr>
-            <tr><th scope="row">Independent verification</th><td>Engineering, Product and customer validation</td></tr>
-            <tr><th scope="row">Physical validity</th><td>Real-world business and customer outcomes</td></tr>
-        </tbody>
-    </table>
-    {{ reflection('As execution accelerates, incorrect assumptions can propagate further before they are challenged.') }}
+    <h2 id="responsibility-of-speed-heading">3. The Responsibility That Comes With Speed</h2>
+    <p>In the Andromeda study, the same code produced very different outcomes when I changed one set of inputs. When I later traced the gap between two published forecasts, one close to a coin flip and one near 90%, <a href="/andromeda/stress-tests#attribution">a single measurement accounted for about 37 of the 38 percentage points</a>. That experience has stayed with me as I think about AI-assisted engineering.</p>
+    <p>Imagine asking an AI agent to build a service that returns an answer in seconds. The implementation meets the target. Then a required source becomes unavailable. Should the customer receive a partial answer, wait for a retry or be offered help from a person?</p>
+    <p>A team could implement the specification faithfully and still leave the customer unsure of what to do next.</p>
+    <p>As the time between an idea and working software shrinks, I want to spend more of my time with the people who understand those decisions. Their judgment belongs in the requirements, the tests and the way we operate the service.</p>
 </section>
 
 <section id="define-success" aria-labelledby="define-success-heading">
-    <h2 id="define-success-heading">04. Define success before you see the results</h2>
-    <p>Before the new astronomical measurements arrived, I established what would raise, lower or leave the forecast materially unchanged. When the observations raised a question about asymmetric errors, I documented the additional decision separately, after the measurements were public and before running the new simulations.</p>
-    <p>The stress tests taught me how much the definition itself matters. On exactly the same simulated paths, changing the distance at which two galaxies count as &ldquo;merged&rdquo; moved the answer by up to 17 percentage points. And one measure I had committed to in advance turned out to be uninformative. I reported that null result rather than substituting a measure that looked better after the fact.</p>
-    <p>I would bring that same discipline to an AI-enabled delivery pilot. Before the first demonstration, I would ask the leadership team to agree on a few questions.</p>
-    <ul>
-        <li>How much should delivery time improve, and against which baseline?</li>
-        <li>What quality and security standards must we preserve?</li>
-        <li>How will we count review effort, rework and ongoing maintenance?</li>
-        <li>What measurable value will the customer receive?</li>
-        <li>What evidence would cause us to reconsider the approach?</li>
-    </ul>
-    <p>If an unexpected issue requires us to change the evaluation, record what changed, when and why. Give the next team enough context to judge the decision for themselves.</p>
-    {{ reflection('Establish what success means before success becomes a matter of interpretation.') }}
+    <h2 id="define-success-heading">4. Defining Success Before Execution</h2>
+    <p>Recording my evaluation criteria in advance gave me a useful point of reference when the results arrived. Documenting the later decision about uncertainty made it possible for someone else to see where my original plan had left room for judgment.</p>
+    <p>I would apply the same discipline to an AI-assisted delivery pilot. Before the demonstration, I would ask the team to agree on a baseline, the customer benefit we expect and the quality and security standards we intend to maintain.</p>
+    <p>If development takes half the time but review and rework double, what have we gained? The answer depends on how much effort each activity required in the first place. I want that complete picture before deciding whether to expand the investment.</p>
 </section>
 
-<section id="reproducibility" aria-labelledby="reproducibility-heading">
-    <h2 id="reproducibility-heading">05. The Second Team Test: reproducibility at enterprise scale</h2>
-    <p>For the Andromeda research, making an experiment reproducible means sharing the code, dependencies, assumptions, execution instructions and results.</p>
-    <p>I learned what that takes by being the second team. Re-checking a published 54%, I first concluded that my reproduction fell short, because the paper&rsquo;s text pointed to a 50,000-sample run. Only when I traced the number to the code that drew the figure did I find it came from 2,500 samples, and at that size it reproduced. The gap was not in the result but in what was written down, and I had published a correction before checking. I have now corrected that correction, in public.</p>
-    <p>For an enterprise transformation, I think about the second team.</p>
-    {{ reflection('The first team demonstrates feasibility. The second team exposes what the organization has yet to institutionalize.') }}
-    <p>In an AI-SDLC transformation, I would use this as a practical test for moving beyond a proof of concept: give another team the specifications, reusable tooling, evaluation criteria and delivery controls, then see what they can achieve without the original team&rsquo;s unwritten knowledge.</p>
-    <p>Could a group in another geography, working on a different product, use our playbook and achieve a comparable improvement? How often would they need to call the original innovators? Would the economics still hold once we include training, reviews and production support?</p>
-    <p>I would ask that second team to document where they got stuck. Every gap they uncover tells us something about the expertise, tooling or decisions we have yet to make available to everyone else.</p>
-    <p>Those findings should become improvements to the playbook, with clear ownership, training and support. Passing the Second Team Test is not proof of enterprise readiness; it is evidence about what is repeatable and what still needs work. I would repeat that learning across teams and customer contexts before expanding adoption.</p>
-    {{ reflection('An exceptional team can demonstrate innovation. A repeatable operating model can transform an enterprise.') }}
+<section id="second-team-test" aria-labelledby="second-team-test-heading">
+    <span class="fragment-alias" id="reproducibility"></span>
+    <h2 id="second-team-test-heading">5. The Second Team Test</h2>
+    <p>Publishing an experiment forces me to consider what someone else would need to repeat it. The step I am most likely to leave out may be the one I know so well that I no longer think to mention it.</p>
+    <p>I have been the second team myself. Checking a published 54%, I first concluded that my reproduction fell short, because the paper&rsquo;s text described a larger run. Tracing the number to the code that drew the figure showed it came from a smaller one, and at that size it reproduced. I had published a correction before checking, so I <a href="/andromeda/stress-tests#reproduction">corrected that correction in public</a>.</p>
+    <p>That is the idea behind what I call <strong>the Second Team Test</strong>.</p>
+    <p>Give another team the specifications, tools, evaluation criteria and operating guidance. Ask them to apply the approach to a different product. Invite them to record every point at which they need to call the original team.</p>
+    <p>Those calls are valuable. One might reveal an undocumented assumption. Another might uncover a decision that requires an experienced specialist. The first may call for better instructions. The second may change how we staff and support the work.</p>
+    <p>Before scaling, I want to understand what the second team could repeat, what it cost and where the first team&rsquo;s expertise was essential. That is how more people get to benefit from what the pioneers learned.</p>
 </section>
 
-<section id="customer-co-development" aria-labelledby="customer-co-development-heading">
-    <h2 id="customer-co-development-heading">06. Invite customers into the discovery process</h2>
-    <p>Independent scientific verification brings perspectives that the original researcher may have overlooked. Customer co-development can serve a similar purpose in enterprise innovation.</p>
-    <p>Our engineers can demonstrate that an AI agent can call a service. A customer can show us where that service belongs in a real workflow, what authorization is required and what happens when a response is incomplete.</p>
-    <p>I want customers in that conversation while their answers can still change the design.</p>
-    <h3>From strategic alignment to customer adoption</h3>
-    <p>Start with a shared vision. Align leadership peers, bring Product and Engineering together, and invite customers to co-design a pilot. Ask another team to validate the outcome. Use what they learn to refine the playbook, and keep listening as adoption grows.</p>
-    <figure class="adoption-flow" aria-labelledby="adoption-caption">
-        <figcaption id="adoption-caption">My proposed leadership approach &mdash; a learning loop, not a completed validation claim</figcaption>
-        <ol class="flow-steps">
-            <li>Shared strategic vision</li>
-            <li>Leadership alignment</li>
-            <li>Product and Engineering partnership</li>
-            <li>Customer discovery and co-design</li>
-            <li>Controlled pilot</li>
-            <li>Independent validation</li>
-            <li>Repeatable enterprise playbook</li>
-            <li>Scale and adoption</li>
-        </ol>
-        <p class="feedback-path"><span aria-hidden="true">&#8634;</span> <strong>New evidence:</strong> Independent validation feeds back to Product and Engineering partnership.</p>
-        <p class="feedback-path"><span aria-hidden="true">&#8634;</span> <strong>Customer feedback:</strong> Scale and adoption feeds back to customer discovery and co-design.</p>
-    </figure>
-    {{ reflection('The strongest transformations give customers a voice in defining the future they are being asked to adopt.') }}
+<section id="customer-discovery" aria-labelledby="customer-discovery-heading">
+    <span class="fragment-alias" id="customer-co-development"></span>
+    <h2 id="customer-discovery-heading">6. Bringing Customers into Discovery</h2>
+    <p>An engineering team can demonstrate that an AI agent knows how to call a service. A customer can show us the moment in their workflow when the answer becomes useful, who has authority to act on it and what happens if the answer is incomplete.</p>
+    <p>I would invite that customer to walk us through a difficult case while the design is still open. Then I would ask them to try the revised workflow and tell us which decisions have become easier.</p>
+    <p>In research, I welcome a reader who notices an assumption I missed. In engineering, I want to give customers that same opportunity early enough for their insight to influence what we build.</p>
 </section>
 
-<section id="leadership-culture" aria-labelledby="leadership-culture-heading">
-    <h2 id="leadership-culture-heading">07. Create an environment where being wrong is safe</h2>
-    <p>An engineer should be able to question an architectural decision made by a senior executive. A product manager should be able to challenge a technology investment. A customer should be able to expose a weakness in our strategic assumptions.</p>
-    <p>As leaders, our response to uncomfortable evidence determines whether people will bring us the next piece of uncomfortable evidence.</p>
-    <p>When someone challenges a decision I sponsored, the questions I want to ask are simple. Can you walk me through what you found? Who else can check it? When will we come back together to decide what changes?</p>
-    <p>The last question matters. People need to see what became of the concern they had the courage to raise.</p>
-    {{ reflection('Being wrong is an opportunity to learn. Remaining committed to a disproven assumption is a leadership choice.') }}
+<section id="continuous-learning" aria-labelledby="continuous-learning-heading">
+    <span class="fragment-alias" id="leadership-culture"></span>
+    <h2 id="continuous-learning-heading">7. Building a Culture of Continuous Learning</h2>
+    <p>Making a result public creates an obligation to take the next question seriously. For me, that includes questions about the measurement I selected and the way I represented its uncertainty.</p>
+    <p>When someone brings me evidence that bears on a decision I made, I want to understand what they found, agree on how we will check it and set a time to come back to them.</p>
+    <p>That last step matters. Even when the decision stands, the person who raised the question deserves to know what we learned and how we reached our conclusion. The way I respond today will influence what people feel comfortable sharing with me tomorrow.</p>
 </section>
 
-<section id="leadership-paradox" aria-labelledby="leadership-paradox-heading">
-    <h2 id="leadership-paradox-heading">The Leadership Paradox</h2>
-    <p>Enterprise transformation asks us to hold these responsibilities together.</p>
-    <table class="paired-table">
-        <caption>Responsibilities to hold together</caption>
-        <thead><tr><th scope="col">What leaders must establish</th><th scope="col">What leaders must preserve</th></tr></thead>
-        <tbody>
-            <tr><th scope="row">Strategic conviction</th><td>Intellectual humility</td></tr>
-            <tr><th scope="row">Organizational alignment</th><td>Independent thinking</td></tr>
-            <tr><th scope="row">Speed of execution</th><td>Discipline of validation</td></tr>
-            <tr><th scope="row">Consistent messaging</th><td>Transparency about uncertainty</td></tr>
-            <tr><th scope="row">Standardized playbooks</th><td>Freedom to experiment</td></tr>
-            <tr><th scope="row">Commitment to outcomes</th><td>Flexibility in approach</td></tr>
-            <tr><th scope="row">Confidence in leadership</th><td>Courage to challenge leadership</td></tr>
-        </tbody>
-    </table>
+<section id="stress-testing" aria-labelledby="stress-testing-heading">
+    <h2 id="stress-testing-heading">8. The Discipline of Stress-Testing Assumptions</h2>
+    <p>The <a href="/andromeda/stress-tests">third stage of the study</a> brought me back to a deceptively simple question. What, exactly, counts as a merger in a computer simulation?</p>
+    <p>The model needs a rule for recording an event. Nature has no obligation to follow the boundary we choose. On identical simulated paths, <a href="/andromeda/stress-tests#definition">changing the distance at which two galaxies count as merged moved the answer by up to 17 percentage points</a>, while changing how smaller galaxies are absorbed barely moved it at all. That helped me separate two questions. Can I reproduce the calculation? How much can I infer from it about the galaxies?</p>
+    <p>I think about that distinction when reviewing an investment proposal. A financial model may calculate the expected return correctly. How much of that return depends on customers adopting the new capability at the rate we assumed?</p>
+    <p>I would ask the team to show me the point at which the recommendation changes. If one uncertain assumption carries much of the decision, that is where I would invest in learning first.</p>
 </section>
 
-<section id="future-leaders" aria-labelledby="future-leaders-heading">
-    <h2 id="future-leaders-heading">A thought for future technology leaders</h2>
-    <p>Throughout my career, I have learned that leadership requires both the conviction to bring people together and the humility to recognize when new evidence warrants a different direction.</p>
-    <p>Build teams that can challenge your thinking.</p>
-    <p>Establish how success will be measured before the results arrive.</p>
-    <p>Make innovation reproducible.</p>
-    <p>Bring customers into the discovery process.</p>
-    <p>Give people the confidence to share findings that may be uncomfortable to hear.</p>
-    <p>And occasionally, step back and question your own most successful decisions.</p>
-    <p>The universe continues to surprise us. Technology will too.</p>
-    {{ reflection('The true measure of leadership is how effectively we bring people together around a shared purpose, while preserving the freedom to question everything we believe about how to get there.', true) }}
-    <p class="closing-line"><strong>Be unwavering in your commitment to the mission.</strong><br><strong>Be courageous enough to reconsider the path.</strong></p>
-    <p class="editorial-disclosure"><em>These leadership reflections are my personal interpretations of the research experience. They do not represent the views of my employer or the scientific organizations referenced.</em></p>
+<section id="time-horizons" aria-labelledby="time-horizons-heading">
+    <h2 id="time-horizons-heading">9. Leading Across Multiple Time Horizons</h2>
+    <p>In the <a href="/andromeda/three-clocks">fourth stage</a>, I placed three timelines alongside one another. One follows the conditions for plant life on land, under two published climate scenarios. Another follows the evolution of the Sun. The third follows the possible encounters of our galaxy with its neighbors.</p>
+    <p>I began with a question about when two galaxies might meet. Putting those timelines together made me ask what would already have changed by then. In the pre-DR4 forecast, the first close passage usually arrives while the Sun is still an ordinary star, yet both climate scenarios end <a href="/andromeda/three-clocks#overlap">long before the earliest of those passages</a>.</p>
+    <p>Technology leadership asks us to think across several horizons at once. A customer depends on a service today. Engineers need room to modernize it over the next few years. A future team may need to use its capabilities in ways we cannot yet anticipate.</p>
+    <p>Consider a platform that customers want to access through an AI agent. We can preserve the trusted business rules, test a new way of reaching them with a small group of customers and give the next team a clear record of the decisions we made. Each choice serves a different horizon.</p>
+    <p>The question I want to carry into a strategy discussion is simple. <em>By the time this investment delivers its full value, what else will have changed?</em></p>
+</section>
+
+<section id="what-we-leave" aria-labelledby="what-we-leave-heading">
+    <span class="fragment-alias" id="future-leaders"></span><span class="fragment-alias" id="leadership-paradox"></span>
+    <h2 id="what-we-leave-heading">What we leave for others</h2>
+    <p>I could revisit the Andromeda forecast because other researchers left enough of their reasoning, observations and code for someone they had never met to follow their work. I find that a remarkably generous thing to do.</p>
+    <p>The best way I know to acknowledge that generosity is to make my own work open to the same scrutiny. If another researcher can reproduce a result, explain a discrepancy or identify a limitation I missed, the work becomes more useful.</p>
+    <p>I hope the people who inherit a platform or a team from me will find something similar. I hope they can understand why we made the choices we did, see where we were uncertain and have the freedom and capability to take the work further.</p>
+    {{ reflection('Great leaders appreciate the foundations they inherit, take responsibility for the decisions they make, and build capabilities that will serve a future they may never personally lead.', true) }}
+    <p class="editorial-disclosure"><em>These reflections are my own. They draw on my experience in technology leadership and are separate from the scientific findings. I write in a personal capacity; they do not represent the views of my employer or the scientific organizations referenced.</em></p>
+    <p><a href="/andromeda">Explore the Andromeda research</a> &middot; <a href="/andromeda/dr4-update#verify">Examine the results and independent verification materials</a></p>
 </section>

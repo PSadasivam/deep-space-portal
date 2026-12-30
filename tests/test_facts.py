@@ -311,7 +311,7 @@ def test_home_leads_with_research_then_scientist_leader(client):
         assert f'href="{route}"' in insights
         assert client.get(route).status_code == 200
     assert "not scientific conclusions" in insights
-    assert "Second Team Test" in insights
+    assert "Nine reflections on strategic judgment" in insights and "Read Beyond Andromeda" in insights
     assert 'href="/leadership"' not in html
 
 
