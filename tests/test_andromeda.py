@@ -165,7 +165,8 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     assert len(re.findall(r"<h1\b", html)) == 1
     assert "Beyond Andromeda &mdash; The Discipline of Strategic Judgment</h1>" in html
     assert "taught me about evidence, engineering and leading for the long horizon" in html
-    assert 'Published <time datetime="2026-12-20">' in html and "Revised <time" in html
+    assert '<time datetime="2026-12-20">December 20, 2026</time>' in html and "Revised <time" not in html
+    assert "First published December 20, 2026; revised December 30, 2026" in html
     article = re.search(r'<article[^>]*id="essay-content"[^>]*>(.*?)</article>', html, re.S)[1]
     section_ids = re.findall(r'<section id="([^"]+)"', article)
     assert section_ids == [
@@ -192,9 +193,11 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
         'href="/andromeda/stress-tests"', 'href="/andromeda/three-clocks"',
         "Neither reanalysis has completed peer review",
         "<strong>the Second Team Test</strong>", "plant life on land",
-        "do not represent the views of my employer",
+        "https://github.com/github/spec-kit", "https://github.com/awslabs/aidlc-workflows",
     ):
         assert expected in article
+    footer = re.search(r'<footer id="site-footer">.*?</footer>', html, re.S)[0]
+    assert footer.count("do not represent my employer") == 1
     for excluded in ("BEGIN COPY", "END COPY", "Agent instructions", "Acceptance checklist", "Manuscript",
                      "Courage to Reconsider", "Seven lessons", "seven lessons",
                      "exponentially faster", 'href="/leadership"', "The Voyager Story: A Whisper From the Edge</h1>"):

@@ -34,6 +34,8 @@ def test_every_page_uses_shared_site_bar_and_footer(client, path, section):
     html = client.get(path).get_data(as_text=True)
     assert html.count('<header id="site-bar">') == 1
     assert html.count('<footer id="site-footer">') == 1
+    footer = re.search(r'<footer id="site-footer">(.*?)</footer>', html, re.S)[1]
+    assert footer.count("Views are my own and do not represent my employer.") == 1
     assert 'class="main-nav"' not in html and "nav-group" not in html
 
     bar = re.search(r'<header id="site-bar">(.*?)</header>', html, re.S)[1]

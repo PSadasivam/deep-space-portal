@@ -138,7 +138,7 @@
 {% block story_heading %}
     <h1>Beyond Andromeda &mdash; The Discipline of Strategic Judgment</h1>
     <p class="subtitle"><em>What studying the future of two galaxies taught me about evidence, engineering and leading for the long horizon.</em></p>
-    <p class="byline">By Prabhu Sadasivam &middot; Published <time datetime="{{ published }}">December 20, 2026</time> &middot; Revised <time datetime="{{ modified }}">December 30, 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
+    <p class="byline">By Prabhu Sadasivam &middot; <time datetime="{{ published }}">December 20, 2026</time> &middot; {{ (word_count + 199) // 200 }} min read</p>
     <p class="byline"><a href="/andromeda/dr4-update">&larr; Explore the Andromeda research</a></p>
     <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
 {% endblock %}
@@ -173,7 +173,7 @@
 {% block story_footer %}
     {% set data_links = [{'url': '/andromeda/dr4-update', 'label': 'Scientific findings and credits', 'external': false}] %}
     {% set data_credit = 'Leadership commentary: Prabhu&rsquo;s Deep Space Labs' %}
-    {% set disclaimer = 'Personal interpretations of the research experience, not the views of the author&rsquo;s employer or the scientific organizations referenced. No scientific endorsement or independent validation is implied.' %}
+    {% set disclaimer = 'Personal interpretations of the research experience, not the views of the scientific organizations referenced. No scientific endorsement or independent validation is implied.' %}
     {% include '_footer.html' %}
 {% endblock %}
 

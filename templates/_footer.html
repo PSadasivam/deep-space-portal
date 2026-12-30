@@ -12,7 +12,8 @@
                        page-specific disclosures, e.g. on /facts:
                        "Position from a calibrated linear model; reconciled
                        annually against NASA JPL Horizons."
-    disclaimer         Override for the small disclaimer line.
+    disclaimer         Override for the small disclaimer line. The footer always appends that views
+                       are the author's own and do not represent his employer.
 
   Universal navigation links never change. Page-specific data-source links
   and credits go in `data_links` / `data_credit`.
@@ -78,7 +79,7 @@
         </div>
         <div class="sf-bottom">
             <p>&copy; {{ current_year }} Prabhu Sadasivam &middot; Prabhu&rsquo;s Deep Space Labs{% if data_credit %} &middot; {{ data_credit|safe }}{% endif %}</p>
-            <p>{{ _disclaimer|safe }}</p>
+            <p>{{ _disclaimer|safe }} Views are my own and do not represent my employer.</p>
         </div>
     </div>
 </footer>
