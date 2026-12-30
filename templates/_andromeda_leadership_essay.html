@@ -11,6 +11,7 @@
     <p>A few weeks later, I replaced Andromeda&rsquo;s measured motion and its uncertainty. The same computational model recorded zero merger events in 10,000 simulations in the primary experiment. Two other ways of representing uncertainty produced zero and 122 events.</p>
     <p>The <a href="/andromeda/dr4-update">original forecast and all three outcomes</a> remain publicly available. Zero events in a finite experiment cannot establish that the galaxies will never merge. I have invited others to check the work independently.</p>
     <p>These conditional results demonstrate sensitivity to the inputs, not that the original forecast was disproven or that the newer measurement is definitively better.</p>
+    <p>The evidence has kept moving. Within weeks, another research group posted a preprint questioning the new measurement itself. I have not yet reviewed it, so I have neither adopted nor dismissed it; it is on the list for the next stage of the research, in the open, like everything else.</p>
     <p>What stayed with me was how closely this experience resembled some of the most consequential decisions I have encountered throughout my technology leadership journey.</p>
     <p>We spend years developing strategies, building platforms, investing in architectures, developing talent and earning the confidence of our customers. Many of those decisions become the foundation of successful businesses.</p>
     <p>Then something changes.</p>
@@ -40,6 +41,7 @@
 <section id="responsibility-of-speed" aria-labelledby="responsibility-of-speed-heading">
     <h2 id="responsibility-of-speed-heading">03. The responsibility that comes with speed</h2>
     <p>In the Andromeda experiment, the computational model remained unchanged. Updating one observational input distribution dramatically altered the outcome.</p>
+    <p>Later <a href="/andromeda/stress-tests">stress tests</a> made that concrete. Two published forecasts, one close to a coin flip and one near 90%, differ in three inputs. When I varied each in turn, a single measurement, Andromeda&rsquo;s sideways motion, accounted for about 37 of the 38 percentage points between them. Most decisions have an input like that. It is worth knowing which one it is before the work begins, not after.</p>
     <p>Consider what this means for Spec-Driven Development and an AI-enabled software development lifecycle (AI-SDLC). An agent may interpret a specification, generate code, create tests and help deploy a solution. What happens when the specification itself leaves out an important customer need?</p>
     <p>Imagine a requirement to return an insurance quote in seconds. A team could meet that target and still leave the customer stranded when a required data source is unavailable. Someone has to ask what the customer should see, what can safely proceed and when a person needs to step in.</p>
     <p>As execution accelerates, leaders need to spend more time with Product, Engineering and customers defining those expectations.</p>
@@ -64,6 +66,7 @@
 <section id="define-success" aria-labelledby="define-success-heading">
     <h2 id="define-success-heading">04. Define success before you see the results</h2>
     <p>Before the new astronomical measurements arrived, I established what would raise, lower or leave the forecast materially unchanged. When the observations raised a question about asymmetric errors, I documented the additional decision separately, after the measurements were public and before running the new simulations.</p>
+    <p>The stress tests taught me how much the definition itself matters. On exactly the same simulated paths, changing the distance at which two galaxies count as &ldquo;merged&rdquo; moved the answer by up to 17 percentage points. And one measure I had committed to in advance turned out to be uninformative. I reported that null result rather than substituting a measure that looked better after the fact.</p>
     <p>I would bring that same discipline to an AI-enabled delivery pilot. Before the first demonstration, I would ask the leadership team to agree on a few questions.</p>
     <ul>
         <li>How much should delivery time improve, and against which baseline?</li>
@@ -79,6 +82,7 @@
 <section id="reproducibility" aria-labelledby="reproducibility-heading">
     <h2 id="reproducibility-heading">05. The Second Team Test: reproducibility at enterprise scale</h2>
     <p>For the Andromeda research, making an experiment reproducible means sharing the code, dependencies, assumptions, execution instructions and results.</p>
+    <p>I learned what that takes by being the second team. When I re-checked a published 54% result at its full sample size, my reproduction gave 52.4%, outside the tolerance I had set myself. The code was public, yet the result did not fully carry over, and I cannot yet say why. I recorded the gap rather than explaining it away.</p>
     <p>For an enterprise transformation, I think about the second team.</p>
     {{ reflection('The first team demonstrates feasibility. The second team exposes what the organization has yet to institutionalize.') }}
     <p>In an AI-SDLC transformation, I would use this as a practical test for moving beyond a proof of concept: give another team the specifications, reusable tooling, evaluation criteria and delivery controls, then see what they can achieve without the original team&rsquo;s unwritten knowledge.</p>

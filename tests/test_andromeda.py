@@ -203,6 +203,7 @@ def test_leadership_metadata_and_reading_time_use_only_rendered_essay(client):
     assert metadata["wordCount"] == words
     assert f"{(words + 199) // 200} min read" in html
     assert metadata["genre"] == "Personal commentary"
+    assert metadata["dateModified"] >= metadata["datePublished"]
     canonical = "https://prabhusadasivam.com/andromeda/leadership"
     assert metadata["url"] == metadata["mainEntityOfPage"] == canonical
     assert f'<link rel="canonical" href="{canonical}">' in html
@@ -235,7 +236,8 @@ def test_leadership_discoverability_and_related_reading(client):
     robots = client.get("/robots.txt").get_data(as_text=True)
     assert "Disallow: /api/" in robots and "Disallow: /andromeda" not in robots
     html = client.get("/andromeda/leadership").get_data(as_text=True)
-    for path in ("/andromeda/dr4-update", "/andromeda", "/voyager-story", "/#pdsl"):
+    for path in ("/andromeda/dr4-update", "/andromeda/stress-tests", "/andromeda/three-clocks",
+                 "/andromeda", "/voyager-story", "/#pdsl"):
         assert f'href="{path}"' in html
     assert client.get("/leadership").status_code == 404
 
