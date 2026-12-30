@@ -168,7 +168,7 @@
             <caption>Model limitations ranked by their tested effect on the merger fraction</caption>
             <thead><tr><th scope="col">Assumption</th><th scope="col">Tested effect</th></tr></thead>
             <tbody>
-                <tr><th scope="row">Andromeda&rsquo;s proper motion</th><td>Dominant: {{ '%+.0f'|format(fac.shapley.A.pp) }} points between published inputs; DR4 input drives it to 0%</td></tr>
+                <tr><th scope="row">Andromeda&rsquo;s proper motion</th><td>Dominant: {{ '%+.0f'|format(fac.shapley.A.pp) }} points between published inputs; the first DR4 input drives it to 0%, and foreground-corrected DR4 reanalyses bring it back to 88&ndash;91%</td></tr>
                 <tr><th scope="row">Distance that counts as a merger</th><td>&minus;17 to +5 points (definition, not dynamics)</td></tr>
                 <tr><th scope="row">Friction at close range</th><td>+4 points at 20 kpc; +17 at 10 kpc</td></tr>
                 <tr><th scope="row">Including the LMC</th><td>{{ '%+.0f'|format(-sat.MW_M31.delta_pp) }} points</td></tr>

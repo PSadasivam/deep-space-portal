@@ -480,7 +480,8 @@ def index():
     """
     today_key = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
     return render_template('home.html', facts=_voyager1_live_stats_cached(today_key),
-                           dr4=_andromeda_dr4_results(), neo=_near_earth_snapshot())
+                           dr4=_andromeda_dr4_results(), later=_andromeda_snapshot('stage5'),
+                           neo=_near_earth_snapshot())
 
 @app.route('/voyager/magnetic-field')
 def voyager_magnetic_field():
@@ -675,7 +676,7 @@ def mars():
 @app.route('/andromeda')
 def andromeda():
     """Milky Way-Andromeda encounter forecast research page."""
-    return render_template('andromeda.html')
+    return render_template('andromeda.html', later=_andromeda_snapshot('stage5'))
 
 @app.route('/andromeda/forecast')
 def andromeda_forecast():
@@ -685,7 +686,8 @@ def andromeda_forecast():
 @app.route('/andromeda/dr4-update')
 def andromeda_dr4_update():
     """Completed frozen-model experiments, published for independent verification."""
-    return render_template('andromeda_dr4_update.html', results=_andromeda_dr4_results())
+    return render_template('andromeda_dr4_update.html', results=_andromeda_dr4_results(),
+                           later=_andromeda_snapshot('stage5'))
 
 
 def _andromeda_dr4_results() -> dict:
@@ -707,7 +709,8 @@ def andromeda_stress_tests():
 @app.route('/andromeda/three-clocks')
 def andromeda_three_clocks():
     """Stage 4: solar, climate and galactic clocks with bounded consequences."""
-    return render_template('andromeda_three_clocks.html', d=_andromeda_snapshot('stage4'))
+    return render_template('andromeda_three_clocks.html', d=_andromeda_snapshot('stage4'),
+                           later=_andromeda_snapshot('stage5'))
 
 @app.route('/andromeda/leadership')
 def andromeda_leadership():
@@ -767,7 +770,7 @@ def romakon_story():
 @app.route('/ai-index')
 def ai_index():
     """AI-friendly structured knowledge index for LLM and search crawlers."""
-    return render_template('ai-index.html')
+    return render_template('ai-index.html', later=_andromeda_snapshot('stage5'))
 
 @app.route('/architecture')
 def architecture():

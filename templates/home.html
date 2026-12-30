@@ -305,8 +305,8 @@
                 </a>
                 <a class="signal" href="/andromeda/dr4-update">
                     <span class="signal-label">Andromeda after Gaia DR4</span>
-                    <span class="signal-value">{{ reference.percent|round|int }}% &rarr; {{ primary.percent|round|int }}%</span>
-                    <span class="signal-note">Share of {{ '{:,}'.format(primary.n) }} simulated futures that merge within {{ '%.1f'|format(dr4.horizon_gyr) }} billion years, before and after Gaia DR4. Frozen model; verification invited.</span>
+                    <span class="signal-value">{{ reference.percent|round|int }}% &rarr; {{ primary.percent|round|int }}% &rarr; {{ later.rows[0].percent|round|int }}%</span>
+                    <span class="signal-note">Share of {{ '{:,}'.format(primary.n) }} simulated futures that merge within {{ '%.1f'|format(dr4.horizon_gyr) }} billion years: before Gaia DR4, with the first DR4 measurement, and with a foreground-corrected reanalysis of it. Frozen model; verification invited.</span>
                 </a>
                 <a class="signal" href="/atlas">
                     <span class="signal-label">3I/ATLAS</span>

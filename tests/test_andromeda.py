@@ -102,7 +102,19 @@ def test_dr4_page_reports_every_convention_from_downloadable_snapshot(client):
         assert expected in html
     assert "Stages 3 and 4, the model stress tests and the three-clock timeline, were completed" in html
     assert "Wempe &amp; Laporte (arXiv:2612.35499v1)" in html
-    assert 'href="#stage5-review"' in html and "likely biased" in html
+    assert 'id="stage5-review"' in html and 'href="#later-measurements"' in html and "likely biased" in html
+    later = json.loads(client.get("/images/andromeda_stage5_results.json").data)
+    assert [row["key"] for row in later["rows"]] == ["primary_wempe_laporte", "sensitivity_wu_dr4"]
+    section = re.search(r'<section id="later-measurements".*?</section>', html, re.S)[0]
+    for row in later["rows"]:
+        assert row["category"] == "unchanged" and not row["borderline"]
+        tr = re.search(rf'<tr data-later="{row["key"]}".*?</tr>', section, re.S)[0]
+        assert f'{row["percent"]:.2f}%' in tr and f'{row["map_prediction_percent"]:.1f}%' in tr
+        assert abs(row["percent"] - row["map_prediction_percent"]) <= 2 * (
+            row["map_prediction_se_percent"] ** 2 + row["percent"] * (100 - row["percent"]) / 10000) ** 0.5
+    assert "0.00%" in section and later["protocol_issue"] in section
+    home = client.get("/").get_data(as_text=True)
+    assert f'90% &rarr; 0% &rarr; {round(later["rows"][0]["percent"])}%' in home
     assert len(re.findall(r'class="zoomable"', html)) == 3
 
 
