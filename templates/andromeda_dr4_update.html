@@ -73,15 +73,17 @@
     </div>
     <div class="status-box">
         <span><strong>Computational research complete</strong> &middot; December 20, 2026</span>
+        <span><strong>Later-measurement update</strong> &middot; December 30, 2026</span>
         <span><strong>Independent verification invited</strong> &middot; not independently validated</span>
     </div>
 
+    {% set wl = later.rows[0] %}{% set wu = later.rows[1] %}
     <div class="intro-box">
         <div class="intro-label">What changed &mdash; and what did not</div>
         <p>In November, we committed a <a href="/andromeda/forecast">90.1% reference forecast</a> before Gaia Data Release 4. We have now substituted only Andromeda&rsquo;s measured proper motion and uncertainty into that same frozen model. The primary experiment recorded <strong>0 merger flags in 10,000 realizations</strong> within 9.77792221 billion years; two separately labeled uncertainty sensitivities recorded <strong>0 and 122</strong>.</p>
         <p><strong>Zero sampled events does not establish zero astrophysical probability.</strong> These are conditional simulation results, not a claim that the galaxies will never merge. We are publishing the methods and all outcomes to make reproduction, criticism, and independent research possible. Publication is an invitation to validation, not validation itself.</p>
-        <p><strong>Update, December 30:</strong> two independent reanalyses of the same Gaia data report that foreground stars biased the Andromeda measurement used here, and our review judges that likely. <a href="#stage5-review">Read the review note</a>.</p>
-        <p><a href="#results">See the results</a> &middot; <a href="#encounter">Compare the encounters</a> &middot; <a href="#inputs">Understand the inputs</a> &middot; <a href="#verify">Reproduce or challenge the work</a></p>
+        <p><strong>Update, December 30:</strong> two independent reanalyses of the same Gaia data report that foreground stars biased the Andromeda measurement used here, and our review judges that likely. In a <a href="#later-measurements">separately labeled later-measurement update</a>, the same frozen model gives <strong>{{ '%.1f'|format(wl.percent) }}%</strong> with the corrected measurement, which is close to the original forecast and to what our November map predicted for it. The December 20 results below are unchanged.</p>
+        <p><a href="#results">See the results</a> &middot; <a href="#later-measurements">The later-measurement update</a> &middot; <a href="#encounter">Compare the encounters</a> &middot; <a href="#inputs">Understand the inputs</a> &middot; <a href="#verify">Reproduce or challenge the work</a></p>
     </div>
 
     <h2 id="results">The new results beside the original</h2>
@@ -175,8 +177,28 @@
         <li><strong>Execution checks:</strong> 16 focused tests and three smoke runs passed; a 1,000-realization baseline reproduced the original observable draws and merger times. Saved outputs, counts, decisions, module identities, and dependencies were checked.</li>
         <li><strong>Not physical certification:</strong> rigid halos, close-range friction, event definitions, source selection, asymmetric-error approximations, and unmodelled systematics remain limitations. A narrow sampling interval does not remove them.</li>
     </ul>
-    <p>M33-only, joint-input, later-measurement, and physical-model experiments are not folded into this update. The model stress tests and the solar three-clock timeline are now published separately as <a href="/andromeda/stress-tests">Stage 3</a> and <a href="/andromeda/three-clocks">Stage 4</a>.</p>
-    <p class="note" id="stage5-review"><strong>Stage 5 review (December 30, 2026):</strong> two independent reanalyses of the same DR4 data, <a href="https://arxiv.org/abs/2612.35499v1" target="_blank" rel="noopener">Wempe &amp; Laporte (arXiv:2612.35499v1)</a> and <a href="https://arxiv.org/abs/2612.10982v2" target="_blank" rel="noopener">Wu et al. (arXiv:2612.10982v2)</a>, report that Milky Way foreground stars biased the M31 proper motion used here. They find (32.5, &minus;28.0) and (36.6, &minus;24.9) &micro;as/yr, close to each other and far from (19, &minus;68). Wempe &amp; Laporte also could not reproduce &minus;68 from the public data. <a href="https://github.com/PSadasivam/andromeda-research/blob/main/docs/stage5-review.md" target="_blank" rel="noopener">Our review</a> judges the input used here likely biased; neither reanalysis is yet peer reviewed. The results on this page remain the record of the frozen rule applied to the earliest qualifying measurement. A separately labeled update using the later measurements is proposed and has not been run.</p>
+    <p>M33-only, joint-input, and physical-model experiments are not folded into this update. The model stress tests and the solar three-clock timeline are now published separately as <a href="/andromeda/stress-tests">Stage 3</a> and <a href="/andromeda/three-clocks">Stage 4</a>.</p>
+    <p class="note" id="stage5-review"><strong>Stage 5 review (December 30, 2026):</strong> two independent reanalyses of the same DR4 data, <a href="https://arxiv.org/abs/2612.35499v1" target="_blank" rel="noopener">Wempe &amp; Laporte (arXiv:2612.35499v1)</a> and <a href="https://arxiv.org/abs/2612.10982v2" target="_blank" rel="noopener">Wu et al. (arXiv:2612.10982v2)</a>, report that Milky Way foreground stars biased the M31 proper motion used here. They find (32.5, &minus;28.0) and (36.6, &minus;24.9) &micro;as/yr, close to each other and far from (19, &minus;68). Wempe &amp; Laporte also could not reproduce &minus;68 from the public data. <a href="https://github.com/PSadasivam/andromeda-research/blob/main/docs/stage5-review.md" target="_blank" rel="noopener">Our review</a> judges the input used here likely biased; neither reanalysis is yet peer reviewed. The results on this page remain the record of the frozen rule applied to the earliest qualifying measurement. The later measurements are reported separately, <a href="#later-measurements">below</a>.</p>
+
+    <section id="later-measurements" aria-labelledby="later-title">
+        <h2 id="later-title">The later-measurement update</h2>
+        <p>Our frozen rule makes the first qualifying measurement the first update and requires any later measurement to be a separate, labeled update. Before running anything, we <a href="{{ later.protocol_issue }}" target="_blank" rel="noopener">registered the experiment publicly</a> and recorded what our November 1 forecast map predicted for each new value. Unlike the first DR4 value, both lie inside the range the map was built for. Only then did we run the same frozen model, with only Andromeda&rsquo;s proper motion changed.</p>
+        <div class="table-wrap" role="region" aria-label="Scrollable later-measurement results" tabindex="0">
+            <table id="later-results">
+                <caption>Merger flags within {{ '%.8f'|format(results.horizon_gyr) }} Gyr, 10,000 realizations each; intervals concern sampling only</caption>
+                <thead><tr><th scope="col">Andromeda measurement</th><th scope="col">Proper motion (&micro;as/yr)</th><th scope="col">November map predicted</th><th scope="col">Frozen model</th><th scope="col">Under the original rule</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Original reference (pre-DR4)</th><td>(45.9, &minus;20.5)</td><td>&mdash;</td><td class="num">90.10%</td><td>Reference</td></tr>
+                    <tr><th scope="row">First DR4 update, Dec 20 (Gaia Collaboration)</th><td>(19, &minus;68)</td><td>No prediction (outside the map)</td><td class="num">0.00%</td><td>Lower</td></tr>
+                    {% for row in later.rows %}
+                    <tr data-later="{{ row.key }}"{% if loop.first %} class="primary-row"{% endif %}><th scope="row">{{ 'Primary: Wempe &amp; Laporte'|safe if loop.first else 'Sensitivity: Wu et al.' }}</th><td>({{ row.pmra[0] }} &plusmn; {{ row.pmra[1] }}, {{ row.pmdec[0] }} &plusmn; {{ row.pmdec[1] }})</td><td class="num">{{ '%.1f'|format(row.map_prediction_percent) }}% &plusmn; {{ '%.1f'|format(row.map_prediction_se_percent) }}</td><td class="num">{{ '%.2f'|format(row.percent) }}% ({{ '%.1f'|format(row.interval_percent[0]) }}&ndash;{{ '%.1f'|format(row.interval_percent[1]) }}%)</td><td>{{ row.category|capitalize }}{% if not row.borderline %}, not borderline{% endif %}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p><strong>With the foreground-corrected measurements, the frozen model returns to about 90%</strong>: {{ '%.2f'|format(wl.percent) }}% for the primary input and {{ '%.2f'|format(wu.percent) }}% for the sensitivity, both &ldquo;unchanged&rdquo; against the 90.1% reference under the original rule. The November map predicted both before they were run, within sampling error. Among futures that merge, the median merger time is {{ '%.1f'|format(wl.merge_time_gyr.median) }} billion years for the primary input.</p>
+        <p>We present all three DR4-era results and do not average or choose between them. The December 20 result is what the frozen rule produced from the first published measurement; it now mostly shows how strongly the forecast depends on that one input. Both reanalyses are unreviewed preprints, and every model limitation in <a href="/andromeda/stress-tests">Stage 3</a> still applies. <a href="https://github.com/PSadasivam/andromeda-research/blob/{{ later.results_commit }}/docs/stage5-later-measurement-update.md" target="_blank" rel="noopener">Full report</a>.</p>
+    </section>
 
     <section id="forecast-context" aria-labelledby="forecast-context-title">
         <h2 id="forecast-context-title">Why do published forecasts differ?</h2>

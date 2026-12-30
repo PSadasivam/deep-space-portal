@@ -1,0 +1,81 @@
+{
+  "results_commit": "5e9787e8486aa98d89c524aabe73cd8f73262862",
+  "protocol_issue": "https://github.com/PSadasivam/andromeda-research/issues/13",
+  "predictions_computed_utc": "2026-12-30T08:28:34.489484+00:00",
+  "completed_utc": "2026-12-30T08:32:15.202174+00:00",
+  "reference_percent": 90.10000000000001,
+  "rows": [
+    {
+      "key": "primary_wempe_laporte",
+      "source": "https://arxiv.org/abs/2612.35499v1",
+      "pmra": [
+        32.5,
+        2.6
+      ],
+      "pmdec": [
+        -28.0,
+        2.7
+      ],
+      "merged": 8759,
+      "n": 10000,
+      "percent": 87.59,
+      "interval_percent": [
+        86.92933684188799,
+        88.22179416014932
+      ],
+      "merge_time_gyr": {
+        "median": 6.683209830535,
+        "minus": 1.1215276774870002,
+        "plus": 1.139127937465,
+        "n": 8759
+      },
+      "pericentre_distance_kpc": {
+        "median": 36.037376430608234,
+        "minus": 16.037376430608234,
+        "plus": 30.887977948159843,
+        "n": 9961
+      },
+      "category": "unchanged",
+      "borderline": false,
+      "delta_percentage_points": -2.510000000000001,
+      "map_prediction_percent": 88.01420775435888,
+      "map_prediction_se_percent": 0.8754175107621448
+    },
+    {
+      "key": "sensitivity_wu_dr4",
+      "source": "https://arxiv.org/abs/2612.10982v2",
+      "pmra": [
+        36.6,
+        2.2
+      ],
+      "pmdec": [
+        -24.9,
+        2.3
+      ],
+      "merged": 9063,
+      "n": 10000,
+      "percent": 90.63,
+      "interval_percent": [
+        90.04313985956658,
+        91.18565643234018
+      ],
+      "merge_time_gyr": {
+        "median": 5.814930338287,
+        "minus": 1.1674839118740001,
+        "plus": 1.5097111892240003,
+        "n": 9063
+      },
+      "pericentre_distance_kpc": {
+        "median": 21.05482460134478,
+        "minus": 1.0548246013447802,
+        "plus": 18.13601319302857,
+        "n": 9995
+      },
+      "category": "unchanged",
+      "borderline": false,
+      "delta_percentage_points": 0.5299999999999971,
+      "map_prediction_percent": 92.07006900598827,
+      "map_prediction_se_percent": 0.874021927497862
+    }
+  ]
+}
