@@ -41,6 +41,8 @@ def test_andromeda_in_sitemap(client):
     assert "https://prabhusadasivam.com/andromeda</loc>" in sitemap
     assert "https://prabhusadasivam.com/andromeda/forecast</loc>" in sitemap
     assert "https://prabhusadasivam.com/andromeda/dr4-update</loc>" in sitemap
+    assert "https://prabhusadasivam.com/andromeda/stress-tests</loc>" in sitemap
+    assert "https://prabhusadasivam.com/andromeda/three-clocks</loc>" in sitemap
 
 
 def test_forecast_page_states_threshold_and_rule(client):
@@ -58,6 +60,8 @@ def test_andromeda_page_links_to_forecast(client):
 
 @pytest.mark.parametrize("path, here, other", [("/andromeda", 1, "/andromeda/forecast"),
                                                ("/andromeda/forecast", 2, "/andromeda"),
+                                               ("/andromeda/stress-tests", 3, "/andromeda/three-clocks"),
+                                               ("/andromeda/three-clocks", 4, "/andromeda/stress-tests"),
                                                ("/andromeda/dr4-update", 5, "/andromeda")])
 def test_stage_roadmap_marks_current_stage_and_links_the_other(client, path, here, other):
     html = client.get(path).get_data(as_text=True)
@@ -96,7 +100,8 @@ def test_dr4_page_reports_every_convention_from_downloadable_snapshot(client):
                      f'git checkout {data["runner_commit"]}',
                      f'/blob/{data["results_commit"]}/docs/dr4-m31-only-update.md'):
         assert expected in html
-    assert "solar-track and three-clock work continue separately" in html
+    assert "Stages 3 and 4, the model stress tests and the three-clock timeline, were completed" in html
+    assert "Wempe &amp; Laporte (arXiv:2612.35499v1)" in html
     assert len(re.findall(r'class="zoomable"', html)) == 3
 
 
@@ -238,6 +243,8 @@ def test_leadership_discoverability_and_related_reading(client):
 @pytest.mark.parametrize("route, current", [
     ("/andromeda", "/andromeda"),
     ("/andromeda/forecast", "/andromeda/forecast"),
+    ("/andromeda/stress-tests", "/andromeda/stress-tests"),
+    ("/andromeda/three-clocks", "/andromeda/three-clocks"),
     ("/andromeda/dr4-update", "/andromeda/dr4-update"),
     ("/andromeda/leadership", "/andromeda/leadership"),
 ])
@@ -246,6 +253,60 @@ def test_andromeda_section_nav_marks_current_page(client, route, current):
     nav = re.search(r'<nav class="andromeda-nav"[^>]*>(.*?)</nav>', html, re.S)[1]
     assert re.findall(r'href="([^"]+)"[^>]*aria-current="page"', nav) == [current]
     assert 'class="dr-subnav"' not in html and 'class="breadcrumb"' not in html
-    for pending in ("Stress-test", "Consequences"):
-        item = re.search(r'<li>((?:(?!</li>).)*' + pending + r'.*?)</li>', nav, re.S)[1]
-        assert "href=" not in item
+    for stage_url in ("/andromeda/stress-tests", "/andromeda/three-clocks"):
+        assert f'href="{stage_url}"' in nav
+
+
+def _snapshot(client, name):
+    response = client.get(f"/images/andromeda_{name}_results.json")
+    assert response.status_code == 200
+    return json.loads(response.data)
+
+
+def test_stress_test_page_reports_attribution_failures_and_nulls_from_snapshot(client):
+    response = client.get("/andromeda/stress-tests")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    data = _snapshot(client, "stage3")
+    fac = data["factorial"]
+    assert fac["corners_exact"]["factorial_A0B0C0"]["merge_time_MW-M31"] is True
+    assert fac["corners_exact"]["factorial_A1B1C1"]["merge_time_MW-M31"] is True
+    assert abs(sum(fac["shapley"][f]["pp"] for f in "ABC") - fac["total"]["pp"]) < 1e-9
+    assert f'{fac["shapley"]["A"]["pp"]:+.1f} points' in html
+    for key, cell in fac["cells"].items():
+        row = re.search(rf'<tr data-cell="{key}">.*?</tr>', html, re.S)[0]
+        assert f'{100 * cell["fraction"]:.2f}%' in row
+    assert data["definition"]["diagonal_exact"] and data["definition"]["gates_passed"]
+    assert data["validation"]["gravity_only"]["passed"] is False
+    assert f'{100 * data["sawala_50000"]["fraction"]:.2f}%' in html
+    for expected in ("Independent research", "not specialist-reviewed", "We report what failed",
+                     "We therefore do not claim to reproduce that headline number",
+                     "registered publicly before they ran", "https://github.com/PSadasivam/andromeda-research/issues/7",
+                     f'/blob/{data["results_commit"]}/docs/stage3-completion.md'):
+        assert expected in html
+
+
+def test_three_clocks_page_labels_evidence_and_matches_snapshot(client):
+    response = client.get("/andromeda/three-clocks")
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    data = _snapshot(client, "stage4")
+    assert data["primary_anchor"] == "meteoritic" and data["solar"]["present_sun"]["passed"]
+    ep = data["solar"]["epochs"]["meteoritic"]
+    table = re.search(r'<table id="solar-epochs">.*?</table>', html, re.S)[0]
+    for key in ("terminal_main_sequence", "rgb_tip", "white_dwarf_cooling_start"):
+        assert f'{ep[key]["gyr_from_present"]:.2f}' in table
+    for label in ("calculated", "literature-derived", "illustrative"):
+        assert f'<span class="evidence-label">{label}</span>' in html
+    for expected in ("not a coupled simulation", "a reader, November 1, 2026",
+                     "not redistributed here", "Not verified in our audit",
+                     "The Sun&rsquo;s own evolution, not Andromeda, decides Earth&rsquo;s fate"):
+        assert expected in html
+
+
+@pytest.mark.parametrize("name", ["andromeda_three_clocks.png", "andromeda_three_clocks_large.png",
+                                  "andromeda_stage3_attribution.png", "andromeda_stage3_attribution_large.png"])
+def test_stage3_4_generated_charts_are_served(client, name):
+    response = client.get(f"/images/{name}")
+    assert response.status_code == 200
+    assert response.data.startswith(b"\x89PNG\r\n\x1a\n")

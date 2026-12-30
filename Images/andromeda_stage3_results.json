@@ -1,0 +1,552 @@
+{
+  "results_commit": "81b8fef480f9cda377aa32f115a63954ad902740",
+  "validation": {
+    "kepler": {
+      "full": {
+        "dt": 0.001,
+        "period_code_units": 10.380738668452798,
+        "max_separation_error_kpc": 0.0016851135513888948,
+        "max_relative_energy_error": 9.956289155205833e-07,
+        "relative_angular_momentum_error": 3.1434197080543315e-15
+      },
+      "half": {
+        "dt": 0.0005,
+        "period_code_units": 10.380738668452798,
+        "max_separation_error_kpc": 0.0004303221756458697,
+        "max_relative_energy_error": 2.4890706884033766e-07,
+        "relative_angular_momentum_error": 8.906355839487273e-15
+      },
+      "energy_error_ratio_full_over_half": 4.000002571880484,
+      "passed": true
+    },
+    "gravity_only": {
+      "passed": false,
+      "median_energy_error_ratio": 3.999831892119553,
+      "energy_p99": 0.004609512893633625,
+      "final_energy_p99": 0.00014411283035666662,
+      "momentum_max": 1.4630302514287056e-14
+    },
+    "friction_passed": {
+      "signed": true,
+      "nonnegative": true
+    },
+    "absorption_passed": true,
+    "stale_momentum_median": 0.01954044221819807,
+    "stale_momentum_max": 0.03608076877431661,
+    "refresh_effect": {
+      "gains": 0,
+      "losses": 0,
+      "delta_percentage_points": 0.0,
+      "delta_95ci_percentage_points": [
+        -0.43724395646712727,
+        0.43724395646712727
+      ]
+    },
+    "refresh_time_p95_gyr": 0.027378182187999745,
+    "injection": {
+      "units": "fraction of |initial MW-M31 orbital energy|",
+      "injected": {
+        "n_total": 1000,
+        "n_finite": 1000,
+        "n_censored_or_undefined": 0,
+        "q16": 0.0,
+        "median": 0.23306986852661937,
+        "q84": 1.269947774393211
+      },
+      "dissipated": {
+        "n_total": 1000,
+        "n_finite": 1000,
+        "n_censored_or_undefined": 0,
+        "q16": 5.554023742539448,
+        "median": 17.13417053296289,
+        "q84": 37.94677619027713
+      },
+      "injected_p95": 2.8122788244442773,
+      "injected_max": 27.500685432171807,
+      "fraction_draws_injected_over_1pct": 0.718,
+      "fraction_draws_injected_over_10pct": 0.596,
+      "median_injected_over_dissipated": 0.01689438330820104,
+      "median_injected_merged": 0.19449609924888142,
+      "median_injected_not_merged": 1.984800566414282
+    }
+  },
+  "factorial": {
+    "cells": {
+      "factorial_A0B0C0": {
+        "fraction": 0.5234,
+        "merged": 5234
+      },
+      "factorial_A0B0C1": {
+        "fraction": 0.5017,
+        "merged": 5017
+      },
+      "factorial_A0B1C0": {
+        "fraction": 0.5037,
+        "merged": 5037
+      },
+      "factorial_A0B1C1": {
+        "fraction": 0.5114,
+        "merged": 5114
+      },
+      "factorial_A1B0C0": {
+        "fraction": 0.8774,
+        "merged": 8774
+      },
+      "factorial_A1B0C1": {
+        "fraction": 0.873,
+        "merged": 8730
+      },
+      "factorial_A1B1C0": {
+        "fraction": 0.869,
+        "merged": 8690
+      },
+      "factorial_A1B1C1": {
+        "fraction": 0.901,
+        "merged": 9010
+      }
+    },
+    "total": {
+      "pp": 37.76,
+      "ci": [
+        36.6,
+        38.82
+      ]
+    },
+    "shapley": {
+      "A": {
+        "pp": 37.063333333333325,
+        "ci": [
+          36.188125000000014,
+          37.89508333333338
+        ]
+      },
+      "B": {
+        "pp": 0.2983333333333306,
+        "ci": [
+          -0.2651249999999995,
+          0.853416666666662
+        ]
+      },
+      "C": {
+        "pp": 0.3983333333333328,
+        "ci": [
+          0.09000000000000005,
+          0.7183750000000007
+        ]
+      }
+    },
+    "effects": {
+      "A": {
+        "pp": 37.004999999999995,
+        "ci": [
+          36.1423125,
+          37.830000000000005
+        ]
+      },
+      "B": {
+        "pp": 0.24,
+        "ci": [
+          -0.3250625,
+          0.7849999999999999
+        ]
+      },
+      "C": {
+        "pp": 0.33999999999999997,
+        "ci": [
+          0.055,
+          0.6450624999999997
+        ]
+      },
+      "AB": {
+        "pp": 0.74,
+        "ci": [
+          0.21493750000000003,
+          1.2775624999999997
+        ]
+      },
+      "AC": {
+        "pp": 1.04,
+        "ci": [
+          0.7775,
+          1.3025624999999996
+        ]
+      },
+      "BC": {
+        "pp": 1.645,
+        "ci": [
+          1.3975,
+          1.905
+        ]
+      },
+      "ABC": {
+        "pp": 0.17500000000000002,
+        "ci": [
+          -0.06006249999999999,
+          0.4175
+        ]
+      }
+    },
+    "corners_exact": {
+      "factorial_A0B0C0": {
+        "merge_time_MW-M31": true,
+        "first_pericentre_time": true,
+        "absorbed_time_M33": true
+      },
+      "factorial_A1B1C1": {
+        "merge_time_MW-M31": true,
+        "first_pericentre_time": true,
+        "absorbed_time_M33": true
+      }
+    },
+    "satellites": {
+      "MW_M31": {
+        "fraction": 0.8061,
+        "delta_pp": -9.49,
+        "ci": [
+          -10.676394992757713,
+          -8.296314269837977
+        ]
+      },
+      "MW_M31_M33": {
+        "fraction": 0.8033,
+        "delta_pp": -9.77,
+        "ci": [
+          -10.955903591833449,
+          -8.57658926062635
+        ]
+      },
+      "MW_M31_LMC": {
+        "fraction": 0.9008,
+        "delta_pp": -0.02,
+        "ci": [
+          -1.0209254788005704,
+          0.9809412256476038
+        ]
+      }
+    },
+    "sawala_gate": {
+      "passed": true,
+      "checks": {
+        "fraction_interval_within_1pp": true,
+        "common_merger_time": true,
+        "common_pericentre_distance": true
+      }
+    }
+  },
+  "sawala_50000": {
+    "published_fraction": 0.54,
+    "published_samples": 50000,
+    "published_source": "Sawala et al. (2025), Nature Astronomy 9, 1206: 54% of 50,000 fiducial samples",
+    "fraction": 0.52404,
+    "merged": 26202,
+    "n": 50000,
+    "wilson_95ci_pp": [
+      51.96607767373331,
+      52.84155295995876
+    ],
+    "difference_pp": -1.5960000000000085,
+    "combined_standard_errors": 5.058023145656673,
+    "within_two_combined_se": false,
+    "note": "Published value is rounded to a whole percent; rounding adds up to +/-0.5 pp.",
+    "median_merge_time_gyr": {
+      "n_finite": 26202,
+      "q16": 6.325494324404359,
+      "median": 7.382820164660499,
+      "q84": 8.694528429132
+    },
+    "median_merge_time_code_units": 7.5504999999999995
+  },
+  "solar_parameters": {
+    "priors": {
+      "galcen_distance": [
+        8.122,
+        0.033
+      ],
+      "v_sun_x": [
+        12.9,
+        3.0
+      ],
+      "v_sun_y": [
+        245.6,
+        1.4
+      ],
+      "v_sun_z": [
+        7.78,
+        0.09
+      ],
+      "z_sun": [
+        20.8,
+        0.3
+      ]
+    },
+    "galaxy_draws_matched": true,
+    "fraction": {
+      "gains": 111,
+      "losses": 110,
+      "delta_percentage_points": 0.01,
+      "delta_95ci_percentage_points": [
+        -0.4693469816904961,
+        0.4893349304588127
+      ]
+    }
+  },
+  "definition": {
+    "event_fractions": {
+      "s10_signed": {
+        "e10": 0.741,
+        "e20": 0.916,
+        "e30": 0.967
+      },
+      "s10_nonnegative": {
+        "e10": 0.91,
+        "e20": 0.954,
+        "e30": 0.977
+      },
+      "s20_signed": {
+        "e10": 0.744,
+        "e20": 0.915,
+        "e30": 0.965
+      },
+      "s20_nonnegative": {
+        "e10": 0.908,
+        "e20": 0.952,
+        "e30": 0.974
+      },
+      "s30_signed": {
+        "e10": 0.746,
+        "e20": 0.917,
+        "e30": 0.965
+      },
+      "s30_nonnegative": {
+        "e10": 0.908,
+        "e20": 0.95,
+        "e30": 0.973
+      }
+    },
+    "decomposition": {
+      "friction_effect_pp": {
+        "s10_e10": 16.900000000000006,
+        "s10_e20": 3.7999999999999923,
+        "s10_e30": 1.0000000000000009,
+        "s20_e10": 16.400000000000002,
+        "s20_e20": 3.699999999999992,
+        "s20_e30": 0.9000000000000008,
+        "s30_e10": 16.200000000000003,
+        "s30_e20": 3.299999999999992,
+        "s30_e30": 0.8000000000000007
+      },
+      "batch2_interaction_pp": 13.200000000000014,
+      "event_definition_part_pp": 12.70000000000001,
+      "absorption_part_pp": 0.5000000000000036,
+      "note": "Path decomposition: change e at s=20 first, then s at e=10; the other order is also reported.",
+      "alternative_order": {
+        "absorption_part_pp": 0.10000000000000009,
+        "event_definition_part_pp": 13.100000000000014
+      }
+    },
+    "closest_approach": {
+      "s10_signed": {
+        "q16": 0.011015456655091401,
+        "median": 3.2907143908991534,
+        "q84": 14.220325520916985
+      },
+      "s10_nonnegative": {
+        "q16": 0.0035141039494616397,
+        "median": 0.056894366488332765,
+        "q84": 3.7811440179714206
+      },
+      "s20_signed": {
+        "q16": 0.011952198560959111,
+        "median": 3.058106080511407,
+        "q84": 14.320073684361056
+      },
+      "s20_nonnegative": {
+        "q16": 0.0030462180218224877,
+        "median": 0.047837487577140014,
+        "q84": 3.578243000715685
+      },
+      "s30_signed": {
+        "q16": 0.012153211981779937,
+        "median": 2.992012331502535,
+        "q84": 14.054319434221679
+      },
+      "s30_nonnegative": {
+        "q16": 0.0031451452297461295,
+        "median": 0.04186657708804322,
+        "q84": 3.170459129250697
+      }
+    },
+    "diagonal_exact": true,
+    "gates_passed": true
+  },
+  "floor": {
+    "c15_wu": {
+      "limitation": {
+        "primary_5_95": 0.03264094955489616,
+        "secondary_10_90": 0.10385756676557867,
+        "primary_5_95_95ci": [
+          0.004451038575667643,
+          0.06383531157270034
+        ],
+        "primary_5_95_material": false,
+        "secondary_10_90_95ci": [
+          0.07414688427299693,
+          0.15304154302670628
+        ],
+        "secondary_10_90_material": true
+      },
+      "min_n_eff": 579.6409507212654,
+      "metrics": {
+        "no_floor_k1": {
+          "sigma_uas_per_yr": [
+            8.1,
+            6.6
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 0.9866468842729971,
+          "median_abs_change_from_reference_pp": 7.862231244318147
+        },
+        "no_floor_k0.5": {
+          "sigma_uas_per_yr": [
+            4.05,
+            3.3
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 0.6706231454005934,
+          "median_abs_change_from_reference_pp": 2.3380376974419192
+        },
+        "no_floor_k0.25": {
+          "sigma_uas_per_yr": [
+            2.025,
+            1.65
+          ],
+          "unsettled_primary_5_95": 0.9673590504451038,
+          "unsettled_secondary_10_90": 0.5786350148367952,
+          "median_abs_change_from_reference_pp": 2.0645168582517135
+        },
+        "floor_k1": {
+          "sigma_uas_per_yr": [
+            8.237718130647588,
+            7.988116173416608
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 1.0,
+          "median_abs_change_from_reference_pp": 10.190680701664661
+        },
+        "floor_k0.5": {
+          "sigma_uas_per_yr": [
+            4.318854014666391,
+            5.580322571321482
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 0.771513353115727,
+          "median_abs_change_from_reference_pp": 3.245222183837526
+        },
+        "floor_k0.25": {
+          "sigma_uas_per_yr": [
+            2.5200446424617162,
+            4.792963592601137
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 0.6824925816023739,
+          "median_abs_change_from_reference_pp": 2.526610814909125
+        }
+      },
+      "n_grid_centers": 674
+    },
+    "c10_sawala": {
+      "limitation": {
+        "primary_5_95": 0.0,
+        "secondary_10_90": 0.09643916913946593,
+        "primary_5_95_95ci": [
+          0.0,
+          0.0014836795252225476
+        ],
+        "primary_5_95_material": false,
+        "secondary_10_90_95ci": [
+          0.054859050445103814,
+          0.12763353115727
+        ],
+        "secondary_10_90_material": true
+      },
+      "min_n_eff": 579.6409507212654,
+      "metrics": {
+        "no_floor_k1": {
+          "sigma_uas_per_yr": [
+            8.1,
+            6.6
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 1.0,
+          "median_abs_change_from_reference_pp": 10.08691238636103
+        },
+        "no_floor_k0.5": {
+          "sigma_uas_per_yr": [
+            4.05,
+            3.3
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 0.9910979228486647,
+          "median_abs_change_from_reference_pp": 4.1947215693972915
+        },
+        "no_floor_k0.25": {
+          "sigma_uas_per_yr": [
+            2.025,
+            1.65
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 0.9035608308605341,
+          "median_abs_change_from_reference_pp": 3.73710446083288
+        },
+        "floor_k1": {
+          "sigma_uas_per_yr": [
+            8.237718130647588,
+            7.988116173416608
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 1.0,
+          "median_abs_change_from_reference_pp": 12.133658096330263
+        },
+        "floor_k0.5": {
+          "sigma_uas_per_yr": [
+            4.318854014666391,
+            5.580322571321482
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 1.0,
+          "median_abs_change_from_reference_pp": 5.748084316893209
+        },
+        "floor_k0.25": {
+          "sigma_uas_per_yr": [
+            2.5200446424617162,
+            4.792963592601137
+          ],
+          "unsettled_primary_5_95": 1.0,
+          "unsettled_secondary_10_90": 1.0,
+          "median_abs_change_from_reference_pp": 4.664799927681912
+        }
+      },
+      "n_grid_centers": 674
+    },
+    "halo_dependence": {
+      "primary_5_95": {
+        "difference": -0.03264094955489616,
+        "95ci": [
+          -0.06383531157270034,
+          -0.004451038575667643
+        ],
+        "material": false,
+        "definition": "L(c10_sawala) - L(c15_wu)"
+      },
+      "secondary_10_90": {
+        "difference": -0.007418397626112738,
+        "95ci": [
+          -0.0801186943620178,
+          0.028227002967358982
+        ],
+        "material": false,
+        "definition": "L(c10_sawala) - L(c15_wu)"
+      }
+    }
+  }
+}

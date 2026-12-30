@@ -90,7 +90,7 @@ The Deep Space Research Platform comprises six interconnected projects published
 | **Voyager 1 Analysis** | `PSadasivam/voyager1-analysis` | Scientific analysis modules: trajectory, plasma waves, electron density, magnetometer — pure computation, no web dependencies |
 | **3I/ATLAS Research** | `PSadasivam/3I-ATLAS-research` | Jupyter pipeline for interstellar comet C/2025 N1 (ATLAS): ephemerides, MAST archive queries, orbital elements |
 | **Black Hole Simulation** | `PSadasivam/universe-inside-blackhole` | Bouncing cosmology: Schwarzschild radius of total universe mass using Planck 2018 parameters |
-| **Andromeda Research** | `PSadasivam/andromeda-research` (GPL-3.0) | Monte Carlo Milky Way-Andromeda merger forecasts: vectorized port of the Sawala et al. (2025) model, parity-tested against upstream; preregistered Stage 3 robustness screening and the frozen-model Gaia DR4 M31-only update. Feeds `/andromeda`, `/andromeda/forecast`, and `/andromeda/dr4-update` with precomputed figures and versioned run summaries |
+| **Andromeda Research** | `PSadasivam/andromeda-research` (GPL-3.0) | Monte Carlo Milky Way-Andromeda merger forecasts: vectorized port of the Sawala et al. (2025) model, parity-tested against upstream; preregistered Stage 3 robustness screening and the frozen-model Gaia DR4 M31-only update, and the Stage 3 completion and Stage 4 three-clock studies (solar epochs from native MIST tracks kept outside the repository). Feeds `/andromeda`, `/andromeda/forecast`, `/andromeda/stress-tests`, `/andromeda/three-clocks`, and `/andromeda/dr4-update` with precomputed figures and versioned run summaries |
 | **ROMAKON archive** | Private (ADR-009) | The curated archive: a century of historical baselines (Kp index since 1932, asteroid close approaches since 1900), refreshed on a schedule and backed up to S3. Findings are published in `PSadasivam/romakon-insights` |
 
 ## 3. System Context & Integration Landscape
@@ -397,16 +397,17 @@ The pre-hub addresses (`/facts`, `/trajectory`, `/plasma`, `/plasma-waves`, `/de
 
 Each Voyager data page also keeps "Previous" / "Next" links, creating a guided research narrative through the data.
 
-The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Stages without pages show their status instead of a link. Further down, each page shows the five-stage research roadmap rendered by `_andromeda_stages.html`:
+The Andromeda pages share a section bar (`_andromeda_nav.html`) beneath the main menu: Stages 1–5 plus Leadership Insights, with the current page highlighted. Further down, each page shows the five-stage research roadmap rendered by `_andromeda_stages.html`:
 
 ```
-/andromeda                 Stage 1: reproduced published forecasts
-  → /andromeda/forecast    Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
-  → /andromeda/dr4-update  Stage 5: Gaia DR4 update (frozen-model, M31-only)
-  (Stage 3 stress tests underway; Stage 4 on a separate research track)
+/andromeda                   Stage 1: reproduced published forecasts
+  → /andromeda/forecast      Stage 2: pre-DR4 forecast (tag pre-dr4-forecast-v1)
+  → /andromeda/stress-tests  Stage 3: validation, attribution, event definitions, systematic floor
+  → /andromeda/three-clocks  Stage 4: solar, climate and galactic clocks; bounded consequences
+  → /andromeda/dr4-update    Stage 5: Gaia DR4 update (frozen-model, M31-only)
 ```
 
-`/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/leadership` is a separately labeled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
+`/andromeda/dr4-update` reads its numbers from a committed results snapshot (`Images/andromeda_dr4_results.json`) and offers the data and plotting code for download. `/andromeda/stress-tests` and `/andromeda/three-clocks` render `Images/andromeda_stage3_results.json` and `andromeda_stage4_results.json` the same way. `/andromeda/leadership` is a separately labeled personal essay. It extends the Voyager Story long-form template through named blocks, so leadership commentary is never presented as scientific evidence.
 
 The home page exposes every section through the hero CTA dropdowns (canonical navigation): Voyager 1, Near-Earth Space and Deep Research. Beneath them, a short first-person reflection explains that leadership reflections appear where the science inspires them, and links to the Andromeda essay. Below the hero, the content order is About → Our Philosophy → The Scientist-Leader → Leadership Insights → Where To Go Next. These sections, and the hero above them, share one 1040px editorial column, with narrower measures for long-form text. The one-light-day countdown banner was retired in #23; `/voyager-light-day` remains as a static explainer.
 
@@ -558,7 +559,7 @@ The five projects are loosely coupled through four integration mechanisms:
 | **File-system sharing** | Sibling directories under `C:\Deep-Space-Research\` | The archive reads research outputs from sibling projects |
 | **Python path import** | Portal adds `../voyager1_project` to `sys.path` | `from voyager1_magneticfield_nTS_analysis import fetch_ephemeris` |
 | **Presentation integration** | Portal Flask renders templates for all projects | `/atlas`, `/blackhole`, `/andromeda/*`, `/mars` pages in portal app |
-| **Precomputed artifacts** | Research repo writes figures and result snapshots into the portal's `Images/`; no simulation code runs in the web app | `andromeda-research/scripts/plot_tracks.py` -> `Images/andromeda_futures.png`; `scripts/plot_dr4_update.py` -> `Images/andromeda_dr4_*.png` plus `andromeda_dr4_results.json` (rendered by `/andromeda/dr4-update`) |
+| **Precomputed artifacts** | Research repo writes figures and result snapshots into the portal's `Images/`; no simulation code runs in the web app | `andromeda-research/scripts/plot_tracks.py` -> `Images/andromeda_futures.png`; `scripts/plot_dr4_update.py` -> `Images/andromeda_dr4_*.png` plus `andromeda_dr4_results.json` (rendered by `/andromeda/dr4-update`); `scripts/plot_stage3_4.py` -> `Images/andromeda_three_clocks*.png`, `andromeda_stage3_attribution*.png` plus `andromeda_stage3_results.json` and `andromeda_stage4_results.json` |
 | **Archive interface** | Portal loads `romakon.py` from `ROMAKON_HOME`; aggregates only (ADR-009) | Kp and close-approach context on `/near-earth` and the home page; `/romakon` holdings |
 
 ### 10.2 Integration Design Rationale
@@ -794,7 +795,8 @@ The ROMAKON archive's ingest schedule, backups, restores and catalog are infrast
 - [x] 3I/ATLAS Jupyter research pipeline
 - [x] Black hole bouncing cosmology simulation
 - [x] Andromeda Deep Research page (`/andromeda`): reproduced Sawala (2025) and Wu (2026) merger forecasts from the `andromeda-research` repository
-- [x] Andromeda Stage 2 pre-DR4 forecast (`/andromeda/forecast`, tag `pre-dr4-forecast-v1`) and Stage 3 bounded robustness studies (stress-testing continues)
+- [x] Andromeda Stage 2 pre-DR4 forecast (`/andromeda/forecast`, tag `pre-dr4-forecast-v1`) and Stage 3 bounded robustness studies
+- [x] Andromeda Stages 3 and 4 complete (`/andromeda/stress-tests`, `/andromeda/three-clocks`), independent research, not specialist-reviewed
 - [x] Frozen-model Gaia DR4 M31-only update (`/andromeda/dr4-update`) with downloadable results and plotting code for independent verification
 - [x] Leadership Insights: *Beyond Andromeda* essay (`/andromeda/leadership`) and The Scientist-Leader homepage
 - [x] One light-day explainer (`/voyager-light-day`); countdown banner retired after the milestone
