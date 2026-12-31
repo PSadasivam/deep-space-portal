@@ -57,6 +57,7 @@
             <nav class="sf-col" aria-label="Connect">
                 <h2>Connect</h2>
                 <ul>
+                    <li><a href="/contact{% if request and request.path != '/contact' %}?from={{ request.path|urlencode }}{% endif %}">Contact Prabhu</a></li>
                     <li><a href="https://www.linkedin.com/in/prabhusadasivam/" target="_blank" rel="noopener">LinkedIn</a></li>
                     <li><a href="https://councils.forbes.com/profile/Prabhu-Sadasivam-Vice-President-Technology-LexisNexis-Risk-Solutions/efcbadf9-2afc-4f56-a110-c9846de3be19" target="_blank" rel="noopener">Forbes Council</a></li>
                     <li><a href="https://www.viovoc.com/" target="_blank" rel="noopener" title="Co-Founder &amp; Board Member, VIOVOC">VIOVOC&reg;</a></li>
