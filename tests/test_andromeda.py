@@ -193,13 +193,13 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
         'href="/andromeda/stress-tests"', 'href="/andromeda/three-clocks"',
         "Neither reanalysis has completed peer review",
         "<strong>the Second Team Test</strong>", "plant life on land",
-        "https://github.com/github/spec-kit", "https://github.com/awslabs/aidlc-workflows",
+        "the value of an early decision sometimes lies in the better decisions it makes possible",
     ):
         assert expected in article
     footer = re.search(r'<footer id="site-footer">.*?</footer>', html, re.S)[0]
     assert footer.count("do not represent my employer") == 1
     for excluded in ("BEGIN COPY", "END COPY", "Agent instructions", "Acceptance checklist", "Manuscript",
-                     "Courage to Reconsider", "Seven lessons", "seven lessons",
+                     "Courage to Reconsider", "Seven lessons", "seven lessons", "Spec Kit", "spec-kit",
                      "exponentially faster", 'href="/leadership"', "The Voyager Story: A Whisper From the Edge</h1>"):
         assert excluded not in html
 
