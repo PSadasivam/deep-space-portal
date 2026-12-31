@@ -164,7 +164,7 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     html = response.get_data(as_text=True)
     assert len(re.findall(r"<h1\b", html)) == 1
     assert "Beyond Andromeda &mdash; The Discipline of Strategic Judgment</h1>" in html
-    assert "taught me about evidence, engineering and leading for the long horizon" in html
+    assert "taught me about evidence, engineering and leading for the long horizon" not in html
     assert '<time datetime="2026-12-20">December 20, 2026</time>' in html and "Revised <time" not in html
     assert "First published December 20, 2026; revised December 30, 2026" in html
     article = re.search(r'<article[^>]*id="essay-content"[^>]*>(.*?)</article>', html, re.S)[1]
@@ -182,7 +182,11 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     for old in ("alignment", "challenge-success", "reproducibility", "customer-co-development",
                 "leadership-culture", "leadership-paradox", "future-leaders"):
         assert f'<span class="fragment-alias" id="{old}"></span>' in article
-    assert len(re.findall(r'<blockquote class="reflection">', article)) == 1
+    assert len(re.findall(r'<blockquote class="reflection">', article)) == 2
+    assert article.index("Intellectual humility requires us") < article.index('id="shared-purpose"')
+    perspective = re.search(r'<aside class="perspective".*?</aside>', html, re.S)[0]
+    assert "My Perspective: Leadership Arc" in perspective and "the responsibility of stewardship" in perspective
+    assert html.index('class="perspective"') < html.index('class="toc"')
     assert "Great leaders appreciate the foundations they inherit" in article
     assert "paired-table" not in article and "adoption-flow" not in article
     for expected in (
@@ -193,13 +197,13 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
         'href="/andromeda/stress-tests"', 'href="/andromeda/three-clocks"',
         "Neither reanalysis has completed peer review",
         "<strong>the Second Team Test</strong>", "plant life on land",
-        "https://github.com/github/spec-kit", "https://github.com/awslabs/aidlc-workflows",
+        "the value of an early decision sometimes lies in the better decisions it makes possible",
     ):
         assert expected in article
     footer = re.search(r'<footer id="site-footer">.*?</footer>', html, re.S)[0]
     assert footer.count("do not represent my employer") == 1
     for excluded in ("BEGIN COPY", "END COPY", "Agent instructions", "Acceptance checklist", "Manuscript",
-                     "Courage to Reconsider", "Seven lessons", "seven lessons",
+                     "Courage to Reconsider", "Seven lessons", "seven lessons", "Spec Kit", "spec-kit",
                      "exponentially faster", 'href="/leadership"', "The Voyager Story: A Whisper From the Edge</h1>"):
         assert excluded not in html
 
