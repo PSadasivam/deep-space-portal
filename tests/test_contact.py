@@ -52,7 +52,7 @@ def test_form_has_only_the_four_requested_fields(client):
         assert f'name="{name}"' in html
     for absent in ("phone", "Reason for Contact", "Billing"):
         assert absent.lower() not in html.lower()
-    assert "never shared" in html and "deleted after 12 months" in html
+    assert "never shared" in html and "deleted after" not in html
 
 
 def test_valid_message_is_stored_then_emailed(client):
@@ -102,15 +102,15 @@ def test_header_like_fields_cannot_carry_line_breaks():
     assert errors == {} and "\n" not in values["first_name"]
 
 
-def test_old_messages_are_purged(tmp_path):
+def test_messages_are_kept_indefinitely(tmp_path):
     from datetime import datetime, timedelta, timezone
     db = tmp_path / "c.db"
     values = {"first_name": "A", "last_name": "B", "email": "a@b.co", "message": "x" * 20}
     now = datetime.now(timezone.utc)
-    contact.store(db, values, now=now - timedelta(days=contact.RETENTION_DAYS + 1))
+    contact.store(db, values, now=now - timedelta(days=3 * 365))
     contact.store(db, values, now=now)
     with sqlite3.connect(db) as conn:
-        assert conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0] == 1
+        assert conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0] == 2
 
 
 def test_posts_are_rate_limited(client):

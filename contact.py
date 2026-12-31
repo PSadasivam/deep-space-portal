@@ -13,14 +13,13 @@ import os
 import re
 import sqlite3
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 log = logging.getLogger(__name__)
 
 MIN_SECONDS = 3            # faster than any person can read and write a message
 MAX_AGE_SECONDS = 2 * 3600
-RETENTION_DAYS = 365
 LIMITS = {'first_name': 100, 'last_name': 100, 'email': 254, 'message': 5000}
 MIN_MESSAGE = 10
 _EMAIL = re.compile(r"^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$")
@@ -102,11 +101,9 @@ def _connect(db_path):
 
 
 def store(db_path, values, from_page=None, now=None):
-    """Save the message and purge anything older than the retention period; returns the row id."""
+    """Save the message (kept indefinitely); returns the row id."""
     received = now or datetime.now(timezone.utc)
-    cutoff = (received - timedelta(days=RETENTION_DAYS)).isoformat(timespec='seconds')
     with _connect(db_path) as db:
-        db.execute('DELETE FROM messages WHERE received_utc < ?', (cutoff,))
         cursor = db.execute(
             'INSERT INTO messages (received_utc, first_name, last_name, email, message, from_page) '
             'VALUES (?, ?, ?, ?, ?, ?)',
