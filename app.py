@@ -724,25 +724,38 @@ def andromeda_leadership():
 def contact_page():
     """Contact Prabhu: store each message, then email it (contact.py)."""
     instance = app.instance_path
-    if request.method == 'GET':
-        return render_template('contact.html', token=contact.issue_token(instance), values={}, errors={},
-                               sent=request.args.get('sent') == '1',
-                               from_page=contact.safe_origin(request.args.get('from')))
+    db_path = os.path.join(instance, 'contact.db')
+
+    def page(status=200, **context):
+        html = render_template('contact.html', token=contact.issue_token(instance), **context)
+        response = Response(html, status=status, mimetype='text/html')
+        response.headers['Content-Security-Policy'] = contact.content_security_policy(html)
+        return response
+
+    # Only POST submits; anything else (including HEAD, which Flask adds to GET routes and
+    # which the POST rate limit does not count) just shows the form.
+    if request.method != 'POST':
+        return page(values={}, errors={}, sent=request.args.get('sent') == '1',
+                    from_page=contact.safe_origin(request.args.get('from')))
     origin = request.headers.get('Origin')
     if origin and origin.rstrip('/') != request.host_url.rstrip('/'):
         return Response('Cross-site form submissions are not accepted.', status=403)
     from_page = contact.safe_origin(request.form.get('from_page'))
-    state = contact.check_token(instance, request.form.get('token'))
+    token = request.form.get('token')
+    state = contact.check_token(instance, token)
     # Bots fill the hidden field or submit instantly; thank them without storing anything.
     if request.form.get('website') or state in ('fast', 'invalid'):
         return redirect('/contact?sent=1', code=303)
     values, errors = contact.validate(request.form)
     if state == 'expired':
         errors['form'] = 'This form was open for a long time and has expired. Please send it again.'
+    elif not errors and contact.over_hourly_cap(db_path):
+        errors['form'] = 'Too many messages are arriving right now. Please try again in an hour.'
+        return page(429, values=values, errors=errors, sent=False, from_page=from_page)
     if errors:
-        return render_template('contact.html', token=contact.issue_token(instance), values=values,
-                               errors=errors, sent=False, from_page=from_page), 400
-    db_path = os.path.join(instance, 'contact.db')
+        return page(400, values=values, errors=errors, sent=False, from_page=from_page)
+    if not contact.claim_token(db_path, token):  # already sent with this form: a double submit or replay
+        return redirect('/contact?sent=1', code=303)
     row_id = contact.store(db_path, values, from_page)
     if contact.send_email(values, from_page, row_id):
         contact.mark_emailed(db_path, row_id)
