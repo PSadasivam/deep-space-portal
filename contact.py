@@ -6,20 +6,23 @@ Configuration (server environment): CONTACT_TO (required for email), CONTACT_FRO
 CONTACT_TO; must be an SES-verified identity) and AWS_REGION (defaults to us-east-2).
 """
 
+import base64
 import hashlib
 import hmac
 import logging
 import os
 import re
+import secrets
 import sqlite3
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 log = logging.getLogger(__name__)
 
 MIN_SECONDS = 3            # faster than any person can read and write a message
 MAX_AGE_SECONDS = 2 * 3600
+HOURLY_CAP = 20            # site-wide; counted in the database so every worker shares it
 LIMITS = {'first_name': 100, 'last_name': 100, 'email': 254, 'message': 5000}
 MIN_MESSAGE = 10
 _EMAIL = re.compile(r"^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$")
@@ -29,7 +32,7 @@ _SAFE_PATH = re.compile(r"^/[A-Za-z0-9/_\-.]{0,200}$")
 def _key(instance_path):
     """Per-server signing key shared by all workers; created once, never committed."""
     path = Path(instance_path) / 'contact_key'
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     try:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'wb') as handle:
@@ -45,19 +48,20 @@ def _key(instance_path):
 
 
 def issue_token(instance_path, now=None):
-    stamp = str(int(now if now is not None else time.time()))
-    mac = hmac.new(_key(instance_path), stamp.encode(), hashlib.sha256).hexdigest()
-    return f'{stamp}.{mac}'
+    """'stamp.nonce.mac'; the nonce keeps tokens unique so each can be used once."""
+    payload = f'{int(now if now is not None else time.time())}.{secrets.token_hex(8)}'
+    mac = hmac.new(_key(instance_path), payload.encode(), hashlib.sha256).hexdigest()
+    return f'{payload}.{mac}'
 
 
 def check_token(instance_path, token, now=None):
     """'ok', 'fast' (submitted too quickly to be a person), 'expired' or 'invalid'."""
     try:
-        stamp, mac = (token or '').split('.', 1)
-        issued = int(stamp)
+        payload, mac = (token or '').rsplit('.', 1)  # payload 'stamp' (older forms) or 'stamp.nonce'
+        issued = int(payload.split('.', 1)[0])
     except ValueError:
         return 'invalid'
-    expected = hmac.new(_key(instance_path), stamp.encode(), hashlib.sha256).hexdigest()
+    expected = hmac.new(_key(instance_path), payload.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(mac, expected):
         return 'invalid'
     age = (now if now is not None else time.time()) - issued
@@ -92,12 +96,50 @@ def safe_origin(path):
 
 
 def _connect(db_path):
+    try:  # create the file owner-only before SQLite opens it
+        os.close(os.open(db_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600))
+    except FileExistsError:
+        pass
     db = sqlite3.connect(db_path, timeout=10)
     db.execute("""CREATE TABLE IF NOT EXISTS messages (
         id INTEGER PRIMARY KEY, received_utc TEXT NOT NULL, first_name TEXT NOT NULL,
         last_name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL,
         from_page TEXT, emailed INTEGER NOT NULL DEFAULT 0)""")
+    db.execute('CREATE TABLE IF NOT EXISTS used_tokens (token TEXT PRIMARY KEY, used_at INTEGER NOT NULL)')
     return db
+
+
+def claim_token(db_path, token, now=None):
+    """Mark a valid token used; False if it was used before (a resubmission or a replay)."""
+    now = int(now if now is not None else time.time())
+    with _connect(db_path) as db:
+        # Older tokens are rejected as expired anyway, so their records can go.
+        db.execute('DELETE FROM used_tokens WHERE used_at < ?', (now - MAX_AGE_SECONDS,))
+        try:
+            db.execute('INSERT INTO used_tokens (token, used_at) VALUES (?, ?)', (token, now))
+        except sqlite3.IntegrityError:
+            return False
+    return True
+
+
+def over_hourly_cap(db_path, now=None):
+    since = (now or datetime.now(timezone.utc)) - timedelta(hours=1)
+    with _connect(db_path) as db:
+        count = db.execute('SELECT COUNT(*) FROM messages WHERE received_utc > ?',
+                           (since.isoformat(timespec='seconds'),)).fetchone()[0]
+    return count >= HOURLY_CAP
+
+
+_INLINE_SCRIPT = re.compile(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', re.S)
+
+
+def content_security_policy(html):
+    """A strict policy for the contact page that allows only its own inline scripts, by hash."""
+    hashes = ' '.join("'sha256-%s'" % base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
+                      for body in _INLINE_SCRIPT.findall(html))
+    return ("default-src 'self'; script-src 'self' " + hashes + "; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; "
+            "frame-ancestors 'none'")
 
 
 def store(db_path, values, from_page=None, now=None):

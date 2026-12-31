@@ -28,7 +28,7 @@ def client(tmp_path, monkeypatch):
 def _form(client, **overrides):
     html = client.get("/contact?from=/andromeda/leadership").get_data(as_text=True)
     token = re.search(r'name="token" value="([^"]+)"', html)[1]
-    stamp, _ = token.split(".")
+    stamp = token.split(".")[0]
     # Pretend the page was opened a minute ago so the minimum-time check passes.
     token = contact.issue_token(app.instance_path, now=int(stamp) - 60)
     form = {"token": token, "from_page": "/andromeda/leadership", "website": "",
@@ -130,3 +130,42 @@ def test_footer_links_to_contact_with_origin(client):
 def test_token_expires(tmp_path):
     token = contact.issue_token(tmp_path, now=time.time() - 3 * 3600)
     assert contact.check_token(tmp_path, token) == "expired"
+
+
+def test_head_request_with_a_form_body_never_submits(client):
+    form = _form(client)
+    client.open("/contact", method="HEAD", data=form)
+    assert _rows(client) == [] and client.sent == []
+
+
+def test_each_form_can_send_only_once(client):
+    form = _form(client)
+    for _ in range(3):
+        assert client.post("/contact", data=form).status_code == 303
+    assert len(_rows(client)) == 1 and len(client.sent) == 1
+
+
+def test_site_wide_hourly_cap_is_shared_through_the_database(client, monkeypatch):
+    monkeypatch.setattr(contact, "HOURLY_CAP", 2)
+    for _ in range(2):
+        client.post("/contact", data=_form(client))
+    response = client.post("/contact", data=_form(client))
+    assert response.status_code == 429 and "try again in an hour" in response.get_data(as_text=True)
+    assert len(_rows(client)) == 2
+
+
+def test_tokens_from_forms_opened_before_nonces_still_verify(tmp_path):
+    import hashlib, hmac
+    stamp = str(int(time.time()) - 60)
+    mac = hmac.new(contact._key(tmp_path), stamp.encode(), hashlib.sha256).hexdigest()
+    assert contact.check_token(tmp_path, f"{stamp}.{mac}") == "ok"
+
+
+def test_contact_page_sends_a_strict_policy_allowing_only_its_own_scripts(client):
+    import base64, hashlib
+    response = client.get("/contact")
+    policy = response.headers["Content-Security-Policy"]
+    script = re.search(r"<script>(.*?)</script>", response.get_data(as_text=True), re.S)[1]
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in policy and "'unsafe-inline'" not in policy.split("style-src")[0]
+    assert "frame-ancestors 'none'" in policy and "form-action 'self'" in policy
