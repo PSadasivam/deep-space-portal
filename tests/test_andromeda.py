@@ -182,7 +182,11 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     for old in ("alignment", "challenge-success", "reproducibility", "customer-co-development",
                 "leadership-culture", "leadership-paradox", "future-leaders"):
         assert f'<span class="fragment-alias" id="{old}"></span>' in article
-    assert len(re.findall(r'<blockquote class="reflection">', article)) == 1
+    assert len(re.findall(r'<blockquote class="reflection">', article)) == 2
+    assert article.index("Intellectual humility requires us") < article.index('id="shared-purpose"')
+    perspective = re.search(r'<aside class="perspective".*?</aside>', html, re.S)[0]
+    assert "My Perspective: Leadership Arc" in perspective and "the responsibility of stewardship" in perspective
+    assert html.index('class="perspective"') < html.index('class="toc"')
     assert "Great leaders appreciate the foundations they inherit" in article
     assert "paired-table" not in article and "adoption-flow" not in article
     for expected in (

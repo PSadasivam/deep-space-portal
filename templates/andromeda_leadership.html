@@ -93,6 +93,17 @@
     .reflection footer { margin: 12px 0; color: #d4dcea; font-size: 0.9rem; }
     .article .editorial-disclosure { padding-top: 22px; margin-top: 26px; color: #d4dcea; font-size: 0.95rem; }
     .toc { padding: 24px 40px; }
+    /* "My Perspective", as on the Voyager pages: teal side rule, no box; byline beside it on wide screens. */
+    .perspective { margin: 8px 0 40px; padding: 2px 0 2px 24px; border-left: 3px solid #4ecdc4; }
+    .perspective h2 { margin: 0 0 12px; color: #80e5dc; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .perspective p { max-width: 52rem; margin: 0 0 12px; color: #d4dcea; font-size: 1.02rem; line-height: 1.85; }
+    .perspective strong { color: #fff; }
+    .perspective .perspective-byline { display: flex; align-items: center; gap: 14px; margin: 18px 0 0; color: #9aa8bd; font-size: 0.85rem; line-height: 1.55; }
+    .perspective-byline img { border: 1px solid rgba(128,229,220,0.45); border-radius: 50%; }
+    @media (min-width: 1100px) {
+        .perspective { display: grid; grid-template-columns: minmax(0, 52rem) 200px; column-gap: 56px; }
+        .perspective .perspective-byline { flex-direction: column; align-items: flex-start; margin-top: 36px; }
+    }
     .toc summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600; }
     .toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; list-style: none; padding: 8px 0; }
     .toc a { display: inline-block; padding: 10px 0; min-height: 44px; }
@@ -145,6 +156,18 @@
 
 {% block story_content %}
     <main id="essay" tabindex="-1">
+        <aside class="perspective" id="perspective" aria-labelledby="perspective-title">
+            <div class="perspective-text">
+                <h2 id="perspective-title">My Perspective: Leadership Arc</h2>
+                <p>Studying the future of two galaxies brought me back to two questions that have increasingly shaped my journey as a technology leader.</p>
+                <p><em>How do I exercise judgment when the evidence is evolving? And what am I building today that will continue to serve others long after my responsibilities have passed to someone else?</em></p>
+                <p>The first speaks to <strong>the discipline of strategic judgment</strong> &mdash; the intellectual humility to examine both established convictions and emerging evidence with equal rigor.</p>
+                <p>The second speaks to <strong>the responsibility of stewardship</strong> &mdash; appreciating the foundations we inherit, taking ownership of the decisions we make, and building capabilities that outlive our own tenure.</p>
+                <p>Together, these form my personal leadership philosophy, shaped by science, refined through engineering, and continually informed by experience.</p>
+                <p><strong>One shapes how I think. The other shapes what I hope to leave behind.</strong></p>
+            </div>
+            <p class="perspective-byline"><img src="/images/avatar-96.jpg" alt="" width="52" height="52"><span>Prabhu Sadasivam<br>Prabhu&rsquo;s Deep Space Labs</span></p>
+        </aside>
         <nav class="toc" aria-label="Article contents">
             <details open><summary>In this essay</summary>
                 <ol>{% for id, label in sections %}<li><a href="#{{ id }}">{{ label }}</a></li>{% endfor %}<li><a href="/andromeda/dr4-update">Return to the scientific findings</a></li></ol>
