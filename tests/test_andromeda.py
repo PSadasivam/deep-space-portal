@@ -164,7 +164,7 @@ def test_leadership_article_contains_essay_not_implementation_brief(client):
     html = response.get_data(as_text=True)
     assert len(re.findall(r"<h1\b", html)) == 1
     assert "Beyond Andromeda &mdash; The Discipline of Strategic Judgment</h1>" in html
-    assert "taught me about evidence, engineering and leading for the long horizon" in html
+    assert "taught me about evidence, engineering and leading for the long horizon" not in html
     assert '<time datetime="2026-12-20">December 20, 2026</time>' in html and "Revised <time" not in html
     assert "First published December 20, 2026; revised December 30, 2026" in html
     article = re.search(r'<article[^>]*id="essay-content"[^>]*>(.*?)</article>', html, re.S)[1]
