@@ -18,6 +18,7 @@ SECTIONS = {
     "/romakon/story": "ROMAKON",
     "/andromeda/leadership": "Leadership",
     "/architecture": None,
+    "/contact": None,
 }
 
 

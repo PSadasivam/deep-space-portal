@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <title>Contact Prabhu | Prabhu's Deep Space Labs</title>
+    <meta name="description" content="Send Prabhu Sadasivam a message about the research, the essays or Prabhu's Deep Space Labs.">
+    <meta name="author" content="Prabhu Sadasivam">
+    <link rel="canonical" href="https://prabhusadasivam.com/contact">
+    <meta property="og:title" content="Contact Prabhu">
+    <meta property="og:url" content="https://prabhusadasivam.com/contact">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prabhu's Deep Space Labs">
+    {% include '_field_note_styles.html' %}
+    <style>
+        .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) 200px; column-gap: 56px; max-width: 920px; margin: 0 auto; }
+        .contact-intro p { color: #d4dcea; font-size: 1.05em; line-height: 1.8; margin-bottom: 14px; }
+        .contact-intro a { color: #80e5dc; text-decoration: none; border-bottom: 1px dotted rgba(78,205,196,0.4); }
+        .contact-form { margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .contact-form .required-note { color: #9aa8bd; font-size: 0.9em; margin-bottom: 22px; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+        .field { margin-bottom: 22px; }
+        .field label { display: block; margin-bottom: 8px; color: #e8edf6; font-size: 0.95em; font-weight: 600; }
+        .field input, .field textarea { width: 100%; padding: 12px 14px; color: #fff; background: #101c2f; border: 1px solid #3c4b63; border-radius: 6px; font: inherit; font-size: 1rem; }
+        .field textarea { min-height: 180px; resize: vertical; line-height: 1.6; }
+        .field input:focus, .field textarea:focus { outline: 2px solid #4ecdc4; outline-offset: 1px; border-color: #4ecdc4; }
+        .field [aria-invalid="true"] { border-color: #ffc56e; }
+        .field .error, .form-error { color: #ffc56e; font-size: 0.9em; margin-top: 6px; }
+        .form-error { margin: 0 0 20px; }
+        .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        .send { min-height: 48px; padding: 12px 26px; color: #4ecdc4; background: none; border: 1px solid #4ecdc4; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s; }
+        .send:hover { background: #4ecdc4; color: #0c0c0c; }
+        .send:focus-visible { outline: 3px solid #ffd700; outline-offset: 3px; }
+        .privacy { color: #9aa8bd; font-size: 0.88em; line-height: 1.6; margin-top: 18px; }
+        .sent { padding: 4px 0 4px 22px; border-left: 3px solid #4ecdc4; }
+        .sent h2 { color: #fff; font-size: 1.4em; margin-bottom: 10px; }
+        .sent p { color: #d4dcea; line-height: 1.8; margin-bottom: 10px; }
+        .sent a { color: #80e5dc; }
+        .contact-byline { color: #9aa8bd; font-size: 0.85rem; line-height: 1.55; padding-top: 6px; }
+        .contact-byline img { display: block; width: 52px; height: 52px; margin-bottom: 14px; border: 1px solid rgba(128,229,220,0.45); border-radius: 50%; }
+        @media (max-width: 760px) {
+            .contact-layout { grid-template-columns: 1fr; }
+            .contact-byline { display: flex; align-items: center; gap: 14px; order: -1; margin-bottom: 18px; }
+            .contact-byline img { margin: 0; }
+            .field-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    {% include '_site_bar.html' %}
+    <div class="container">
+        <div class="header">
+            <p class="kicker">Contact Prabhu</p>
+            <h1>Get in touch</h1>
+        </div>
+
+        <div class="contact-layout">
+            <main class="contact-main">
+                {% if sent %}
+                <section class="sent" role="status">
+                    <h2>Thank you. Your message is on its way.</h2>
+                    <p>I read every message myself and reply when I can.</p>
+                    <p><a href="/">Return to Prabhu&rsquo;s Deep Space Labs &rarr;</a></p>
+                </section>
+                {% else %}
+                <div class="contact-intro">
+                    <p>Questions about the research, thoughts on an essay or an idea worth exploring together: I read every message myself.</p>
+                    <p>To report a problem with code or data, or to share a reproduction, a <a href="https://github.com/PSadasivam" target="_blank" rel="noopener">GitHub issue</a> on the relevant repository lets others follow along.</p>
+                </div>
+
+                <form class="contact-form" method="post" action="/contact" novalidate>
+                    <p class="required-note">All fields are required.</p>
+                    {% if errors.form %}<p class="form-error" role="alert">{{ errors.form }}</p>{% endif %}
+                    <input type="hidden" name="token" value="{{ token }}">
+                    <input type="hidden" name="from_page" value="{{ from_page or '' }}">
+                    <div class="trap" aria-hidden="true">
+                        <label for="website">Leave this field empty</label>
+                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="field-row">
+                        {% for name, label, kind, auto in [('first_name', 'First name', 'text', 'given-name'), ('last_name', 'Last name', 'text', 'family-name')] %}
+                        <div class="field">
+                            <label for="{{ name }}">{{ label }}</label>
+                            <input id="{{ name }}" name="{{ name }}" type="{{ kind }}" autocomplete="{{ auto }}" maxlength="100" required value="{{ values[name] or '' }}"{% if errors[name] %} aria-invalid="true" aria-describedby="{{ name }}-error"{% endif %}>
+                            {% if errors[name] %}<p class="error" id="{{ name }}-error">{{ errors[name] }}</p>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="{{ values.email or '' }}"{% if errors.email %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
+                        {% if errors.email %}<p class="error" id="email-error">{{ errors.email }}</p>{% endif %}
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" maxlength="5000" required{% if errors.message %} aria-invalid="true" aria-describedby="message-error"{% endif %}>{{ values.message or '' }}</textarea>
+                        {% if errors.message %}<p class="error" id="message-error">{{ errors.message }}</p>{% endif %}
+                    </div>
+                    <button class="send" type="submit">Send message</button>
+                    <p class="privacy">Your details are used only to reply to you and are never shared.</p>
+                </form>
+                {% endif %}
+            </main>
+            <p class="contact-byline"><img src="/images/avatar-96.jpg" alt="" width="52" height="52"><span>Prabhu Sadasivam<br>Prabhu&rsquo;s Deep Space Labs</span></p>
+        </div>
+
+        {% include '_footer.html' %}
+    </div>
+</body>
+</html>

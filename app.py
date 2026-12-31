@@ -50,6 +50,7 @@ from flask import Flask, render_template, jsonify, request, Response, redirect
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.middleware.proxy_fix import ProxyFix
+import contact
 import matplotlib.dates as mdates
 
 # Import science modules from voyager1_project
@@ -717,6 +718,36 @@ def andromeda_leadership():
     """Personal leadership reflections, separate from the scientific evidence."""
     return render_template('andromeda_leadership.html')
 
+
+@app.route('/contact', methods=['GET', 'POST'])
+@limiter.limit('5 per hour', methods=['POST'])
+def contact_page():
+    """Contact Prabhu: store each message, then email it (contact.py)."""
+    instance = app.instance_path
+    if request.method == 'GET':
+        return render_template('contact.html', token=contact.issue_token(instance), values={}, errors={},
+                               sent=request.args.get('sent') == '1',
+                               from_page=contact.safe_origin(request.args.get('from')))
+    origin = request.headers.get('Origin')
+    if origin and origin.rstrip('/') != request.host_url.rstrip('/'):
+        return Response('Cross-site form submissions are not accepted.', status=403)
+    from_page = contact.safe_origin(request.form.get('from_page'))
+    state = contact.check_token(instance, request.form.get('token'))
+    # Bots fill the hidden field or submit instantly; thank them without storing anything.
+    if request.form.get('website') or state in ('fast', 'invalid'):
+        return redirect('/contact?sent=1', code=303)
+    values, errors = contact.validate(request.form)
+    if state == 'expired':
+        errors['form'] = 'This form was open for a long time and has expired. Please send it again.'
+    if errors:
+        return render_template('contact.html', token=contact.issue_token(instance), values=values,
+                               errors=errors, sent=False, from_page=from_page), 400
+    db_path = os.path.join(instance, 'contact.db')
+    row_id = contact.store(db_path, values, from_page)
+    if contact.send_email(values, from_page, row_id):
+        contact.mark_emailed(db_path, row_id)
+    return redirect('/contact?sent=1', code=303)
+
 @app.route('/voyager-light-day')
 def voyager_light_day():
     """Voyager 1 one light-day milestone explainer."""
@@ -807,6 +838,7 @@ def sitemap():
         {'loc': 'https://prabhusadasivam.com/andromeda/leadership', 'priority': '0.8', 'changefreq': 'monthly', 'lastmod': '2026-12-30'},
         {'loc': 'https://prabhusadasivam.com/mars', 'priority': '0.7', 'changefreq': 'yearly', 'lastmod': today},
         {'loc': 'https://prabhusadasivam.com/ai-index', 'priority': '0.6', 'changefreq': 'weekly', 'lastmod': today},
+        {'loc': 'https://prabhusadasivam.com/contact', 'priority': '0.3', 'changefreq': 'yearly', 'lastmod': '2026-12-31'},
         {'loc': 'https://prabhusadasivam.com/architecture', 'priority': '0.7', 'changefreq': 'monthly', 'lastmod': today},
     ]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
